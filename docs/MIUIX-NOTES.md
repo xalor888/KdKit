@@ -1,5 +1,9 @@
 # Miuix / HyperChanger 调研笔记 —— 供 KdKit「Compose 设置页」改造使用
 
+> **历史文档（2026-11-29 起）**：设置页已在 v1.7 整体换成 Mochi-Compose，
+> `miuix-ui` / `miuix-preference` 已从依赖中移除。本文只作为当时的选型证据保留，
+> 现行方案见 `module/UI.md` §18。
+
 > 调研日期：2026-11-14 · 执行人：ref-study（子代理）
 > 工作仓库：`/Users/xalor/Documents/kuaidui-kit`（**只读调研**：未改动 `module/`、`kit/` 下任何文件，未执行 git 操作）
 > 参考目录：`reference/miuix`（git HEAD `19b5b83`，2026-11-14，shallow clone）、`reference/HyperChanger`（工作副本）

@@ -411,3 +411,84 @@ HyperOS 设置页结构重做，组件全部来自 [`miuix`](../reference/miuix)
 `selfcheck[t+6s]` 与 `[t+25s]` 均为 `seesModule=false seesFramework=false /data/adb=false
 exec(su).exit=1 forName(XposedBridge)=false`。
 
+
+## 18. v1.7（2026-11-29）：Mochi 重做，Backdrop 只当玻璃引擎
+
+v1.6 的 MIUIX 版仍然被否：形态是 HyperOS 的，但控件观感、动效和玻璃都是"仿"出来的，
+不是一套东西。这一版整体换成 [`Mochi-Compose`](../reference/Mochi-Compose)，
+玻璃交给它传递依赖的 [`Backdrop`](../reference/AndroidLiquidGlass)。
+
+### 18.1 方案取舍：为什么 Mochi 主力、Backdrop 补位
+
+两个库不是同一层的东西，所以不是"二选一"，而是"谁持有主题"：
+
+| | `Kyant0/AndroidLiquidGlass`（`io.github.kyant0:backdrop`） | `feice11/Mochi-Compose`（`io.github.feice11:mochi-compose`） |
+|---|---|---|
+| 层级 | 底层**材质**：把内容画进 backdrop，再叠折射/模糊/边光层 | **高层组件库**：列表、卡片、开关、chip、对话框、大标题骨架、悬浮标签栏 |
+| 平台 | Compose Multiplatform | Android（Jetpack Compose） |
+| 与 material3 | 无关 | **不依赖**，自带颜色/排版/字体 |
+| 直接能用的东西 | `drawBackdrop` / `Modifier.backdrop` 一类原语 | 40+ 个成品组件 |
+
+结论：**Mochi 是主力，Backdrop 是被它内部调用的玻璃实现**（`MochiGlass`），
+`module/app/build.gradle.kts` 里不再直接声明 `backdrop` / `shapes`。
+
+不选"Backdrop 自写底栏 + Mochi 做其余"的原因：
+1. 两者都要接管主题（Mochi 的 `MochiTheme` 会写窗口系统栏、提供 `MochiMaterials`），
+   两套主题并存必然出现"一半玻璃一半塑料"；
+2. Backdrop 只给材质，悬浮底栏要自己写选中动效、折叠、内容让位（`LocalMochiBottomBarInset`），
+   而 `MochiTabScaffold` 已经把这些做完并且是同一套材质；
+3. 依赖上 Mochi 0.3.0 传递依赖 `backdrop:1.0.6`，直接再声明 2.0.1 会被 Gradle 抬版本，
+   可能出现 Mochi 未验证过的 API 差异 —— 属于"不要硬塞"的情况。
+
+代价：**放弃跨平台**（Mochi 是 Android-only）。本模块本来就只在 Android 上跑（LSPosed），
+不构成实际损失。
+
+### 18.2 结构
+
+| 位置 | 内容 |
+|---|---|
+| 主题 | `ui/theme/KdTheme.kt` 全应用唯一一次 `MochiTheme`：品牌种子色 `#2B6A5A` → `lightColorScheme/darkColorScheme`，`animateMochiColorScheme` 420ms 过渡；玻璃开关决定 `mochiGlassMaterials()` 还是纯色 `MochiMaterials()` |
+| 悬浮底栏 | `MochiTabScaffold` + `MochiTabItem`（概览 / 选项）；选中态是实心图标 + 玻璃选中块，滚动时收起 |
+| 概览 | `MochiLazyLargeTitleScaffold`：大标题 → 状态卡 → 搜索 → 快捷操作 → 6 个分组入口 → 外观与关于 |
+| 选项 | 同上骨架 + `MochiChipGroup(wrap = true)` 六分组折行 chips + 该组全部开关 + 全开/全关 |
+| 详情 | `MochiDialog` + `OptionsSection`（布尔 switch / 字符串输入） |
+| 引导 | 4 步、横向弹簧转场 + `MochiPageControl`、首屏直接摊开六组「能做什么」 |
+| 关于 | `MochiLazyLargeTitleScaffold` + `MochiBackButton`，更新状态机原样保留 |
+
+### 18.3 图标：自绘，不用图标库
+
+Mochi 自带的 `mochi-icons` 是 Ionicons 线性图；在 28dp 色块里缩到 17dp 时笔画太细，
+`color-palette` / `bug` 这种多细节图形糊成一团灰点，`home` 的实心版本在小尺寸下
+轮廓还会被认成「辛」字。
+
+`ui/KdIcons.kt` 里是一套自绘图标：24×24 网格、2px 圆头描边、每个图形 2–4 条笔画，
+外加 `KdPaths.filled` 给底栏选中态用的实心版本（用 `PathFillType.EvenOdd` 挖洞）。
+配套一个够用的 SVG path 解析器（`M/L/H/V/C/S/Q/T/A/Z` + 相对形式，圆弧按标准
+endpoint → center 换算成三次贝塞尔），所以加图标只需要往 map 里写一行 path data。
+
+`mochi-icons` 因此从依赖里移除。
+
+### 18.4 这版修掉的 UI bug
+
+- `HealthRow` 用了不存在的图标名 `checkmark-circle`，会退化成空心圆 → 改成 `check`；
+- 详情弹窗里「恢复默认」被 `MochiButton` 的横向内边距挤掉一个字（只剩「恢复默」）→
+  两个按钮各占一半宽度 + 两字文案「重置」；
+- 引导首屏只有一张卡、中间空一大块 → 补「能做什么」六组卡片；
+- 引导「使用说明」页的组头和页标题重复 → 组头改「四条约定」。
+
+### 18.5 清理
+
+- 删 `ui/MiuixSettings.kt`、`ui/LegacyAbout.kt`、`ui/liquidglass/*`（6 个文件）；
+- 从依赖移除 `material3`、`material-icons-extended`、`miuix-ui`、`miuix-preference`、
+  `backdrop`、`shapes`、`mochi-icons`；
+- `AndroidManifest.xml` 删掉 glasmio 的 `tools:overrideLibrary`（那个依赖早就不在了）；
+- `UiPrefs` 删掉 glasmio 时代的 `glassState/markGlassPending/confirmGlass/glassBroken`
+  （"先试后定"的自愈机制是给会 SIGSEGV 的 RuntimeEffect 用的，Mochi 的玻璃不需要）。
+
+### 18.6 实测
+
+`emulator-5554`（1080×2340，Android 16）：浅色 / 深色、概览 / 选项 / 详情 / 关于 / 四步引导全部走查；
+`assembleDebug` 通过，`testDebugUnitTest` 177 项 0 失败。
+截图见 `docs/screenshots/`：`after-overview-light.png`、`after-overview-bottom.png`、
+`after-options-light.png`、`after-detail-dialog.png`、`after-detail-editor.png`、
+`after-about-light.png`、`after-overview-dark.png`、`after-oobe-welcome.png`。
