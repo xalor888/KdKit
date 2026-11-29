@@ -3,7 +3,7 @@
 给 **快对 AI**（`com.kuaiduizuoye.scan`）用的 LSPosed / Vector 模块。
 
 它做三件事：把广告清干净、把会员推销藏起来、把几个天天卡人的提示跳过。
-设置界面是 MIUIX 原生风格（HyperOS 那种），不是自绘的第三方皮肤。
+设置界面用 Mochi-Compose 搭，玻璃材质由它内部调用的 Kyant Backdrop 渲染。
 
 [![Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.xalor888.kdkit?sort=semver)](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -15,11 +15,11 @@
 
 | 概览 | 选项 |
 |---|---|
-| ![概览浅色](docs/screenshots/overview-light.png) | ![选项浅色](docs/screenshots/options-light.png) |
+| ![概览浅色](docs/screenshots/after-overview-light.png) | ![选项浅色](docs/screenshots/after-options-light.png) |
 
-| 概览（深色） | 选项（深色） |
+| 概览（深色） | 滚到底（底栏让位） |
 |---|---|
-| ![概览深色](docs/screenshots/overview-dark.png) | ![选项深色](docs/screenshots/options-dark.png) |
+| ![概览深色](docs/screenshots/after-overview-dark.png) | ![底栏让位](docs/screenshots/after-overview-bottom.png) |
 
 装上之后快对首页长这样（开屏、横幅、页签、信息流广告都没了）：
 
@@ -140,6 +140,19 @@ https://xalor888.github.io/KdKit/repo.json
 
 ## 更新日志
 
+**1.5.5**
+
+- 设置界面整体换成 Mochi-Compose：概览 / 选项两页 + 玻璃悬浮标签栏，玻璃由 Kyant Backdrop
+  渲染（`MochiGlass`）。MIUIX（`miuix-ui` / `miuix-preference`）与自绘玻璃 `ui/liquidglass/*`
+  全部移除；`material3` / `material-icons-extended` 也一起移出依赖
+- 图标改成自绘（`ui/KdIcons.kt`，24 网格 / 2px 圆头，带 SVG path 解析），不再用图标库：
+  线性图标缩到 17dp 色块里笔画会糊成一团
+- 底栏让位改成 `LocalMochiBottomBarInset` 自动计算：删掉硬编码的 88dp 补偿，列表末项自己停在胶囊上方
+- 修复健康卡图标名写错（`checkmark-circle` 不存在，会退化成空心圆）
+- 修复详情弹窗「恢复默认」被按钮内边距挤掉一个字（只剩「恢复默」）
+- 修复引导首屏只有一张卡、中间空一大块；「使用说明」页组头与页标题重复
+- 43 个功能、39 条设置文案、配置通道与检查更新逻辑均未改动
+
 **1.5.4**
 
 - 反检测补上系统属性伪装（`ro.debuggable` / `ro.secure` / `ro.kernel.qemu` 等 11 项）
@@ -200,7 +213,7 @@ module/           Kotlin + Compose + libxposed 的模块本体
   app/src/main/java/dev/xalor/kdkit/
     features/     43 个功能，每个一个 object，钩点与说明写在同一文件
     hook/         对 libxposed 的薄封装（Bridge / Helpers / MethodHook）
-    ui/           MIUIX 设置页（概览 / 选项 / 关于 / 引导）
+    ui/           Mochi 设置页（概览 / 选项 / 关于 / 引导）
     config/       配置通道（框架远程 prefs）
 kit/              逆向工具链（Python）：解析、签名复算、钩子门禁、验收脚本
 docs/             截图与上架材料
