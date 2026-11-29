@@ -73,14 +73,14 @@ frida-server: running     # /data/local/tmp/xdsvc:31337
 
 ```bash
 adb -s emulator-5558 install -r module/app/build/outputs/apk/debug/app-debug.apk
-adb -s emulator-5558 shell 'sh /data/adb/lspd/cli modules enable dev.xalor.kdkit'
-adb -s emulator-5558 shell 'sh /data/adb/lspd/cli scope add dev.xalor.kdkit com.kuaiduizuoye.scan/0'
+adb -s emulator-5558 shell 'sh /data/adb/lspd/cli modules enable io.github.xalor888.kdkit'
+adb -s emulator-5558 shell 'sh /data/adb/lspd/cli scope add io.github.xalor888.kdkit com.kuaiduizuoye.scan/0'
 ```
 
 功能开关的第三种改法（前两种是设置界面、`KdConfig` 默认值）：直接写宿主读的那份发布配置（root）：
 
 ```bash
-PUB=/data/misc/*/prefs/dev.xalor.kdkit/kdkit.xml     # 路径见模块日志 "xprefs published="
+PUB=/data/misc/*/prefs/io.github.xalor888.kdkit/kdkit.xml     # 路径见模块日志 "xprefs published="
 adb -s emulator-5558 shell "cp /data/local/tmp/kdkit.xml $PUB; chmod 644 $PUB; restorecon $PUB"
 ```
 
@@ -247,7 +247,7 @@ python3 kit/scripts/patch_device_lib.py --adb emulator-5558 \
 | frida 报 `process not found` | 附加前让进程 settle 几秒；客户端用 `add_remote_device("127.0.0.1:31337")` |
 | 截图不变化 / 一直同一张 | 模拟器把 `System UI ANR` 弹窗钉在最上层 → `adb shell killall com.android.systemui`，再确认 `dumpsys window \| grep mCurrentFocus` |
 | 宿主界面点不动 | 先用 `uiautomator dump` 取真实 bounds，别按截图坐标猜 |
-| 宿主里所有功能都变回默认值（日志 `xprefs published=… all={}`） | **发布配置的权限**：设置应用的 SharedPreferences 重写会把文件改成 `0660`，宿主不同 uid 读不到 → 解析出空 map。模块已内置 `chmod 644` + 看门狗（`repaired mode … -> 644`），设置页顶部**「配置通道」卡**会显示权限并给一键修复；手工排查：`stat -c %a /data/misc/*/prefs/dev.xalor.kdkit/kdkit.xml` |
+| 宿主里所有功能都变回默认值（日志 `xprefs published=… all={}`） | **发布配置的权限**：设置应用的 SharedPreferences 重写会把文件改成 `0660`，宿主不同 uid 读不到 → 解析出空 map。模块已内置 `chmod 644` + 看门狗（`repaired mode … -> 644`），设置页顶部**「配置通道」卡**会显示权限并给一键修复；手工排查：`stat -c %a /data/misc/*/prefs/io.github.xalor888.kdkit/kdkit.xml` |
 | 抓取文件越来越大 | `sign_observer`/`native_probe` 自带 4 MB 上限与条数上限；要清就 `adb shell rm …/kdkit_capture.txt` |
 
 ---

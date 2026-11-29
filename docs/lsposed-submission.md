@@ -7,10 +7,16 @@
 | submission issue | [#2841](https://github.com/Xposed-Modules-Repo/submission/issues/2841) 已开，机器人 25s 内打 `approved` 并关闭 |
 | 官方仓库 | `Xposed-Modules-Repo/io.github.xalor888.kdkit` 已创建 |
 | maintainer 邀请 | 已接受（`permission=write`, `role=maintain`） |
-| release | [`16-1.5.3`](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases/tag/16-1.5.3)，资产 `KdKit-1.5.3.apk`（13,817,618 B）+ `.sha256`（basename 形式，可直接 `shasum -a 256 -c`） |
-| APK 下载校验 | SHA-256 `6dbd9893…9a55`；线上包过 `check_modern_apk.sh` |
-| 仓库 description | **未设置** —— 见下 |
-| 出现在 modules.lsposed.org | 等 description 填好 + 最多 3 个工作日 |
+| release | [`17-1.5.4`](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases/tag/17-1.5.4)（Latest），资产 `KdKit-1.5.4.apk`（13,817,621 B）+ `.sha256` |
+| APK 下载校验 | SHA-256 `fa2ff1f0…1a4f`（下载回来与本地产物、设备已装包三者逐字节一致）；线上包过 `check_modern_apk.sh` |
+| 仓库 description | **已填**：`KdKit — 快对（com.kuaiduizuoye.scan）的 LSPosed / Vector 增强模块：去广告、清理会员推销、Material 3 界面与液态玻璃`。⚠️ 文案里的 “Material 3 / 液态玻璃” 已过时，需网页手动改成 MIUIX（机器人 token 改不了仓库设置） |
+| 仓库 README | 已用 `gh api .../contents/README.md -X PUT` 更新为 1.5.4 + MIUIX 说明（commit `3036f54`） |
+| 出现在 modules.lsposed.org | **已收录**：<https://modules.lsposed.org/module/io.github.xalor888.kdkit> 从 404 变为 200（审核已过，不用再提 submission）。页面当前快照仍是 `1.5.3` + 旧 README，等下一轮抓取 |
+
+**一句话结论**：官方仓库、release、审核、Description、索引收录都已完成，`1.5.4` 已是
+`Xposed-Modules-Repo/io.github.xalor888.kdkit` 的 Latest，模块页也能搜到。只剩两件收尾：
+等 `modules.lsposed.org` 的页面快照刷到 1.5.4，以及把仓库 Description 里过时的
+“Material 3 / 液态玻璃”改成 MIUIX（只有网页能改）。
 
 > **1.5.3 修的是真实对局页的 WebView 注入。** 宿主 `com.zuoyebang.common.web.WebView`
 > 是包着真 WebView 的 `FrameLayout` 包装类，旧代码把 `onPageFinished` 的 args[0]
@@ -46,10 +52,10 @@ maintainer 角色改不了仓库设置；`gh repo edit` / GraphQL `updateReposit
 | 要求 | 我们是否满足 |
 |---|---|
 | 仓库名 = 模块包名 | `io.github.xalor888.kdkit` ✅ |
-| 仓库必须有非空 description，作为模块显示名 | 提交后到网页里填 `KdKit`（API 改不了） |
-| 至少一个**有效 release** | `16-1.5.3` ✅ |
-| release 的 tag 必须是 `VersionCode-VersionName` | `16-1.5.3` ✅ |
-| release 里至少一个 `.apk` 资产 | ✅ `KdKit-1.5.3.apk` |
+| 仓库必须有非空 description，作为模块显示名 | 已填（文案待改 MIUIX）✅ |
+| 至少一个**有效 release** | `17-1.5.4` ✅ |
+| release 的 tag 必须是 `VersionCode-VersionName` | `17-1.5.4` ✅ |
+| release 里至少一个 `.apk` 资产 | ✅ `KdKit-1.5.4.apk` |
 
 ### 包名必须能被机器人验证
 

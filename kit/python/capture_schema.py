@@ -90,6 +90,10 @@ FEATURE_IDS = (
     'md3_skin',
     # 2026-11-14：设置页 KdKit 入口（settings_entry）
     'settings_entry',
+    # 2026-11-29：百度推送 ABBA 死锁防护（只写 KdLog，无抓取前缀）
+    'push_guard',
+    # 2026-11-29：跳过 H5 网址安全检测（只写 KdLog，无抓取前缀）
+    'skip_url_check',
 )
 
 TS_RE = re.compile(r'^(\d{2}:\d{2}:\d{2}\.\d{3})\s+(.*)$', re.S)
@@ -917,7 +921,7 @@ def known_token(token: str) -> bool:
 # logcat-only by design. Both are derived, never hand-maintained:
 #   * FEATURES_WITH_CAPTURE  = every feature some rule can attribute a line to;
 #   * FEATURES_LOGCAT_ONLY   = the rest (ad remover hooks, anti-detect, seccomp guard,
-#                              PK assist, page-JS injection) — they change behaviour or
+#                              PK assist, page-JS injection, safe-url skip) — they change behaviour or
 #                              log via KdLog and never call Capture.append.
 # `module/ACTIVITY.md` counts both clusters separately, which is why the split lives here.
 FEATURES_WITH_CAPTURE = tuple(sorted({f for _k, f, _v, _r, _b in RULES if f}))

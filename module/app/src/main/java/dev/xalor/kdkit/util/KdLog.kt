@@ -1,7 +1,7 @@
 package dev.xalor.kdkit.util
 
 import android.util.Log
-import de.robv.android.xposed.XposedBridge
+import dev.xalor.kdkit.hook.Bridge
 
 object KdLog {
     /** logcat tag。**`LogSink` 用它排除自身输出**（见那里的 `SELF_TAG` 注释）。 */
@@ -20,7 +20,7 @@ object KdLog {
 
     private fun emit(msg: String) {
         val line = "[KdKit] $msg"
-        try { XposedBridge.log(line) } catch (_: Throwable) {}
+        try { Bridge.log(line) } catch (_: Throwable) {}
         try { Log.i(TAG, msg) } catch (_: Throwable) {}
     }
 }

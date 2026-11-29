@@ -13,7 +13,7 @@ module/
     <Kit>Entry.kt              Xposed 入口（IXposedHookLoadPackage），只做分发
     HookCore.kt                进程内 bootstrap：classLoader / config / 依次 enable 所有 feature
     config/<Kit>Config.kt      纯 app-ClassLoader 的配置读写（**不得引用 de.robv.xposed.***）
-    config/<Kit>ConfigBridge.kt 框架侧：XSharedPreferences 读取 + 设置应用侧发布
+    config/<Kit>ConfigBridge.kt 框架侧：getRemotePreferences 读取 + XposedService 写入
     features/BaseFeature.kt    功能契约 + Category
     features/FeatureRegistry.kt 唯一功能清单（UI 顺序 = 文档顺序）
     features/<area>/...        按域分组：ads / pk / host / net / misc / web
@@ -59,7 +59,8 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
    `blocked ad slot read` 改了写入格式没同步规则，7 行证据静默消失）；
 8. **回调里对功能自己做开关判断时，用 `KdConfig.isOn(id, GatePolicy.defaultFor(id))`**，
    不要写字面量 `true`/`false`（门禁 ⑯ 会报；写错等于把默认关的功能变成默认开）；
-9. 跑 `./scripts/verify.sh` 全量门禁（当前 19 条），不要只跑第 5 步那两个工具。
+9. 跑 `./scripts/verify.sh` 全量门禁（当前 58 条，条数以 §5 表格为准），
+   不要只跑第 5 步那两个工具。
 
 > 这份步骤本身由 `kit/scripts/check_procedure.py` 校验：提到的每个路径/命令/域目录
 > 都必须真实存在，否则它报红 —— **流程文档过期时没有任何东西会自己响**，所以要有专门的一道。
@@ -67,10 +68,14 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
 ## 3. 配置通道
 
 - 设置应用与宿主是不同 uid、不同 mount namespace，**不能直接互读 prefs**。
-- 写入：设置应用写自己的 `SharedPreferences`；`<Kit>ConfigBridge` 在**框架 ClassLoader** 里
-  镜像到 framework-published 文件（chmod 644）。
-- 读取：宿主进程里 `installHostReader()` 装 `XSharedPreferences` reader；
-  `Config.isOn(id, default)` / `getString(key, default)` 内存缓存。
+- 通道是**框架持有的远程 prefs**（Binder），没有发布文件、不需要 `xposedsharedprefs`：
+  - 读取（宿主进程）：`installHostReader()` 调
+    `XposedInterface.getRemotePreferences("<kit>")`；
+  - 写入（设置应用）：`startPublisher()` 用 `XposedServiceHelper` 拿 `XposedService`，
+    再 `getRemotePreferences("<kit>").edit()`，**单向**镜像本地 prefs（含删除远端多余键）。
+- `Config.isOn(id, default)` / `getString(key, default)` 读的是宿主侧那份 reader，带内存缓存。
+- 远程通道未就绪时**不抛**：本地开关照常可改，只是宿主读不到；`isReady()` / `lastError`
+  供 UI 提示。宿主侧 `getRemotePreferences` 返回 0 键时全走 `defaultOn`（模块应用从未打开过）。
 - 布尔值用 `isOn`；字符串（黑名单/白名单/脚本）用 `getString`，并给默认值常量。
 - **改配置需要重启宿主进程生效**（当前设计）；设置页文案必须写明这一点。
 
@@ -85,13 +90,15 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
 
 ## 5. 门禁（缺一不可）
 
-一条命令跑全部 **19 条**：`./scripts/verify.sh`（离线，不需要设备；⑬ 需要设备，无设备时 SKIP）。
+一条命令跑全部 **58 条**：`./scripts/verify.sh`（离线，不需要设备；⑬ 需要设备，无设备时 SKIP）。
 `--deep` 额外跑 ⑥b（死代码枚举，~65s）。
 
 | # | 门 | 命令 | 失败含义 |
 |---|---|---|---|
 | ① | 单元测试 | `./gw testDebugUnitTest` | 纯逻辑（过滤/限流/白名单/截断/路由）坏了 |
 | ①b | 抓取解析器 | `python3 -m unittest discover -s ../kit/python/tests` | 模块写的前缀与解析器声明漂移 |
+| ①c | PK 脚本行为 | `./scripts/check_pk_script.mjs` | 注入脚本重复排队 ⇒ 上一题答案提交给下一题；或听力题被 `isDisabled` 卡死 ⇒ 自动作答反而答错/不推进（Node vm 沙箱，9 个场景，0 错才算过；没有 node 时退 2 = 无法验证） |
+| ①d | PK 脚本可证伪 | `../kit/scripts/check_pk_script_mutation.py` | ①c 只证明"现在是对的"；这道证明**它抓得住错**：把 `inflight` 去重、听力 `releaseDisabled` 逐个去掉，①c 必须变红。去掉后仍然绿 ⇒ ①c 已失效（沙箱没跑到那条分支 / 断言恒真） |
 | ② | assembleDebug | `./gw assembleDebug` | Kotlin/资源错误 |
 | ③ | 功能表/子选项一致 | `python3 scripts/check_feature_parity.py` | 代码 ↔ README ↔ `KdOption` ↔ `ACTIVITY.md`/`VERIFICATION.md` 漂移；幽灵键；死选项 |
 | ④ | 钩子目标 | `../kit/scripts/check_hook_targets.py` | 宿主换版/混淆改名，功能会静默失效。**边界**：`android.*`/`java.*` 的平台类不在解包的 APK 里，只能按前缀放行（`OK(platform)`）⇒ 平台类名打错字 ④ 看不见 |
@@ -104,7 +111,7 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
 | ⑩ | 读预算余量 | `../kit/scripts/check_usage_budget.py --strict` | 命中文件总量逼近 `read_budget`（余量 <25%）⇒ 目标会被静默降级成 `INCOMPLETE`，而判定结果取决于排序 |
 | ⑪ | 解析规则往返 | `../kit/scripts/check_schema_roundtrip.py --strict` | 某条解析规则**从来没被任何样本命中过** ⇒ 它是死规则，或写入侧已经变了 |
 | ⑫ | shell 变量边界 | `../kit/scripts/check_shell_vars.py --strict` | `$var` 紧跟全角字符 ⇒ bash 把变量名解析成 `RC<乱码>` ⇒ `unbound variable`（今天踩过 3 次） |
-| ⑬ | 真机验证 | `./scripts/verify_on_device.sh` | APK 装得上、界面打得开、开关能留；无设备时 SKIP 而非失败 |
+| ⑬ | 真机验证 | `./scripts/verify_on_device.sh` | APK 装得上、界面打得开、开关能留、宿主抓取每行都被解析（`work/live_capture.txt`）；无设备时 SKIP 而非失败 |
 | ⑭ | 生成文档新鲜度 | `../kit/scripts/check_generated_fresh.py` | 自动生成的文档**不能由它的生成器复现** ⇒ 它过期了，却仍带着"自动生成"的可信度 |
 | ⑮ | 钩子返回值类型相容 | `../kit/scripts/check_hook_result_types.py` | 在 before 钩里写 `param.result` 的目标，返回值类型与写入值不匹配 ⇒ 调用方拿到错值或崩溃 |
 | ⑯ | 开关默认值一致 | `../kit/scripts/check_gate_defaults.py` | 回调里的字面量与功能声明的 `defaultOn` 相反，或 `HookCore` 灌默认值的来源被改 ⇒ 默认关的功能全部变开 |
@@ -143,8 +150,9 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
 | ㉰ | 负对照无残留 | `../kit/scripts/check_negctl_leftovers.py` | `kit/` 或 `module/` 里躺着一个 `*.negctl.bak` ⇒ 上一轮负对照没有善终，源文件**现在**是注入态（2026-11-05→09 这样假通过了三天）；备份在而源文件没了 ⇒ 源文件被吞，要从归档恢复 |
 | ㉱ | 版本差异有出处 | `../kit/scripts/check_version_delta_documented.py` | `rename_match.json` 里的 `NEW`/`GONE` 类必须出现在 `MIGRATION-*.md` 或 `work/reverse*/*.md`；少一条 ⇒ 下一轮适配的人会去追"其实只是换了分包"的类（7.10.0：116→15） |
 | ㉲ | dpsdk 检测面未漂 | `../kit/scripts/dpsdk_detect_baseline.py` | `libdpsdk.so` 的哈希/导出符号/检测串及其内联引用状态与 `work/baselines/dpsdk_detect.json` 不一致 ⇒ 检测面变了，必须重读 `work/dpsdk/DELTA-*.md` 并 `--save` |
-| ㉵ | 配置双源一致 | `../kit/scripts/check_config_dual_source.py` | 发布目录（宿主读）与模块 App prefs（设置页读）的条目集合必须逐条相等；否则"设置页说 13/38、宿主说 18"这种差会一直存在而无人发现（无设备时退 2） |
+| ㉵ | 配置双源一致 | `../kit/scripts/check_config_dual_source.py` | 发布目录（宿主读）与模块 App prefs（设置页读）的条目集合必须逐条相等；否则"设置页说 19/43、宿主说 18"这种差会一直存在而无人发现（无设备时退 2） |
 | ㉳ | 套锁契约不破 | `../kit/scripts/check_lock_contract.py` | 跨进程锁必须可重入：`with_lock.py` 注入 `KD_LOCK_HELD`、重入分支在取锁循环之前、`verify.sh`/`run_negative_controls.py` 的自锁守卫都认它。缺一条 ⇒ 调用方套锁时**子进程等父进程的锁**，死锁无信号（2026-11-09 04:0x：`verify_r3.log` 只有一行 `[lock] 持有 …`，一道门都没跑） |
+| ㉴ | 现代模块产物 | `./scripts/check_modern_apk.sh` | 最终 APK 里仍有 `xposedminversion`（管理器判 legacy 的唯一依据）⇒ 显示「此模块使用了已废弃且即将移除的功能」；或 `META-INF/xposed/*` 三件套不全、`targetApiVersion < 101`、设置侧 `XposedProvider` 缺失 ⇒ 现代路径根本不会启用。源码与 smali 门禁都看不见这一类，只有读打出来的清单才能发现（无 release 产物时退 2） |
 
 ④⑤⑥ 必须**看到同一批目标** —— 这条由 `test_hook_gate_agreement.py` 断言。
 2026-10-25 实测过三份清单互不相同（④ 73 / ⑤ 48 / ⑥ 48），根因是各自演一套正则；
@@ -210,7 +218,11 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
 
 1. 复制骨架文件并替换包名/前缀：`KdEntry→BczEntry`、`KdConfig→BczConfig`、`KdLog→BczLog`、`kdkit→bczkit`。
 2. `config/*Config.kt` 里改 `MODULE_PKG` / `PREFS_NAME` / `TARGET_PKG`；**不要**复用 KDKit 的 prefs 名。
-3. `AndroidManifest.xml` 的 `xposedsharedprefs`、`assets/xposed_init`、`res/values/arrays.xml` 同步改包名。
+3. 现代模块声明：`META-INF/xposed/{java_init.list,module.prop,scope.list}`（包名/入口/作用域）、
+   `AndroidManifest.xml` 的 `android:description`（现代管理器读它，不读 `xposeddescription`）。
+   作用域只写 `META-INF/xposed/scope.list`，**不要**再加 `xposedscope` 或 `res/values/arrays.xml`
+   里的 scope 数组——两份声明必然漂移。**不要**加 `xposedminversion` /
+   `xposedsharedprefs` / `assets/xposed_init`，也不要留 `xposedmodule` / `xposeddescription`。
 4. `FeatureRegistry` 只放 BCZKit 自己的功能；**不要**把快对的功能对象搬过去。
 5. 复制 `scripts/check_feature_parity.py` 与 `README` 功能表结构，门禁命令写进 README。
 6. 保留 `BaseFeature` 的四条契约与 `Xp` 的命名（`hookAllBefore` / `hookAllAfter`），不要各自发明一套。
@@ -623,7 +635,7 @@ variant 分支。所以契约必须是 `(kind, variant) -> keys`。
 
 ### 10.1 为什么单独一节
 
-模块有 41 个功能，各自装钩子。**钩点冲突不会让门禁变红、不会崩溃、不会打日志** ——
+模块有 43 个功能，各自装钩子。**钩点冲突不会让门禁变红、不会崩溃、不会打日志** ——
 它只是让某个功能安静地少收数据。这类问题只能靠"主动列出来"发现。
 
 实测当前有 2 处**跨文件**共享：

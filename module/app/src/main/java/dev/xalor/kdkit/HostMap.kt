@@ -1,6 +1,6 @@
 package dev.xalor.kdkit
 
-import de.robv.android.xposed.XposedHelpers
+import dev.xalor.kdkit.hook.Helpers
 import dev.xalor.kdkit.util.Xp
 
 /**
@@ -19,7 +19,8 @@ import dev.xalor.kdkit.util.Xp
  *
  * ### 表怎么读
  *
- * 三个名字：**逻辑 id**（稳定、与混淆无关，日志/文档用它）、**基线名**、**1865 名**。
+ * 三个名字：**逻辑 id**（稳定、与混淆无关，日志/文档用它）、**基线名**、**新侧名**
+ * （1865/1870/1880 共用同一套 R8 映射）。
  * 每一条都是实测出来的**等价类**，不是猜的（`work/compat1865/ADS.md` 有逐条证据）：
  *
  * | id | 7.10.2 / 1860 | 6.21.11 / 1865 | 判定依据 |
@@ -62,16 +63,21 @@ import dev.xalor.kdkit.util.Xp
  *
  * ### 版本怎么判（三档，不允许猜错）
  *
- * 1. `HostVersion.versionCode == 1865` ⇒ 1865 侧；
- * 2. 读过版本行且不是 1865 ⇒ 基线侧（未来版本也按基线走：与旧行为一致，只警告不崩）；
+ * 1. `HostVersion.versionCode` 是已知的新侧版本（1865 / 1870 / 1880）⇒ 新侧；
+ * 2. 读过版本行且不在上述集合 ⇒ 基线侧（未来版本也按基线走：与旧行为一致，只警告不崩）；
  * 3. **版本行还没读到**（`HostVersion.read` 在 `handleLoadPackage` 早期常常拿不到 Context，
  *    会退化成后台重试，此时 `versionCode == -1`）⇒ 用**类名指纹**判：`tm.g` 只存在于 1865、
  *    `vm.g` 只存在于基线。指纹判完缓存，不等那次重试。
  */
 object HostMap {
 
-    /** 1865 = 内测包 6.21.11（versionCode 比 7.10.2 的 1860 还大，但版本号更旧）。 */
+    /**
+     * 新侧版本：1865 = 内测包 6.21.11；1870 = 正式 7.11.0；1880 = 正式 7.11.2。
+     * 三者用同一套 R8 映射（14 个宿主角逐类核过，见 `module/MIGRATION-7112.md`）。
+     */
     const val VERSION_CODE_1865 = 1865L
+    const val VERSION_CODE_7110 = 1870L
+    const val VERSION_CODE_7112 = 1880L
 
     /**
      * 一个"逻辑目标"在两个宿主里的混淆名。
@@ -134,7 +140,7 @@ object HostMap {
 
     private fun detect(): Boolean {
         val code = HostVersion.versionCode
-        if (code == VERSION_CODE_1865) return true
+        if (code == VERSION_CODE_1865 || code == VERSION_CODE_7110 || code == VERSION_CODE_7112) return true
         if (code > 0) return false
         // 版本行还没读到：用类名指纹。找不到指纹就按基线（与旧行为一致）。
         return fingerprintSays1865()
@@ -143,7 +149,7 @@ object HostMap {
     private fun fingerprintSays1865(): Boolean {
         val cl = Xp.classLoader ?: return false
         return try {
-            XposedHelpers.findClass(FINGERPRINT_1865, cl) != null
+            Helpers.findClass(FINGERPRINT_1865, cl) != null
         } catch (_: Throwable) {
             false
         }
@@ -171,7 +177,7 @@ object HostMap {
     fun clazzOrNull(logicalOrObfuscated: String, cl: ClassLoader? = Xp.classLoader): Class<*>? {
         for (cand in candidates(logicalOrObfuscated)) {
             try {
-                return XposedHelpers.findClass(cand, cl)
+                return Helpers.findClass(cand, cl)
             } catch (_: Throwable) {
                 // 试下一个候选
             }
@@ -181,7 +187,11 @@ object HostMap {
 
     /** 一行诊断：把"这一侧用的是哪个名字"写进启动日志，换版排障时不用再猜。 */
     fun describe(): String {
-        val side = if (is1865()) "1865" else "baseline"
+        val side = if (!is1865()) "baseline" else when (HostVersion.versionCode) {
+            VERSION_CODE_7110 -> "7110"
+            VERSION_CODE_7112 -> "7112"
+            else -> "1865"
+        }
         val mapped = RENAMES.joinToString(",") { "${it.id}=${if (is1865()) it.v1865 else it.baseline}" }
         return "HostMap side=$side host=${HostVersion.versionName}/${HostVersion.versionCode} $mapped"
     }

@@ -217,7 +217,10 @@ def super_slot_sites(root, cls, meth, callers, self_file):
         # 祖先链上一个都没声明：可能是接口方法（接口不一定在解码目录里）。
         # 此时用**同类名方法的分派站点**保守判定：若某个 `invoke-interface`
         # 目标方法与 `meth` 同名且参数形状一致，按"可能进入"处理。
-        sites = [(s, op, owner) for (owner, name), ss in callers.items()
+        # `op` 就是这条调用点自己的 opcode（`s[3]`）。原来这里引用了循环外的 `op`，
+        # 而外层并没有这个变量 ⇒ 一旦走到"祖先链没人声明"这条接口分支就 NameError，
+        # 整道门直接崩（2026-11-29 在 1880 树上实测）。
+        sites = [(s, s[3], owner) for (owner, name), ss in callers.items()
                  if name == meth and owner != cls
                  for s in ss if s[3] in ('interface',)]
         if not sites:

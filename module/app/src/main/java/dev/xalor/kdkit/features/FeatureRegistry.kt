@@ -36,6 +36,7 @@ import dev.xalor.kdkit.features.host.WebPictureWatermark
 import dev.xalor.kdkit.features.host.PushDeadlockGuard
 import dev.xalor.kdkit.features.host.SettingsEntry
 import dev.xalor.kdkit.features.host.SkipOnboarding
+import dev.xalor.kdkit.features.host.SkipSafeUrlCheck
 import dev.xalor.kdkit.features.host.WebRequestLog
 import dev.xalor.kdkit.features.misc.LogSink
 import dev.xalor.kdkit.features.misc.NativeProbe
@@ -69,6 +70,7 @@ object FeatureRegistry {
         // 宿主
         AntiDetect,
         SkipOnboarding,
+        SkipSafeUrlCheck,
         ExitGuard,
         NativeExitGuard,
         H5BridgeLog,

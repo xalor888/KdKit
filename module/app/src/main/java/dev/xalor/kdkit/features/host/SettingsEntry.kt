@@ -1,9 +1,10 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import android.content.Context
 import android.content.Intent
 import android.view.View
-import de.robv.android.xposed.XC_MethodHook
+import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
@@ -79,7 +80,7 @@ object SettingsEntry : SwitchFeature(
 
     // ── 原生侧：kdkit:// → 模块设置页 ─────────────────────────────────────────
 
-    private fun onNavigate(p: XC_MethodHook.MethodHookParam) {
+    private fun onNavigate(p: HookParam) {
         val url = urlOf(p) ?: return
         if (!url.startsWith(SCHEME)) return
         // 两层客户端都会回调；一次点击只该启动一次。
@@ -114,7 +115,7 @@ object SettingsEntry : SwitchFeature(
     @Volatile
     private var getUrlMethod: java.lang.reflect.Method? = null
 
-    private fun urlOf(p: XC_MethodHook.MethodHookParam): String? {
+    private fun urlOf(p: HookParam): String? {
         val arg = p.args.getOrNull(1) ?: return null
         if (arg is String) return arg
         val getter = getUrlMethod ?: runCatching { arg.javaClass.getMethod("getUrl") }
@@ -130,9 +131,9 @@ object SettingsEntry : SwitchFeature(
      * （不是 `android.webkit.WebView` 的子类），所以按 `View` 取 `context` 就能拿到宿主 Activity，
      * 不用去碰它的私有 `_kit` 字段。
      */
-    private fun contextOf(p: XC_MethodHook.MethodHookParam): Context? {
+    private fun contextOf(p: HookParam): Context? {
         (p.args.getOrNull(0) as? View)?.context?.let { return it }
-        return runCatching { android.app.AndroidAppHelper.currentApplication() }.getOrNull()
+        return runCatching { currentApplication() }.getOrNull()
     }
 
     // ── 页面侧：往设置页 DOM 里插一行 ─────────────────────────────────────────
@@ -297,3 +298,8 @@ object SettingsEntry : SwitchFeature(
         })();
     """.trimIndent()
 }
+/** 当前进程的 Application（现代 API 无 `AndroidAppHelper`）。 */
+private fun currentApplication(): android.app.Application? = runCatching {
+    Class.forName("android.app.ActivityThread").getMethod("currentApplication")
+        .invoke(null) as? android.app.Application
+}.getOrNull()

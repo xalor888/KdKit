@@ -22,7 +22,17 @@ import dev.xalor.kdkit.util.TtlCache
  * 钩子直接调用 [isOn] 是安全的：它不阻塞、不抛异常。
  */
 object KdConfig {
-    const val MODULE_PKG = "dev.xalor.kdkit"
+    /**
+     * **安装包名**（applicationId），不是 Kotlin 包名。
+     *
+     * 官方 LSPosed 仓库要求仓库名 = 包名，且只认 `io.github.<用户名>.*` 或自持域名的
+     * 根域 TXT 验证。原来的 `dev.xalor.kdkit` 会解析根域 `xalor.dev`（未注册）而必判
+     * invalid；`io.github.*` 直接命中 checkPages，**不做任何域名校验**。
+     *
+     * 入口类仍是 `dev.xalor.kdkit.KdEntry`（见 META-INF/xposed/java_init.list），
+     * 两者不必相同 —— libxposed 只按清单里的类名加载。
+     */
+    const val MODULE_PKG = "io.github.xalor888.kdkit"
     const val PREFS_NAME = "kdkit"
     const val TARGET_PKG = "com.kuaiduizuoye.scan"
 

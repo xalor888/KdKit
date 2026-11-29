@@ -8,12 +8,14 @@ kuaidui-kit / check_gate_table.py — `verify.sh` 跑的门禁 ↔ `PARADIGM.md`
 
 ### 为什么需要
 
-`module/PARADIGM.md` §5 写着"一条命令跑全部**十道**"，而表格只列到 ⑨。
-而 `verify.sh` 现在跑 **19 条**（⑩–⑰ 全部缺失，⑥b 是 `--deep` 附加）。
+`module/PARADIGM.md` §5 曾写着"一条命令跑全部**十道**"，而表格只列到 ⑨。
+而当时 `verify.sh` 已经在跑 **19 条**（⑩–⑰ 全部缺失，⑥b 是 `--deep` 附加）。
 
 这不是"文档旧了"的小事：**门禁表是新人了解"这个仓库靠什么保护自己"的唯一入口**。
 表里少 8 道，等于告诉读者"只有 10 道"，而真正在保护仓库的有 19 条 ——
-而且今天新加的 ⑭⑮⑯⑰ 全是这几天踩坑换来的，**恰恰最该被写进去**。
+而且当时新加的 ⑭⑮⑯⑰ 全是这几天踩坑换来的，**恰恰最该被写进去**。
+
+条数不写死在这里：以 `verify.sh` 的实际 `run_gate` 条数为准（2026-11-29 是 55）。
 
 ### 判据
 
@@ -21,8 +23,13 @@ kuaidui-kit / check_gate_table.py — `verify.sh` 跑的门禁 ↔ `PARADIGM.md`
 |---|---|
 | 代码 | `module/scripts/verify.sh` 里每条 `run_gate "<名字>"` |
 | 文档 | `module/PARADIGM.md` §5 表格里 `\\| <编号> \\| <名字> \\|` |
+| 文档里的**条数** | §5 的 `全部 **N 条**`，以及 §4 步骤 9 的 `当前 N 条` |
 
 两边必须**互相覆盖**：代码有文档没有 ⇒ 表过期；文档有代码没有 ⇒ 表在描述不存在的东西。
+
+**条数也要对**（2026-11-29 加）：表格 55 行时正文仍写着"全部 **19 条**"，
+而 `check_gate_table.py` 只比表、不比正文 ⇒ 门禁绿着，读者读到的却是四分之一。
+这正是 R40 的同一种病：**表格被断言了，表格旁边那句话没有**。
 
     python3 kit/scripts/check_gate_table.py
 退出码：0 = 一致；1 = 有差。
@@ -51,7 +58,10 @@ RUN_GATE = re.compile(r'run_gate\s+"([^"]+)"')
 #: 每次都“刚好覆盖到当时的最大值”，所以每加一道门禁就要再改一次。
 #: 覆盖整段之后，门禁号再涨也不用改这里。
 CIRCLED = '\u2460-\u24ff\u3251-\u32bf'
-DOC_ROW = re.compile(r'^\|\s*([' + CIRCLED + r']+[b]?)\s*\|\s*([^|]+?)\s*\|', re.M)
+#: 后缀不限于 `b`：①c / ①d 这类"同一道门禁的补充断言"也用同一编号。
+DOC_ROW = re.compile(r'^\|\s*([' + CIRCLED + r']+[a-z]?)\s*\|\s*([^|]+?)\s*\|', re.M)
+#: 正文里的条数：`全部 **55 条**` / `当前 55 条` / `当前 **55 条**`
+DOC_COUNT = re.compile(r'(?:全部|当前)\s*\*{0,2}\s*(\d+)\s*条')
 
 
 def code_gates():
@@ -82,11 +92,23 @@ def main(argv):
         print('[gate-table] **在 PARADIGM.md §5 里解析不出门禁表**（章节标题变了？）')
         return 1
 
+    with open(DOC, encoding='utf-8') as f:
+        doc_text = f.read()
+    claimed = sorted({int(m.group(1)) for m in DOC_COUNT.finditer(doc_text)})
+
     only_code = sorted(set(code) - set(doc))
     only_doc = sorted(set(doc) - set(code))
     renamed = sorted(k for k in set(code) & set(doc) if code[k] != doc[k])
 
     print(f'[gate-table] verify.sh {len(code)} 条 ↔ PARADIGM.md §5 {len(doc)} 行')
+    if claimed and claimed != [len(code)]:
+        print('[gate-table] **正文里的条数与实际不符**：'
+              f'文档写 {claimed}，verify.sh 跑 {len(code)} 条')
+        print('  修法：把 `module/PARADIGM.md` 里"全部 N 条 / 当前 N 条"改成实际数')
+        return 1
+    if not claimed:
+        print('[gate-table] **正文里找不到"全部 N 条"**（读者无法从散文里知道规模）')
+        return 1
     if only_code:
         print('[gate-table] **代码里有、表里没有**（表过期，读者会以为仓库只有 '
               f'{len(doc)} 道保护）：')

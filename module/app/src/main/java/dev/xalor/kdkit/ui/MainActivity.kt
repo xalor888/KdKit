@@ -1,7 +1,11 @@
 package dev.xalor.kdkit.ui
 
 import android.os.Bundle
+import android.os.Process
+import android.os.SystemClock
+import android.util.Log
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
@@ -9,11 +13,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.WindowCompat
@@ -48,12 +54,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
-        // 首帧之后再做重活：KdConfig.attachApp 只读一个 SharedPreferences（快），
-        // 发布器要扫目录 + 读写文件（慢），放到后台线程。
+        // KdConfig.attachApp 只读一个 SharedPreferences（快），留在 onCreate；
+        // 发布器要扫目录 + 读写文件（慢），改成“首帧之后再起”，避免冷启动时和
+        // Compose 首帧抢 CPU（2026-11-23 性能轮：原来只是另起线程，仍与首帧并行）。
         runCatching { KdConfig.attachApp(applicationContext) }
-        Thread({
-            runCatching { KdConfigBridge.startPublisher() }
-        }, "kdkit-publisher").start()
 
         setContent {
             val ctx = LocalContext.current
@@ -62,10 +66,28 @@ class MainActivity : ComponentActivity() {
             var oobeDone by remember { mutableStateOf(UiPrefs.oobeDone(ctx)) }
             var about by remember { mutableStateOf(false) }
 
+            // 首帧完成后再上报 + 起发布器线程：logcat 里会出现
+            //   Fully drawn dev.xalor.kdkit/.ui.MainActivity: +XXXms
+            // 以及 [KdKit] first frame fully drawn in XXXms（进程启动到首帧全程）。
+            val activity = this@MainActivity
+            LaunchedEffect(Unit) {
+                withFrameNanos { }
+                activity.reportFullyDrawn()
+                Log.i("KdKit", "first frame fully drawn in ${SystemClock.uptimeMillis() - Process.getStartUptimeMillis()}ms")
+                Thread({
+                    val t0 = SystemClock.elapsedRealtime()
+                    runCatching { KdConfigBridge.startPublisher() }
+                        .onFailure { Log.w("KdKit", "publisher failed", it) }
+                    Log.i("KdKit", "publisher started in ${SystemClock.elapsedRealtime() - t0}ms")
+                }, "kdkit-publisher").start()
+            }
+
             KdTheme(themeMode = mode) {
                 val dark = LocalKdDark.current
                 // 系统栏图标明暗跟随主题；每次主题切换都会重新执行
                 SideEffect { applyBarIcons(dark) }
+                // 关于页是设置页之上的一层；系统返回键要回设置页，而不是直接退出整个应用。
+                BackHandler(enabled = about) { about = false }
 
                 CompositionLocalProvider(
                     LocalLiquidGlassEnabled provides glass,
@@ -84,8 +106,7 @@ class MainActivity : ComponentActivity() {
                             )
                             else -> SettingsScreen(
                                 mode = mode,
-                                onCycleTheme = {
-                                    val next = UiPrefs.next(ctx)
+                                onSetTheme = { next ->
                                     UiPrefs.setTheme(ctx, next)
                                     mode = next
                                 },
@@ -96,7 +117,9 @@ class MainActivity : ComponentActivity() {
                     // 根节点不再套 graphicsLayer：全屏 RenderNode + 小米窗口打开模糊
                     // 会在 libhwui 的 MiBackgroundBlurBlend 里崩（见 LiquidGlassMaterial.kt）。
                     Box(Modifier.fillMaxSize()) {
-                        Box(Modifier.fillMaxSize().background(MiuixTheme.colorScheme.background)) { page() }
+                        // 用 MIUIX 的 `surface` 而不是 `background`：前者是页面底（浅灰），
+                        // 后者是纯白，只适合做卡片/输入框。根节点也统一，避免切换页面时闪白。
+                        Box(Modifier.fillMaxSize().background(MiuixTheme.colorScheme.surface)) { page() }
                     }
                 }
             }

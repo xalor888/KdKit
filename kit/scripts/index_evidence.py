@@ -9,7 +9,7 @@ person) can find the artifact for a topic without grepping the tree.
     python3 kit/scripts/index_evidence.py            # writes work/INDEX.md
     python3 kit/scripts/index_evidence.py --check    # exits 1 if the index is stale
 
-Skipped: the two big decompilation trees (`work/apktool_out`, `work/jadx_out`) and the APK itself —
+Skipped: the big decompilation trees (`work/apktool_out*`, `work/jadx_out*`) and the APK itself —
 they are inputs, not evidence.
 """
 import os
@@ -30,7 +30,14 @@ WORK = os.path.join(ROOT, 'work')
 #   ② `preflight.sh` 每次建一个带时间戳的新目录、`--keep 10` 删旧的
 #      ⇒ **路径集合每轮都变** ⇒ 门禁 ㉤ 每轮都红，直到重生成。
 #   一份因为备份轮换而永远"过期"的索引，比没有索引更糟。
-SKIP_DIRS = {'apktool_out', 'jadx_out', '__pycache__', '.git', 'src_backups'}
+# **按前缀跳过解包树**（2026-11-29 修）。
+#
+# 原来只写死了 `apktool_out` / `jadx_out`，而每升一个宿主版本就会多一棵
+# `apktool_out_7110` / `apktool_out_7112` ⇒ 索引里突然多出 176 个 smali 资源，
+# 同时旧索引里的 173 个条目被判"多出来" ⇒ ㉤ 每轮都红，直到有人重生成。
+# 这些树是**输入**（和 APK 一样），不是证据；判据用前缀，不逐个登记。
+SKIP_DIR_PREFIXES = ('apktool_out', 'jadx_out')
+SKIP_DIRS = {'__pycache__', '.git', 'src_backups'}
 # **自己生成的东西不列入索引**（2026-11-03 修）。
 #
 # `INDEX.md` 与 `CATALOG.md` 都在 `work/` 底下，于是"写索引"这件事本身
@@ -75,7 +82,8 @@ def human(n):
 def collect():
     files = []
     for root, dirs, names in os.walk(WORK):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        dirs[:] = [d for d in dirs
+                   if d not in SKIP_DIRS and not d.startswith(SKIP_DIR_PREFIXES)]
         for n in names:
             if n in SKIP_FILES:
                 continue

@@ -9,11 +9,27 @@
     x       = 'VzYfc94fbW'  10 个可打印字符
 """
 import os
+import subprocess
 import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import kd_api  # noqa: E402
+
+# 这一组用例要调设备上的 `decode_token` oracle（libbaseutil.so 已在设备里）。
+# 设备不在线时**必须跳过**，不能报错：报错会让 ①b 变成"设备没开就必红"，
+# 而红会训练人跳过门禁 —— 和 `test_device_backup.py` 用同一个约定与同一条理由。
+SERIAL = os.environ.get('KD_TEST_SERIAL', 'emulator-5558')
+DEVICE_REASON = '需要真机：设 KD_TEST_SERIAL=<serial> 才跑（默认跳过，不假装验过）'
+
+
+def _device_online(serial):
+    try:
+        out = subprocess.run(['adb', '-s', serial, 'get-state'],
+                             capture_output=True, text=True, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return out.stdout.strip() == 'device'
 
 
 class PrintableIsEnforced(unittest.TestCase):
@@ -58,6 +74,8 @@ class RealTokensKeepWorking(unittest.TestCase):
     def setUp(self):
         self.root = os.path.dirname(os.path.dirname(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        if not _device_online(SERIAL):
+            self.skipTest(DEVICE_REASON)
 
     def test_sign_material_still_returns_the_documented_shape(self):
         found = 0
@@ -66,7 +84,7 @@ class RealTokensKeepWorking(unittest.TestCase):
             if not (os.path.isfile(pa) and os.path.isfile(pb)):
                 continue
             found += 1
-            const_a, x = kd_api.sign_material('emulator-5558', pa, pb)
+            const_a, x = kd_api.sign_material(SERIAL, pa, pb)
             self.assertEqual(len(const_a), 5, const_a)
             self.assertEqual(len(x), 10, x)
             self.assertTrue(const_a.isprintable(), const_a)
@@ -80,8 +98,8 @@ class RealTokensKeepWorking(unittest.TestCase):
         pb = os.path.join(self.root, 'work/packs/r71/signB.txt')
         if not (os.path.isfile(pa) and os.path.isfile(pb)):
             self.skipTest('没有真实令牌样本')
-        self.assertEqual(kd_api.sign_material('emulator-5558', pa, pb),
-                         kd_api.sign_material('emulator-5558', pa, pb))
+        self.assertEqual(kd_api.sign_material(SERIAL, pa, pb),
+                         kd_api.sign_material(SERIAL, pa, pb))
 
 
 if __name__ == '__main__':

@@ -31,7 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 # 与其它文件同一个来源（`device.PKG`，2026-11-03 收敛）
 PKG = PKG_CONST
-MODULE = 'dev.xalor.kdkit'
+MODULE = 'io.github.xalor888.kdkit'
 
 # feature id -> (install-log pattern, capture/log evidence patterns)
 FEATURES = {

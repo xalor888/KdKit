@@ -1,18 +1,18 @@
 # KdKit 设置界面重设计（发版前）
 
-> 2026-11-14 · 目标：38 个功能在**一屏内看得懂**，不再需要读技术说明才知道该不该开。
+> 2026-11-14 · 目标：39 个功能在**一屏内看得懂**，不再需要读技术说明才知道该不该开。
 > 参照 [`WeKit`](../../../WeKit) 的设置页范式：**分段卡片（SegmentedColumn）+ 折叠大标题 + 一行一项**。
 
 ## 1. 现状的问题（对着当前截图逐条数）
 
 | # | 问题 | 具体表现 |
 |---|---|---|
-| 1 | **结构不可见** | 38 项做成 38 张独立大卡，一路滚到底；"广告"和"诊断"在视觉上一样重，用户分不清"我该开哪些" |
+| 1 | **结构不可见** | 39 项做成 39 张独立大卡，一路滚到底；"广告"和"诊断"在视觉上一样重，用户分不清"我该开哪些" |
 | 2 | **文案是技术说明** | 副标题写的是实现细节：`钩 dj.e.f()`、`7.7.2 里这个类是 aj.a`、`BK.a.p / n`、`服务端计次` —— 对一个只想关广告的人全是噪音 |
 | 3 | **信息密度低** | 每项 ~120dp，一屏只看得到 4 项；判断"我开了几项"要翻到顶 |
 | 4 | **热/冷矛盾** | 卡片里写"改开关即时生效"，页底又写"改动后请完全结束并重新打开快对"，两句直接打脸 |
 | 5 | **诊断卡抢戏** | "配置通道 / 权限 644 / 原子重写"占掉首屏一整张卡，而它对普通用户零价值 |
-| 6 | **没有批量** | 想"只留去广告"要一格一格拨 38 次 |
+| 6 | **没有批量** | 想"只留去广告"要一格一格拨 39 次 |
 | 7 | **没有关于页** | 发版后用户问"这模块装了没、走的哪条注入链路"，界面里没有答案 |
 
 ## 2. 参照 WeKit 的范式（只借这三件事）
@@ -28,12 +28,16 @@ WeKit 的设置页不是"很多卡片"，而是：
 | 组 | 名称 | 项数 | 默认 | 一句话 |
 |---|---|---|---|---|
 | `ads` | 去广告 | 7 | 展开 | 开屏、横幅、页签、弹窗、信息流，一次关干净 |
-| `content` | 内容与会员 | 4 | 展开 | 会员标识、水印、服务端弹窗 |
-| `ease` | 省心开关 | 4 | 展开 | 强制更新、首次引导、退出守卫、设置页入口 |
-| `pk` | 答题助手 | 1 | 展开 | 口算 / 诗词 / 成语 / 单词 PK 自动作答 |
-| `diag` | 诊断与抓取 | 23 | **收起** | 观测数据写文件，排障时才开 |
+| `content` | 内容与会员 | 5 | 展开 | 会员标识、水印、服务端弹窗 |
+| `ease` | 省心开关 | 7 | 展开 | 强制更新、首次引导、网址检测、退出守卫、反调试绕过 |
+| `pk` | 答题助手 | 1 | 展开 | 口算 / 诗词 / 成语 / 单词 / 听力 PK 自动作答 |
+| `look` | 界面外观 | 1 | 展开 | MD3 皮肤 |
+| `diag` | 诊断与抓取 | 22 | **收起** | 观测数据写文件，排障时才开 |
 
-合计 38 = 7 + 4 + 3 + 1 + 23（与 `FeatureRegistry.all` 一致，门禁校验）。
+合计 43 = 7 + 5 + 7 + 1 + 1 + 22（与 `FeatureRegistry.all` 一致，门禁校验）。
+
+`anti_detect` 虽然属于"排障"语义，但**默认开、日常该一直开**，所以归 `ease` 而不是 `diag`：
+`recommendedOn` 会把 `diag` 整组关掉，放进去会让「推荐配置」把默认开启的反检测一起关掉。
 
 **首屏**（1080×2400 实测）应能看到：标题 + 状态行 + 搜索 + 「去广告」整组 7 行 + 「内容与会员」组头。
 
@@ -57,7 +61,7 @@ WeKit 的设置页不是"很多卡片"，而是：
 
 ## 5. 顶部与底部
 
-* 顶部：折叠大标题 `KdKit`，副标题 `已启用 18 / 38 · 快对 7.10.2`；
+* 顶部：折叠大标题 `KdKit`，副标题 `已启用 19 / 43 · 快对 7.11.2`；
 * 状态行（一行 chips）：`注入 ✓` · `配置通道 ✓` · `宿主 7.10.2`；异常时变红并可点开诊断；
 * 搜索框（跨组过滤，命中时自动展开所有组）；
 * 组头右侧：`全开 / 全关` 小按钮（只作用于该组）；
@@ -67,11 +71,11 @@ WeKit 的设置页不是"很多卡片"，而是：
 
 | 检查 | 判据 |
 |---|---|
-| 覆盖性 | `Copy.kt` 恰好覆盖 `FeatureRegistry.all` 的 38 个 id（多一个少一个都红）—— 见 `SettingsCopyTest` |
+| 覆盖性 | `Copy.kt` 恰好覆盖 `FeatureRegistry.all` 的 39 个 id（多一个少一个都红）—— 见 `SettingsCopyTest` |
 | 文案纪律 | 副标题 ≤ 22 个字符、不含 `钩`/`()`/`aj.a`/`7.7.2`/`RS4` 这类技术词 —— 同一份单测里查 |
 | 首屏密度 | 1080×2400 截图里首屏 ≥ 9 行可见（当前 4 行） |
 | 不回归 | `module/scripts/verify.sh` 全绿（除既有的 ⑬ 真机验证：设备装的是 7.10.0 而分析基线是 7.10.2） |
-| 真机 | 装到 `emulator-5558`，切换一项 → 抓取文件里对应 key 变化；组级"全关"后 38 项全部 false |
+| 真机 | 装到 `emulator-5558`，切换一项 → 抓取文件里对应 key 变化；组级"全关"后 39 项全部 false |
 
 ## 7. 不改什么（发版纪律）
 
@@ -84,7 +88,7 @@ WeKit 的设置页不是"很多卡片"，而是：
 
 | 文件 | 作用 | 门禁 |
 |---|---|---|
-| `ui/SettingsCopy.kt` | 38 条「人话标题 + 一句说明」+ 5 个分组的元数据 + `recommendedOn` | `SettingsCopyTest`（7 条） |
+| `ui/SettingsCopy.kt` | 39 条「人话标题 + 一句说明」+ 5 个分组的元数据 + `recommendedOn` | `SettingsCopyTest`（7 条） |
 | `ui/MainActivity.kt` | 折叠大标题 + 分段组卡 + 行内开关 + 点击展开详情 + 组级全开/全关 + 全局推荐配置/恢复默认 + 诊断对话框 + 关于 | `② assembleDebug` |
 | `ui/OptionEditors.kt` | 未改（子选项仍由功能自己的 `KdOption` 声明） | 原有门禁 |
 
@@ -201,20 +205,23 @@ RRO 资源覆盖，风险是崩溃面 —— 本模块只做**看感四件套**�
 | 问题 | 根因 | 修法 |
 |---|---|---|
 | **拍题答疑 / 口算 PK 白屏** | `md3_skin` 的 H5 注入（背景覆盖 + `backdrop-filter`）在"容器内再渲染"的页面上会让内层不可见 | ① H5 注入默认**关**（`md3_h5`），只有主动开启才注入；② 注入后 1.2s / 3s 各做一次**白屏自愈**：检测不到文字与图片就把自己的 style 与标记全部撤掉（`REVERT_IF_BLANK_JS`） |
-| **快对 ANR（"快对AI isn't responding"）** | `KdConfigBridge` 的配置读取在**调用方线程**上 `XSharedPreferences.reload()`，而调用方常是主线程（Activity.onCreate / View 背景钩子）—— 主线程停在 `startLoadFromDisk` | 读配置只读内存；磁盘刷新挪到后台 `HandlerThread("kdkit-prefs")`，按文件 mtime 变化节流（500ms） |
+| **快对 ANR（"快对AI isn't responding"）** | 旧 `XSharedPreferences` 通道的配置读取在**调用方线程**上 `reload()`，而调用方常是主线程（Activity.onCreate / View 背景钩子）—— 主线程停在 `startLoadFromDisk` | 当时先把磁盘刷新挪到后台 `HandlerThread("kdkit-prefs")` 并按 mtime 节流；迁移到 libxposed 102 后整条发布文件路径已删除，读侧只剩 `getRemotePreferences` 的内存 map（见 `docs/lsposed-submission.md` §4） |
 | **原生背景中性化拖慢页面** | 每个 `View.setBackground` 都 `post` 一个主线程任务 | 默认关（`md3_native_bg`）+ 每个 View 只排队一次 + 单进程 200 次预算 |
 
 `kit/scripts/smoke_pages.py` 把这三件事变成可一键回归的命令：启动 → 首页 / 拍题答疑 / AI 写作 / 我的 / 设置页，逐页数文本节点，低于阈值判红；遇到系统弹窗（崩溃 / 权限）自动点掉再判。
 
-### 13.2 视觉：Miuix + 液态玻璃 + 悬浮底栏
+### 13.2 视觉：MIUIX 原生组件（v1.6 起不再自绘玻璃）
 
 - 组件库：`miuix-ui:0.9.3` + `miuix-preference:0.9.3`（新代拆分模块，`SwitchPreference` / `ArrowPreference` /
   `SmallTitle` / `TopAppBar` / `Scaffold` / `NavigationBar`）。代价是整栈上抬：Kotlin **2.3.21**、
   compileSdk **37**、Compose 走 **CMP 1.11.1**（不再用 androidx BOM，避免两套 runtime）。
   AGP 8.13 对 compileSdk 37 只告警，已在 `gradle.properties` 显式压掉。
 - 行：`SwitchPreference`（HyperOS 开关与行排版），不再画分隔线。
-- 材质：`GlassCard` 三层 —— 彩色晕染底层 → `BlurEffect(26px)` 模糊 → 上亮下暗的高光边；背景加细噪点，否则"糊与不糊"看不出差别（上一版被评价"和没有区别"的直接原因）。
-- 底栏：`GlassBottomBar`，浮在内容上方的玻璃胶囊，四个入口（去广告 / 内容 / 外观 / 诊断）一键滚到对应分组。
+- 材质：**全部用官方组件默认色**。页面容器 `MiuixTheme.colorScheme.surface`，卡片 `surfaceContainer`，
+  顶栏同为 `surface`。不要再用 `background`（纯白）做整页底色 —— 白卡叠白底会把分组糊成一片，
+  并和顶栏之间留一条色差断层。
+- 底栏：官方 `FloatingNavigationBar` 形态的悬浮胶囊，两个入口（概览 / 选项）。
+- 返回键：`KdIcons.Back` 复刻 `miuix-icons 0.9.4` 的 `Back.Regular` 字形，避免为 0.9.4 升整条依赖链。
 
 ### 13.3 取舍
 
@@ -223,7 +230,7 @@ RRO 资源覆盖，风险是崩溃面 —— 本模块只做**看感四件套**�
 - `miuix-blur` / `miuix-glass` 未在 Maven 发布（或 minSdk 33），所以玻璃仍是自绘 —— 但这次是**真模糊**（`RenderEffect`），不是纯半透明。
 
 
-## 14. 黑屏与 miuix 落地（v1.5）
+## 14. 黑屏与 miuix 落地（v1.4.3）
 
 ### 14.1 「打开就黑屏」的机制（真机反馈后定位）
 
@@ -285,3 +292,122 @@ RRO 资源覆盖，风险是崩溃面 —— 本模块只做**看感四件套**�
 
 修法：**真模糊只给最大的 6 块**（面积 >120000 px²），其余块只有渐变填充 + 高光边 + 阴影。
 扫描上限从 260 降到 120，定时从 3 次降到 2 次。改完五页 smoke 全绿、无 ANR。
+
+## 16. v1.5（2026-11-23）：5 个真分页 + 液态玻璃 + 7.11.0
+
+> **已被 §17 取代（v1.6 / 2026-11-29）**：现在是 **2 页（概览 / 选项）+ MIUIX 悬浮胶囊底栏 +
+> 顶部 6 分组 TabRow**，液态玻璃与 `LiquidBottomTabs` 全部移除。本节保留为历史记录。
+
+### 16.1 为什么要再重写
+
+v1.3/v1.4 的 4 个底栏入口其实是“滚动到某个分组”的快捷方式：点「去广告」仍然在同一个长列表里，
+只是 `animateScrollToItem` 跳过去。功能一多，用户仍然要在一屏里理解 43 项。v1.5 把它改成
+**5 个真正的页面**：
+
+| tab | 页面 |
+|---|---|
+| 概览 | 健康卡 + 搜索 + 推荐配置 / 恢复默认 / 全部关闭 + 6 个分组进度 |
+| 去广告 | 7 项广告开关 |
+| 内容 | 内容与会员(5) + 省心开关(5) + 答题助手(1) |
+| 外观 | 跟随系统 / 浅色 / 深色；MD3 皮肤；关于与更新 |
+| 诊断 | 22 项观测/抓取 + 风险提示 |
+
+点行不再直接翻转开关，而是打开**详情对话框**：技术说明、`id`、热/冷、以及功能自己声明的
+`KdOption` 子选项（`OptionsSection`）。开关本身仍然即时写 `KdConfig`，所以“看说明”和“改行为”
+是两个明确动作，不会误触。
+
+### 16.2 两个参考各借了什么
+
+| 参考 | 借的 | 没借的 / 为什么 |
+|---|---|---|
+| [`Expo-Liquid-Glass-Tabs-Android`](../reference/Expo-Liquid-Glass-Tabs-Android) | tab lens 的**交互模型**：点按先鼓一下再滑到目标；拖动跟手、按 tab 吸附；选中色随 lens 流动 | 它是 React Native 原生 View + AGSL shader，不能直接塞进 Compose；本仓库继续用已有的 `LiquidNavigation`（Kyant 派生）的弹簧/拖拽/按压高光 |
+| [`Glasmio`](../reference/Glasmio) | 分组卡的**信息层级**：大标题、组头、组内分隔线、玻璃卡的薄边；材质用“半透明填充 + 高光边 + 底色层次”表达厚度 | 不引入 `glasmio-glass` 依赖：minSdk 33 / compileSdk 37 与本模块 minSdk 26 冲突；且它的 RuntimeShader/RenderEffect 在小米 libhwui 上会 SIGSEGV（`MiBackgroundBlurBlend::postUpdateInfo`，见 §12/`LiquidGlassMaterial.kt`） |
+
+### 16.3 材质：看起来是玻璃，渲染路径仍是纯色
+
+- 背景：深/浅两套纯色底 + **3 个低透明度 drawCircle**（不是 Brush 渐变）；
+- 卡片：`Color(0xE6FFFFFF)` / `Color(0xE61C1C22)` + 1dp 半透明描边 + 24dp 圆角；
+- 底栏：`F2F3F2F7` / `F21A1A20` + 1dp 深描边；选中指示器是白色/深色的实色 capsule；
+- **没有** `RenderEffect`、`Modifier.shadow`、`backdrop-filter`、`Brush` 渐变、`graphicsLayer` 缩放整页。
+
+这不是“偷懒不做真模糊”，而是真机 tombstone 后的可复现取舍：在 `Redmi M332BF / HyperOS` 上，
+带 `RenderEffect` 的 RenderNode 会在 `MiBackgroundBlurBlend::postUpdateInfo` 崩；
+`Modifier.shadow` 也会走同一个合成节点。纯色层能保留玻璃的“厚度/边缘/透光”，代价是透不出桌面壁纸。
+
+### 16.4 验收
+
+| 项 | 结果 |
+|---|---|
+| 编译 | `./gradlew assembleRelease` 通过（1.5.1 / 14） |
+| 5 tab | 概览 / 去广告 / 内容 / 外观 / 诊断均可切换，内容不串页 |
+| 详情 | 点行打开对话框；`skip_update` 的 `update_force_neutralise` 子选项可见可切 |
+| 浅色 / 深色 | 均可读；深色底栏是深色 capsule，选中 tab 仍是蓝字 |
+| 真机 | `emulator-5558` 1080×2400，截图见 `work/ui_v5/` |
+| 宿主 | 7.11.0 / 1870 与 6.21.11 / 1865 均 `HookCore ready (43 features)` |
+
+### 16.5 已知边界
+
+- 底栏是半透明的，长列表滚到中间时能隐约看到后面一行；这是“浮层玻璃”的预期，但也意味着
+  最底部一行在滚到末尾前会被压住。页面已留 140dp bottom padding，滚到底不会丢内容。
+- 详情对话框用 Material3 `AlertDialog`，在深色主题下是系统对话框底色，不是自绘玻璃；
+  这是为了可读性和无障碍，不强行给对话框套半透明。
+- 还没有做 tab 之间的共享元素/预测性返回动画；当前只做 220ms 交叉淡入，避免为动画建额外图层。
+
+
+### 16.6 1.5.1：性能/UI 修补（2026-11-23 08:24）
+
+在 1.5.0 的五页液态玻璃上继续做了一轮**实测驱动**的修补：
+
+- 底栏下面加同色实色 capsule 背板，避免正文（退出守卫/模块入口）透过玻璃和 dock 叠字；
+- 浅色选中 tab 用 `#1456C8`（白底 ≈6:1），深色用 `#9EC1FF`；
+- 底栏标签固定 10dp 物理字号，系统字体 1.5 不再把 64dp 底栏撑爆；
+- 页面内容/底栏 `widthIn(max = 720.dp)` 居中，平板/横屏不再拉满 914dp；
+- 启动：发布器推迟到首帧后、`channelHealth`/`moduleVersion` 走 `produceState + Dispatchers.IO`、去掉 tab 交叉淡入、底栏去掉 alpha=0 的重复内容层。
+
+**性能结论的诚实边界**：test1 AVD 上 baseline 10 次冷启动中位 1303.5ms，1.5.1 第二次采样 1329.5ms，差异在噪声内；滚动 50th 从 300ms 到 150ms 只能算同机趋势，jank 仍 ~98%。详见 `work/perfect/PERF-UI-REPORT.md`。**不能对外说“冷启动变快了”**。
+
+截图更新到 `work/ui_v6/`：浅/深色五页、字体 1.3/1.5、720×1600 窄屏、详情/子选项、滚到底。横屏 `final-overview-landscape.png` 仍有 dock 压首屏搜索框的 P2。
+
+## 17. v1.6（2026-11-29）：回到 MIUIX 原生，2 页 + 悬浮胶囊底栏
+
+v1.5 的 5 页 + 液态玻璃被否掉：材质不是 MIUIX 的，五页颜色还不一致。这一版按
+[`HyperCeiler`](../reference/HyperCeiler) / [`FuseHide`](../reference/FuseHide) 的
+HyperOS 设置页结构重做，组件全部来自 [`miuix`](../reference/miuix)。
+
+### 17.1 结构
+
+| 位置 | 内容 |
+|---|---|
+| 悬浮底栏 | **2 个入口**：概览 / 选项（官方 `FloatingNavigationBar` 胶囊形态） |
+| 概览 | 配置通道卡 → 搜索 → 快捷操作（推荐配置 / 恢复默认 / 全部关闭）→ 6 个分组入口 → 外观 → 关于 |
+| 选项 | 顶部 6 分组 `TabRow`（广告 / 内容 / 省心 / 答题 / 外观 / 诊断）+ 该组全部开关 |
+
+分组项数：`7 / 5 / 7 / 1 / 1 / 22`（合计 43）。诊断组仍默认收起语义，只是换成了 TabRow 的一个页签。
+
+### 17.2 颜色一致性（这版的主要 bug 来源）
+
+- 页面容器统一 `MiuixTheme.colorScheme.surface`；**不要**用 `background`。
+  `background` 是纯白，而 MIUIX 的 `Scaffold` 默认是 `surface`（浅 `#F7F7F7` / 深 `#000`），
+  卡片是 `surfaceContainer`（浅白 / 深 `#242424`）。用 `background` 会让白卡叠白底、分组糊成一片，
+  并在顶栏与正文之间留一条色差断层 —— 就是"每个页面颜色都不一样"的直接原因。
+- 顶栏、正文、底栏同一 `surface`；只有卡片和胶囊底栏提亮一层。
+
+### 17.3 搜索栏对齐
+
+对齐基线是**卡片标题**，不是胶囊左边缘：卡片 16dp 内边距 + 30dp 图标位 + 8dp 间隔 ⇒ 正文从 54dp 起。
+放大镜 22dp、左 16dp（与卡片图标同线）、右 16dp 补齐到 54dp，占位文字才和「推荐配置」「去广告」
+落在同一条竖线上。官方 `SearchBar` 的 16/8 是配 24dp 图标的，正文落在 48dp，仍差 6dp。
+
+实测（`work/align2.png`，1080×2424）：占位文字左缘 176px，卡片标题 175px。
+
+### 17.4 反检测默认开
+
+`anti_detect` 的 `defaultOn` 一直是 `true`，但它原来归在 `diag`，而 `recommendedOn` 只收非诊断组 ⇒
+点一次「推荐配置」就把它关掉（设备上实测确实变成了 `false`）。现在归入 `ease`，并补了 NIO
+（`Files.exists/isDirectory/isRegularFile/isSymbolicLink/readAllLines/lines`）与栈帧
+（`Thread.getStackTrace/getAllStackTraces`）过滤。
+
+实测（`emulator-5558`，7.11.2）：`AntiDetect installed (46 direct hooks + 1 bridge)`；
+`selfcheck[t+6s]` 与 `[t+25s]` 均为 `seesModule=false seesFramework=false /data/adb=false
+exec(su).exit=1 forName(XposedBridge)=false`。
+

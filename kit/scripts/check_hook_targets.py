@@ -93,6 +93,33 @@ XPOSED_METHOD_RE = vocab.XPOSED_METHOD_RE
 XPOSED_CTOR_RE = vocab.XPOSED_CTOR_RE
 PAIR_RE = re.compile(r'"([A-Za-z_$][\w.$]*)"\s+to\s+"([\w$<>]+)"')
 CONST_RE = re.compile(r'const val (\w+)\s*=\s*"([^"]*)"')
+
+
+def list_of_spans(text):
+    """每个 `listOf(` 的 `[start, end)` 区间（括号平衡扫描）。
+
+    `PAIR_RE` 只认 `listOf("类" to "方法")` 这一种形态 —— 这是模块里声明钩子表的约定
+    （`SkipOnboarding.TARGETS` 与 `FeatureRegistry` 的循环钩都用它）。
+
+    不加这个限制时，任何 `"键" to "值"` 都会被当成钩子目标：2026-11-29 `AntiDetect`
+    加了 `PROP_CLEAN = mapOf("ro.debuggable" to "0", …)`，扫描器立刻造出 10 个
+    `MISSING-CLASS`，把一条本来正确的钩子门禁变成假红。判定标准应该是"它在钩子表里"，
+    不是"它长得像一对字符串"。
+    """
+    spans = []
+    for m in re.finditer(r'\blistOf\s*\(', text):
+        depth, i = 0, m.end() - 1
+        while i < len(text):
+            ch = text[i]
+            if ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    spans.append((m.start(), i + 1))
+                    break
+            i += 1
+    return spans
 # 功能自写的局部包装。两种形态都真实存在：
 #   `ExitGuard.hookAll("java.lang.System", "exit")`            —— 5 个目标
 #   `SignObserver.hook("com.zuoyebang.baseutil.a", "d")`       —— 11 个目标
@@ -248,7 +275,12 @@ def collect_targets(module_dir):
             for m in CTOR_RE.finditer(text):
                 found.append((expand(m.group(1) or consts.get(m.group(2), ''), consts),
                               '<init>', m.start()))
+            # 只在 `listOf(...)` 里认 `"类" to "方法"`：散落在 mapOf / 普通常量里的
+            # 字符串对不是钩子目标（见 `list_of_spans` 的注释）。
+            spans = list_of_spans(text)
             for m in PAIR_RE.finditer(text):
+                if not any(lo <= m.start() < hi for lo, hi in spans):
+                    continue
                 found.append((expand(m.group(1), consts), expand(m.group(2), consts), m.start()))
             # 直接调 `XposedHelpers.*`：与 `Xp.hook` 是同一种东西，只是没包记账层。
             # 第一实参是**局部变量**（`findAndHookMethod(cand, cl, …)`）⇒ 类名在运行时才定，

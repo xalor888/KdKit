@@ -1,367 +1,270 @@
 package dev.xalor.kdkit.config
 
-import android.content.Context
 import android.content.SharedPreferences
-import de.robv.android.xposed.XSharedPreferences
-import de.robv.android.xposed.XposedBridge
+import dev.xalor.kdkit.hook.Hooks
 import dev.xalor.kdkit.util.KdLog
-import android.system.Os
-import java.io.File
+import io.github.libxposed.service.RemotePreferences
+import io.github.libxposed.service.XposedService
+import io.github.libxposed.service.XposedServiceHelper
 
 /**
- * Framework-side config plumbing. Loaded only on the framework's module ClassLoader, so using
- * `de.robv.android.xposed.*` here is safe.
+ * 配置通道（**现代 libxposed**）。
  *
- * 1. In the hooked host process: make [KdConfig] read the framework-published prefs file.
- * 2. In the module's own app process: mirror the app's SharedPreferences into that published
- *    file, because the app cannot reach the daemon-owned publish path on its own and the host
- *    cannot read the app's private directory (per-app mount namespaces).
+ * ## 两条路，各管一侧
+ *
+ * | 进程 | 谁写 / 谁读 | 机制 |
+ * |---|---|---|
+ * | 快对（宿主） | 读 | `XposedInterface.getRemotePreferences("kdkit")` —— 框架用 Binder 从守护进程取 |
+ * | 本模块（设置应用） | 写 | `XposedServiceHelper` 拿到 `XposedService`，再 `getRemotePreferences("kdkit").edit()` |
+ *
+ * 两者操作的是**同一份**由框架持有的 key-value（LSPosed 存在 `modules_config.db`，Vector 存在
+ * 自己的 `PreferenceStore`），所以不需要发布文件、chmod、mtime 轮询，也不依赖
+ * `xposedsharedprefs` 这个 legacy 开关 —— 那套东西在模块被判定为现代模块后本来就不会启用。
+ *
+ * ## 为什么设置侧必须走 `XposedServiceHelper`
+ *
+ * 设置应用自己的 `SharedPreferences` 在 `/data/data/io.github.xalor888.kdkit/shared_prefs/`，宿主是另一个
+ * uid、另一个 mount namespace，**永远读不到**。唯一被框架允许的跨进程通道就是
+ * `IXposedService.requestRemotePreferences / updateRemotePreferences`。libxposed 把它封装成
+ * `io.github.libxposed.service.RemotePreferences`，编辑器 `commit()/apply()` 直接走 Binder。
+ *
+ * 服务 binder 由守护进程在模块 uid 启动时通过 `io.github.xalor888.kdkit.XposedService` provider 主动
+ * 推过来（libxposed 的 `service` AAR 负责注册 provider 与 `XposedServiceHelper.onBinderReceived`），
+ * 所以这里只需要注册监听，不需要自己 bind。
+ *
+ * ## 失败时怎么办
+ *
+ * 拿不到服务（框架太旧 / provider 没起来）时**不抛**：设置页仍可编辑本地 prefs，只是宿主读不到
+ * 改动；[isReady] 给 UI 用来提示"远程通道未就绪"。
  */
 object KdConfigBridge {
 
-    private const val TAG = "KdKit"
+    /** 框架侧配置分组名，与 [KdConfig.PREFS_NAME] 一致。 */
+    private const val GROUP = KdConfig.PREFS_NAME
 
-    /** Where the publisher leaves its status note for the settings UI (same process, app dir). */
-    @Volatile private var statusFile: File? = null
+    /** 设置应用侧拿到的远程 store（null = 服务还没绑上）。 */
+    @Volatile
+    private var writer: SharedPreferences? = null
+
+    /** 已绑定的框架服务（诊断用；重绑时替换）。 */
+    @Volatile
+    private var service: XposedService? = null
+
+    @Volatile
+    private var listenerRegistered = false
+
+    /** 绑定失败 / 尚未绑定的原因，给设置页显示。 */
+    @Volatile
+    var lastError: String? = null
+        private set
 
     /**
-     * The settings app's live pref store. Strings must come from here: the *published* target is a
-     * different file (the framework's per-app mount maps it elsewhere), and it only carries what we
-     * wrote — reading it back for the source data would always come up empty (found 2026-10-11:
-     * a UI-saved blacklist reached the app's store but never the host).
+     * 远程通道状态变化的通知（设置页健康卡用）。
+     *
+     * 为什么需要：服务 binder 是**异步**推过来的，而健康卡在首次组合时就算完了 ——
+     * 冷启动必然读到 `writer == null`，于是明明几毫秒后绑定成功，界面仍停在
+     * 「配置通道待检查」（2026-11-29 真机复现：`publisher: 已镜像 42 项` 与
+     * 「远程配置 0 项」同时存在）。这里在绑定/断开时发一次事件，让 UI 重算。
+     *
+     * 在 UI 线程上派发；监听器里只做轻量读取，不要在这里做 I/O。
      */
-    @Volatile private var publishPrefs: SharedPreferences? = null
+    private val stateListeners = java.util.concurrent.CopyOnWriteArrayList<() -> Unit>()
+
+    fun addStateListener(l: () -> Unit) { stateListeners.addIfAbsent(l) }
+    fun removeStateListener(l: () -> Unit) { stateListeners.remove(l) }
+
+    private fun notifyStateChanged() {
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        for (l in stateListeners) main.post { runCatching { l() } }
+    }
+
+    /** 远程写通道是否可用。 */
+    fun isReady(): Boolean = writer != null
+
+    /** 当前框架名/版本（诊断页显示），未绑定时为 null。 */
+    fun frameworkLine(): String? = service?.let {
+        runCatching { "${it.frameworkName} ${it.frameworkVersion} (api ${it.apiVersion})" }.getOrNull()
+    }
 
     /**
-     * The settings UI cannot reach the framework-owned publish path (and must not touch Xposed
-     * classes), and the two sides may hold *different* SharedPreferences instances for the same
-     * file — so a change listener is not a reliable channel between them. The UI therefore drops
-     * a request file in the app's own files dir and the watchdog here picks it up.
+     * 宿主进程：把 `getRemotePreferences()` 接成 [KdConfig] 的读取端。
+     *
+     * 必须在 `HookCore.start()` 里、各功能 `enable()` 之前调用 —— 功能的 gate 在回调里读
+     * [KdConfig.isOn]，通道没装就会一路回落到 `defaultOn`。
      */
-    @Volatile private var repairRequest: File? = null
-
-    /** 后台刷新用的文件时间戳（只在 kdkit-prefs 线程里读写）。 */
-    @Volatile private var lastPrefsMtime = 0L
-
-    /** Reader installed inside the hooked host process. */
     fun installHostReader() {
-        val prefs = try {
-            XSharedPreferences(KdConfig.MODULE_PKG, KdConfig.PREFS_NAME).also {
-                it.reload()
-                KdLog.i("[KdKit] xprefs published=${it.file?.absolutePath} all=${it.all}")
-            }
-        } catch (t: Throwable) {
-            KdLog.i("[KdKit] XSharedPreferences unavailable: $t")
+        val remote = runCatching {
+            Hooks.iface?.getRemotePreferences(GROUP)
+        }.getOrElse {
+            lastError = "getRemotePreferences failed: $it"
             null
-        } ?: return
-
-        // 2026-11-14 ANR 修复：以前每次读配置都在**调用方线程**上 `reload()`，
-        // 而调用方通常是主线程（Activity.onCreate / View.setBackground 等钩子）——
-        // `XSharedPreferences.reload()` 会 startLoadFromDisk 并拿锁，主线程因此卡死
-        // （真机现场：`/data/anr/traces.txt` 主线程停在 XSharedPreferences.startLoadFromDisk）。
-        //
-        // 现在：读配置只读内存，磁盘刷新交给一个后台线程按 mtime 变化节流执行。
-        // 首次加载在后台线程里做，最坏情况下前几百毫秒拿到的是"未加载"（返回 null ⇒ 用功能默认值）。
-        val file = prefs.file
-        val worker = android.os.HandlerThread("kdkit-prefs").apply { start() }
-        val handler = android.os.Handler(worker.looper)
-        val refresh = object : Runnable {
-            override fun run() {
-                try {
-                    val mtime = file?.lastModified() ?: 0L
-                    if (mtime != lastPrefsMtime) {
-                        lastPrefsMtime = mtime
-                        prefs.reload()
-                    }
-                } catch (t: Throwable) {
-                    KdLog.i("[KdKit] prefs refresh failed: $t")
-                }
-                handler.postDelayed(this, 500)
-            }
         }
-        handler.post(refresh)
+        if (remote == null) {
+            KdLog.w("[KdKit] 远程配置不可用（${lastError ?: "framework returned null"}），功能将使用默认值")
+            return
+        }
+        installFrom(remote)
+        KdLog.i("[KdKit] remote prefs ready: ${remote.all.size} key(s)")
+    }
 
+    private fun installFrom(prefs: SharedPreferences) {
         KdConfig.hostReader = { id ->
             try {
                 if (prefs.contains(id)) prefs.getBoolean(id, true) else null
-            } catch (t: Throwable) { null }
+            } catch (t: Throwable) {
+                null
+            }
         }
         KdConfig.hostStringReader = { id ->
-            try { prefs.getString(id, null) } catch (t: Throwable) { null }
+            try {
+                prefs.getString(id, null)
+            } catch (t: Throwable) {
+                null
+            }
         }
     }
 
     /**
-     * Called from the module's own app process (the framework injects the module there too).
-     * Mirrors the app's prefs into the framework-published file on every change.
+     * 设置应用进程：注册 libxposed 服务监听，拿到服务后把本地 prefs **镜像**过去。
+     *
+     * 幂等：`MainActivity` 与框架注入的 `Application.onCreate` 都会调，重复调用只注册一次监听、
+     * 只挂一次本地变更监听。
      */
     fun startPublisher() {
-        val app = try {
-            android.app.AndroidAppHelper.currentApplication() as? Context
-        } catch (t: Throwable) {
-            null
+        registerServiceListener()
+        val w = writer
+        if (w == null) {
+            KdLog.i("[KdKit] publisher: 等待 libxposed 服务绑定")
+            return
         }
+        mirrorOnce(w)
+    }
+
+    private fun registerServiceListener() {
+        if (listenerRegistered) return
+        synchronized(this) {
+            if (listenerRegistered) return
+            listenerRegistered = true
+            runCatching {
+                XposedServiceHelper.registerListener(object : XposedServiceHelper.OnServiceListener {
+                    override fun onServiceBind(svc: XposedService) {
+                        service = svc
+                        lastError = null
+                        val remote = runCatching { svc.getRemotePreferences(GROUP) }
+                            .onFailure { lastError = "getRemotePreferences: $it" }
+                            .getOrNull()
+                        if (remote == null) {
+                            KdLog.w("[KdKit] publisher: 服务已绑定但取不到远程 prefs（$lastError）")
+                            notifyStateChanged()
+                            return
+                        }
+                        writer = remote
+                        KdLog.i("[KdKit] publisher: libxposed 服务已绑定 —— ${frameworkLine()}")
+                        mirrorOnce(remote)
+                        notifyStateChanged()
+                    }
+
+                    override fun onServiceDied(svc: XposedService) {
+                        if (service === svc) {
+                            service = null
+                            writer = null
+                        }
+                        lastError = "framework service died"
+                        KdLog.w("[KdKit] publisher: libxposed 服务断开")
+                        notifyStateChanged()
+                    }
+                })
+            }.onFailure {
+                listenerRegistered = false
+                lastError = "registerListener: $it"
+                KdLog.w("[KdKit] publisher: 注册服务监听失败（$it）")
+            }
+        }
+    }
+
+    /**
+     * 把设置应用当前的 prefs 全量镜像到框架 store，并挂上变更监听保持同步。
+     *
+     * 方向只有一个：**本地 → 远程**。远程是宿主的读取源，不做反向回写 —— 反向会把"宿主读到
+     * 的旧值"当成用户选择重新写回，掩盖真正的配置丢失。
+     */
+    private fun mirrorOnce(remote: SharedPreferences) {
+        val app = currentApplication()
         if (app == null) {
-            KdLog.i("[KdKit] publisher: no application context yet")
+            KdLog.i("[KdKit] publisher: 还没有 Application，稍后重试")
             return
         }
-        val publish = try {
-            XSharedPreferences(KdConfig.MODULE_PKG, KdConfig.PREFS_NAME).file
-        } catch (t: Throwable) {
-            KdLog.i("[KdKit] publisher: cannot resolve publish path: $t")
-            return
-        } ?: return
-
-        val prefs = app.getSharedPreferences(KdConfig.PREFS_NAME, Context.MODE_PRIVATE)
-        publishPrefs = prefs
-        val file = File(File(app.dataDir, "shared_prefs"), "${KdConfig.PREFS_NAME}.xml")
-        KdLog.i(
-            "[KdKit] publisher: ctx=${app.packageName} dataDir=${app.dataDir} " +
-                "prefsFile=${file.exists()} (${file.length()} B) map=${prefs.all.size}"
-        )
-        KdLog.i("[KdKit] publisher path = ${publish.absolutePath}")
-
-        // If the in-memory map is empty but the file on disk is not, the process is reading a
-        // different pref store than the one the UI wrote (seen on 2026-10-11: "published 0
-        // flag(s)"). Parsing the file directly keeps the channel working either way.
-        var snapshot: Map<String, Boolean> = prefs.all
-            .mapNotNull { (k, v) -> if (k.startsWith("_")) null else (v as? Boolean)?.let { k to it } }
-            .toMap()
-        if (snapshot.isEmpty()) {
-            val fromDisk = readBooleanPrefs(file)
-            if (fromDisk.isNotEmpty()) {
-                KdLog.i("[KdKit] publisher: in-memory map empty, using ${fromDisk.size} flag(s) from ${file.absolutePath}")
-                snapshot = fromDisk
-            }
-        }
-        statusFile = File(app.filesDir, "kdkit_status.txt")
-        repairRequest = File(app.filesDir, "kdkit_repair.request")
-        publish(snapshot, publish)
-        startModeRepairWatchdog(publish, snapshot)
-        // **必须用强引用持有监听器**。
-        //
-        // `SharedPreferences` 对监听器只存**弱引用**（Android 官方文档明写）。写法
-        // `registerOnSharedPreferenceChangeListener { … }` 传的是一个**匿名 lambda 实例**，
-        // 除了 SharedPreferences 自己那份弱引用之外，没有任何地方强引用它 ⇒
-        // 一次 GC 之后它就没了，配置变更**不再被发布**，而设置页 UI 看上去一切正常
-        // （2026-11-02 代码审查 D3）。
-        //
-        // `startModeRepairWatchdog` 只修文件权限，补不了"监听器已被回收"这一半。
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { p, changed ->
-            changeListenerFires++
-            publishPrefs = p
-            val flags = p.all
-                .mapNotNull { (k, v) -> if (k.startsWith("_")) null else (v as? Boolean)?.let { k to it } }
-                .toMap()
-            if (changed != null && changed.startsWith("_")) {
-                KdLog.i("[KdKit] publisher: request '$changed' -> republish")
-            }
-            publish(flags, publish)
-        }
-        changeListener = listener                  // ← 强引用，别删
-        prefs.registerOnSharedPreferenceChangeListener(listener)
-        KdLog.i("[KdKit] publisher: change listener registered (strong ref held)")
+        val local = app.getSharedPreferences(GROUP, android.content.Context.MODE_PRIVATE)
+        pushAll(local, remote)
+        attachLocalListener(local)
+        KdLog.i("[KdKit] publisher: 已镜像 ${local.all.size} 项到框架 store")
+        notifyStateChanged()
     }
 
-    /**
-     * The settings app's own SharedPreferences rewrite the file through AtomicFile, which
-     * re-creates it with mode 0660 — unreadable for the host (a different uid), which then
-     * silently parses an empty map and every feature falls back to its default. The change
-     * listener alone is not enough (it can fire before that final rename), so a cheap watchdog
-     * re-applies 0644 whenever the mode drifts.
-     */
-    /**
-     * 强引用持有上面注册的监听器。**这个字段存在的唯一理由**就是防止它被 GC ——
-     * 删掉它代码照样编译、照样"看起来能跑"，只是某次 GC 之后配置就不再同步了。
-     */
     @Volatile
-    private var changeListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
+    private var localListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
 
-    /** 监听器累计触发次数（诊断：0 说明它从来没工作过，或者已经被回收）。 */
-    @Volatile
-    private var changeListenerFires: Int = 0
+    private fun attachLocalListener(local: SharedPreferences) {
+        if (localListener != null) return
+        // SharedPreferences 对监听器只存弱引用，必须用字段强引用持有（2026-11-02 审查 D3）。
+        val l = SharedPreferences.OnSharedPreferenceChangeListener { p, _ ->
+            val r = writer ?: return@OnSharedPreferenceChangeListener
+            runCatching { pushAll(p, r) }
+                .onFailure { KdLog.w("[KdKit] publisher: 同步失败（$it）") }
+        }
+        localListener = l
+        local.registerOnSharedPreferenceChangeListener(l)
+    }
 
-    /** 诊断：监听器当前是否仍然被强引用持有。 */
-    fun listenerAlive(): Boolean = changeListener != null
-
-    fun listenerFireCount(): Int = changeListenerFires
-
-    private fun startModeRepairWatchdog(target: File, initial: Map<String, Boolean>) {
-        var lastRequest = repairRequest?.takeIf { it.exists() }?.readText()?.trim() ?: ""
-        var flags = initial
-        var ticks = 0
-        Thread({
-            while (true) {
-                ticks++
-                try {
-                    if (target.exists()) {
-                        val mode = Os.stat(target.absolutePath).st_mode and 0x1FF
-                        if (mode != 0x1A4) {
-                            Os.chmod(target.absolutePath, 0x1A4)
-                            KdLog.i("[KdKit] publisher: repaired mode ${"%o".format(mode)} -> 644")
-                        }
-                    }
-                    val req = repairRequest
-                    if (req != null && req.exists()) {
-                        val token = req.readText().trim()
-                        if (token.isNotEmpty() && token != lastRequest) {
-                            lastRequest = token
-                            readBooleanPrefs(target).takeIf { it.isNotEmpty() }?.let { flags = it }
-                            KdLog.i("[KdKit] publisher: republish requested ($token)")
-                            publish(flags, target, stringSnapshot(publishPrefs))
-                        }
-                    }
-                    // **对账**：每 ~20 秒比一次"应用里的开关"与"已发布的内容"。
-                    //
-                    // 为什么必须有它：发布链的主通道是 SharedPreferences 的变更监听器，
-                    // 而它对监听器只存**弱引用** —— 被 GC 之后，"改了开关但没发布"就再也没人管
-                    // （R11 已用强引用修掉主因，但那是"不该死"；这里补的是"死了也能自愈"）。
-                    // 原来的看门狗只在 `kdkit_repair.request` 变化时重发，覆盖不到这条路径
-                    // （2026-11-02 审查 P2-7 的后半句）。
-                    if (ticks % 10 == 0 && publishPrefs != null) {
-                        val live = publishPrefs!!.all
-                            .mapNotNull { (k, v) -> if (k.startsWith("_")) null else (v as? Boolean)?.let { k to it } }
-                            .toMap()
-                        if (live.isNotEmpty() && live != flags) {
-                            flags = live
-                            publish(flags, target, stringSnapshot(publishPrefs))
-                            KdLog.i(
-                                "[KdKit] publisher: 对账发现 ${live.size} 个开关与已发布内容不同，已重发",
-                            )
-                        }
-                    }
-                } catch (_: Throwable) {
+    /** 全量覆盖：远程有的、本地没有的键要删掉，否则"关掉某个开关"在宿主看来只是"没改过"。 */
+    private fun pushAll(local: SharedPreferences, remote: SharedPreferences) {
+        val want = local.all.filterKeys { !it.startsWith("_") }
+        val have = remote.all.keys
+        val ed = remote.edit()
+        for (k in have) if (k !in want) ed.remove(k)
+        for ((k, v) in want) {
+            when (v) {
+                is Boolean -> ed.putBoolean(k, v)
+                is String -> ed.putString(k, v)
+                is Int -> ed.putInt(k, v)
+                is Long -> ed.putLong(k, v)
+                is Float -> ed.putFloat(k, v)
+                is Set<*> -> {
+                    @Suppress("UNCHECKED_CAST")
+                    ed.putStringSet(k, v.filterIsInstance<String>().toSet())
                 }
-                try { Thread.sleep(2000) } catch (_: InterruptedException) { return@Thread }
+                else -> KdLog.w("[KdKit] publisher: 跳过不支持的类型 $k=${v?.javaClass?.name}")
             }
-        }, "KdKit-prefs-repair").apply { isDaemon = true }.start()
-        KdLog.i("[KdKit] publisher: mode repair watchdog started")
-
-        // 每 5 分钟一次心跳：把"监听器还在不在、触发过几次"写进日志。
-        // 为什么需要：`SharedPreferences` 对监听器只存弱引用，一旦被回收，
-        // 设置页改开关就**不再发布**，而 UI 一切正常 —— 只有靠这种心跳才看得出来。
-        Thread({
-            while (true) {
-                try { Thread.sleep(300_000) } catch (_: InterruptedException) { return@Thread }
-                KdLog.i(
-                    "[KdKit] publisher heartbeat: listenerAlive=${listenerAlive()} fires=$changeListenerFires",
-                )
-            }
-        }, "KdKit-prefs-heartbeat").apply { isDaemon = true }.start()
-    }
-
-    /** chmod 0644 through android.system.Os (Shell `chmod` is not always executable here). */
-    private fun makeWorldReadable(file: File) {
-        try {
-            Os.chmod(file.absolutePath, 0x1A4 /* 0644 */)
-        } catch (t: Throwable) {
-            KdLog.i("[KdKit] publisher: chmod failed: $t")
         }
-        try {
-            if (!file.canRead()) KdLog.i("[KdKit] publisher: file still unreadable")
-        } catch (_: Throwable) {}
-    }
-
-    /**
-     * Mirrors the publish result into the app's own files dir so the settings UI can show it
-     * (the UI cannot read the framework-owned publish path, and it must not touch Xposed classes).
-     * The UI's "重新发布" button writes the `_repair` flag; that change lands here through the
-     * shared-preferences listener and re-runs publish() + chmod.
-     */
-    private fun writeStatus(flags: Map<String, Boolean>, target: File, mode: String) {
-        val f = statusFile ?: return
-        try {
-            f.writeText(
-                "published=" + target.absolutePath + "\n" +
-                    "mode=" + mode + "\n" +
-                    "flags=" + flags.count { !it.key.startsWith("_") } + "\n" +
-                    "flags_list=" + flags.entries.joinToString(",") { "${it.key}=${it.value}" } + "\n" +
-                    "ts=" + System.currentTimeMillis() + "\n"
-            )
-        } catch (t: Throwable) {
-            KdLog.i("[KdKit] publisher: status write failed: $t")
+        if (!ed.commit()) {
+            KdLog.w("[KdKit] publisher: commit() 返回 false")
         }
     }
 
-    /** Current string-valued settings (memory first, then the on-disk XML). */
-    private fun stringSnapshot(prefs: SharedPreferences?): Map<String, String> {
-        val fromMem = prefs?.all
-            ?.mapNotNull { (k, v) -> if (k.startsWith("_")) null else (v as? String)?.let { k to it } }
-            ?.toMap()
-            .orEmpty()
-        if (fromMem.isNotEmpty()) return fromMem
-        return try {
-            readStringPrefs(File(File(appDataDir(), "shared_prefs"), "${KdConfig.PREFS_NAME}.xml"))
-        } catch (t: Throwable) {
-            emptyMap()
+    /** 设置页"立即同步"用：强制把本地 prefs 推一次。 */
+    fun syncNow(): Boolean {
+        val r = writer ?: run {
+            startPublisher()
+            return false
         }
+        val app = currentApplication() ?: return false
+        val local = app.getSharedPreferences(GROUP, android.content.Context.MODE_PRIVATE)
+        return runCatching { pushAll(local, r); true }
+            .onFailure { lastError = "syncNow: $it"; KdLog.w("[KdKit] publisher: syncNow 失败（$it）") }
+            .getOrDefault(false)
     }
 
-    private var dataDirCache: File? = null
-    private fun appDataDir(): File {
-        dataDirCache?.let { return it }
-        val d = try {
-            val app = android.app.AndroidAppHelper.currentApplication() as? Context
-            app?.let { File(it.dataDir.absolutePath) }
-        } catch (t: Throwable) { null }
-        return (d ?: File("/dev/null")).also { dataDirCache = it }
-    }
-
-    // 这两个正则在每次读 prefs 时都会用到（R20 的对账每 ~20 秒一次、每次发布也各读一次）。
-    // 编译一次即可，没必要每次现编 —— 与 `NavFilter.ASSET_RX` 同一处置由。
-    private val STRING_PREF_RX = Regex("<string\\s+name=\"([^\"]+)\">([^<]*)</string>")
-    private val BOOL_PREF_RX = Regex("""<boolean\s+name="([^"]+)"\s+value="(true|false)"\s*/>""")
-
-    /** String settings are published as `<string name="…">value</string>` next to the booleans. */
-    private fun readStringPrefs(file: File): Map<String, String> {
-        if (!file.exists()) return emptyMap()
-        val rx = STRING_PREF_RX
-        return try {
-            rx.findAll(file.readText())
-                .filter { !it.groupValues[1].startsWith("_") }
-                .associate { it.groupValues[1] to it.groupValues[2] }
-        } catch (t: Throwable) {
-            emptyMap()
-        }
-    }
-
-    /** Minimal parser for the app's own SharedPreferences XML (booleans only). */
-    private fun readBooleanPrefs(file: File): Map<String, Boolean> {
-        if (!file.exists()) return emptyMap()
-        val rx = BOOL_PREF_RX
-        return try {
-            rx.findAll(file.readText())
-                .filter { !it.groupValues[1].startsWith("_") }   // meta keys never go to the host
-                .associate { it.groupValues[1] to (it.groupValues[2] == "true") }
-        } catch (t: Throwable) {
-            KdLog.i("[KdKit] publisher: file parse failed: $t")
-            emptyMap()
-        }
-    }
-
-    private fun publish(flags: Map<String, Boolean>, target: File,
-                        strings: Map<String, String> = stringSnapshot(publishPrefs)) {
-        try {
-            target.parentFile?.mkdirs()
-            val xml = buildString {
-                append("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n")
-                for ((k, v) in flags) if (!k.startsWith("_")) append("    <boolean name=\"$k\" value=\"$v\" />\n")
-                for ((k, v) in strings) if (!k.startsWith("_")) {
-                    append("    <string name=\"$k\">").append(v).append("</string>\n")
-                }
-                append("</map>\n")
-            }
-            target.writeText(xml)
-            // The host runs as a *different* uid: the file MUST be world-readable or
-            // XSharedPreferences silently parses an empty map and every feature falls back to its
-            // default (found 2026-10-11: file was 0660 -> host logged "all={}").
-            makeWorldReadable(target)
-            val mode = try { "%o".format(Os.stat(target.absolutePath).st_mode and 0x1ff) } catch (t: Throwable) { "?" }
-            KdLog.i("[KdKit] published ${flags.size} flag(s) + ${strings.size} string(s) mode=$mode -> $target")
-            writeStatus(flags, target, mode)
-        } catch (t: Throwable) {
-            KdLog.i("[KdKit] publish failed: $t")
-        }
-    }
-
+    /** 诊断：远程 store 里当前有多少键（未绑定返回 -1）。 */
+    fun remoteSize(): Int = runCatching { writer?.all?.size ?: -1 }.getOrDefault(-1)
 }
+
+/**
+ * 当前进程的 Application。
+ *
+ * 设置应用里直接可用；被框架注入到模块进程时 `onCreate` 可能还没跑完，返回 null 让调用方稍后重试。
+ */
+private fun currentApplication(): android.app.Application? = runCatching {
+    Class.forName("android.app.ActivityThread")
+        .getMethod("currentApplication")
+        .invoke(null) as? android.app.Application
+}.getOrNull()

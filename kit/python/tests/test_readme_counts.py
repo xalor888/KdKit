@@ -27,7 +27,10 @@ class CountsMatchDisk(unittest.TestCase):
         want = len(glob.glob(os.path.join(ROOT, 'kit', 'python', '*.py')))
         # 注意：这一段在 README 的表格里，`kit/python/` 后面紧跟一个 `|` 列分隔符 ——
         # 第一版把 `|` 排除了，于是**永远匹配不到**（而"匹配不到"看起来像"没写"）。
-        m = re.search(r'`kit/python/`[^\n]*?等\s*(\d+)\s*个模块', readme())
+        # 2026-11-29：README 重写成面向使用者的结构，工程规模收进文末折叠块，
+        # 措辞变成「`kit/python/` 等 29 个模块」。判据只认「`kit/python/` … N 个模块」，
+        # 不再要求中间必须出现"等"字 —— 否则调一次排版就红，而数字没变。
+        m = re.search(r'`kit/python/`[^\n]*?(\d+)\s*个模块', readme())
         self.assertIsNotNone(m, 'README 里找不到 `kit/python/` 的模块数')
         self.assertEqual(int(m.group(1)), want,
                          f'README 说 {m.group(1)} 个模块，磁盘上 {want} 个')

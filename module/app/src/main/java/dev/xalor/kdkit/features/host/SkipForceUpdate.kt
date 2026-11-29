@@ -1,6 +1,6 @@
 package dev.xalor.kdkit.features.host
 
-import de.robv.android.xposed.XposedHelpers
+import dev.xalor.kdkit.hook.Helpers
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
@@ -70,8 +70,13 @@ object SkipForceUpdate : SwitchFeature(
         val model = Xp.clazzOrNull("com.kuaiduizuoye.scan.common.net.model.v1.CheckAppUpdate")
         if (model != null) {
             if (Xp.hook("um.z2", "k", model, gate = id, onBefore = { p ->
-                    if (!KdConfig.isOn("update_force_neutralise", false)) return@hook
                     val arg = p.args.firstOrNull() ?: return@hook
+                    // 无论是否修改判定，先把服务端下发的更新对象整条记下来 ——
+                    // 它是"新版到底是哪个包、从哪下"的唯一凭据（apkUrl / md5 / vcname）。
+                    val info = describeUpdate(arg)
+                    KdLog.i("SkipForceUpdate: CheckAppUpdate $info")
+                    Capture.append("UPDATE check $info")
+                    if (!KdConfig.isOn("update_force_neutralise", false)) return@hook
                     runCatching {
                         val f = arg.javaClass.getField("forceUp")
                         val before = f.getInt(arg)
@@ -85,12 +90,22 @@ object SkipForceUpdate : SwitchFeature(
         KdLog.i("SkipForceUpdate installed ($n hooks)")
     }
 
+
+    /** 把 CheckAppUpdate 的更新来源字段读成一行；字段缺失时写 `<missing>` 而不是静默。 */
+    private fun describeUpdate(obj: Any): String {
+        fun f(name: String): String = runCatching {
+            val v = obj.javaClass.getField(name).get(obj)
+            if (v == null) "null" else v.toString()
+        }.getOrElse { "<missing>" }
+        return "vcname=${f("vcname")} updateType=${f("updateType")} forceUp=${f("forceUp")} " +
+            "md5=${f("md5")} apkUrl=${f("apkUrl")} tipUrl=${f("tipUrl")} taskId=${f("taskId")}"
+    }
     /** 诊断用：当前是否"强制更新"版本（读偏好，不写）。 */
     fun forceUpdateFlag(): String = try {
         val cls = Xp.clazzOrNull("com.kuaiduizuoye.scan.preference.CommonPreference")
         if (cls == null) "unavailable" else {
             val enumConst = java.lang.Enum.valueOf(cls as Class<out Enum<*>>, "FORCE_UPDATE")
-            XposedHelpers.callStaticMethod(
+            Helpers.callStaticMethod(
                 Xp.clazz("com.baidu.homework.common.utils.PreferenceUtils"), "getBoolean", enumConst,
             ).toString()
         }

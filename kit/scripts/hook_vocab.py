@@ -101,6 +101,11 @@ def explain(verdict: str = '', evidence: str = '') -> str:
 # 实际是门禁不认这种写法。三条 `XposedHelpers.*` 调用与 `Xp.*` 是同一种东西：
 # 只是没包一层记账/门控。
 #
+# 2026-11-29：模块迁到 libxposed 后，同一批调用改写成 `Helpers.findAndHookMethod`
+# （`dev.xalor.kdkit.hook.Helpers` 是经典 API 的同签名替代品）。门禁只认旧名 ⇒
+# `req_headers` 从 3/3 变成 `-`，看起来像"钩子没了"，其实是**门禁看不见新名字**。
+# 两种名字都认：旧名仍可能出现在历史分支或 `Xp.kt` 的注释里。
+#
 # 形态清单（每条都对应真实调用点，别凭想象加）：
 #   Xp.hook("类","方法", 参数…)                     —— 标准门控钩
 #   Xp.hookAll*("类","方法", cl, cb)                —— 全部重载（无形参可比）
@@ -109,16 +114,17 @@ def explain(verdict: str = '', evidence: str = '') -> str:
 #   hook("类","方法") / hookBytes(…) / hookAll(…)   —— 功能自写的包装
 #   XposedHelpers.findAndHookMethod("类", cl, "方法", 参数…)
 #   XposedHelpers.findAndHookConstructor("类", cl, 参数…)
+#   Helpers.findAndHookMethod / Helpers.findAndHookConstructor   —— 同上，现代封装名
 import re as _re
 
-# `XposedHelpers.findAndHookMethod("com.x.Y", Xp.classLoader, "m", A::class.java, …)`
+# `(XposedHelpers|Helpers).findAndHookMethod("com.x.Y", Xp.classLoader, "m", A::class.java, …)`
 # 第 2 个实参是 classLoader，第 3 个才是方法名 —— 中间那段允许任意非引号字符。
 XPOSED_METHOD_RE = _re.compile(
-    r'XposedHelpers\.findAndHookMethod\(\s*'
+    r'(?:XposedHelpers|Helpers)\.findAndHookMethod\(\s*'
     r'(?:"([^"]+)"|([A-Za-z_]\w*))\s*,\s*[^,]+,\s*"([^"]+)"')
-# `XposedHelpers.findAndHookConstructor("com.x.Y", cl, A::class.java, …)`
+# `(XposedHelpers|Helpers).findAndHookConstructor("com.x.Y", cl, A::class.java, …)`
 XPOSED_CTOR_RE = _re.compile(
-    r'XposedHelpers\.findAndHookConstructor\(\s*(?:"([^"]+)"|([A-Za-z_]\w*))')
+    r'(?:XposedHelpers|Helpers)\.findAndHookConstructor\(\s*(?:"([^"]+)"|([A-Za-z_]\w*))')
 
 
 # ── smali 方法名：**一个定义，三处共用** ──────────────────────────────────────
@@ -267,8 +273,14 @@ def repo_path(relative: str) -> str:
 # 所有目标退回"按字面量查"，1865 一侧立刻变红，不会静默错判）。
 HOSTMAP_RE = _re.compile(r'Rename\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\)')
 
-#: 1865 = 内测包 6.21.11（`work/apktool_out_6211/apktool.yml`）。
+#: 1865 = 内测包 6.21.11；1870 = 正式 7.11.0；1880 = 正式 7.11.2 ——
+#: 三者共用同一侧映射（1870/1880 的 14 对类逐条核过，2026-11-29）。
 VERSION_CODE_1865 = 1865
+VERSION_CODE_7110 = 1870
+VERSION_CODE_7112 = 1880
+
+#: 所有已知的"新侧"版本号；`resolve_target()` 用这一个集合判定。
+NEW_SIDE_VERSION_CODES = (VERSION_CODE_1865, VERSION_CODE_7110, VERSION_CODE_7112)
 
 _HOSTMAP_CACHE = {}
 _VERSION_CACHE = {}
@@ -337,7 +349,7 @@ def resolve_target(cls: str, version_code, module_dir: str = None):
     if not entry:
         return cls, None
     _ident, base, new = entry
-    want = new if version_code == VERSION_CODE_1865 else base
+    want = new if version_code in NEW_SIDE_VERSION_CODES else base
     if want == cls:
         return cls, None
     return want, f'{cls}->{want}'

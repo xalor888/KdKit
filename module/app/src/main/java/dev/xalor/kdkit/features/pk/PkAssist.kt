@@ -16,7 +16,7 @@ import dev.xalor.kdkit.util.KdLog
 object PkAssist : SwitchFeature(
     id = "pk_assist",
     title = "PK 自动作答",
-    summary = "在口算 / 诗词 / 成语 / 单词 PK 中自动提交正确答案",
+    summary = "在口算 / 诗词 / 成语 / 单词 / 听力 PK 中自动提交正确答案（听力走组件的 handleSelect）",
     category = Category.PK,
     hot = true,
 ) {
@@ -31,7 +31,7 @@ object PkAssist : SwitchFeature(
         KdOption(
             key = "pk_auto_answer",
             title = "自动作答",
-            summary = "在口算/诗词/成语/单词 PK 中自动选中正确答案",
+            summary = "在口算/诗词/成语/单词/听力 PK 中自动选中正确答案",
             kind = KdOption.Kind.BOOLEAN,
             default = "true",
         ),

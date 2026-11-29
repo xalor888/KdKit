@@ -66,6 +66,14 @@ SPECS = [
     ('skip_update', 'hh/y', {
         'L': ('null', {'V'}),
     }),
+    ('skip_url_check', 'com/zuoyebang/hybrid/safe/SafeUrlCheckerConfig', {
+        # `ConfigChecker` 读它：假 ⇒ 直接回调 UnBlock，整条 SafeUrlCheck 链不再往下走
+        'isEnable': ('false', {'Z'}),
+    }),
+    ('skip_url_check', 'com/zuoyebang/hybrid/safe/WebViewSafeUrlChecker', {
+        # 兜底：已被判 block 的 WebView 恢复前进/后退
+        'isBlocked': ('false', {'Z'}),
+    }),
     ('web_picture_watermark',
      'com/kuaiduizuoye/scan/activity/common/CommonWebPictureBrowseActivity', {
          'o2': ('原图 Bitmap', {'L'}),

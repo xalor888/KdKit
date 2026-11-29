@@ -1,5 +1,6 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
@@ -108,7 +109,7 @@ object PageRequestLog : SwitchFeature(
         KdLog.i("PageRequestLog installed ($n hooks)")
     }
 
-    private fun record(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam) {
+    private fun record(p: dev.xalor.kdkit.hook.HookParam) {
         if (!RateLimit.firstN("pageRequest", MAX)) return
 
         // 首参是接口实例，实现类是发起方 action 的匿名内部类。

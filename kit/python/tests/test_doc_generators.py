@@ -208,7 +208,18 @@ class OwnerlessPrefixesAreNotSilentlyDropped(unittest.TestCase):
         "某个输入下的结论"当成了永久要求。
         """
         m = re.search(r'^\|\s*`MARK`\s*\|\s*(\d+)\s*\|$', text, re.M)
-        return int(m.group(1)) if m else None
+        if m:
+            return int(m.group(1))
+        # `MARK` 为 0 行时**不会**出现在 §五 的分布表里（那张表只列实际出现过的前缀），
+        # 它只会出现在 §四之二 的无主前缀小节里。旧实现把"分布表里没有这一行"
+        # 直接当成"解析不出来"（None）⇒ 这两条测试永远走 skip，而它们本该验的
+        # 恰恰就是 0 行这一支（2026-11-29 实测：skip 理由变成「MARK 有 None 行」，
+        # 而 §四之二 明明写着 0 行 —— 门禁变绿了，但一条断言都没执行）。
+        if '四之二、基础设施前缀' in text:
+            sec = text.split('四之二')[1].split('## 五、')[0]
+            if '`MARK`' in sec:
+                return 0
+        return None
 
     def test_ownerless_zero_row_prefix_is_documented(self):
         """无主前缀 0 行时必须有显式小节，不许让它消失。"""
@@ -510,14 +521,20 @@ class StaticHookColumnIsPerFeature(unittest.TestCase):
         # 只登记**签名门禁能静态看到**的钩子。下面这些功能用的是循环变量/反射式钩法，
         # ⑤ 里一条记录都没有 ⇒ 这一列必须是 None，而不是硬编一个数字：
         #   * `LogSink`：`for (m in listOf("v","d","i","w","e","wtf")) Xp.hookAll("android.util.Log", m, …)`
-        #   * `WebRequestLog` / `ReqHeaders`：`XposedHelpers.findAndHookMethod(…)` 直接调
-        # 之前这份期望表写的是 `req_headers:(4,4)` / `web_request_log:(4,4)`，
-        # 与实际不符 —— 那不是"改坏了"，是从一开始就抄了文档里的数字。
+        #   * `WebRequestLog`：页面侧的 xhr recorder 是 JS 字符串，Java 侧走 `WebInjector`
+        #     的动态 `Xp.hookAllBefore(name, "shouldInterceptRequest")`（类名来自循环变量），
+        #     ⑤ 里没有可归属到它自己的静态目标 ⇒ 恒为 None。
+        #
+        # `ReqHeaders` 的 3 条曾经是 `XposedHelpers.findAndHookMethod(…)` 直接调，门禁认不到
+        # ⇒ 这一列是 `-`。2026-11-29 迁到 libxposed 后调用名变成 `Helpers.findAndHookMethod`，
+        # 门禁的正则同步认两种名字（`hook_vocab.XPOSED_METHOD_RE`），于是它重新可见。
+        # **这说明"`-`"有两种含义**：真的没有静态证据，或者门禁不认这种写法 ——
+        # 后者是门禁的缺陷，不是功能的缺陷，修的是门禁而不是把期望值改成 None。
         want = {
             'rm_splash': (3, 3),
             'rm_tab_ad': (4, 4),
             'rm_feed_ad': (2, 2),
-            'req_headers': (3, 3),   # 实际值；它 3 条走 hookStatic/PerRequest/Volley
+            'req_headers': (3, 3),   # hookStatic / PerRequest / Volley 各一条
             'block_ad_sdk': (4, 4),
             'sign_observer': (8, 8),
             'vip_unlock': (3, 3),
@@ -545,8 +562,8 @@ class StaticHookColumnIsPerFeature(unittest.TestCase):
         }
         # 这些功能**结构上**不可能有静态签名证据（循环变量 / 反射调用），
         # 断言它们恒为 None —— 哪天有人给它们写成字面量，这条会提醒去更新上面。
-        # `web_request_log` 用 `XposedHelpers.findAndHookMethod(…)` 直接调（不经 Xp），
-        # ④⑤ 都识别不到 ⇒ 恒为 None。
+        # `web_request_log` 的 Java 侧钩点由 `WebInjector` 按循环变量动态挂，
+        # 没有可归属到它自己的字面量目标 ⇒ 恒为 None。
         blind_by_construction = ('web_request_log',)
         got = {f['id']: self.static.get(f['cls']) for f in self.fm.features()}
         for fid, expect in want.items():

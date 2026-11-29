@@ -2,6 +2,7 @@ package dev.xalor.kdkit
 
 import android.content.Context
 import dev.xalor.kdkit.config.KdConfig
+import android.os.SystemClock
 import dev.xalor.kdkit.config.KdConfigBridge
 import dev.xalor.kdkit.features.FeatureRegistry
 import dev.xalor.kdkit.util.Capture
@@ -17,6 +18,9 @@ object HookCore {
 
     fun start(hostClassLoader: ClassLoader, ctx: Context?, processName: String?) {
         if (!started.compareAndSet(false, true)) return
+        // 装钩耗时：从 HookCore.start 进入到 ready 的毫秒数（2026-11-23 性能轮加的固定日志）。
+        // 进程启动 → ready 的总耗时可从 logcat 的 Start proc / HookCore ready 两行时间戳相减。
+        val installStartedAt = SystemClock.elapsedRealtime()
         Xp.classLoader = hostClassLoader
 
         // 顺序有意为之：
@@ -89,7 +93,9 @@ object HookCore {
         // 一行结论：功能数 + 钩子台账（少挂了几条在这里直接可读，不必翻几千行日志）。
         // 注意保留**旧格式** `HookCore ready (N features)` —— kit/scripts/module_report.py 用
         // `HookCore ready \((\d+) features\)` 正则取功能数，改掉它会让报告静默变成 0 项。
-        KdLog.i("HookCore ready (${FeatureRegistry.all.size} features)")
+        val installMs = SystemClock.elapsedRealtime() - installStartedAt
+        KdLog.i("HookCore ready (${FeatureRegistry.all.size} features) in ${installMs}ms")
+        Capture.mark("HookCore ready in ${installMs}ms")
         val line = HookAudit.summaryLine(FeatureRegistry.all.size, expected.size)
         KdLog.i("HookCore audit: $line")
         Capture.mark("HookCore audit: $line")

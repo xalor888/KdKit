@@ -1,5 +1,6 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
@@ -197,7 +198,7 @@ object HttpBodyProbe : SwitchFeature(
                 onAfter = { p -> onParams(p) })
         ) 1 else 0
 
-    private fun onParams(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam) {
+    private fun onParams(p: dev.xalor.kdkit.hook.HookParam) {
         @Suppress("UNCHECKED_CAST")
         val m = p.result as? Map<Any?, Any?> ?: return
         if (m.isEmpty()) return
@@ -230,7 +231,7 @@ object HttpBodyProbe : SwitchFeature(
         ) 1 else 0
     }
 
-    private fun onBody(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam, cls: String) {
+    private fun onBody(p: dev.xalor.kdkit.hook.HookParam, cls: String) {
         val body = p.result as? ByteArray ?: return
         if (body.isEmpty()) return
         if (!RateLimit.firstN("httpbody.req", 400)) return
@@ -245,7 +246,7 @@ object HttpBodyProbe : SwitchFeature(
         Capture.append("REQBODY text $who ${describe(text)}")
     }
 
-    private fun onResponse(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam) {
+    private fun onResponse(p: dev.xalor.kdkit.hook.HookParam) {
         if (!KdConfig.isOn("http_body_probe_response", true)) return
         if (!RateLimit.firstN("httpbody.resp", 400)) return
         val resp = p.args.getOrNull(0) ?: return
@@ -267,7 +268,7 @@ object HttpBodyProbe : SwitchFeature(
     }
 
     private fun readField(obj: Any, name: String): Any? = runCatching {
-        de.robv.android.xposed.XposedHelpers.getObjectField(obj, name)
+        dev.xalor.kdkit.hook.Helpers.getObjectField(obj, name)
     }.getOrNull()
 
     private fun fieldNames(obj: Any): String =

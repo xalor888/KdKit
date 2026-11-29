@@ -1,7 +1,7 @@
 package dev.xalor.kdkit.features.host
 
-import de.robv.android.xposed.XC_MethodHook
-import de.robv.android.xposed.XposedHelpers
+import dev.xalor.kdkit.hook.MethodHook
+import dev.xalor.kdkit.hook.Helpers
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category

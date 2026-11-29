@@ -1,8 +1,9 @@
 package dev.xalor.kdkit.util
 
-import de.robv.android.xposed.XC_MethodHook
-import de.robv.android.xposed.XposedBridge
-import de.robv.android.xposed.XposedHelpers
+import dev.xalor.kdkit.hook.HookParam
+import dev.xalor.kdkit.hook.MethodHook
+import dev.xalor.kdkit.hook.Bridge
+import dev.xalor.kdkit.hook.Helpers
 import dev.xalor.kdkit.HostMap
 import dev.xalor.kdkit.config.KdConfig
 
@@ -28,7 +29,7 @@ object Xp {
      * 对有返回值的方法，调用方会拿到 `null` 并崩溃，而症状与拦截本身毫无关系
      * （2026-11-02 审查 P2-10）。
      */
-    fun returnsVoid(param: XC_MethodHook.MethodHookParam): Boolean =
+    fun returnsVoid(param: HookParam): Boolean =
         (param.method as? java.lang.reflect.Method)?.returnType == Void.TYPE
 
     /**
@@ -38,7 +39,7 @@ object Xp {
      * 写到一个返回对象的方法上，调用方拿到的会是 `Boolean.FALSE` 而不是它期望的类型
      * （2026-11-02 审查 P2-11）。
      */
-    fun returnsBoolean(param: XC_MethodHook.MethodHookParam): Boolean =
+    fun returnsBoolean(param: HookParam): Boolean =
         (param.method as? java.lang.reflect.Method)?.returnType == java.lang.Boolean.TYPE
     @Volatile var classLoader: ClassLoader? = null
 
@@ -71,7 +72,7 @@ object Xp {
         var last: Throwable? = null
         for (cand in HostMap.candidates(name)) {
             try {
-                return XposedHelpers.findClass(cand, cl)
+                return Helpers.findClass(cand, cl)
             } catch (t: Throwable) {
                 last = t
             }
@@ -94,7 +95,7 @@ object Xp {
         val cands = HostMap.candidates(name)
         for (cand in cands) {
             try {
-                return XposedHelpers.findClass(cand, cl)
+                return Helpers.findClass(cand, cl)
             } catch (_: Throwable) {
                 // 换名候选：继续试下一个
             }
@@ -155,15 +156,15 @@ object Xp {
      */
     private fun callback(
         gate: String?,
-        onBefore: ((XC_MethodHook.MethodHookParam) -> Unit)?,
-        onAfter: ((XC_MethodHook.MethodHookParam) -> Unit)?,
-    ): XC_MethodHook = object : XC_MethodHook() {
-        override fun beforeHookedMethod(param: MethodHookParam) {
+        onBefore: ((HookParam) -> Unit)?,
+        onAfter: ((HookParam) -> Unit)?,
+    ): MethodHook = object : MethodHook() {
+        override fun beforeHookedMethod(param: HookParam) {
             if (!gateOpen(gate)) return
             onBefore?.invoke(param)
         }
 
-        override fun afterHookedMethod(param: MethodHookParam) {
+        override fun afterHookedMethod(param: HookParam) {
             if (!gateOpen(gate)) return
             onAfter?.invoke(param)
         }
@@ -175,8 +176,8 @@ object Xp {
         vararg paramTypes: Class<*>?,
         cl: ClassLoader? = classLoader,
         gate: String? = null,
-        onBefore: ((XC_MethodHook.MethodHookParam) -> Unit)? = null,
-        onAfter: ((XC_MethodHook.MethodHookParam) -> Unit)? = null,
+        onBefore: ((HookParam) -> Unit)? = null,
+        onAfter: ((HookParam) -> Unit)? = null,
     ): Boolean {
         prefetchHostMap()
         val cb = callback(gate, onBefore, onAfter)
@@ -184,7 +185,13 @@ object Xp {
         for (cand in HostMap.candidates(className)) {
             val tag = "$cand.$methodName"
             try {
-                XposedHelpers.findAndHookMethod(cand, cl, methodName, *paramTypes, cb)
+                // `Helpers.findAndHookMethod` 与经典 API 的**返回值语义不同**：
+                // 经典实现找不到方法会抛 `NoSuchMethodError`，而这里的实现是
+                // "匹配到的重载条数"，找不到就返回 0。只看异常会把 0 条当成成功 ——
+                // 台账记 ok、功能报 armed，实际一条都没挂（2026-11-29 真机
+                // `req_headers` 就是这样：`armed (hooks=3)` + `hot features with no hooks`）。
+                val n = Helpers.findAndHookMethod(cand, cl, methodName, *paramTypes, cb)
+                if (n <= 0) throw NoSuchMethodException("$cand.$methodName: no overload matched")
                 HookAudit.record(owner.get(), tag, true)
                 KdLog.d(
                     "hooked $tag" +
@@ -204,7 +211,7 @@ object Xp {
     /**
      * Hook 一个**构造器**。
      *
-     * 为什么单独一个函数：`XposedHelpers.findAndHookMethod(cls, "<init>", args...)` 永远失败
+     * 为什么单独一个函数：`Helpers.findAndHookMethod(cls, "<init>", args...)` 永远失败
      * —— 它按方法名查找，而构造器没有名字。必须走 `findAndHookConstructor`。
      * 这个坑此前一直没暴露，因为那条钩子所在的 `RC4Probe` 目标没被静态门禁覆盖。
      */
@@ -213,8 +220,8 @@ object Xp {
         vararg paramTypes: Class<*>?,
         cl: ClassLoader? = classLoader,
         gate: String? = null,
-        onBefore: ((XC_MethodHook.MethodHookParam) -> Unit)? = null,
-        onAfter: ((XC_MethodHook.MethodHookParam) -> Unit)? = null,
+        onBefore: ((HookParam) -> Unit)? = null,
+        onAfter: ((HookParam) -> Unit)? = null,
     ): Boolean {
         prefetchHostMap()
         val cb = callback(gate, onBefore, onAfter)
@@ -222,7 +229,9 @@ object Xp {
         for (cand in HostMap.candidates(className)) {
             val tag = "$cand.<init>"
             try {
-                XposedHelpers.findAndHookConstructor(cand, cl, *paramTypes, cb)
+                // 同 [hook]：返回 0 表示没有构造器匹配，不是"成功"。
+                val n = Helpers.findAndHookConstructor(cand, cl, *paramTypes, cb)
+                if (n <= 0) throw NoSuchMethodException("$cand.<init>: no constructor matched")
                 HookAudit.record(owner.get(), tag, true)
                 KdLog.d(
                     "hooked ctor $tag" +
@@ -240,7 +249,7 @@ object Xp {
     }
 
     /** Hook 一个类上所有同名方法（任何签名），统一回调。返回成功条数。 */
-    fun hookAll(className: String, methodName: String, cl: ClassLoader? = classLoader, cb: XC_MethodHook): Int {
+    fun hookAll(className: String, methodName: String, cl: ClassLoader? = classLoader, cb: MethodHook): Int {
         prefetchHostMap()
         val c = clazzOrNull(className, cl) ?: run {
             HookAudit.record(owner.get(), "$className.$methodName", false)
@@ -249,7 +258,7 @@ object Xp {
         var n = 0
         for (m in c.declaredMethods) {
             if (m.name != methodName) continue
-            try { XposedBridge.hookMethod(m, cb); n++ } catch (_: Throwable) {}
+            try { Bridge.hookMethod(m, cb); n++ } catch (_: Throwable) {}
         }
         HookAudit.record(owner.get(), "${c.name}.$methodName", n > 0)
         return n
@@ -261,7 +270,7 @@ object Xp {
         methodName: String,
         cl: ClassLoader? = classLoader,
         gate: String? = null,
-        cb: (XC_MethodHook.MethodHookParam) -> Unit,
+        cb: (HookParam) -> Unit,
     ): Int {
         prefetchHostMap()
         val c = clazzOrNull(className, cl) ?: run {
@@ -272,8 +281,8 @@ object Xp {
         for (m in c.declaredMethods) {
             if (m.name != methodName) continue
             try {
-                XposedBridge.hookMethod(m, object : XC_MethodHook() {
-                    override fun beforeHookedMethod(param: MethodHookParam) {
+                Bridge.hookMethod(m, object : MethodHook() {
+                    override fun beforeHookedMethod(param: HookParam) {
                         if (!gateOpen(gate)) return
                         cb(param)
                     }
@@ -291,7 +300,7 @@ object Xp {
         methodName: String,
         cl: ClassLoader? = classLoader,
         gate: String? = null,
-        onAfterCb: (XC_MethodHook.MethodHookParam) -> Unit,
+        onAfterCb: (HookParam) -> Unit,
     ): Int {
         prefetchHostMap()
         val c = clazzOrNull(className, cl) ?: run {
@@ -302,8 +311,8 @@ object Xp {
         for (m in c.declaredMethods) {
             if (m.name != methodName) continue
             try {
-                XposedBridge.hookMethod(m, object : XC_MethodHook() {
-                    override fun afterHookedMethod(param: MethodHookParam) {
+                Bridge.hookMethod(m, object : MethodHook() {
+                    override fun afterHookedMethod(param: HookParam) {
                         if (!gateOpen(gate)) return
                         onAfterCb(param)
                     }

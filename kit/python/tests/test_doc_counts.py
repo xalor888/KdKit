@@ -10,7 +10,7 @@
 | `kit/scripts/module_activity.py:13` | 15 of 28 | **40** |
 
 危害不是"读者少知道几个数"，而是**读者据此判断"这个套件多大、值不值得信"** ——
-28 个功能听起来"覆盖得差不多"，38 个是另一回事。
+28 个功能听起来"覆盖得差不多"，43 个是另一回事。
 
 这个测试把三个数都钉在**唯一事实源**上：
 
@@ -57,18 +57,26 @@ def registry_count():
 
 class DocNumbersMatchCode(unittest.TestCase):
 
-    def test_registry_has_41(self):
-        self.assertEqual(registry_count(), 41,
+    def test_registry_has_43(self):
+        # 数字写在这里是**故意的**：它钉住"这一轮文档是按 43 个功能改的"。
+        # 加/删功能时这条会红，提醒你同步 feature_matrix / module_activity 的 docstring。
+        self.assertEqual(registry_count(), 43,
                          'FeatureRegistry.all 的条目数变了 ⇒ 改所有文档里的数')
 
     def test_readme_hook_target_count(self):
         want = registry_count()
         src = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
-        m = re.search(r'把\s*(\d+)\s*条钩子目标', src)
+        # 2026-11-29：README 重写成给使用者看的结构，工程规模移进文末折叠块，
+        # 措辞从"把 169 条钩子目标"变成表格里的"169 条"。判据只认「数字 + 条钩子目标」，
+        # 不绑死具体句式 —— 否则每次调排版都会红，而数字本身没变。
+        m = re.search(r'(\d+)\s*条钩子目标', src)
         self.assertIsNotNone(m, 'README 里找不到"N 条钩子目标"')
         got = int(m.group(1))
-        self.assertEqual(got, 159,
-                         f'README 说 {got} 条钩子目标；常量是 159（下文 slow 测会与实跑对比）')
+        # 2026-11-29：169 —— AntiDetect 补了 NIO（`Files.*` 4 条）、栈帧（`Thread.*` 2 条）
+        # 与系统属性（`SystemProperties.get/getInt` 2 条）之后，`check_hook_targets.py`
+        # 的实跑数从 161 涨到 169。签名门禁同轮为 137 条。
+        self.assertEqual(got, 169,
+                         f'README 说 {got} 条钩子目标；常量是 169（下文 slow 测会与实跑对比）')
 
     def test_feature_matrix_docstring(self):
         src = open(os.path.join(ROOT, 'kit', 'scripts', 'feature_matrix.py'),

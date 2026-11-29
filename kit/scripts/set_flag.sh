@@ -29,7 +29,7 @@ done
 
 # 字符串型（黑名单/白名单）也要能写：行为验收要用"把黑名单改成页面真的会调用的 action"
 # 这种**正对照**来证明拦截器真的会拦，而不是只看"没写 GUARD 行"。
-PUB="$(adb -s "$SER" shell 'ls /data/misc/*/prefs/dev.xalor.kdkit/kdkit.xml 2>/dev/null | head -1' | tr -d '\r')"
+PUB="$(adb -s "$SER" shell 'ls /data/misc/*/prefs/io.github.xalor888.kdkit/kdkit.xml 2>/dev/null | head -1' | tr -d '\r')"
 [ -n "$PUB" ] || { echo "找不到发布配置（模块是否已注入过？）" >&2; exit 1; }
 
 if [ "$MODE" = "list" ]; then

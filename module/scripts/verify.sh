@@ -200,6 +200,32 @@ run_gate() {
 cd "$MODULE"
 
 run_gate "① 单元测试" ./gw --offline testDebugUnitTest
+# ①c PK 注入脚本的行为回归（Node vm 沙箱，不需要设备）。
+#
+# 为什么它必须是门禁：`PkScript` 是注入到宿主 H5 里的一段 JS 字符串，
+# JVM 单测加载不到它，④⑤⑥ 只看钩子目标、看不见 `$children` 遍历与 `setTimeout` 时序。
+# 2026-11-29 实测两个真实故障（旧版全中）：
+#   * 轮询 250ms + 默认延迟 180ms ⇒ 同一题排队两次，第二次落地时 index 已前进
+#     ⇒ 把**上一题的答案提交给下一题**（旧版口算 5 题错 5 次）；
+#   * 听力题的 `isDisabled` 等音频 `play` 才翻假，而宿主禁止自动播放
+#     ⇒ 永远不点（旧版听力 0/3 不推进）。
+# 脚本从 Kotlin 源里原样提取 raw string，在假 Vue 实例上跑 9 个场景；
+# 任何一次 WRONG 或不推进都判红。没有 node 时是"无法验证"（退 2），不算通过。
+run_gate "①c PK 脚本行为" --accept " 0 2 " bash -c "
+  if ! command -v node >/dev/null 2>&1; then
+    echo '[pk-script] 没有 node ⇒ 无法验证'; exit 2
+  fi
+  node '$HERE/check_pk_script.mjs'
+"
+# ①d 证明 ①c 抓得住错：把三条历史故障逐个注回 PkScript，①c 必须变红。
+# 只跑"当前是对的"会被写成恒真断言（沙箱没走到分支也绿）；这一道把
+# "它有能力变红"变成可执行的判据。
+run_gate "①d PK 脚本可证伪" --accept " 0 2 " bash -c "
+  if ! command -v node >/dev/null 2>&1; then
+    echo '[pk-mut] 没有 node ⇒ 无法验证'; exit 2
+  fi
+  python3 '$ROOT/kit/scripts/check_pk_script_mutation.py'
+"
 # ①b 是 ① 的**另一半**：模块写的行格式由 `kit/python/capture_schema.py` 声明，六个解析器
 # 都按它切分。Kotlin 侧新增一个前缀而 schema 不认识时，门禁①（JVM）与 ③④⑤（钩子目标）
 # 都不会红 —— 只有一份"读模块源码 + 比对前缀表"的测试能抓到。见
@@ -394,9 +420,10 @@ run_gate "⑰ shell 管道陷阱" bash -c "cd '$ROOT' && python3 kit/scripts/che
 
 # ⑱ `verify.sh` 跑的门禁 ↔ `PARADIGM.md` §5 的门禁表必须一致。
 #
-# 表是新人了解"这个仓库靠什么保护自己"的唯一入口。今天实测它停在 ⑨，
-# 而实际在跑 19 条 —— 少写 8 道，等于告诉读者"只有 10 道保护"，
-# 而其中 ⑭⑮⑯⑯ 全是这几天踩坑换来的，恰恰最该被写进去。
+# 表是新人了解"这个仓库靠什么保护自己"的唯一入口。2026-11-04 实测它停在 ⑨，
+# 而当时实际在跑 19 条 —— 少写 8 道，等于告诉读者"只有 10 道保护"。
+# 之后又加了 ⑱–㉟ 等，现在表格 55 行必须与下面的 `run_gate` 逐条对上；
+# **正文里写的条数也一并断言**（只比表、不比正文，就是 R40 的同一种病）。
 run_gate "⑱ 门禁表一致" bash -c "cd '$ROOT' && python3 kit/scripts/check_gate_table.py"
 
 # ⑲ 热路径上的重复计算：语句位置的正则构造 + 三处已修记忆点不许退化
@@ -652,6 +679,23 @@ run_gate "㉵ 配置双源一致" --accept " 0 2 " \
 # 这里钉四件事：with_lock 注入 KD_LOCK_HELD、重入分支在取锁循环之前、
 # verify.sh 与 run_negative_controls.py 的自锁守卫都认它（任何新自锁脚本也必须认）。
 run_gate "㉳ 套锁契约不破" bash -c "cd '$ROOT' && python3 kit/scripts/check_lock_contract.py"
+
+# ㉴ 现代模块产物
+#
+# 源码层面删掉 legacy 元数据**不等于**最终 APK 干净：依赖 AAR 的 manifest merge、
+# 旧的 build 缓存、或一次手滑都能把 `xposedminversion` 带回来，而它正是两代管理器
+# 判定 legacy 的唯一依据：
+#
+#   LSPosed  ModuleUtil.isLegacyModule(info) = metaData.containsKey("xposedminversion")
+#   Vector   ModuleDetection: legacy = metaData.containsKey("xposedminversion")
+#
+# 命中它的后果不是崩溃，而是管理器里一条「此模块使用了已废弃且即将移除的功能」——
+# 没有别的门禁能看见，因为它们读的是源码与 smali，不读打出来的清单。
+# 同一道门还断言现代入口三件套、targetApiVersion ≥ 101、以及设置侧 provider。
+#
+# 没有 release 产物时退 2（无法验证）—— 发布前必须显式跑一次。
+run_gate "㉴ 现代模块产物" --accept " 0 2 " \
+  bash -c "cd '$ROOT' && bash module/scripts/check_modern_apk.sh"
 
 echo
 echo "──────── 结果 ────────"

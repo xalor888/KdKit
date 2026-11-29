@@ -1,7 +1,7 @@
 # KdKit — 快对增强模块
 
 A WeKit-style module for **`com.kuaiduizuoye.scan`（快对）**: ad removal plus a 口算/语文/单词 PK
-assistant, with a Material 3 settings UI.
+assistant, with a **MIUIX-native two-page settings UI**（概览 / 选项 + 悬浮胶囊底栏）.
 
 **范式**：模块骨架（入口 / HookCore / FeatureRegistry / 配置通道 / 日志 / 抓取）与
 [`PARADIGM.md`](PARADIGM.md) 一致；`baicizhan-kit` 的 BCZKit 按同一份契约移植。
@@ -23,8 +23,10 @@ module/
     features/misc/NativeProbe.kt   签名公式探针（读 libbaseutil 运行时字符串并当场验证）
     features/pk/PkAssist.kt        WebView JS injection
     features/pk/PkScript.kt        the PK userscript
-    ui/MainActivity.kt             Compose settings UI
-    ui/theme/Theme.kt              Material 3 theme
+    ui/MainActivity.kt             Compose settings UI entry
+    ui/SettingsScreen.kt           概览 / 选项两页 + 悬浮胶囊底栏
+    ui/MiuixSettings.kt            MIUIX 组件封装（Section / Card / 底栏）
+    ui/theme/KdTheme.kt            MIUIX 主题（MiuixTheme + Material 桥接）
 ```
 
 ## Build
@@ -36,8 +38,8 @@ module/
 JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gw assembleDebug      # -> app/build/outputs/apk/debug/
 ```
 
-> 本机默认的 Homebrew JDK 是 27，**Gradle 8.14.5 只支持 17–21**，直接跑会得到一行几乎无法定位的错误
-> （`27.0.1.0.3`）。`verify.sh` 会自动挑一个受支持的 JDK；手工跑 `./gw` 时记得自己设 `JAVA_HOME`。
+> 本机默认的 Homebrew JDK 是 27，AGP/Gradle 对它有兼容问题，直接跑会得到一行几乎无法定位的错误
+> （`27.0.1.0.3`）。`verify.sh` 会自动挑一个 JDK 17–21；手工跑 `./gw` 时记得自己设 `JAVA_HOME`。
 
 门禁失败时**一定会打印原因**（含 `--quiet`）。这条不是礼貌问题：2026-10-25 一次偶发红
 因为 `--quiet` 把日志整段吞掉，只能靠重跑碰运气才定位到。quiet 只该压掉成功时的啰嗦。
@@ -55,32 +57,51 @@ JAVA_HOME=$(/usr/libexec/java_home -v 21) ./gw assembleDebug      # -> app/build
 采样日期以 `work/activity_inputs/README.md` 的登记表为准，**不看 mtime**（就地改写会让
 "样本早于功能"被误读成"功能失效"）。
 
-`./gw` runs the cached Gradle 8.14.5 distribution; `libs/XposedBridgeApi-82.jar` is the
-compile-only Xposed API (API 82). Repositories fall back to the aliyun mirror because
-`maven.google.com` is not reachable from this network (see `settings.gradle.kts`).
+`./gw` runs the Gradle distribution pinned by `gradle/wrapper/gradle-wrapper.properties`
+(currently 9.8.0; AGP 8.13 requires ≥ 9.5). The classic `libs/XposedBridgeApi-82.jar` is
+still vendored for the historical kit-side scripts but **is no longer on the module's
+compile classpath** — the module compiles against `io.github.libxposed:api:102.0.0`
+(`compileOnly`) and ships `io.github.libxposed:service:102.0.0` (`implementation`).
+Repositories fall back to the aliyun mirror because `maven.google.com` is not reachable
+from this network (see `settings.gradle.kts`).
+
+## 兼容版本
+
+| 快对版本 | 状态 |
+|---|---|
+| **7.11.2 / 1880** | **主基线**（2026-11-29，应用宝 arm64；与 7.11.0 的 smali 逐字节相同，见 [`MIGRATION-7112.md`](MIGRATION-7112.md)） |
+| 7.11.0 / 1870 | 兼容（同一份 smali，仅 `assets/channel` 与签名块不同） |
+| 6.21.11 / 1865 | 内测兼容（与 7.11.x 同一套 R8 映射） |
+| 7.10.2 / 1860 | 兼容（旧主基线） |
+| 7.10.0 / 1850、7.9.0 / 1840 | 兼容（同 7.10.x 映射） |
 
 ## Install
 
 1. `adb install -r app/build/outputs/apk/debug/app-debug.apk`
 2. Enable the module and add the target scope (Vector/LSPosed CLI):
    ```bash
-   adb shell 'sh /data/adb/lspd/cli modules enable dev.xalor.kdkit'
-   adb shell 'sh /data/adb/lspd/cli scope add dev.xalor.kdkit com.kuaiduizuoye.scan/0'
+   adb shell 'sh /data/adb/lspd/cli modules enable io.github.xalor888.kdkit'
+   adb shell 'sh /data/adb/lspd/cli scope add io.github.xalor888.kdkit com.kuaiduizuoye.scan/0'
    ```
-3. Launch 快对 once, then open `dev.xalor.kdkit` to configure.
+3. Launch 快对 once, then open `io.github.xalor888.kdkit` to configure.
 
 ## Architecture notes
 
-* **Loading.** The module is a standard Xposed/Vector module; `xposed_init` names `KdEntry`.
-  `handleLoadPackage` runs from `Instrumentation.newApplication`, so hooks land before the app
-  touches ads or creates a WebView. (`Application.attachBaseContext` has already run by then —
-  do not rely on hooking it.)
-* **Config channel.** The settings app cannot read the host's data dir and the host cannot read
-  the app's (per-app mount namespaces), so flags are published through the framework:
-  the module declares `xposedsharedprefs`; `KdConfigBridge` runs on the framework ClassLoader in
-  *both* processes — it installs an `XSharedPreferences` reader in the host and mirrors the app's
-  preferences into the framework-published file (chmod 644) in the settings app.
-  `KdConfig` itself must never reference `de.robv.android.xposed.*`, or the UI process crashes.
+* **Loading.** 现代 libxposed 模块：`META-INF/xposed/java_init.list` 指向
+  `dev.xalor.kdkit.KdEntry`（继承 `XposedModule`），元数据在
+  `META-INF/xposed/module.prop`（`minApiVersion/targetApiVersion = 102`），作用域在
+  `META-INF/xposed/scope.list`。`onPackageLoaded` 在宿主 `Application` 构造之前触发，
+  所以钩子落在宿主碰广告或建 WebView 之前。
+  **不要**加 `xposedminversion`：LSPosed 的 `ModuleUtil.isLegacyModule()` 就是按这条
+  meta-data 判定 legacy，留着会让管理器显示「此模块使用了已废弃且即将移除的功能」。
+  也**不要**加 `assets/xposed_init`（框架只在 `targetApiVersion < 101` 时才读它）。
+* **Config channel.** 设置应用与宿主不同 uid、不同 mount namespace，不能互读 prefs。
+  现代模块走框架自己的远程 prefs（Binder），没有发布文件：
+  宿主侧 `KdConfigBridge.installHostReader()` 调
+  `XposedInterface.getRemotePreferences("kdkit")`；设置侧 `startPublisher()` 用
+  `XposedServiceHelper` 拿 `XposedService`，再 `getRemotePreferences("kdkit").edit()` 单向镜像
+  本地 prefs（含删除远端多余键）。`KdConfig` 本身不得引用 `de.robv.android.xposed.*`，
+  也不得引用 `io.github.libxposed.*`，否则 UI 进程会崩。
 * **热开关.** `BaseFeature.hot = true` 的功能**始终安装**钩子，回调在调用点用
   `KdConfig.isOn(...)` 判定（带 2 秒 TTL 缓存）⇒ 改开关 1–2 秒生效，不必重启宿主。
   冷开关（`hot = false`）保持"关闭就不装"的旧语义，只用于安装本身不可逆的功能。
@@ -97,7 +118,7 @@ compile-only Xposed API (API 82). Repositories fall back to the aliyun mirror be
 
 ## Feature set
 
-共 **41 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
+共 **43 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
 `热` 列 = 钩子常驻、开关在调用点判定 ⇒ **改完即时生效，不必重启快对**；空白表示冷开关（需重启宿主）。
 `选项` 列 = 该功能在设置页展开后可见的子选项（由代码里的 `KdOption` 声明，门禁校验）。
 `默认` 列就是 `BaseFeature.defaultOn`，设置页首次打开时的状态。
@@ -112,11 +133,11 @@ compile-only Xposed API (API 82). Repositories fall back to the aliyun mirror be
 | `rm_popup` | 弹窗广告 | 广告 | 开 | 拦截广告弹窗的展示 | 是 | — |
 | `ad_probe` | 广告位读取观测 | 广告 | 关 | 只记录不拦截：把 App 对 `aj.a` 各广告位的调用与返回写进抓取文件 | 是 | — |
 | `block_ad_sdk` | 广告 SDK 阻断 | 广告 | 关 | 不初始化第三方广告 SDK，从进程内彻底断开广告请求 | 是 | — |
-| `pk_assist` | PK 自动作答 | 口算PK | 开 | 在口算 / 诗词 / 成语 / 单词 PK 中自动提交正确答案 | 是 | `pk_mock` `pk_auto_answer` `pk_answer_delay_ms` |
+| `pk_assist` | PK 自动作答 | 口算PK | 开 | 在口算 / 诗词 / 成语 / 单词 / 听力 PK 中自动提交正确答案（听力没有 `answer`，改调听力组件的 `handleSelect(right)`） | 是 | `pk_mock` `pk_auto_answer` `pk_answer_delay_ms` |
 | `log_sink` | App 日志收录 | 其他 | 开 | 把 App 自己打的关键日志行收进**共享抓取文件** `kdkit_capture.txt`（前缀 `APPSIGN <级别>/<tag>:`） | 是 | `capture_max_mb` `capture_max_line_kb` `log_level` `log_sink_per_tag` |
 | `sign_observer` | 签名 / 密钥观测 | 其他 | 关 | 记录签名参数、`nativeGetKey` 的 RC4 密钥、H5 负载加解密（进程内版 kit 钩子） | 是 | `sign_observer_pairs` `sign_observer_logcat` |
 | `native_probe` | 签名公式探针 | 其他 | 关 | 读取 `libbaseutil.so` 运行时字符串并当场验证签名公式 | 是 | `native_probe_capture` |
-| `robust_probe` | Robust 热修复补丁面观测 | 宿主 | 关 | 观测 `PatchProxy.proxy` 调用：哪些方法被插桩（静态 7594 类 / 35784 方法）、运行时补丁是否生效；只观测不改行为 | 是 | `robust_probe_all`、`robust_probe_stack` |
+| `robust_probe` | Robust 热修复补丁面观测 | 宿主 | 关 | 观测 `PatchProxy.proxy` 调用：哪些方法被插桩（静态 7594 类 / 35784 方法）、运行时补丁是否生效；只观测不改行为 |  | `robust_probe_all`、`robust_probe_stack` |
 | `route_log` | 路由观测 | 宿主 | 开 | 记录 `zyb://` 路由的实际跳转（path + 调用方） | 是 | `route_log_dedupe` |
 | `web_picture_watermark` | 大图浏览页水印（本地绘制） | 宿主 | 关 | **另一条**水印链路：`CommonWebPictureBrowseActivity.c2` 用 Canvas 把水印位图叠进位图（位置 `Math.random`），本功能让它返回原图，并关掉同页水印 View（`j2`）；只影响本页渲染，不碰 `cu.l`/服务端/网络/DB/导出链路；热开关；**真机未验证** | 是 | — |
 | `popwin_gate` | 服务端弹窗总闸门 | 宿主 | 关 | 钩 `ei.y.H(String,ListItem)`——服务端下发弹窗的**唯一**分派点（10 个类型 / 9 个分支）；按类型拦广告与销售类，默认不拦；热开关 | 是 | `popwin_block` `popwin_observe_only` |
@@ -124,6 +145,7 @@ compile-only Xposed API (API 82). Repositories fall back to the aliyun mirror be
 | `net_error_probe` | 网络失败原因观测 | 宿主 | 关 | 钩 `NetError` 构造器，记录每次失败的 `ErrorCode`（110 种：签名错/鉴权失败/超时…）与错误号；只观测不改行为 | 是 | `net_error_probe_stack` |
 | `nav_log` | 页面导航观测 | 宿主 | 开 | 记录每一次 H5 页面加载（`WebView.loadUrl`） | 是 | — |
 | `skip_onboarding` | 跳过首次启动引导 | 宿主 | 关 | 自动点掉隐私同意 / 青少年守护 / 身份选择（自动化验收用） | 是 | — |
+| `skip_url_check` | 跳过网址安全检测 | 宿主 | 开 | 让 `SafeUrlCheckerConfig.isEnable` 判定为关闭，`ConfigChecker` 直接回调 UnBlock，整条 SafeUrlCheck 链（含联网的 `ServerChecker`）都不跑；`WebViewSafeUrlChecker.isBlocked` 兜底恒假，救回已被判 block 的 WebView | 是 | — |
 | `exit_guard` | 退出守卫 | 宿主 | 开 | 拦 `System.exit` / `Process.killProcess`，进程不再自杀，便于动态分析 | 是 | `exit_guard_block` |
 | `h5_bridge_log` | H5 桥调用记录 | 宿主 | 关 | 记录网页调用的原生 action（名字/参数/次数） | 是 | — |
 | `native_exit_guard` | 原生退出守卫（实验） | 宿主 | 关 | 用 seccomp 否决 `exit_group`/`exit`，测试原生自杀路径（不可撤销） |  | `native_exit_guard_control` |
@@ -132,7 +154,7 @@ compile-only Xposed API (API 82). Repositories fall back to the aliyun mirror be
 | `req_headers` | 宿主请求头观测 | 宿主 | 关 | 记录请求构造时的头（名与值，值截断） | 是 | — |
 | `page_js` | 页面脚本注入（`page_js_script`） | 宿主 | 关 | 执行配置通道里的 `page_js_script` 字符串（给 `kit` 的 `call_page_js.py` 用） | 是 | `page_js_script` |
 | `web_request_log` | 页面自有请求记录 | 宿主 | 关 | 记录 WebView 自己发出的请求（不经过宿主 OkHttp 的那批） | 是 | `web_request_log_bodies` |
-| `anti_detect` | 反调试检测绕过 | 宿主 | 开 | **反调试**：`AntiDebugThread` 的 4 个判定点（`isDebuggerConnected` / `TracerPid` / `FLAG_DEBUGGABLE` / bridge）全部返回"干净"，Frida 可附加。**环境探测面**（2026-11-14 新增，宿主里的快手 Weapon / KSAd / 百度 MobAds 都在查）：① 包名——`getInstalledPackages`/`getInstalledApplications` 里删掉 `dev.xalor.kdkit` 与常见框架包，`getPackageInfo`/`getApplicationInfo` 对它们抛 `NameNotFoundException`；② 文件——`File.exists/isFile/isDirectory` 对含 `kdkit`/`xposed`/`de.robv`/`magisk`/`/data/adb` 的路径返回 false，`list`/`listFiles` 过滤同一批条目；③ `su` 探测——`Runtime.exec`/`ProcessBuilder.start` 命中 root 探测命令时返回退出码 1 的空进程（只认 su/magisk/`which su` 白名单）；④ Xposed 类——`ClassLoader.loadClass` 解析 `de.robv.android.xposed.*` 抛 `ClassNotFoundException`（模块自身 loader 豁免）；`Class.forName` 同规则但**延后 15 秒装**（加固宿主在 `InitializationProvider` 期间会反射重入 `forName`，启动路径上直接钩必崩，见 `work/anti_detect_audit.md`）；⑤ `/proc/self/maps`——`BufferedReader.readLine` 丢掉含 `Xposed`/`frida`/`magisk` 的行（只过滤读，不动进程）。每条都有 `gate=id` 热开关与白名单，异常只降级为限流日志 | 是 | `anti_detect_vectors` |
+| `anti_detect` | 反调试检测绕过 | 宿主 | 开 | **反调试**：`AntiDebugThread` 的 4 个判定点（`isDebuggerConnected` / `TracerPid` / `FLAG_DEBUGGABLE` / bridge）全部返回"干净"，Frida 可附加。**环境探测面**（2026-11-14 新增，宿主里的快手 Weapon / KSAd / 百度 MobAds 都在查）：① 包名——`getInstalledPackages`/`getInstalledApplications` 里删掉 `io.github.xalor888.kdkit` 与常见框架包，`getPackageInfo`/`getApplicationInfo` 对它们抛 `NameNotFoundException`；② 文件——`File.exists/isFile/isDirectory` 对含 `kdkit`/`xposed`/`de.robv`/`magisk`/`/data/adb` 的路径返回 false，`list`/`listFiles` 过滤同一批条目；③ `su` 探测——`Runtime.exec`/`ProcessBuilder.start` 命中 root 探测命令时返回退出码 1 的空进程（只认 su/magisk/`which su` 白名单）；④ Xposed 类——`ClassLoader.loadClass` 解析 `de.robv.android.xposed.*` 抛 `ClassNotFoundException`（模块自身 loader 豁免）；`Class.forName` 同规则但**延后 15 秒装**（加固宿主在 `InitializationProvider` 期间会反射重入 `forName`，启动路径上直接钩必崩，见 `work/anti_detect_audit.md`）；⑤ `/proc/self/maps`——`BufferedReader.readLine` 丢掉含 `Xposed`/`frida`/`magisk` 的行（只过滤读，不动进程）。每条都有 `gate=id` 热开关与白名单，异常只降级为限流日志 | 是 | `anti_detect_vectors` |
 | `rc4_probe` | 解密观测 | 宿主 | 开 | 记录 Baidu RC4 的密钥与解密结果（解 `homeRecentList` 等加密字段） | 是 | `rc4_probe_uplink` |
 | `bridge_action_log` | 高价值桥 action 观测 | 宿主 | 关 | 结构化记录 `downloadMedia`（页面往相册写哪张图）、`getuserinfo`（谁在打听身份）、`fetchPayInfos`（页面在驱动下单：payload 长度 + 键名，不落值）、`decodeHttpRequest`（页面借宿主签名手代发请求：URL 已剥 query、params 只记键名） | 是 | `bridge_action_log_url` |
 | `parent_ctrl_write` | 家长模式写侧形状观测 | 宿主 | 关 | 钩 `dj.e.l(ParentCtrlData,int,Callback)`，记录提交快照（四个闸门 + from + userMode）；只观测不改行为 | 是 | — |
@@ -145,6 +167,7 @@ compile-only Xposed API (API 82). Repositories fall back to the aliyun mirror be
 | `md3_skin` | Material 3 简约皮肤 | 宿主 | 开 | H5 注入中性配色/16 圆角/去重阴影/统一字体（`WebInjector` provider 不占钩子）；原生只改窗口级颜色（`Activity.onCreate` 后设状态栏、导航栏、窗口底色） | 是 | `md3_native_window` `md3_native_bg` `md3_h5` `md3_theme` `md3_glass` `md3_level` `md3_primary` |
 | `watermark_off` | 去水印（客户端开关） | 宿主 | 关 | 代用户打开 App 自带的「去除水印」（钩 `cu/l` 构造器置字段 `r`，`ext` 里带 `"2"`）；服务端计次/鉴权不变 | 是 | `watermark_off_writing` `watermark_off_entity` |
 | `settings_entry` | 设置页 KdKit 入口 | 宿主 | 开 | 在快对「设置」页注入一行「KdKit 模块设置」（`zyb://app-vue/page/newSetUp` 是 Vue H5 页，`WebInjector` provider 注入 DOM）；点击走 `kdkit://open-settings`，由 `com.zuoyebang.common.web.WebViewClient.shouldOverrideUrlLoading` 消费并启动模块设置页 | 否 | — |
+| `push_guard` | 百度推送死锁防护 | 宿主 | 开 | 拦住百度推送 `onReceive` 与主线程互锁，返回时不再卡死；冷开关，需重启宿主 |  | — |
 
 
 ### 门禁标签对照表
@@ -198,15 +221,17 @@ compile-only Xposed API (API 82). Repositories fall back to the aliyun mirror be
 
 一轮底座重构 + 热开关 + 三个新功能，详见 [`OPTIMIZATION.md`](OPTIMIZATION.md)。最该知道的三件事：
 
-1. **改开关不用再重启快对**：39/41 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
-   唯一例外是 `native_exit_guard`（seccomp 过滤器不可撤销）。
+1. **改开关不用再重启快对**：39/43 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
+   剩下 4 个冷开关都因为"装钩子本身不可逆或必须早于宿主初始化"：`native_exit_guard`
+   （seccomp 过滤器不可撤销）、`settings_entry`（要赶在设置页首次渲染前注入入口行）、
+   `push_guard`（推送 SDK 一启动就建线程，晚装就错过）、`robust_probe`（热修在进程早期接管方法）。
 2. **悬空配置清零**：此前有 7 个键"代码在读、界面写不了"，现在每个键都是功能自己声明的
    `KdOption`，设置页通用渲染；门禁强制"无幽灵键、无死选项、README 与代码一致"。
 3. **启动第一行就能判断模块是否真的装上了**：
 
    ```
-   [KdKit] host com.kuaiduizuoye.scan 7.10.2 (1860) sdk=36
-   [KdKit] HookCore ready (38 features) · HookCore audit: hooks N ok / 0 failed
+   [KdKit] host com.kuaiduizuoye.scan 7.11.2 (1880) sdk=36
+   [KdKit] HookCore ready (43 features) in Nms
    ```
 
    失败会点名（`-> RemoveSplashAd:lk.a.j`），不再只有一行淹没在日志里的 warn。
@@ -278,14 +303,14 @@ Testing environment: AVD `test1` (Android 16, arm64) + Magisk v30.7 with a patch
 
 ```bash
 shasum -a 256 module/app/build/outputs/apk/debug/app-debug.apk
-adb -s emulator-5558 shell 'sha256sum $(pm path dev.xalor.kdkit | sed "s/package://")'
+adb -s emulator-5558 shell 'sha256sum $(pm path io.github.xalor888.kdkit | sed "s/package://")'
 python3 kit/scripts/acceptance.py --adb emulator-5558     # 其中一项就是这两者的比对
 ```
 
 ## 每个功能"能拿什么证据说话"：`VERIFICATION.md`
 
 [`VERIFICATION.md`](VERIFICATION.md) 是**自动生成**的验证矩阵（来源：功能注册表 + 当前模块日志/抓取 + 轮次日志），
-41 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
+43 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
 
 等级只表示"我们现在能用什么证据说话"：`强` = 有专门轮次 + 轮次证据；`中` = 有可计数记录；
 `弱` = 只能说"已安装/已启用"。
@@ -340,46 +365,42 @@ $ python3 kit/scripts/module_report.py --adb emulator-5558 --out work/module_rep
 另外：
 观察类（`h5_bridge_log`）与防护类（`bridge_guard`）共用同一个文件，kit 侧一次 pull 就能出全部报表。
 
-## 设置界面（v1.1.0 重做，设计见 [`UI.md`](UI.md)）
+## 设置界面（v1.6，设计见 [`UI.md`](UI.md)）
 
-首屏是**分组列表**（一卡一组 + 行内分隔线），不是 38 张独立卡：
+界面是 **2 页（概览 / 选项）+ MIUIX 悬浮胶囊底栏**；选项页顶部用 6 分组 `TabRow` 切换：
+
+| 页面 | 内容 |
+|---|---|
+| 概览 | 健康卡（libxposed 远程配置 N 项）、搜索、推荐配置 / 恢复默认 / 全部关闭、6 个分组进度、外观、关于 |
+| 选项 | 顶部 6 分组 TabRow：广告(7) / 内容(5) / 省心(7) / 答题(1) / 外观(1) / 诊断(22)；组级全开 / 全关 |
 
 | 元素 | 说明 |
 |---|---|
-| 折叠大标题 | `KdKit` + `已启用 18 / 38 · 快对 7.10.2`，滚动时收成一行 |
-| 状态行 | `✓ 设置已同步到快对 · N 条`；异常时变红并给「修复」入口 |
-| 分组 | 去广告(7) / 内容与会员(4) / 省心开关(3) / 答题助手(1) / 诊断与抓取(23，默认折叠) |
-| 行 | 人话标题 + 一句话说明 + 开关；**点行**展开「标识 · 即时生效或需重启 · 技术说明 · 子选项」 |
-| 批量 | 组头「全开 / 全关」；底部「开启推荐配置 / 恢复默认 / 关闭全部诊断」 |
-| 关于 | 模块版本、适配基线、兼容版本、注入方式 |
+| 顶栏 | 大标题 + `已启用 N / 43 · 快对 7.11.2`；滚动时收成小标题 |
+| 行 | 人话标题 + 一句话说明 + 开关；**点行**打开详情对话框（技术说明、标识、热/冷、子选项） |
+| 批量 | 组头「全开 / 全关」；概览「推荐配置 / 恢复默认 / 全部关闭」 |
+| 材质 | 全部走 MIUIX 默认色：页面 `surface`、卡片 `surfaceContainer`；**不再自绘玻璃** |
 
-文案纪律（`ui/SettingsCopyTest` 7 条）：文案恰好覆盖 38 个 id；副标题 ≤ 22 字且不含类名/括号里的实现细节；
-标题 ≤ 8 字；「去广告」组不混入非广告功能；分组计数与 `UI.md` §3 一致。
+43 个功能仍然全部可达；`SettingsCopy` 的 39 条文案与 `SettingsCopyTest` 不变。子选项通过行详情里的
+`OptionsSection` 可编辑（布尔 switch / 字符串输入）。反检测 `anti_detect` 归「省心」并默认开启。
 
-点状态行右侧的「诊断」打开**配置通道对话框**（原顶部那张技术卡）：显示发布文件的实际路径、权限、
-已发布条目数与时间戳，并提供**一键「重新发布（修复权限）」**；权限不是 644（宿主读不到）时提示
-"设置没送到快对，开关可能不生效"。
+截图：`work/ui_v6/overview-light.png`、`ads-light.png`、`content-light.png`、`appearance-light.png`、`diagnostics-light.png`、`overview-dark.png`、`content-dark.png`、`appearance-dark.png`、`feature-detail.png`。
 
-两端是不同 ClassLoader（UI 不能碰 Xposed 类），也可能持有**不同的 SharedPreferences 实例**，
-所以按钮不是改 prefs，而是往应用自己的目录丢一个请求文件（`files/kdkit_repair.request`），
-框架侧的 publisher 看门狗每 2 秒轮询并执行重发 + `chmod 644`。实测日志：
+文案纪律（`ui/SettingsCopyTest`）：文案恰好覆盖 39 个 id；副标题 ≤ 22 字且不含类名/括号实现细节；标题 ≤ 8 字；「去广告」组不混入非广告功能。
 
-```
-publisher: repaired mode 600 -> 644
-publisher: republish requested (1791712849186)
-published 3 flag(s) mode=644 -> /data/misc/<uuid>/prefs/dev.xalor.kdkit/kdkit.xml
-```
+## 已知坑：配置通道的两个静默失败
 
-（`_` 前缀的键是模块内部 meta，不会发布给宿主。）
+> 这两条都是**现代通道**（`getRemotePreferences` / `IXposedService`）的失败形态。
+> 旧的 `XSharedPreferences` 发布文件路径（chmod 644 + mtime 看门狗）已在迁移到
+> libxposed 102 时整体删除，见 `docs/lsposed-submission.md` §4。
 
-## 已知坑：发布配置的权限
-
-宿主（快对）与模块设置应用是**不同 uid**，宿主通过 `XSharedPreferences` 读
-`/data/misc/<uuid>/prefs/dev.xalor.kdkit/kdkit.xml`，因此该文件**必须 world-readable**。
-设置应用自己写 SharedPreferences 时会用 AtomicFile 重建文件，权限会回到 `0660`
-（宿主随后解析出空 map，所有功能静默回退到默认值——2026-10-11 实测并修复）。
-`KdConfigBridge` 现在每次发布都会 `chmod 644`，并有一个看门狗兜底；
-排查时可看模块日志里的 `published N flag(s) mode=…` 与 `repaired mode … -> 644`。
+1. **模块应用从未打开过 ⇒ 远程 prefs 是空的。** 宿主侧 `getRemotePreferences("kdkit")`
+   返回 0 个键，所有功能回落到各自 `defaultOn`，表现和"设置没生效"一样。健康卡会显示
+   `remote prefs ready: 0 key(s)`；打开一次模块应用（或点「立即同步」）即可推上去。
+2. **设置应用拿不到 `XposedService`。** 框架太旧、或 `io.github.xalor888.kdkit.XposedService`
+   provider 没起来（被裁剪 / 装的是被改过的包）时，`startPublisher()` 只会打
+   `publisher: 等待 libxposed 服务绑定`，本地开关照常可改但推不出去。诊断页的
+   `frameworkLine()` / `lastError` 就是给这种情况看的。
 
 ## Debugging
 
@@ -390,7 +411,7 @@ adb shell 'tail -100 /data/adb/lspd/log/modules_*.log' | grep KdKit
 adb logcat -d | grep 'chromium.*KdKit'      # userscript console output
 ```
 
-If the module stops injecting after a bad emulator boot: check `pm path dev.xalor.kdkit` — when it
+If the module stops injecting after a bad emulator boot: check `pm path io.github.xalor888.kdkit` — when it
 prints nothing the install state is broken, so `adb install -r` the APK and re-run
 `modules enable` + `scope add` (Vector's config keeps the old, dead code path otherwise).
 
@@ -400,9 +421,9 @@ prints nothing the install state is broken, so `adb install -r` the APK and re-r
 
 | 门 | 结果 | 命令 |
 |---|---|---|
-| 单元测试 | **42/42** | `./gw --offline testDebugUnitTest` |
+| 单元测试 | **173/173** | `./gw --offline testDebugUnitTest` |
 | 编译（含 Compose 设置页） | **通过** | `./gw --offline assembleDebug` |
-| 功能表 / 子选项 schema / README 列 | **一致（41 项）** | `python3 scripts/check_feature_parity.py` |
+| 功能表 / 子选项 schema / README 列 | **一致（43 项）** | `python3 scripts/check_feature_parity.py` |
 | 钩子目标（类+方法） | **36/36** | `python3 ../kit/scripts/check_hook_targets.py` |
 | 钩子签名（形参类型） | **24/24 吻合，0 无法判定** | `python3 ../kit/scripts/check_hook_signatures.py` |
 

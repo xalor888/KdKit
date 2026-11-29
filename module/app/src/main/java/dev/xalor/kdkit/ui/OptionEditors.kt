@@ -5,24 +5,23 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
  * 通用子选项编辑器：设置页不再为每个功能写一遍界面。
@@ -41,10 +40,20 @@ import dev.xalor.kdkit.config.KdOption
 fun OptionsSection(options: List<KdOption>, version: Int, onChange: () -> Unit) {
     if (options.isEmpty()) return
     Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        for (o in options) {
+        val bools = options.filter { it.kind == KdOption.Kind.BOOLEAN }
+        val texts = options.filter { it.kind == KdOption.Kind.STRING }
+        if (bools.isNotEmpty()) {
+            Card(modifier = Modifier.fillMaxWidth()) {
+                bools.forEachIndexed { i, o ->
+                    BooleanOptionRow(o, version, onChange)
+                    if (i != bools.lastIndex) KdDivider()
+                }
+            }
+        }
+        for (o in texts) {
             when (o.kind) {
-                KdOption.Kind.BOOLEAN -> BooleanOptionRow(o, version, onChange)
                 KdOption.Kind.STRING -> StringOptionRow(o, version, onChange)
+                KdOption.Kind.BOOLEAN -> Unit
             }
         }
     }
@@ -54,62 +63,79 @@ fun OptionsSection(options: List<KdOption>, version: Int, onChange: () -> Unit) 
 private fun BooleanOptionRow(o: KdOption, version: Int, onChange: () -> Unit) {
     val ctx = LocalContext.current
     val checked = remember(o.key, version) { KdConfig.isOn(o.key, o.defaultBool) }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(o.title, style = MaterialTheme.typography.bodyMedium)
-            Text(
-                o.summary,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Switch(
-            checked = checked,
-            onCheckedChange = { v ->
-                KdConfig.setApp(ctx, o.key, v)
-                onChange()
-            },
-        )
-    }
+    SwitchPreference(
+        checked = checked,
+        onCheckedChange = { v ->
+            KdConfig.setApp(ctx, o.key, v)
+            onChange()
+        },
+        title = o.title,
+        summary = o.summary,
+    )
+}
+
+@Composable
+private fun OptionLabel(text: String) {
+    Text(
+        text = text,
+        style = MiuixTheme.textStyles.body1,
+        color = MiuixTheme.colorScheme.onSurface,
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun OptionSummary(text: String) {
+    Text(
+        text = text,
+        style = MiuixTheme.textStyles.footnote2,
+        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @Composable
 private fun StringOptionRow(o: KdOption, version: Int, onChange: () -> Unit) {
     val ctx = LocalContext.current
     var text by remember(o.key, version) { mutableStateOf(KdConfig.getString(o.key, o.default)) }
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(o.title, style = MaterialTheme.typography.bodyMedium)
-        Text(
-            o.summary,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        OptionLabel(o.title)
+        OptionSummary(o.summary)
         if (!o.userEditable) {
             Text(
-                "当前值：${KdConfig.getString(o.key, o.default).ifBlank { "（空）" }}",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                text = "当前值：${KdConfig.getString(o.key, o.default).ifBlank { "（空）" }}",
+                style = MiuixTheme.textStyles.footnote2,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
             return
         }
-        OutlinedTextField(
+        TextField(
             value = text,
             onValueChange = { text = it },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            placeholder = { Text(o.default.ifBlank { "（空）" }) },
-            shape = RoundedCornerShape(12.dp),
+            label = o.default.ifBlank { "（空）" },
+            useLabelAsPlaceholder = true,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = {
-                KdConfig.setAppString(ctx, o.key, text.trim())
-                onChange()
-            }) { Text("保存") }
-            OutlinedButton(onClick = {
-                text = o.default
-                KdConfig.setAppString(ctx, o.key, o.default)
-                onChange()
-            }) { Text("恢复默认") }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            Button(
+                onClick = {
+                    KdConfig.setAppString(ctx, o.key, text.trim())
+                    onChange()
+                },
+                colors = ButtonDefaults.buttonColorsPrimary(),
+            ) {
+                Text("保存", color = MiuixTheme.colorScheme.onPrimary)
+            }
+            Button(
+                onClick = {
+                    text = o.default
+                    KdConfig.setAppString(ctx, o.key, o.default)
+                    onChange()
+                },
+            ) {
+                Text("恢复默认")
+            }
         }
     }
 }

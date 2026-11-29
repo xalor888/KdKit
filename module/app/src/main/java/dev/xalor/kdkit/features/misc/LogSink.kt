@@ -1,6 +1,7 @@
 package dev.xalor.kdkit.features.misc
 
-import de.robv.android.xposed.XC_MethodHook
+import dev.xalor.kdkit.hook.HookParam
+import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
@@ -102,15 +103,15 @@ object LogSink : SwitchFeature(
             // 级别字符**在装钩子时就算好**：`m.uppercase()[0]` 原来在每一条日志上执行一次，
             // 每次都要 `uppercase()` 分配一个新 String。日志是高频路径，这条白拿。
             val levelChar = method[0].uppercaseChar()
-            n += Xp.hookAll("android.util.Log", method, Xp.classLoader, object : XC_MethodHook() {
-                override fun afterHookedMethod(param: MethodHookParam) {
+            n += Xp.hookAll("android.util.Log", method, Xp.classLoader, object : MethodHook() {
+                override fun afterHookedMethod(param: HookParam) {
                     if (!KdConfig.isOn(id, true)) return
                     val a = param.args ?: return
                     if (a.size < 2) return
                     val tag = a[0] as? String ?: return
                     val msg = a[1] as? String ?: return
                     if (!shouldCapture(tag, msg)) return
-                    val cap = KdConfig.getString("log_sink_per_tag", PER_TAG.toString()).toIntOrNull() ?: PER_TAG
+                    val cap = logCap()
                     if (cap > 0 && !RateLimit.firstN("applog.$tag", cap)) {
                         dropped.incrementAndGet()
                         return
@@ -141,6 +142,25 @@ object LogSink : SwitchFeature(
     internal fun shouldCapture(tag: String, msg: String): Boolean {
         if (tag == SELF_TAG) return false
         return LogFilter.interesting(tag, msg, TAGS)
+    }
+
+    /**
+     * 缓存 `log_sink_per_tag` 的解析结果（2026-11-23 性能轮）。
+     *
+     * 每次**被收录**的日志都会读这个值。`KdConfig.getString` 本身有 2s TTL，但
+     * `toIntOrNull()` + 默认字符串拼接是每条日志一次的额外分配/解析；这里只在
+     * 原始字符串变化时重新解析。配置改动仍在一个 TTL 周期内生效。
+     */
+    @Volatile private var capRaw: String? = null
+    @Volatile private var capParsed: Int = PER_TAG
+
+    private fun logCap(): Int {
+        val raw = KdConfig.getString("log_sink_per_tag", PER_TAG.toString())
+        if (raw == capRaw) return capParsed
+        val parsed = raw.toIntOrNull() ?: PER_TAG
+        capRaw = raw
+        capParsed = parsed
+        return parsed
     }
 
     /** 因为预算被丢掉的条数（诊断：区分"没有日志"与"被限流"）。 */

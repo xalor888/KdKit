@@ -76,15 +76,26 @@ fun LegacyAbout(onBack: () -> Unit) {
     }
 }
 
-/** 极简的 GitHub 版本查询（降级页与液态页共用的只有这段语义比较逻辑）。 */
+/**
+ * 极简的 GitHub 版本查询（降级页与液态页共用）。
+ *
+ * **查的是官方仓库**，不是个人仓库：正式版只发到 `Xposed-Modules-Repo`，
+ * 个人仓库停在 1.4.3。2026-11-29 之前这里指向个人仓库，于是装 1.5.4 也永远
+ * 提示"已是最新"。
+ *
+ * tag 有两种形态：官方仓库的 `17-1.5.4`（`<versionCode>-<versionName>`）与
+ * 历史的 `v1.4.3`。旧实现只 `removePrefix("v")`，遇到 `17-1.5.4` 会解析成
+ * `17` 与 `1.5.4` 比 —— 17 永远更大，于是又永远提示"有新版本 17-1.5.4"。
+ */
 internal object UpdateApi {
-    private const val OWNER = "xalor888"
-    private const val NAME = "KdKit"
+    private const val OWNER = "Xposed-Modules-Repo"
+    private const val NAME = "io.github.xalor888.kdkit"
     private const val API = "https://api.github.com/repos/$OWNER/$NAME/releases/latest"
     private const val REPO = "https://github.com/$OWNER/$NAME"
     val repoUrl: String get() = REPO
 
     private val TAG_RE = Regex("\"tag_name\"\\s*:\\s*\"([^\"]+)\"")
+    private val LEADING_CODE_RE = Regex("^[0-9]+-(.+)$")
 
     fun fetchLatestTag(): String? = runCatching {
         val c = (java.net.URL(API).openConnection() as java.net.HttpURLConnection).apply {
@@ -99,11 +110,15 @@ internal object UpdateApi {
         } finally { c.disconnect() }
     }.getOrNull()
 
+    /** 把 `v1.4.3` / `17-1.5.4` 都归一成 `1.4.3` / `1.5.4`。 */
+    internal fun versionOf(tag: String): String {
+        val t = tag.trim().removePrefix("v").removePrefix("V")
+        return LEADING_CODE_RE.find(t)?.groupValues?.get(1) ?: t
+    }
+
     fun isNewer(tag: String, local: String): Boolean {
-        val a = tag.trim().removePrefix("v").removePrefix("V").substringBefore("-")
-            .split(".").map { it.toIntOrNull() ?: 0 }
-        val b = local.trim().removePrefix("v").substringBefore("-")
-            .split(".").map { it.toIntOrNull() ?: 0 }
+        val a = versionOf(tag).substringBefore("-").split(".").map { it.toIntOrNull() ?: 0 }
+        val b = versionOf(local).substringBefore("-").split(".").map { it.toIntOrNull() ?: 0 }
         for (i in 0 until maxOf(a.size, b.size)) {
             val x = a.getOrNull(i) ?: 0
             val y = b.getOrNull(i) ?: 0

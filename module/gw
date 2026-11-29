@@ -1,4 +1,25 @@
 #!/bin/sh
-G=$(find "$HOME/.gradle/wrapper/dists/gradle-8.14.5-bin" -maxdepth 6 -path '*/bin/gradle' -type f 2>/dev/null | head -1)
-[ -n "$G" ] || { echo "gradle dist not found"; exit 1; }
+# 版本**从 wrapper 配置读**，不再写死。
+#
+# 2026-11-29：wrapper 在 `9889244` 已升到 9.8.0（AGP 8.13 要求 Gradle ≥ 9.5），
+# 但这个脚本还指着 8.14.5 ⇒ `verify.sh` 的 ① 单元测试 / ② assembleDebug 两道门
+# 在**任何改动之前**就必红（报错只有一行 `27.0.1.1` 或
+# `Minimum supported Gradle version is 9.5.0`，很难看出是脚本过期）。
+# 写死版本的下场就是这种"门禁自己坏了、看起来像代码坏了"。
+#
+# 解析不到时退回 `gradlew`（它一定会按 wrapper 下载正确版本），而不是猜一个版本号。
+HERE="$(cd "$(dirname "$0")" && pwd)"
+DIST_URL=$(sed -n 's/^distributionUrl=//p' "$HERE/gradle/wrapper/gradle-wrapper.properties" 2>/dev/null)
+DIST_NAME=$(basename "${DIST_URL%%-bin.zip}" 2>/dev/null)
+[ -n "$DIST_NAME" ] && DIST_NAME="${DIST_NAME%-all}"
+
+G=""
+if [ -n "$DIST_NAME" ]; then
+  G=$(find "$HOME/.gradle/wrapper/dists/$DIST_NAME-bin" "$HOME/.gradle/wrapper/dists/$DIST_NAME-all" \
+        -maxdepth 6 -path '*/bin/gradle' -type f 2>/dev/null | head -1)
+fi
+
+if [ -z "$G" ]; then
+  exec "$HERE/gradlew" "$@"
+fi
 exec "$G" "$@"

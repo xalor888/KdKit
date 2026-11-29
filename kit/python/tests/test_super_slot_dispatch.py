@@ -143,10 +143,20 @@ class SuperSlotClassification(unittest.TestCase):
         """新层必须窄：它不能把死代码洗白，也不能解释掉所有目标。"""
         rows = self._rows()
         slots = [r for r in rows if r['status'] == 'OK(super-slot)']
-        self.assertEqual([f'{r["class"]}.{r["method"]}' for r in slots],
-                         ['kl.a.getBody'],
-                         'OK(super-slot) 命中了不止 kl.a.getBody —— 判定层可能过宽，'
-                         '会把真死代码洗白。逐条核对这些目标是否真是槽位覆写')
+        # 允许清单（每加一条都要能说清"它覆写的是哪个祖先槽位"）：
+        #   * `kl.a.getBody` —— 槽位在祖父类 `com.android.volley.v`，见本文件开头；
+        #   * `BaiduTechainPushReceiver.onReceive` —— 覆写 `android.content.BroadcastReceiver`，
+        #     平台类不在解码树里，所以走 `super_slot_sites` 的 `invoke-interface` 分支。
+        #     它由 `PushDeadlockGuard` 钩住（2026-11-29 加的功能），是**真槽位**，
+        #     不是判定层放宽；旧断言写死"只允许一个"，加这个功能后就过期了。
+        allowed = {
+            'kl.a.getBody',
+            'com.homework.lib_techain_push.receiver.BaiduTechainPushReceiver.onReceive',
+        }
+        got = {f'{r["class"]}.{r["method"]}' for r in slots}
+        self.assertEqual(got, allowed,
+                         'OK(super-slot) 命中了允许清单之外的目标 —— 判定层可能过宽，'
+                         f'会把真死代码洗白：{sorted(got - allowed)}')
         # 对照：BrushMaskView 必须仍是死代码（它在 KNOWN_DEAD 里，故显示 KNOWN-DEAD；
         # 但它的**底层判定**必须是 DEAD，见 test_smali_usage.RealApk）
         self.assertFalse(any(r['class'] == 'com.byazt.nd.BrushMaskView'

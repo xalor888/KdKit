@@ -10,7 +10,7 @@ that visible.
 This script used to read the LSPosed module log via `adb` and carry a hand-written `MARKS`
 table of 15 regexes. Both were wrong by 2026-10-25:
 
-  * the table knew 15 of 41 features and matched prefixes by substring, so `NAVACT` lines were
+  * the table knew 15 of 43 features and matched prefixes by substring, so `NAVACT` lines were
     counted as `NAV` and `RC4PT(nontext)` as `RC4PT`;
   * it required a device, so nothing could be re-verified offline.
 
@@ -28,7 +28,7 @@ Two numbers per feature, deliberately kept apart:
   * **presence** — in how many of the input files it appears (a feature that only shows up in
     one old file is not "continuously working").
 
-Features that never write a capture line (11 of 41 — ad removers, anti-detect, seccomp guard,
+Features that never write a capture line (13 of 43 — ad removers, anti-detect, seccomp guard,
 PK assist, page-JS injection) are reported in their own table with `—`, and the script says so
 explicitly instead of printing a misleading 0.
 """
@@ -237,6 +237,8 @@ def main(argv):
         'pk_assist': 'PK 自动作答：行为改变 + `KdLog`',
         'page_js': '页面脚本注入：注入动作本身不落盘（页面侧结果走 `WEBREQ`/`NAV`）',
         'h5_debug': 'H5 调试台：注入 eruda，按需手动打开',
+        'push_guard': '百度推送死锁防护：只 `KdLog`（安装行 + 每次搬运 1 条）',
+        'skip_url_check': '跳过网址安全检测：只 `KdLog`（判定为关闭时限流 1 条）',
     }
     for f in FEATURES_LOGCAT_ONLY:
         w(f'| `{f}` | {why.get(f, "行为改变类，不落盘")} |')

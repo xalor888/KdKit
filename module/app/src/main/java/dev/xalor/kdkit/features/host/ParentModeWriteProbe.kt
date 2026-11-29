@@ -1,5 +1,6 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
 import dev.xalor.kdkit.util.Capture
@@ -115,7 +116,7 @@ object ParentModeWriteProbe : SwitchFeature(
      * `userMode` 不在这三个实参里：它由 `buildInput` 从对象内部取。
      * 这里尝试从数据对象读（`getUserMode`），读不到写 `?` —— 不猜。
      */
-    private fun record(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam) {
+    private fun record(p: dev.xalor.kdkit.hook.HookParam) {
         if (!RateLimit.firstN("parentWrite", MAX)) return
         val args = p.args
         if (args == null || args.isEmpty()) return

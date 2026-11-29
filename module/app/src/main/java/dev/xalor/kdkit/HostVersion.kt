@@ -23,9 +23,14 @@ import dev.xalor.kdkit.util.KdLog
  */
 object HostVersion {
 
-    /** 已知适配基线；与设备实测不一致时只警告，不阻止运行（便于灰度新版本）。 */
-    const val BASELINE_VERSION_NAME = "7.10.2"
-    const val BASELINE_VERSION_CODE = 1860L
+    /** 已知适配基线；与设备实测不一致时只警告，不阻止运行（便于灰度新版本）。
+     *
+     * 2026-11-29：主基线由 7.11.0/1870 升到 **7.11.2/1880**。7.11.2 与 7.11.0、内测
+     * 6.21.11/1865 同侧（同一套 R8 映射，14 个宿主角逐类核过）；7.10.2 及更早仍保留为
+     * 兼容版本（HostMap 的“基线字面量”侧）。
+     */
+    const val BASELINE_VERSION_NAME = "7.11.2"
+    const val BASELINE_VERSION_CODE = 1880L
 
     /**
      * 与主基线**逐条同形**的旧宿主。
@@ -42,6 +47,8 @@ object HostVersion {
      * 因此它的平移量随"新插桩方法数"变化，不是资源 ID 的变化。
      */
     private val COMPATIBLE_VERSIONS = setOf(
+        // 旧主基线：7.10.2 / 1860（仍与 7.10.0 / 7.9.0 共用同一套混淆名）。
+        "7.10.2/1860",
         "7.10.0/1850",
         "7.9.0/1840",
         // 6.21.11 / 1865 —— **内测构建**（versionCode 比 1860 大，但版本号更旧，是另一个发布线）。
@@ -54,6 +61,12 @@ object HostVersion {
         // 证据与逐条依据：广告/签名观测见 `work/compat1865/ADS.md`，宿主角见
         // `work/compat1865/HOST.md`。
         "6.21.11/1865",
+        // 7.11.0 / 1870 —— 正式版，但 R8 映射与 1865 同侧（HostMap 已按 14 个宿主角逐类核过）。
+        // 2026-11-23：Xiaomi 官方商店 arm64 包（证书 9268a770…）实测 versionCode=1870。
+        "7.11.0/1870",
+        // 7.11.2 / 1880 —— 2026-11-29 应用宝 arm64 包（证书同 9268a770…）。与 1870 逐类
+        // 同侧，方法描述符 diff 为空；见 `module/MIGRATION-7112.md`。
+        "7.11.2/1880",
     )
 
     @Volatile

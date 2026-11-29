@@ -197,7 +197,7 @@ object BridgeActionLog : SwitchFeature(
 /** 小包装，避免在每个调用点写 try/catch。 */
 internal object XposedHelpersCall {
     fun staticString(cls: Class<*>, method: String): String? = try {
-        de.robv.android.xposed.XposedHelpers.callStaticMethod(cls, method)?.toString()
+        dev.xalor.kdkit.hook.Helpers.callStaticMethod(cls, method)?.toString()
     } catch (_: Throwable) {
         null
     }

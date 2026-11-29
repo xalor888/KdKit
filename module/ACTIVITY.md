@@ -1,13 +1,13 @@
 # 模块功能的实际触发面
 
-* 输入：**1 份抓取**，共 **3779 行**
-* 复现：`python3 kit/scripts/module_activity.py --capture work/packs/r793/capture.txt --out module/ACTIVITY.md`
+* 输入：**5 份抓取**，共 **16807 行**
+* 复现：`python3 kit/scripts/module_activity.py --dir work/activity_inputs --out module/ACTIVITY.md`
 * 口径来源：`kit/python/capture_schema.py`（前缀表的唯一声明处，被 6 个解析器 + 门禁 ①b 共用）
 
 ## 判据（这一节是"怎么读"，不是结论）
 
 * **有抓取行的功能 30 个**：数它们自己写的前缀行数 —— 这是"确实执行过"的硬证据；
-* **只写 logcat 的功能 11 个**：结构上不写抓取，本表给 `—`，不代表没工作；
+* **只写 logcat 的功能 13 个**：结构上不写抓取，本表给 `—`，不代表没工作；
 * **出现份数**：在多少份输入里出现过。只在 1 份里出现 = 那一轮跑过，不能推断"一直在跑"；
 * 计数为 0 的**不等于失效** —— 默认关的功能没触发、或该轮没走到那条业务路径，都是 0。要区分"没开"与"钩子失效"，看 `module_report.py` 的 audit 行。
 
@@ -15,40 +15,40 @@
 
 | feature | 抓取行数 | 出现份数 | 上一轮 | 变化 |
 |---|---|---|---|---|
-| `log_sink` | 1551 | 1/1 | — | — |
-| `sign_observer` | 1364 | 1/1 | — | — |
-| `rc4_probe` | 488 | 1/1 | — | — |
-| `h5_bridge_log` | 188 | 1/1 | — | — |
-| `http_body_probe` | 105 | 1/1 | — | — |
-| `native_probe` | 40 | 1/1 | — | — |
-| `nav_log` | 12 | 1/1 | — | — |
-| `popwin_gate` | 8 | 1/1 | — | — |
-| `page_request_log` | 7 | 1/1 | — | — |
-| `ad_probe` | 4 | 1/1 | — | — |
-| `parent_ctrl_probe` | 4 | 1/1 | — | — |
-| `bridge_action_log` | 2 | 1/1 | — | — |
-| `rm_adconfig` | 2 | 1/1 | — | — |
-| `skip_update` | 2 | 1/1 | — | — |
-| `bridge_guard` | 0 | 0/1 | — | — |
-| `exit_guard` | 0 | 0/1 | — | — |
-| `md3_skin` | 0 | 0/1 | — | — |
-| `native_exit_guard` | 0 | 0/1 | — | — |
-| `net_error_probe` | 0 | 0/1 | — | — |
-| `parent_ctrl_write` | 0 | 0/1 | — | — |
-| `req_headers` | 0 | 0/1 | — | — |
-| `rm_vip_promo` | 0 | 0/1 | — | — |
-| `robust_probe` | 0 | 0/1 | — | — |
-| `route_log` | 0 | 0/1 | — | — |
-| `settings_entry` | 0 | 0/1 | — | — |
-| `skip_onboarding` | 0 | 0/1 | — | — |
-| `vip_limit_probe` | 0 | 0/1 | — | — |
-| `vip_unlock` | 0 | 0/1 | — | — |
-| `watermark_off` | 0 | 0/1 | — | — |
-| `web_request_log` | 0 | 0/1 | — | — |
+| `sign_observer` | 10268 | 5/5 | — | — |
+| `log_sink` | 3568 | 1/5 | — | — |
+| `rc4_probe` | 1271 | 2/5 | — | — |
+| `h5_bridge_log` | 707 | 4/5 | — | — |
+| `native_probe` | 360 | 5/5 | — | — |
+| `ad_probe` | 34 | 2/5 | — | — |
+| `nav_log` | 21 | 1/5 | — | — |
+| `bridge_guard` | 14 | 2/5 | — | — |
+| `bridge_action_log` | 0 | 0/5 | — | — |
+| `exit_guard` | 0 | 0/5 | — | — |
+| `http_body_probe` | 0 | 0/5 | — | — |
+| `md3_skin` | 0 | 0/5 | — | — |
+| `native_exit_guard` | 0 | 0/5 | — | — |
+| `net_error_probe` | 0 | 0/5 | — | — |
+| `page_request_log` | 0 | 0/5 | — | — |
+| `parent_ctrl_probe` | 0 | 0/5 | — | — |
+| `parent_ctrl_write` | 0 | 0/5 | — | — |
+| `popwin_gate` | 0 | 0/5 | — | — |
+| `req_headers` | 0 | 0/5 | — | — |
+| `rm_adconfig` | 0 | 0/5 | — | — |
+| `rm_vip_promo` | 0 | 0/5 | — | — |
+| `robust_probe` | 0 | 0/5 | — | — |
+| `route_log` | 0 | 0/5 | — | — |
+| `settings_entry` | 0 | 0/5 | — | — |
+| `skip_onboarding` | 0 | 0/5 | — | — |
+| `skip_update` | 0 | 0/5 | — | — |
+| `vip_limit_probe` | 0 | 0/5 | — | — |
+| `vip_unlock` | 0 | 0/5 | — | — |
+| `watermark_off` | 0 | 0/5 | — | — |
+| `web_request_log` | 0 | 0/5 | — | — |
 
 ## 二、只写 logcat 的功能（本表结构上无法计数）
 
-这 11 个功能改变行为或只走 `KdLog`，**不写抓取文件**。它们的"是否在工作"只能由模块日志的安装行 + 行为差异判断，不能由本表判断：
+这 13 个功能改变行为或只走 `KdLog`，**不写抓取文件**。它们的"是否在工作"只能由模块日志的安装行 + 行为差异判断，不能由本表判断：
 
 | feature | 为什么没有抓取行 |
 |---|---|
@@ -63,6 +63,8 @@
 | `rm_splash` | 移除开屏广告：钩子改返回值，不落盘 |
 | `rm_tab_ad` | 移除 Tab 广告：同上 |
 | `web_picture_watermark` | 行为改变类，不落盘 |
+| `push_guard` | 百度推送死锁防护：只 `KdLog`（安装行 + 每次搬运 1 条） |
+| `skip_url_check` | 跳过网址安全检测：只 `KdLog`（判定为关闭时限流 1 条） |
 
 ## 三、需要解释的三类读数
 
@@ -70,18 +72,24 @@
 
 | feature | 读法 |
 |---|---|
-| `bridge_guard` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `bridge_action_log` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `exit_guard` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `http_body_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `md3_skin` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `native_exit_guard` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `net_error_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `page_request_log` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `parent_ctrl_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `parent_ctrl_write` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `popwin_gate` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `req_headers` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `rm_adconfig` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `rm_vip_promo` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `robust_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `route_log` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `settings_entry` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `skip_onboarding` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `skip_update` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `vip_limit_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `vip_unlock` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `watermark_off` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
@@ -89,7 +97,8 @@
 
 ### 3.2 只在 1 份输入里出现的
 
-无。
+* `log_sink`：3568 行，只在这 1 份里 ⇒ 那一轮跑过，**不能**据此说"持续在工作"
+* `nav_log`：21 行，只在这 1 份里 ⇒ 那一轮跑过，**不能**据此说"持续在工作"
 
 ### 3.3 比上一轮少的
 
@@ -97,26 +106,35 @@
 
 ## 四、没有任何运行时样本的前缀
 
-这些前缀在**全部 1 份输入里都是 0 行**。本批抓取最晚一份的日期是 **?**。2026-10-25 一轮新增/改写的功能（`skip_update` / `vip_unlock` / `bridge_action_log`，以及 `EXITCALL` / `RC4PT(nontext)` / `EXITSTACK` 等行）都在这个日期之后，因此它们没有样本属于"**样本早于功能**"，不能当成"功能失效"读。要关闭这个缺口，只能拿 2026-10-25 之后构建的模块在真机上跑一轮再 pull。
+这些前缀在**全部 5 份输入里都是 0 行**。本批抓取最晚一份的日期是 **2026-10-18**。2026-10-25 一轮新增/改写的功能（`skip_update` / `vip_unlock` / `bridge_action_log`，以及 `EXITCALL` / `RC4PT(nontext)` / `EXITSTACK` 等行）都在这个日期之后，因此它们没有样本属于"**样本早于功能**"，不能当成"功能失效"读。要关闭这个缺口，只能拿 2026-10-25 之后构建的模块在真机上跑一轮再 pull。
 
 | 前缀 | 归属功能 | 静态层证据 | 运行时 |
 |---|---|---|---|
 | `ADBLOCK` | `rm_adconfig` | 见功能源码 | **未验证** |
+| `AD_BLOCK` | `rm_adconfig` | `RemoveAdSlotConfig` | **未验证** |
+| `BRIDGE` | `bridge_action_log` | `module/NEW_TARGETS.md` §4（`FeDownloadMediaAction` / `GetUserInfoWebAction`） | **未验证** |
 | `EXITCALL` | `exit_guard` | `ExitGuard.hookAll` — `module/README.md` 功能表 | **未验证** |
 | `EXITSTACK` | `exit_guard` | 同上（同一处两行） | **未验证** |
 | `FORMULA` | `native_probe` | `NativeProbe` | **未验证** |
-| `GUARD` | `bridge_guard` | 见功能源码 | **未验证** |
+| `H5RET` | `h5_bridge_log` | 见功能源码 | **未验证** |
 | `HDR` | `req_headers` | `ReqHeaders` 三处钩子（静态/每请求/Volley）；volley 侧 2026-10-25 起带 `pid=<业务域>`（`-` = 读不到） | **未验证** |
 | `MD3` | `md3_skin` | 见功能源码 | **未验证** |
 | `NETERR` | `net_error_probe` | 见功能源码 | **未验证** |
 | `NEXIT` | `native_exit_guard` | 见功能源码 | **未验证** |
 | `ONBOARD` | `skip_onboarding` | `SkipOnboarding.click` | **未验证** |
+| `PAGEREQ` | `page_request_log` | 见功能源码 | **未验证** |
+| `PCTRL` | `parent_ctrl_probe` | 见功能源码 | **未验证** |
 | `PCTRLW` | `parent_ctrl_write` | 见功能源码 | **未验证** |
+| `POPWIN` | `popwin_gate` | 见功能源码 | **未验证** |
 | `PROMO` | `rm_vip_promo` | 见功能源码 | **未验证** |
 | `RC4UP` | `rc4_probe` | `RC4Probe.encrypt` 钩子 | **未验证** |
+| `REQBODY` | `http_body_probe` | 见功能源码 | **未验证** |
+| `RESPBODY` | `http_body_probe` | 见功能源码 | **未验证** |
 | `ROBUST` | `robust_probe` | 见功能源码 | **未验证** |
 | `ROUTE` | `route_log` | `RouteLog` 钩子 | **未验证** |
 | `SETTINGS` | `settings_entry` | 见功能源码 | **未验证** |
+| `SIGN_RESULT` | `sign_observer` | `SignObserver` | **未验证** |
+| `UPDATE` | `skip_update` | `module/NEW_TARGETS.md` §2（`ei.y.L`） | **未验证** |
 | `VIP` | `vip_unlock` | `module/NEW_TARGETS.md` §3（`bk.a.p` / `VipCurrentStatusWebAction`） | **未验证** |
 | `VIPLIMIT` | `vip_limit_probe` | 见功能源码 | **未验证** |
 | `WATERMARK` | `watermark_off` | `WatermarkOff`（`cu/l` 构造器，`NEW_TARGETS.md` §2.2） | **未验证** |
@@ -124,37 +142,36 @@
 
 > 这些行的**格式**由门禁 ①b 用构造样本证明（`kit/python/tests/fixtures/all_prefixes.txt`），但"设备上真的会写出这些行"仍然**未验证**。
 
+### 四之二、基础设施前缀：0 行（不属于任何功能）
+
+| 前缀 | 归属功能 | 说明 |
+|---|---|---|
+| `MARK` | — | `=== KdKit host=…` / `=== HookCore start …`；由 `Capture.mark` 写入，理论上每次启动 1 行 |
+
+`MARK` 0 行的读法：**不能**据此说"模块没启动过" —— 这 5 份是 `work/activity_inputs/` 里冻结的原始 logcat，采集时可能只截取了业务行。真相需要重新 pull 一份完整抓取才能确定，本轮标**未验证**。
+
 
 ## 五、按前缀的分布（用来发现"某类记录突然消失"）
 
 | 前缀 | 行数 |
 |---|---|
-| `APPSIGN` | 1551 |
-| `H5` | 902 |
-| `RC4PT` | 484 |
-| `NET` | 139 |
-| `H5BRIDGE` | 137 |
-| `SIGN_PARAMS` | 85 |
-| `SIGN_RESULT` | 85 |
-| `SIGN_URL` | 85 |
-| `RC4` | 60 |
-| `RESPBODY` | 54 |
-| `H5RET` | 51 |
-| `REQBODY` | 51 |
-| `SIGNPARAM` | 40 |
-| `RC4KEY` | 10 |
-| `POPWIN` | 8 |
-| `NAV` | 7 |
-| `PAGEREQ` | 7 |
-| `NAVACT` | 5 |
-| `PCTRL` | 4 |
-| `ADSLOT_CALL` | 2 |
-| `ADSLOT_RET` | 2 |
-| `AD_BLOCK` | 2 |
-| `BRIDGE` | 2 |
-| `MARK` | 2 |
-| `RC4KEYSTR` | 2 |
-| `UPDATE` | 2 |
+| `H5` | 7764 |
+| `APPSIGN` | 3568 |
+| `RC4PT` | 1260 |
+| `NET` | 854 |
+| `SIGN_PARAMS` | 709 |
+| `SIGN_URL` | 709 |
+| `H5BRIDGE` | 707 |
+| `UNKNOWN` | 564 |
+| `SIGNPARAM` | 360 |
+| `RC4` | 153 |
+| `RC4KEY` | 85 |
+| `ADSLOT_CALL` | 17 |
+| `ADSLOT_RET` | 17 |
+| `GUARD` | 14 |
+| `NAV` | 12 |
+| `NAVACT` | 9 |
+| `RC4KEYSTR` | 5 |
 
 ## 六、这份表**不能**证明的事
 
@@ -194,6 +211,7 @@
 | `bridge_action_log` | `BRIDGE downloadMedia type=<n> url=…` / `BRIDGE getuserinfo asked identity=…` / `BRIDGE payorder submit len=<n> keys=<k>:<键名> pid=vip`（**只记长度与键名，不记 `payInfo` 的值**） / `BRIDGE decodeHttpRequest url=<host+path> shouldDecode=<0\|1\|?> params=keys=<n>:<键名>`（**URL 已剥 query/fragment；`?` = 页面没传该键，与传 `0` 不是同一条路径**） | cap | 每类 200 |
 | `page_request_log` | `PAGEREQ from=<action> url=<host+path> params=keys=<n>:<键名> method=<0\|1\|?>`（**钩 `dr.f.a` 单一汇聚点** ⇒ 覆盖宿主全部“页面代发请求”的 action，新加 action 不必改代码；`from` 是发起方的 action 类名，剥掉了 `$1` 这类匿名编号；`method` 0=GET / 1=POST，`?` = 取不到；URL 已剥 query） | cap | 500 |
 | `skip_update` | `UPDATE suppressed force-update popup` / `UPDATE forceUp <a> -> 0` | cap+log | 每次 1 条 |
+| `push_guard` | `PushDeadlockGuard: offloaded techain msg from main thread (#n)` / `PushDeadlockGuard installed …` | log | 每次 1 条 |
 | `vip_unlock` | `VIP unlock applied` | cap | 前 5 条 + 1 分钟心跳 |
 | **`net_error_probe`** | `NETERR no=<号> code=<信息> \| <消息>` | cap | 500 条 |
 | **`http_body_probe`** | `REQBODY text <类> len=<n> <body>` / `REQBODY bin <类> len=<n>` / `REQBODY json len=<n> <body>` / `REQBODY params <类> n=<n> <k=v …>` / `RESPBODY text status=<n> len=<n> <body>` / `RESPBODY bin status=<n> len=<n>` / `RESPBODY unreadable fields=…` | cap | 请求 400 / 响应 400 |
@@ -208,7 +226,8 @@
 
 ### 七之二、只改行为、**结构上不写抓取**的功能
 
-下面 11 个功能钩的是广告视图/弹窗/引导，效果是"让它别显示"，因此**没有可数的行**。
+下面 12 个功能钩的是广告视图/弹窗/引导/网址判定/页面注入，效果是"让它别发生"，
+因此**没有可数的行**（最后一行是家长模式观测的 `unavailable` 变体，不是独立功能）。
 它们必须在这张表里出现（③ 门禁要求），但 `落盘` 列只能写 `log` 或 `—` ——
 写 `cap` 会让人去抓取文件里找一个永远不会存在的记录。
 
@@ -222,7 +241,8 @@
 | `block_ad_sdk` | 钩 4 个 `FastAd*Manager.init*SDK` 直接返回 | log | 广告 SDK 是否未初始化（**未验证**） |
 | `h5_debug` | 往 `WebInjector.register("eruda")` 注册调试台脚本 | inject | 页面里 eruda 是否出现（**未验证**） |
 | `page_js` | **不注册、不装钩**：`WebInjector` 每次注入都读 `page_js_script` 配置 | inject | 注入的脚本是否执行（**未验证**） |
-| `pk_assist` | 往 `WebInjector.register("pk")` 注册作答脚本 | inject | 页面是否自动作答（**未验证**） |
+| `pk_assist` | 往 `WebInjector.register("pk")` 注册作答脚本（口算/诗词/成语/单词走 `checkResult`，听力走组件的 `handleSelect`） | inject | 页面是否自动作答（**未验证**） |
+| `skip_url_check` | `SafeUrlCheckerConfig.isEnable` 判假 / `WebViewSafeUrlChecker.isBlocked` 恒假 | log | 网页是否还被换成空白页（**未验证**） |
 | `web_picture_watermark` | `web_picture_watermark`（**无前缀**：只改本页渲染，不写抓取行） | `CommonWebPictureBrowseActivity.c2` / `j2` | **未验证** |
 | `parent_ctrl_probe` | `parent_ctrl_probe`（**无前缀**：只观测，不写抓取行） | `dj.e.f()` → `ParentCtrlData` | **未验证** |
 | —（`unavailable` 变体） | `PCTRL unavailable` / `PCTRLW unavailable` —— 拿不到家长模式数据时写 `reason=`，区分"没开启"与"读取失败" | cap | 见功能源码 |

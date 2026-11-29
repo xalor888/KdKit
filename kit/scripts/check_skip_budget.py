@@ -47,7 +47,9 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 #:   * 慢测试 —— 77 秒，放进每轮会让 verify.sh 从 3 分半变成 4 分半；
 #:   * 输入不适用 —— 那条结论只对“MARK 为 0 行”的输入成立，当前输入有 2 行。
 REASONS = {
-    '需要真机：设 KD_TEST_SERIAL=<serial> 才跑（默认跳过，不假装验过）': 3,
+    # 3 条 device_backup（类级 skipUnless）+ 2 条 blob 形状（要设备上的 decode_token oracle）。
+    # 设备离线时它们**必须**跳过而不是报错：报错会把「没开设备」变成「门禁红」。
+    '需要真机：设 KD_TEST_SERIAL=<serial> 才跑（默认跳过，不假装验过）': 5,
     '没有真实令牌样本': 2,   # P1（blob 长度对但内容是乱码）需要真实 token；没样本时跳过是诚实的
     '慢测试（77s）：设 KDKIT_SLOW_TESTS=1 才跑': 1,
     # 实跑门禁 ④/⑤ 与 README 里的数对比 —— 17 秒，放进每轮会拖慢 verify.sh。

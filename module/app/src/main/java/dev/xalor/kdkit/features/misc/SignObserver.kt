@@ -1,7 +1,8 @@
 package dev.xalor.kdkit.features.misc
 
-import de.robv.android.xposed.XC_MethodHook
-import de.robv.android.xposed.XposedHelpers
+import dev.xalor.kdkit.hook.HookParam
+import dev.xalor.kdkit.hook.MethodHook
+import dev.xalor.kdkit.hook.Helpers
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
@@ -98,7 +99,7 @@ object SignObserver : SwitchFeature(
         }
         n += hook("vm.g", "z") { p ->
             val key = try {
-                XposedHelpers.getObjectField(p.thisObject, "b")
+                Helpers.getObjectField(p.thisObject, "b")
             } catch (t: Throwable) {
                 "<field b unreadable: $t>"
             }
@@ -129,9 +130,9 @@ object SignObserver : SwitchFeature(
         KdLog.i("SignObserver installed ($n hooks, capture via Capture)")
     }
 
-    private fun hook(className: String, methodName: String, line: (XC_MethodHook.MethodHookParam) -> Unit): Int =
-        Xp.hookAll(className, methodName, Xp.classLoader, object : XC_MethodHook() {
-            override fun afterHookedMethod(param: MethodHookParam) {
+    private fun hook(className: String, methodName: String, line: (HookParam) -> Unit): Int =
+        Xp.hookAll(className, methodName, Xp.classLoader, object : MethodHook() {
+            override fun afterHookedMethod(param: HookParam) {
                 if (!dev.xalor.kdkit.config.KdConfig.isOn(id, false)) return
                 try {
                     line(param)
@@ -143,13 +144,13 @@ object SignObserver : SwitchFeature(
 
     /** [hook] for byte[] crypto primitives: also prints the instance's working key. */
     private fun hookBytes(className: String, methodName: String): Int =
-        Xp.hookAll(className, methodName, Xp.classLoader, object : XC_MethodHook() {
-            override fun afterHookedMethod(param: MethodHookParam) {
+        Xp.hookAll(className, methodName, Xp.classLoader, object : MethodHook() {
+            override fun afterHookedMethod(param: HookParam) {
                 if (!dev.xalor.kdkit.config.KdConfig.isOn(id, false)) return
                 if (!pairsBudget("rc4.$methodName")) return
                 try {
                     val key = try {
-                        XposedHelpers.getObjectField(param.thisObject, "workingKey")
+                        Helpers.getObjectField(param.thisObject, "workingKey")
                     } catch (t: Throwable) {
                         null
                     }

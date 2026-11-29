@@ -28,7 +28,7 @@ def main(argv):
     a = ap.parse_args(argv[1:])
 
     pub = subprocess.run(['adb', '-s', a.adb, 'shell',
-                          'ls /data/misc/*/prefs/dev.xalor.kdkit/kdkit.xml 2>/dev/null | head -1'],
+                          'ls /data/misc/*/prefs/io.github.xalor888.kdkit/kdkit.xml 2>/dev/null | head -1'],
                          capture_output=True, text=True, timeout=180).stdout.strip()
     if not pub:
         print('[pagejs] 找不到发布配置（模块是否注入过？）')

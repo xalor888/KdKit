@@ -71,8 +71,13 @@ def main(argv):
     # 这一条是今天补的：上一版只查"调用点都在回调里"，结果"把回调里的那一行删掉"
     # 反而让门禁变绿（调用数从 6 变 5，两边一起少了一个）。
     # ⇒ 必须有一个**独立于调用数的下界**。
+    # 2026-11-29：这里原来是 `fun (hook\w*)\(`，只扫 `hook*` 命名的函数。
+    # 两个回调被抽进 `private fun callback(...)` 之后，`callback` 不在正则里，
+    # 于是"删掉一个回调里的 gate 判据"这条注入**变成了空操作**，
+    # 负对照报"仍然绿"——看起来像门禁失效，实际是检查器没看见那个函数。
+    # ⇒ 任何带 `gate` 形参的函数都要算进来，不按名字挑。
     for fn_name, params in re.findall(
-            r'fun (hook\w*)\((.*?)\): (?:Boolean|Int)', src, re.S):
+            r'fun (\w+)\((.*?)\): (?:Boolean|Int)', src, re.S):
         if 'gate: String? = null' not in params:
             continue
         # 取这个函数的**整个函数体**（用大括号配平，而不是正则 —— 正则遇到
@@ -119,6 +124,28 @@ def main(argv):
     if len(inside) != n_call:
         bad.append(f'{n_call - len(inside)} 处 `gateOpen` 调用不在钩子回调体内 '
                    f'（调用 {n_call} 处、在回调内 {len(inside)} 处）')
+
+    # **逐个回调断言"首条语句"**（2026-11-29 加）。
+    #
+    # 上面的 `n_gate >= n_cb` 只数次数：一个回调判两次、另一个一次不判，
+    # 总数照样够。而且回调抽进 `callback()` 后，"函数体里有几个回调"这个
+    # 统计口径依赖函数边界，注入一改结构就可能数错。
+    # ⇒ 直接看每个 `override fun ...HookedMethod` 的第一条语句。
+    n_cb_all = 0
+    for ln, l in enumerate(lines):
+        if not re.search(r'override fun \w*HookedMethod\s*\(', l):
+            continue
+        n_cb_all += 1
+        j = ln + 1
+        while j < len(lines) and lines[j].strip() == '':
+            j += 1
+        got = lines[j].strip() if j < len(lines) else 'EOF'
+        if not CALL_RX.search(lines[j] if j < len(lines) else ''):
+            bad.append(f'第 {ln + 1} 行的回调，第一条语句不是 '
+                       f'`if (!gateOpen(gate)) return`（实际是 `{got}`）'
+                       f' ⇒ 这个回调装上之后永远按"开"处理')
+    if n_cb_all != n_call:
+        bad.append(f'回调 {n_cb_all} 个，但 gate 判据只有 {n_call} 处')
 
     print(f'[gatepred] 抄开的判据 {n_spread} 次；gateOpen 定义 {n_def} 处；'
           f'调用 {n_call} 处（在回调内 {len(inside)} 处）')

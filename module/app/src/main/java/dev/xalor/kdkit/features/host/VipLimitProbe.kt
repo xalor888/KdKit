@@ -1,5 +1,6 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
@@ -75,7 +76,7 @@ object VipLimitProbe : SwitchFeature(
     }
 
     /** 记"谁在问、问的是哪个产品、已用几次"。 */
-    private fun recordAsk(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam) {
+    private fun recordAsk(p: dev.xalor.kdkit.hook.HookParam) {
         if (!RateLimit.firstN("viplimit.ask", MAX)) return
         val product = p.args.getOrNull(0)?.toString() ?: "?"
         val used = p.args.getOrNull(1) as? Int ?: -1

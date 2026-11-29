@@ -102,7 +102,7 @@ echo "[env] --- status ---"
 "$ADB" -s "$SERIAL" shell 'ps -A | grep -q vectord && echo "vectord: running" || echo "vectord: MISSING"'
 "$ADB" -s "$SERIAL" shell 'ps -A | grep -q xdsvc && echo "frida-server: running on 31337" || echo "frida-server: MISSING"'
 "$ADB" -s "$SERIAL" shell 'pm path com.kuaiduizuoye.scan >/dev/null 2>&1 && echo "快对: installed" || echo "快对: MISSING"'
-"$ADB" -s "$SERIAL" shell 'pm path dev.xalor.kdkit >/dev/null 2>&1 && echo "KdKit: installed" || echo "KdKit: MISSING"'
+"$ADB" -s "$SERIAL" shell 'pm path io.github.xalor888.kdkit >/dev/null 2>&1 && echo "KdKit: installed" || echo "KdKit: MISSING"'
 echo "[env] serial=$SERIAL  (use: adb -s $SERIAL ...)"
 
 # **收尾自检**（2026-11-02 改）：上面那段只是 `printf` 状态，退出码永远是 0 ——

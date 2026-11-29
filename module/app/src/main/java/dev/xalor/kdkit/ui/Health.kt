@@ -1,23 +1,35 @@
 package dev.xalor.kdkit.ui
 
 import android.content.Context
-import java.io.File
+import dev.xalor.kdkit.config.KdConfig
+import dev.xalor.kdkit.config.KdConfigBridge
 
 data class Health(val ok: Boolean, val line: String)
 
-/** 读 publisher 写的状态文件（filesDir/kdkit_status.txt）。 */
+/**
+ * 配置通道自检（现代 libxposed）。
+ *
+ * 旧实现读发布器写的 `kdkit_status.txt`（文件 + chmod 时代）。现代通道是
+ * `XposedServiceHelper → IXposedService.updateRemotePreferences`，没有"发布文件"这一步，
+ * 所以这里直接问 [KdConfigBridge]：服务绑没绑上、远程 store 里现在有多少项。
+ */
 internal fun channelHealth(ctx: Context): Health {
-    val f = File(ctx.filesDir, "kdkit_status.txt")
-    if (!f.isFile) return Health(false, "还没有发布过配置：在框架里启用模块，再打开一次本应用")
-    val text = runCatching { f.readText() }.getOrNull() ?: return Health(false, "状态文件读不出来")
-    val flags = text.lineSequence().firstOrNull { it.startsWith("flags=") }
-        ?.removePrefix("flags=")?.trim()?.toIntOrNull() ?: 0
-    val ts = text.lineSequence().firstOrNull { it.startsWith("ts=") }
-        ?.removePrefix("ts=")?.trim()?.toLongOrNull() ?: 0L
-    val days = if (ts > 0) (System.currentTimeMillis() - ts) / 86_400_000L else Long.MAX_VALUE
-    return when {
-        flags < 1 -> Health(false, "发布过但 0 条开关 —— 在框架里重新启用模块")
-        days > 7 -> Health(false, "上次发布是 $days 天前，可能已过期")
-        else -> Health(true, "已发布 $flags 条开关（${days} 天前）")
+    val local = ctx.getSharedPreferences(KdConfig.PREFS_NAME, Context.MODE_PRIVATE).all
+        .count { !it.key.startsWith("_") }
+    val remote = KdConfigBridge.remoteSize()
+    val fw = KdConfigBridge.frameworkLine()
+
+    if (!KdConfigBridge.isReady()) {
+        // 服务没绑上：可能是框架没启用模块，也可能只是 binder 还没到。
+        return Health(
+            false,
+            if (local > 0) "本地 $local 项，远程通道未就绪 —— 在框架里启用模块后重开本应用"
+            else "远程通道未就绪 —— 先在框架里启用模块，再打开一次本应用",
+        )
     }
+    if (remote == 0 && local > 0) {
+        return Health(false, "远程 0 项 —— 点「立即同步」把本地 $local 项推给宿主")
+    }
+    val fwPart = fw?.let { " · $it" }.orEmpty()
+    return Health(true, "远程配置 $remote 项$fwPart")
 }

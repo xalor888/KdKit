@@ -1,5 +1,6 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
@@ -79,7 +80,7 @@ object NetErrorProbe : SwitchFeature(
         KdLog.i("NetErrorProbe installed ($n hooks)")
     }
 
-    private fun onError(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam) {
+    private fun onError(p: dev.xalor.kdkit.hook.HookParam) {
         if (!RateLimit.firstN("neterr", MAX)) return
         val ec = p.args.getOrNull(0)
         val msg = p.args.getOrNull(1) as? String

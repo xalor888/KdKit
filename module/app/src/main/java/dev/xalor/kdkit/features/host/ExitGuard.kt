@@ -1,7 +1,8 @@
 package dev.xalor.kdkit.features.host
 
-import de.robv.android.xposed.XC_MethodHook
-import de.robv.android.xposed.XposedBridge
+import dev.xalor.kdkit.hook.HookParam
+import dev.xalor.kdkit.hook.MethodHook
+import dev.xalor.kdkit.hook.Bridge
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
@@ -76,7 +77,7 @@ object ExitGuard : SwitchFeature(
 
     // **这一族钩子必须进台账**（2026-11-03 修，代码审查 P1）。
     //
-    // 旧实现自己 `XposedBridge.hookMethod`，不经过 `Xp` 薄封装，于是
+    // 旧实现自己 `Bridge.hookMethod`，不经过 `Xp` 薄封装，于是
     // `HookAudit` 一条都不记 ⇒ **装机自检对它是盲区**：
     // `hooks N ok / M failed` 里从来没有 exit_guard 的 5 条。
     // 表现是"这个功能少挂了"时，唯一能看出问题的地方是日志里那句 warn，
@@ -99,8 +100,8 @@ object ExitGuard : SwitchFeature(
             if (m.name != method) continue
             try {
                 val target = "$cls.${m.name}(${m.parameterTypes.joinToString { it.simpleName }})"
-                XposedBridge.hookMethod(m, object : XC_MethodHook() {
-                    override fun beforeHookedMethod(param: MethodHookParam) {
+                Bridge.hookMethod(m, object : MethodHook() {
+                    override fun beforeHookedMethod(param: HookParam) {
                         if (!KdConfig.isOn(id, true)) return
                         val k = blocks.incrementAndGet()
                         val where = "${cls.substringAfterLast('.')}.$method(${param.args.joinToString()})"

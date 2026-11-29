@@ -11,7 +11,7 @@
 adb devices                      # 期望看到 emulator-5558	device
 ```
 
-需要一个已 root（Magisk）+ 已装 Vector/LSPosed + 已启用 `dev.xalor.kdkit` 的模拟器；
+需要一个已 root（Magisk）+ 已装 Vector/LSPosed + 已启用 `io.github.xalor888.kdkit` 的模拟器；
 模块 APK 在 `module/app/build/outputs/apk/debug/app-debug.apk`（`module/gw assembleDebug` 构建）。
 
 ## 1 十分钟：确认"还是好的"
@@ -73,7 +73,7 @@ python3 kit/scripts/evidence_pack.py --adb emulator-5558 --tag onboarding --live
 | 症状 | 先看 | 常见原因 |
 |---|---|---|
 | `module alive` 红 / `HookCore ready` 不出 | `adb -s 5558 shell 'grep -a HookCore /data/adb/lspd/log/modules_*.log \| tail -1'` | 设备没带 ramdisk 启（模块注入不了）、或模块未启用 |
-| `config channel` 红（mode≠644） | `adb shell 'stat -c %a /data/misc/*/prefs/dev.xalor.kdkit/kdkit.xml'` | 设置应用重写 prefs 导致权限回落；模块有看门狗会修，或点设置页「重新发布」 |
+| `config channel` 红（mode≠644） | `adb shell 'stat -c %a /data/misc/*/prefs/io.github.xalor888.kdkit/kdkit.xml'` | 设置应用重写 prefs 导致权限回落；模块有看门狗会修，或点设置页「重新发布」 |
 | `capture` 很小 / `offline *` 红 | `adb shell 'cat /data/data/com.kuaiduizuoye.scan/files/kdkit_capture.txt \| head'` | 抓取刚轮换（老文件在 `kdkit_capture.prev.txt`）或诊断功能没开 → 加 `--ensure-flags` |
 | `live call` 红 | `python3 kit/python/kd_api.py call --adb 5558 --sign-a a --sign-b b --url "<捕获URL>" --retime` | token 过期 / epoch 变了（重读设备上的 token）；或网络不通 |
 | `reverify` 的 C4 红（应用没死） | `adb shell 'ps -A \| grep xdsvc'` | frida-server 没跑或端口没转发（`adb forward tcp:31337 tcp:31337`） |

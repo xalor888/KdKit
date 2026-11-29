@@ -1,6 +1,6 @@
 package dev.xalor.kdkit.features.host
 
-import de.robv.android.xposed.XC_MethodHook.MethodHookParam
+import dev.xalor.kdkit.hook.HookParam
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
@@ -63,7 +63,7 @@ object VipPromo : SwitchFeature(
         }
 
         // 2) 兜底：任何路径走到 DialogFragment.show() 时，只要 this 是它，就不 show。
-        val showBlocked: (MethodHookParam) -> Unit = { p ->
+        val showBlocked: (HookParam) -> Unit = { p ->
             val name = p.thisObject?.javaClass?.name ?: ""
             if (name == DIALOG) {
                 p.result = 0          // show() 返回 int（transaction id），0 = 没提交

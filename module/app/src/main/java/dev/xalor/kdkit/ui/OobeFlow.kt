@@ -11,6 +11,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,9 +28,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -37,6 +39,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -47,6 +51,7 @@ import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private enum class Step(val title: String, val caption: String) {
@@ -70,22 +75,49 @@ fun OobeFlow(onDone: () -> Unit) {
     var forward by remember { mutableStateOf(true) }
     var agreed by remember { mutableStateOf(false) }
     val go: (Step) -> Unit = { n -> forward = n.ordinal >= step.ordinal; step = n }
+    val next: () -> Unit = {
+        when (step) {
+            Step.Welcome -> go(Step.Check)
+            Step.Check -> go(Step.Notice)
+            Step.Notice -> if (agreed) go(Step.Done)
+            Step.Done -> { UiPrefs.setOobeDone(ctx, true); onDone() }
+        }
+    }
+    val prev: () -> Unit = {
+        if (step.ordinal > 0) go(Step.entries[step.ordinal - 1])
+    }
+    val swipeThreshold = with(LocalDensity.current) { 56.dp.toPx() }
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        AnimatedContent(
-            targetState = step,
-            transitionSpec = {
-                val dir = if (forward) 1 else -1
-                ContentTransform(
-                    targetContentEnter = slideInHorizontally(
-                        spring(dampingRatio = 0.92f, stiffness = 500f), { it * dir / 5 },
-                    ) + fadeIn(tween(160)),
-                    initialContentExit = slideOutHorizontally(tween(180), { -it * dir / 7 }) + fadeOut(tween(140)),
+        // 进度点看起来像 Pager，用户会本能地左右滑；这里补上横向滑动翻页，
+        // 与按钮走同一套 next/prev，保证「使用说明」未勾选时滑不过去。
+        Box(
+            Modifier.weight(1f).pointerInput(step, agreed) {
+                var drag = 0f
+                detectHorizontalDragGestures(
+                    onDragEnd = {
+                        if (drag <= -swipeThreshold) next() else if (drag >= swipeThreshold) prev()
+                        drag = 0f
+                    },
+                    onDragCancel = { drag = 0f },
+                    onHorizontalDrag = { _, delta -> drag += delta },
                 )
             },
-            label = "oobe", modifier = Modifier.weight(1f),
-        ) { s ->
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        ) {
+            AnimatedContent(
+                targetState = step,
+                transitionSpec = {
+                    val dir = if (forward) 1 else -1
+                    ContentTransform(
+                        targetContentEnter = slideInHorizontally(
+                            spring(dampingRatio = 0.92f, stiffness = 500f), { it * dir / 5 },
+                        ) + fadeIn(tween(160)),
+                        initialContentExit = slideOutHorizontally(tween(180), { -it * dir / 7 }) + fadeOut(tween(140)),
+                    )
+                },
+                label = "oobe", modifier = Modifier.fillMaxSize(),
+            ) { s ->
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 Spacer(Modifier.height(30.dp))
                 Text(
                     s.title,
@@ -144,6 +176,7 @@ fun OobeFlow(onDone: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.height(20.dp))
+                }
             }
         }
 
@@ -168,14 +201,7 @@ fun OobeFlow(onDone: () -> Unit) {
 
         Column(Modifier.navigationBarsPadding().padding(horizontal = 20.dp, vertical = 10.dp)) {
             Button(
-                onClick = {
-                    when (step) {
-                        Step.Welcome -> go(Step.Check)
-                        Step.Check -> go(Step.Notice)
-                        Step.Notice -> go(Step.Done)
-                        Step.Done -> { UiPrefs.setOobeDone(ctx, true); onDone() }
-                    }
-                },
+                onClick = next,
                 enabled = step != Step.Notice || agreed,
                 colors = ButtonDefaults.buttonColorsPrimary(),
                 modifier = Modifier.fillMaxWidth(),
@@ -215,7 +241,14 @@ private fun InfoLine(text: String, muted: Boolean = false) {
 private fun CheckCard() {
     val c = MiuixTheme.colorScheme
     val ctx = LocalContext.current
-    val health = remember { channelHealth(ctx) }
+    // 引导页通常在服务绑定之前就显示了；只在首帧算一次会永久停在「✕」。
+    var tick by remember { mutableIntStateOf(0) }
+    DisposableEffect(ctx) {
+        val l: () -> Unit = { tick++ }
+        dev.xalor.kdkit.config.KdConfigBridge.addStateListener(l)
+        onDispose { dev.xalor.kdkit.config.KdConfigBridge.removeStateListener(l) }
+    }
+    val health = remember(tick) { channelHealth(ctx) }
     SmallTitle("环境")
     Card(Modifier.padding(horizontal = 12.dp)) {
         Row(

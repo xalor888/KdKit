@@ -7,7 +7,7 @@
 # 症状：模块注入正常（`HookCore ready (38 features)`、`hooks 101 ok / 0 failed`），
 # 但**所有配置项都按默认值跑** —— 日志里这一行是空的：
 #
-#     [KdKit] xprefs published=/data/misc/<uuid>/prefs/dev.xalor.kdkit/kdkit.xml all={}
+#     [KdKit] xprefs published=/data/misc/<uuid>/prefs/io.github.xalor888.kdkit/kdkit.xml all={}
 #
 # `all={}` 不是"没有配置"，是**读不到文件**。宿主进程（`u:r:untrusted_app_30`）
 # 对 `/data/misc/<uuid>` 的 `search` 被 SELinux 拒绝：

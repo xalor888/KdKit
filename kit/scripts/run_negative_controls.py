@@ -123,6 +123,11 @@ CASES = [
     ('⑱ 门禁表一致', '文档里少一行',
      'module/PARADIGM.md', '| ⑲ | 热路径重复计算 |', '| ⑲x | 热路径重复计算 |',
      [PY, 'kit/scripts/check_gate_table.py']),
+    # 2026-11-29：表格 55 行、正文仍写"全部 **19 条**"时 ⑱ 是绿的 ——
+    # 它只比表，不比表旁边那句话。现在正文条数也要对得上。
+    ('⑱ 门禁表一致', '正文条数写成旧值',
+     'module/PARADIGM.md', '一条命令跑全部 **58 条**', '一条命令跑全部 **19 条**',
+     [PY, 'kit/scripts/check_gate_table.py']),
     ('⑫ shell 变量边界', '${var} 退回 $var',
      'module/scripts/verify.sh', 'FAIL  ${name}（--accept 里含 1', 'FAIL  $name（--accept 里含 1',
      [PY, 'kit/scripts/check_shell_vars.py', '--strict']),
@@ -172,13 +177,17 @@ CASES = [
     # 2026-11-04：删掉 `Xp.hook` 一个回调里的 gate 判据 ⇒ ㉫ 必须红
     ('㉫ gate 判据只一处', '删掉一个回调里的 gate 判据',
      'module/app/src/main/java/dev/xalor/kdkit/util/Xp.kt',
-     "                override fun beforeHookedMethod(param: MethodHookParam) {\n"
-     "                    if (!gateOpen(gate)) return\n"
-     "                    onBefore?.invoke(param)\n"
-     "                }",
-     "                override fun beforeHookedMethod(param: MethodHookParam) {\n"
-     "                    onBefore?.invoke(param)\n"
-     "                }",
+     # 2026-11-29：迁移到 libxposed 后形参类型是 `HookParam`（原来锚的 `MethodHookParam`
+     # 是经典 API 的名字）；随后两个回调又被抽进 `private fun callback(...)`，
+     # 缩进从 16 空格降到 8/12 空格。两处任一没跟上 ⇒ 锚点对不上 ⇒ 注入是空操作
+     # ⇒ 这条负对照"通过"了但什么也没证明（2026-11-29 全量 run 就是这样 49/50）。
+     "        override fun beforeHookedMethod(param: HookParam) {\n"
+     "            if (!gateOpen(gate)) return\n"
+     "            onBefore?.invoke(param)\n"
+     "        }",
+     "        override fun beforeHookedMethod(param: HookParam) {\n"
+     "            onBefore?.invoke(param)\n"
+     "        }",
      [PY, 'kit/scripts/check_hook_gate_predicate.py']),
     ('㉪ hot 钩子可关闭', '去掉 AntiDetect 的 gate',
      'module/app/src/main/java/dev/xalor/kdkit/features/host/AntiDetect.kt',
@@ -369,6 +378,15 @@ CASES = [
      '_由 `kit/scripts/index_evidence.py` 生成；`--check` 可用于判断索引是否过期。_',
      '_由 `kit/scripts/index_evidence.py` 生成；`--check` 可用于判断索引是否过期。_\n| 假的一行 |',
      [PY, 'kit/scripts/index_evidence.py', '--check']),
+    # 2026-11-29：解包树按**前缀**跳过（`apktool_out_7110` / `_7112` 这类）。
+    # 把前缀判据改回"只认名字"⇒ 版本化的解包树又进了索引 ⇒ ㉤ 必须红。
+    ('㉤ 证据索引新鲜', '解包树前缀判据退回精确名',
+     'kit/scripts/index_evidence.py',
+     "        dirs[:] = [d for d in dirs\n"
+     "                   if d not in SKIP_DIRS and not d.startswith(SKIP_DIR_PREFIXES)]",
+     "        dirs[:] = [d for d in dirs\n"
+     "                   if d not in SKIP_DIRS and d not in SKIP_DIR_PREFIXES]",
+     [PY, 'kit/scripts/index_evidence.py', '--check']),
     ('㉥ 跳过数在限内', '加一条没登记过的 skip',
      'kit/python/tests/test_device_backup.py',
      'class ShAcceptsListAndString(unittest.TestCase):',
@@ -377,6 +395,15 @@ CASES = [
      "        self.skipTest('今天懒得跑')\n\n\n"
      'class ShAcceptsListAndString(unittest.TestCase):',
      [PY, 'kit/scripts/check_skip_budget.py']),
+    # 2026-11-29：⑤ 的计数正则曾长期不命中真实文案，于是这道门连续多轮
+    # "SKIP 读不到功能计数"（看起来像设备没加载完，其实是失明）。
+    # 这里把正则改回旧文案 `… 项功能` ⇒ `test_device_ui_count_regex` 必须红。
+    ('①b 抓取解析器', '⑤ 计数正则退回旧文案',
+     'module/scripts/verify_on_device.sh',
+     "COUNT=\"$(echo \"$UI\" | grep -oE '已启用 [0-9]+ / [0-9]+' | head -1)\"",
+     "COUNT=\"$(echo \"$UI\" | grep -oE '已启用 [0-9]+ / [0-9]+ 项功能' | head -1)\"",
+     [PY, '-m', 'unittest', 'discover', '-s', 'kit/python/tests',
+      '-p', 'test_device_ui_count_regex.py']),
     # 2026-11-09 04:35：曾有两个 ㉦ 负对照（"删一条测试" vs "把静态下限抬到
     # 99999"），两个会话同时改过这一段 ⇒ 留下一段无主注释（已清）。保留
     # 99999 这一版：负对照跑的时候，别的控制也在动测试文件，条数会漂

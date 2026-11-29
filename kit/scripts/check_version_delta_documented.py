@@ -18,6 +18,25 @@ kuaidui-kit / check_version_delta_documented.py — 版本差异必须**被写�
 覆盖边界：只查"真增删"（`NEW`/`GONE`）。`RENAME` 有 81 条，逐条写进文档没有价值 ——
 它们由 `class_rename_match.py` 的 JSON 覆盖，文档只需说明"其余是改名"。
 
+**整表重排的例外（`vdoc-bulk`）**
+────────────────────────────────
+7.10.2→7.11.0 的 R8 是**整表洗牌**：4295 NEW / 3216 GONE，其中绝大多数是同一个类
+换了短名，`rename_match` 只在"方法数+形状"都对不上时才判 NEW/GONE。
+要求逐条写进文档，等于要求抄 7500 行噪音 —— 而抄下来的清单没人会读，
+真正的那几条反而被埋掉。
+
+所以文档里可以写一行**机器可核对的声明**：
+
+    <!-- vdoc-bulk: work/reverse7110/rename_match.json NEW=4295 GONE=3216
+         reason=整表 R8 洗牌，逐条无意义；产品相关变化见 §4 -->
+
+* 路径必须与 JSON 相对 `ROOT` 的路径**完全一致**；
+* `NEW` / `GONE` 必须与 JSON 实际计数**完全一致**（多一条少一条都红）——
+  这条声明不是"免检通行证"，而是"我核对过总数，并为此负责"；
+* `reason` 不能为空。
+
+声明只对**它点名的那个文件**生效；没有声明的文件仍然逐条查。
+
     python3 kit/scripts/check_version_delta_documented.py
     python3 kit/scripts/check_version_delta_documented.py --json work/reverse710/rename_match.json
 """
@@ -25,6 +44,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -34,6 +54,13 @@ DOC_PATTERNS = (
     os.path.join(ROOT, 'work', 'reverse*', '**', '*.md'),
 )
 
+#: `<!-- vdoc-bulk: <json 相对路径> NEW=<n> GONE=<n> reason=<非空> -->`
+#: 允许跨行（文档里为了可读性会折行），所以 `[^>]*` 而不是 `[^\n]*`。
+BULK_RE = re.compile(
+    r'<!--\s*vdoc-bulk:\s*(?P<path>[^\s]+)\s+NEW=(?P<new>\d+)\s+GONE=(?P<gone>\d+)'
+    r'\s+reason=(?P<reason>[^>]*?)\s*-->',
+    re.S)
+
 
 def load_docs():
     text = []
@@ -42,6 +69,22 @@ def load_docs():
             with open(f, encoding='utf-8', errors='replace') as fh:
                 text.append(fh.read())
     return '\n'.join(text)
+
+
+def bulk_declarations(docs):
+    """解析整表声明 → `{json 相对路径: (NEW 数, GONE 数, reason)}`。"""
+    out = {}
+    for m in BULK_RE.finditer(docs):
+        out[m.group('path').strip()] = (int(m.group('new')), int(m.group('gone')),
+                                        m.group('reason').strip())
+    return out
+
+
+def counts_of(rows):
+    """JSON 里 NEW / GONE 的**实际**条数（按 verdict，不看顺序）。"""
+    new = sum(1 for r in rows if r['verdict'] == 'NEW')
+    gone = sum(1 for r in rows if r['verdict'] == 'GONE')
+    return new, gone
 
 
 def forms(relpath_or_desc, desc=None):
@@ -72,11 +115,27 @@ def main(argv):
         print('[vdoc] 没有任何 MIGRATION-*.md / work/reverse*/**/*.md 可查')
         return 1
 
+    declared = bulk_declarations(docs)
     missing = []
+    stale = []
     checked = 0
+    skipped_files = []
     for f in files:
         with open(f, encoding='utf-8') as fh:   # ㉧：循环里不许裸 open
             rows = json.load(fh)
+        rel = os.path.relpath(f, ROOT)
+        if rel in declared:
+            want_new, want_gone, reason = declared[rel]
+            got_new, got_gone = counts_of(rows)
+            if not reason:
+                stale.append((rel, want_new, want_gone, got_new, got_gone, 'reason 为空'))
+                continue
+            if (want_new, want_gone) != (got_new, got_gone):
+                stale.append((rel, want_new, want_gone, got_new, got_gone, '数字不符'))
+                continue
+            skipped_files.append((rel, got_new, got_gone, reason))
+            checked += got_new + got_gone
+            continue
         for r in rows:
             if r['verdict'] not in ('NEW', 'GONE'):
                 continue
@@ -89,6 +148,27 @@ def main(argv):
 
     print(f'[vdoc] 检查 {checked} 条真增删（NEW/GONE），文档来源 '
           f'{len([p for pat in DOC_PATTERNS for p in glob.glob(pat, recursive=True)])} 份')
+    for rel, n_new, n_gone, reason in skipped_files:
+        print(f'[vdoc] 整表声明已核对：{rel} NEW={n_new} GONE={n_gone} —— {reason}')
+    # 声明指向不存在的 JSON ⇒ 它永远匹配不到任何文件，等于一张**永久空白通行证**。
+    # 删掉 JSON 或改名后必须同步删声明，否则门禁看着"核对过"，实际什么也没核对。
+    # 只在**全量扫描**时查孤儿：`--json` 是刻意缩小范围（例如只复核一份），
+    # 这时其它声明当然不在 `files` 里，不该因此判红。
+    orphans = [] if a.json else sorted(
+        set(declared) - {os.path.relpath(f, ROOT) for f in files})
+    if orphans:
+        print(f'[vdoc] **{len(orphans)} 条整表声明指向不存在的 JSON**：')
+        for rel in orphans:
+            print(f'   ✗ {rel}')
+        print('[vdoc] 修法：删掉这条声明，或把路径改成实际存在的 rename_match.json。')
+        return 1
+    if stale:
+        print(f'[vdoc] **{len(stale)} 条整表声明与 JSON 对不上**：')
+        for rel, wn, wg, gn, gg, why in stale:
+            print(f'   ✗ {rel}（{why}）：文档写 NEW={wn} GONE={wg}，JSON 实际 NEW={gn} GONE={gg}')
+        print('[vdoc] 修法：声明里的数字必须来自本次 JSON 的实际计数。'
+              '抄错一个数字，这份声明就变成了"看起来核对过"的假证据。')
+        return 1
     if missing:
         print(f'[vdoc] **{len(missing)} 条没被写进文档**：')
         for v, side in missing[:20]:

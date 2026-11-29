@@ -11,20 +11,27 @@
     <application
         android:allowBackup="false"
         android:label="KdKit"
+        android:description="@string/module_description"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:hasCode="true"
         android:theme="@style/Theme.KdKit"
         android:enableOnBackInvokedCallback="true">
 
-        <meta-data android:name="xposedmodule" android:value="true" />
-        <meta-data android:name="xposeddescription" android:value="快对增强模块 · 去广告 / 口算PK" />
-        <meta-data android:name="xposedminversion" android:value="82" />
-        <!-- Tells LSPosed/Vector to publish this module's SharedPreferences to the hooked
-             process through the framework daemon; without it XSharedPreferences can only
-             read the module's own (unreadable) data directory. -->
-        <meta-data android:name="xposedsharedprefs" android:value="true" />
-        <meta-data android:name="xposedscope" android:resource="@array/xposed_scope" />
+        <!-- 现代（libxposed）模块：入口在 META-INF/xposed/java_init.list，
+             元数据在 META-INF/xposed/module.prop，作用域在 META-INF/xposed/scope.list。
+
+             这里一条 classic Xposed meta-data 都不留，包括看起来"无害"的那几条：
+
+             xposedminversion   管理器判 legacy 的唯一依据，会显示「此模块使用了已废弃且即将移除的功能」
+             xposedsharedprefs  经典 XSharedPreferences 发布文件通道；本模块走 getRemotePreferences()
+             xposedmodule       经典模块自述；现代管理器只认 META-INF/xposed/*，留着是第二个身份
+             xposeddescription  现代管理器读 android:description，不再读它
+             xposedscope        现代作用域由 scope.list 声明；两处并存会出现"改了没生效"的假象
+
+             注意：XML 注释里不能出现连续两个短横线，所以这张表不能用 Markdown 分隔线。
+
+             产物断言见 module/scripts/check_modern_apk.sh（门禁 ㉴）。 -->
 
         <activity
             android:name="dev.xalor.kdkit.ui.MainActivity"

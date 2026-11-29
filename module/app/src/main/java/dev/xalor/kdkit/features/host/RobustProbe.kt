@@ -1,5 +1,6 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
@@ -69,7 +70,7 @@ object RobustProbe : SwitchFeature(
     // hot=false：这是**装钩子**级别的开关，不是回调级别的。
     // `PatchProxy.proxy` 是全 APK 唯一补丁分派点（7594 个类 / 35784 处调用），
     // 一旦装钩子，宿主每一处插桩方法的**每次执行**都要过一遍 Xposed 分派 + 
-    // MethodHookParam 分配 —— 关掉开关也照样付这个代价。所以改成"开着才装"。
+    // HookParam 分配 —— 关掉开关也照样付这个代价。所以改成"开着才装"。
     hot = false,
 ) {
     /** 单进程最多记这么多条 —— 补丁分派在高频方法上可能每秒数十次。 */
@@ -149,7 +150,7 @@ object RobustProbe : SwitchFeature(
      * 判定"这次是否真被接管"读 `PatchProxyResult.isSupported`
      * （`PatchProxy.smali:876-880`：只有 `isSupport(...)` 为真才置 true 并调 `accessDispatch`）。
      */
-    private fun record(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam) {
+    private fun record(p: dev.xalor.kdkit.hook.HookParam) {
         if (!RateLimit.firstN("robust.probe", MAX_ROWS)) return
         val current = p.args.getOrNull(1)
         val redirect = p.args.getOrNull(2)

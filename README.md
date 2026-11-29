@@ -1,28 +1,83 @@
 # KdKit
 
-[![CI](https://github.com/xalor888/KdKit/actions/workflows/ci.yml/badge.svg)](https://github.com/xalor888/KdKit/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/xalor888/KdKit?sort=semver)](https://github.com/xalor888/KdKit/releases)
+给 **快对 AI**（`com.kuaiduizuoye.scan`）用的 LSPosed / Vector 模块。
+
+它做三件事：把广告清干净、把会员推销藏起来、把几个天天卡人的提示跳过。
+设置界面是 MIUIX 原生风格（HyperOS 那种），不是自绘的第三方皮肤。
+
+[![Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.xalor888.kdkit?sort=semver)](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3ddc84?logo=android&logoColor=white)](#兼容性)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7f52ff?logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Compose](https://img.shields.io/badge/Jetpack-Compose-4285f4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)](#兼容性)
 
-**快对（`com.kuaiduizuoye.scan`）的 Xposed / Vector 增强模块：去掉广告与会员推销，把界面统一成 Material 3 简约风。**
+> 这个仓库是源码。**下载和更新都在官方模块仓库**：
+> [Xposed-Modules-Repo/io.github.xalor888.kdkit](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases)，
+> 也可以在 LSPosed / Vector 的模块列表里直接搜 `KdKit`。
 
-LSPosed / Vector 模块，43 个功能（39 个热开关），Material 3 设置页（浅色 / 深色 / 液态玻璃），
-适配快对 **7.11.2 (1880)**，同时兼容 7.11.0 / 7.10.2 / 7.10.0 / 7.9.0 与内测构建 **6.21.11 (1865)**。
-
-| 设置页（浅色） | 设置页（深色） |
+| 概览 | 选项 |
 |---|---|
-| ![light](docs/screenshots/settings-light.png) | ![dark](docs/screenshots/settings-dark.png) |
+| ![概览浅色](docs/screenshots/overview-light.png) | ![选项浅色](docs/screenshots/options-light.png) |
 
-| 首个启动引导 | 关于 / 检查更新（整页，不弹窗） |
+| 概览（深色） | 选项（深色） |
 |---|---|
-| ![oobe](docs/screenshots/oobe-welcome.png) | ![about](docs/screenshots/about-light.png) |
+| ![概览深色](docs/screenshots/overview-dark.png) | ![选项深色](docs/screenshots/options-dark.png) |
+
+装上之后快对首页长这样（开屏、横幅、页签、信息流广告都没了）：
+
+![快对首页](docs/screenshots/host-home.png)
+
+## 它能做什么
+
+43 个开关，分成 6 组。**39 个是热开关** —— 拨完 1~2 秒生效，绝大多数不用重开快对。
+
+| 组 | 项数 | 解决的问题 |
+|---|---|---|
+| 去广告 | 7 | 开屏、主页横幅、页签、弹窗、信息流、广告位配置、第三方广告 SDK |
+| 内容与会员 | 5 | 会员标识、会员推销弹窗、去水印、大图水印、服务端弹窗 |
+| 省心开关 | 7 | 强制更新、首次引导、网址安全检测、退出守卫、模块入口、推送死锁、反调试绕过 |
+| 答题助手 | 1 | 口算 / 诗词 / 成语 / 单词 / 听力 PK 自动作答 |
+| 界面外观 | 1 | 中性配色、统一圆角、去重阴影（H5 与窗口） |
+| 诊断与抓取 | 22 | 排障用：签名、桥、路由、网络、家长模式等观测，默认全关 |
+
+### 几个常被问到的
+
+**去广告是真的不请求了，不是盖一层遮罩。** 拦截点在快对自己的广告位读取和开屏控制器上，
+广告 SDK 拿不到展示机会；`广告 SDK` 那项再往前一步，直接不让第三方 SDK 启动。
+如果某些第三方登录（微信 / QQ）受影响，单独把 `广告 SDK` 关掉即可，其余六项照常。
+
+**会员标识只改客户端显示。** 服务端鉴权、额度、付费状态一律不动 —— 它不会让你真的变成会员，
+只是不再处处提示你开会员。想彻底清净就开 `会员推广`，它会把底部支付弹窗、"我的"页那张 VIP 大卡、
+页面里的"立即开通"入口都收掉。
+
+**`网址安全检测` 默认是开的（意思是"跳过检测"开着）。** 快对会把一些正常网页判成风险页
+并换成空白页（典型是 PK 对局页），这一项让那个判定不再劫持页面。它不做任何网络拦截，
+只让页面正常加载。想恢复宿主原行为就把它关掉。
+
+**反调试绕过默认开启，且点"推荐配置"不会把它关掉。** 快对内置了快手 Weapon / 穿山甲等风控 SDK，
+会检查 root、Xposed、模拟器、调试器。模块在框架层把这些检查的答案改干净，
+同时保证不改宿主自己的正常文件读取与进程调用（只对风控 SDK 的调用栈生效）。
+
+**深色只到窗口级。** 快对的 H5 页面自己没有深色主题，强行反色会变成"白卡白字"，
+所以深色只改状态栏、导航栏和窗口底色，页面内容保持原样。这是有意为之，不是没做完。
 
 ## 安装
 
-**方式一：自建仓库（无需审核，立即可用）**
+### 前置条件
+
+- 手机已 root，装了 **Magisk / KernelSU** 之类
+- 装了 **LSPosed** 或 **Vector**（本模块是现代 libxposed 模块，需要框架 API ≥ 102）
+- Android 8.0 及以上
+- 快对已安装（版本见下面的兼容表）
+
+### 方式一：官方模块仓库（推荐，审核已通过）
+
+官方仓库 `Xposed-Modules-Repo/io.github.xalor888.kdkit` 已上线，提交单 `#2841`
+已被机器人标记 `approved`，LSPosed 官方索引也已收录：
+
+<https://modules.lsposed.org/module/io.github.xalor888.kdkit>
+
+在管理器的模块列表里搜 `KdKit` 就能找到，装的就是官方仓库的最新 release。
+
+### 方式二：自建仓库（现在就能用，不用等审核）
 
 在 LSPosed / Vector 的「模块仓库」里添加：
 
@@ -30,103 +85,138 @@ LSPosed / Vector 模块，43 个功能（39 个热开关），Material 3 设置�
 https://xalor888.github.io/KdKit/repo.json
 ```
 
-之后就能在框架里直接看到版本与更新。这是**自建仓库**，不需要审核。
+添加后就能在框架里看到版本和更新，和官方列表的用法一样。
 
-> 官方模块库（`modules.lsposed.org`，管理器默认列表里能搜到的那个）**需要审核**，
-> 提交方式见 [`docs/lsposed-submission.md`](docs/lsposed-submission.md)。
+### 方式三：手动装 APK
 
-**方式二：手动装 APK**
+1. 到 [Releases](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases) 下载 `KdKit-*.apk` 安装；
+2. 打开 LSPosed / Vector，在模块列表里**启用 KdKit**；
+3. 作用域勾选 **快对**（`com.kuaiduizuoye.scan`）；
+4. 强制停止快对，再重新打开。
 
-1. 从 [Releases](https://github.com/xalor888/KdKit/releases/latest) 下载 `KdKit-*.apk` 安装；
-2. LSPosed / Vector 里启用 **KdKit**，作用域勾上 **快对（com.kuaiduizuoye.scan）**；
-3. 强制停止快对，再打开。
+首次打开 KdKit 会有一个简短引导，跟着点完即可。之后想改配置：
+概览页 → `推荐配置`（一次性开好去广告、内容、省心、外观，诊断保持关闭）。
 
-## 功能
-
-**43 个功能、39 个热开关**（改开关 1–2 秒生效，多数不用重启宿主）。完整清单与每项的钩点、
-证据等级见 [`module/README.md`](module/README.md)，设置页把它们分成六组：
-
-| 组 | 项数 | 内容 |
-|---|---|---|
-| 去广告 | 7 | 开屏 / 主页横幅 / 页签 / 弹窗 / 信息流 / 广告位源头 / 广告 SDK |
-| 内容与会员 | 5 | 会员标识（仅客户端）、会员推广清理、去水印开关、大图水印、服务端弹窗 |
-| 省心开关 | 5 | 跳过强制更新、跳过首次引导、退出守卫、模块入口、推送死锁防护 |
-| 答题助手 | 1 | 口算 / 诗词 / 成语 / 单词 PK 自动作答 |
-| 界面外观 | 1 | Material 3 简约皮肤（含液态玻璃、深色窗口） |
-| 诊断与抓取 | 23 | 签名 / 桥 / 路由 / 网络 / 家长模式等观测（默认收起） |
-
-几个值得单独说的：
-
-- **会员推广清理**（`rm_vip_promo`）：底部会员支付弹窗、开屏后的 `winVIPBottom` 弹窗、
-  「我的」页那张 VIP 大卡、页面内的"立即开通"入口。**不改会员判定**，只去掉推销。
-- **MD3 皮肤**（`md3_skin`）：H5 卡片半透明 + 背景模糊 + 高光描边，浅色下把品牌大色块归一；
-  原生侧只动窗口级颜色（状态栏 / 导航栏 / 窗口底色）。深色只到窗口级 —— H5 页面自身没有深色主题，
-  强行反色在真机上会读不清（原因写在 [`module/UI.md`](module/UI.md) §12）。
-
-## 安装
-
-1. 需要 **LSPosed**（或 Vector 等兼容框架）与 **Android 8.0+**。
-2. 从 [Releases](https://github.com/xalor888/KdKit/releases) 下载 `KdKit-*.apk` 安装。
-3. 在 LSPosed 里**启用模块**，作用域勾选 `com.kuaiduizuoye.scan`。
-4. 打开 KdKit 设置页 → 「开启推荐配置」；然后完全结束并重开快对。
-
-> 首次打开设置页若提示"设置没送到快对"，点「诊断 → 重新发布」修复权限即可
-> （宿主与设置应用是不同 uid，配置文件必须 world-readable）。
->
-> Release 附件由 CI 用 **debug 签名**构建（可直接安装，但签名不同于 Play 版）。
+> 从 `dev.xalor.kdkit`（1.5.1 及更早）升级的话，包名已经改成 `io.github.xalor888.kdkit`
+> （官方仓库要求），会作为新应用安装。**先卸载旧版**，再装新版，开关需要重设一次。
 
 ## 兼容性
 
 | 快对版本 | versionCode | 状态 |
 |---|---|---|
-| **7.11.2** | 1880 | 主基线（按它校准 162 条钩子目标、130 条方法签名） |
-| 7.11.0 | 1870 | 兼容（与 7.11.2 是同一份 smali，仅 `assets/channel` 不同） |
-| 7.10.2 | 1860 | 兼容（旧主基线，同一套混淆名） |
-| 7.10.0 | 1850 | 兼容（同一套混淆名） |
+| **7.11.2** | 1880 | **主基线**，逐条对着它的解包树校准 |
+| 7.11.0 | 1870 | 兼容（与 7.11.2 同一份 smali，只有渠道文件不同） |
+| 6.21.11 | 1865 | 内测版兼容（混淆名整体重排，走双名候选解析） |
+| 7.10.2 | 1860 | 兼容 |
+| 7.10.0 | 1850 | 兼容 |
 | 7.9.0 | 1840 | 兼容 |
-| **6.21.11** | **1865** | 兼容（内测构建；混淆映射整体重排，用 `HostMap` 双名候选解析） |
 
-模块启动时把宿主版本写进日志与抓取文件头部，版本漂移只警告、不阻止运行。
+版本漂移不会让模块罢工：启动时会把宿主版本写进日志，对不上只警告，能装的钩子照装。
+如果快对更新后某一项失效，先看概览页的状态卡，再去「关于」里复制诊断信息。
 
-## 工程规模
+## 常见问题
+
+**设置改了，快对没反应？**
+先看概览页顶部的状态卡。显示"配置通道正常"说明配置已经送到宿主；
+如果显示异常，点进诊断重新发布一次。热开关等 2 秒，冷开关需要完全结束快对再打开
+（从最近任务里划掉不算，用系统设置里的"强行停止"）。
+
+**快对白屏 / 打不开？**
+先在 KdKit 里点「全部关闭」，确认是模块引起的。如果是「外观 → MD3 皮肤」导致的，
+把它的子选项「对网页本身套皮肤」关掉 —— 拍题答疑、口算 PK 这类"容器内再渲染"的页面最容易受影响。
+
+**第三方登录失败？**
+关掉「去广告 → 广告 SDK」。它会阻止广告 SDK 启动，个别登录 SDK 复用了同一套初始化。
+
+**会员功能还是用不了？**
+正常。模块只改客户端显示，服务端该拦还是拦。
+
+**升级快对后功能失效？**
+大概率是混淆名变了。带上概览页的诊断信息开 issue，说明快对版本号。
+
+**会被封号吗？**
+模块不改请求签名、不改服务端鉴权，也不伪造付费状态。风险主要来自客户端行为异常
+（比如页面结构被改得太过），所以默认配置只做去广告和清理推销，激进项都放在诊断组里默认关闭。
+
+## 更新日志
+
+**1.5.4**
+
+- 反检测补上系统属性伪装（`ro.debuggable` / `ro.secure` / `ro.kernel.qemu` 等 11 项）
+- `/proc/<pid>/status` 的 `TracerPid` 改写为 0；补 `Throwable.getStackTrace` 栈帧过滤
+- 补 `Runtime.exec("sh")` 形态的 root 探测拦截（只对风控 SDK 调用栈生效）
+- 反检测日志改成按通道分别计数，属性伪装的命中不会再被 `/su` 探测刷掉
+- 修复选项页最后一项被悬浮底栏遮住的问题
+- 「检查更新」改查官方仓库：原来指向个人仓库（停在 1.4.3），装了新版也永远提示"已是最新"
+- 兼容官方 tag 格式 `17-1.5.4`，按版本号比较而不是拿 versionCode 去比
+- 修复钩子扫描器把属性表误判成钩子目标的问题
+
+**1.5.3**
+
+- 修复真实对局页的 WebView 注入：`com.zuoyebang.common.web.WebView` 是包装类，
+  旧代码强转真 WebView 得到 null，导致听力 PK 只注入首页、对局页 0/10。现在按字段类型递归取真 WebView。
+
+**1.5.2**
+
+- 清掉残留的 classic 元数据，新增产物门禁：直接读打出来的 APK，断言没有 legacy 横幅
+
+**1.5.0 ~ 1.5.1**
+
+- 迁移到现代 libxposed 模块（`META-INF/xposed/*`），配置改走框架的远程 prefs
+- 设置页换成 MIUIX 原生组件：概览 / 选项两页 + 悬浮胶囊底栏
+
+更早的版本见 [Releases](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases)。
+
+## 给开发者
+
+<details>
+<summary>工程规模、构建方式与目录结构</summary>
+
+### 工程规模
 
 | 项 | 数量 |
 |---|---|
-| 钩子目标 | 把 162 条钩子目标逐条对着 7.11.2 的解包树校验（162/162 解析成功） |
-| 钩子签名（`check_hook_signatures`） | 130 条逐字节比对 |
-| 工具链 | `kit/python/` 等 29 个模块；另有 134 个 python 工具 + 13 个 shell 脚本 |
+| 钩子目标 | 169 条钩子目标，逐条对着 7.11.2 的解包树校验（169/169 解析成功） |
+| 钩子签名 | 137 条逐字节比对（`check_hook_signatures`） |
+| 功能 | 43 个，`FeatureRegistry.all` 是唯一事实源 |
+| 工具链 | `kit/python/` 等 29 个模块，加 `kit/scripts/` 下 134 个 python 工具 + 13 个 shell 脚本 |
 
-## 构建
+### 构建
 
 ```bash
 cd module
-./gradlew assembleDebug        # 产物：module/app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest    # JVM 单测（含设置页文案纪律）
+./gw assembleRelease            # 产物：app/build/outputs/apk/release/app-release.apk
+./gw testDebugUnitTest          # JVM 单测
+bash scripts/verify.sh          # 全量门禁（单测 / 钩子目标 / 签名 / 功能表 / 产物）
+bash scripts/verify.sh --no-device   # 没有连设备时
 ```
 
-CI（[`.github/workflows`](.github/workflows)）在每次 push 跑单测 + 构建，打 `v*` 标签时自动发 Release。
+需要 JDK 17–21（本机 Homebrew 默认的 27 会让 AGP 报一行看不懂的错）。
 
-## 仓库结构
+### 目录结构
 
 ```
-module/           KdKit 模块（Kotlin + Jetpack Compose + Xposed API）
+module/           Kotlin + Compose + libxposed 的模块本体
   app/src/main/java/dev/xalor/kdkit/
-    features/     43 个功能，每个一个 object，钩点写在同一文件里
-    ui/           设置页（分组玻璃卡、搜索、批量开关、诊断/关于对话框）
-    config/       配置通道（发布给宿主进程的 world-readable 文件）
-    util/         Xp（钩子封装 + 台账）、抓取、限流…
-kit/              配套逆向工具链（Python）：解析、签名复算、协议客户端、验收脚本
-h5/               页面样本（离线分析用）
-docs/             截图
-（内部轮次日志与证据不随仓库分发：它们含目标 App 的真实接口响应与设备指纹）
+    features/     43 个功能，每个一个 object，钩点与说明写在同一文件
+    hook/         对 libxposed 的薄封装（Bridge / Helpers / MethodHook）
+    ui/           MIUIX 设置页（概览 / 选项 / 关于 / 引导）
+    config/       配置通道（框架远程 prefs）
+kit/              逆向工具链（Python）：解析、签名复算、钩子门禁、验收脚本
+docs/             截图与上架材料
 ```
+
+钩子点、每个功能的证据等级、门禁设计见 [`module/README.md`](module/README.md)，
+界面规范见 [`module/UI.md`](module/UI.md)，官方仓库上架流程见
+[`docs/lsposed-submission.md`](docs/lsposed-submission.md)。
+
+</details>
 
 ## 免责声明
 
-本项目仅用于**学习与研究** Android 应用的结构，以及 Xposed 模块的工程实践。
-它**不改动服务端鉴权**，会员相关功能只影响客户端显示；请在你**自己拥有或获授权**的设备上使用，
-并自行承担由此产生的一切后果。仓库不包含目标 App 的安装包（版权属原厂），
-构建产物也不含其任何代码。
+本项目用于学习 Android 应用结构与 Xposed 模块工程实践。它不改服务端鉴权，
+会员相关功能只影响客户端显示。请在自己拥有或获授权的设备上使用，并自行承担后果。
+仓库不包含快对的安装包，构建产物也不含其任何代码。
 
 ## License
 

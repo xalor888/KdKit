@@ -1,0 +1,7 @@
+# libxposed 模块元数据（LSPosed / Vector 现代模块）
+# 键用 `java.util.Properties.load()` 解析，# 开头是注释。
+minApiVersion=102
+targetApiVersion=102
+staticScope=true
+autoHotReload=true
+exceptionMode=protective

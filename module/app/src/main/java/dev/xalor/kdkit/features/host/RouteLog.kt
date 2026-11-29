@@ -1,5 +1,6 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
@@ -72,7 +73,7 @@ object RouteLog : SwitchFeature(
         else -> 0
     }
 
-    private fun onRoute(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam, name: String) {
+    private fun onRoute(p: dev.xalor.kdkit.hook.HookParam, name: String) {
         val arg = p.args.firstOrNull()?.toString() ?: return
         if (!RouteFilter.looksLikeRoute(arg)) return
         val dedupe = dev.xalor.kdkit.config.KdConfig.isOn("route_log_dedupe", true)

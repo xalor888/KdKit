@@ -1,11 +1,12 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import android.app.Activity
 import android.app.Dialog
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import de.robv.android.xposed.XC_MethodHook
+import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
 import dev.xalor.kdkit.util.KdLog
@@ -39,15 +40,15 @@ object SkipOnboarding : SwitchFeature(
 
     override fun install() {
         var n = 0
-        n += Xp.hookAll("android.app.Activity", "onResume", cl = null, cb = object : XC_MethodHook() {
-            override fun afterHookedMethod(param: MethodHookParam) {
+        n += Xp.hookAll("android.app.Activity", "onResume", cl = null, cb = object : MethodHook() {
+            override fun afterHookedMethod(param: HookParam) {
                 if (!dev.xalor.kdkit.config.KdConfig.isOn(id, false)) return
                 val act = param.thisObject as? Activity ?: return
                 schedule("activity ${act.javaClass.simpleName}") { act.window?.decorView }
             }
         })
-        n += Xp.hookAll("android.app.Dialog", "show", cl = null, cb = object : XC_MethodHook() {
-            override fun afterHookedMethod(param: MethodHookParam) {
+        n += Xp.hookAll("android.app.Dialog", "show", cl = null, cb = object : MethodHook() {
+            override fun afterHookedMethod(param: HookParam) {
                 if (!dev.xalor.kdkit.config.KdConfig.isOn(id, false)) return
                 val dlg = param.thisObject as? Dialog ?: return
                 schedule("dialog ${dlg.javaClass.simpleName}") { dlg.window?.decorView }

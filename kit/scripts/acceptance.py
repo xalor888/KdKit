@@ -43,7 +43,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 # 与其它文件同一个来源（`device.PKG`，2026-11-03 收敛）
 PKG = PKG_CONST
-MODULE = 'dev.xalor.kdkit'
+MODULE = 'io.github.xalor888.kdkit'
 
 
 def sh(cmd, timeout=180):
@@ -363,7 +363,7 @@ def main(argv):
     if os.path.exists(local_apk):
         import hashlib
         h_local = hashlib.sha256(open(local_apk, 'rb').read()).hexdigest()
-        rc, path_out = sh(f'adb -s {a.adb} shell pm path dev.xalor.kdkit')
+        rc, path_out = sh(f'adb -s {a.adb} shell pm path io.github.xalor888.kdkit')
         m2 = re.search(r'package:(\S+)', path_out)
         if m2:
             rc, dev_out = sh(f'adb -s {a.adb} shell sha256sum {m2.group(1)}')
@@ -372,7 +372,7 @@ def main(argv):
             check('模块产物一致（本地构建 == 设备已装）', ok,
                   h_local[:16] + '…' + ('一致' if ok else ' ≠ ' + (m3.group(1)[:16] + '…' if m3 else '读不到')))
         else:
-            check('模块产物一致（本地构建 == 设备已装）', False, '设备上没有 dev.xalor.kdkit')
+            check('模块产物一致（本地构建 == 设备已装）', False, '设备上没有 io.github.xalor888.kdkit')
     else:
         check('模块产物一致（本地构建 == 设备已装）', True, '跳过：本地没有构建产物')
 

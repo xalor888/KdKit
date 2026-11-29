@@ -34,7 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DOC = os.path.join(ROOT, 'module', 'PARADIGM.md')
 MODULE = os.path.join(ROOT, 'module')
 
-ROW = re.compile(r'^\|\s*([①-鿪]+[b]?)\s*\|\s*([^|]+?)\s*\|\s*`([^`]+)`\s*\|')
+ROW = re.compile(r'^\|\s*([①-鿪]+[a-z]?)\s*\|\s*([^|]+?)\s*\|\s*`([^`]+)`\s*\|')
 #: 文档里的占位符（不是真参数）
 PLACEHOLDER = re.compile(r'<[^>]+>')
 

@@ -102,7 +102,7 @@ def main(argv):
     ap.add_argument("--adb", default=default_serial(), help="设备序列号（默认取 KD_SERIAL / adb devices）")
     ap.add_argument("--shot-dir", default=None, help="写截图到该目录（可选）")
     ap.add_argument("--host", default=HOST_PKG)
-    ap.add_argument("--module", default="dev.xalor.kdkit")
+    ap.add_argument("--module", default="io.github.xalor888.kdkit")
     a = ap.parse_args(argv[1:])
 
     probe = subprocess.run(["adb", "-s", a.adb, "get-state"], capture_output=True, text=True, timeout=30)
@@ -119,7 +119,7 @@ def main(argv):
     bad = []
     for name, how, need in FLOWS:
         if how == "app":
-            adb(a.adb, "am", "start", "-n", f"{a.module}/.ui.MainActivity")
+            adb(a.adb, "am", "start", "-n", f"{a.module}/dev.xalor.kdkit.ui.MainActivity")
             time.sleep(4)
         elif how.startswith("back+"):
             adb(a.adb, "input", "keyevent", "4")

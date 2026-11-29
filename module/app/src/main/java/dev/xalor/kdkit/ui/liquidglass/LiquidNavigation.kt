@@ -35,7 +35,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -43,6 +42,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -87,6 +88,8 @@ fun LiquidBottomTabs(
     onTabSelected: (Int) -> Unit,
     tabsCount: Int,
     modifier: Modifier = Modifier,
+    /** 无障碍名称。看不清的图标层不再画内容，Tab 的朗读名必须从调用方显式给。 */
+    tabLabels: List<String>? = null,
     onTabLongClick: ((Int) -> Unit)? = null,
     onTabLongClickLabel: ((Int) -> String?)? = null,
     content: @Composable (index: Int, selected: Boolean, overlayPass: Boolean) -> Unit,
@@ -175,33 +178,15 @@ fun LiquidBottomTabs(
                     },
                     onLongClick = onTabLongClick?.let { callback -> { callback(index) } },
                     onLongClickLabel = onTabLongClickLabel?.invoke(index),
+                    label = tabLabels?.getOrNull(index),
                 ) {
-                    Box(Modifier.alpha(0f)) { content(index, currentIndex == index, true) }
+                    // 原来这里画一份 alpha=0 的内容给“透镜”采样；现在材质是纯色、没有采样，
+                    // 这份内容只会让底栏的布局/绘制翻倍 ⇒ 删除（2026-11-23 性能轮）。
                 }
             }
         }
 
-        // ② 清晰内容层
-        Row(
-            Modifier
-                .padding(horizontal = 4.dp)
-                .height(56.dp)
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            repeat(tabsCount) { index ->
-                LiquidBottomTab(
-                    selected = currentIndex == index,
-                    contentColor = navigationContentColor,
-                    onClick = {},
-                    interactive = false,
-                ) {
-                    content(index, currentIndex == index, false)
-                }
-            }
-        }
-
-        // ③ 选中指示器
+        // ③ 选中指示器（先画，再画内容层：否则白色高光会盖住选中 tab 的文字）
         Box(
             Modifier
                 .padding(horizontal = 4.dp)
@@ -223,6 +208,28 @@ fun LiquidBottomTabs(
                 .height(56.dp)
                 .fillMaxWidth(1f / tabsCount),
         )
+        // ② 清晰内容层
+        Row(
+            Modifier
+                .padding(horizontal = 4.dp)
+                .height(56.dp)
+                .fillMaxWidth()
+                // 可见内容层只是像素；语义由上面可点击的 Tab 提供，否则 TalkBack 会看到两份文字。
+                .clearAndSetSemantics {},
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            repeat(tabsCount) { index ->
+                LiquidBottomTab(
+                    selected = currentIndex == index,
+                    contentColor = navigationContentColor,
+                    onClick = {},
+                    interactive = false,
+                ) {
+                    content(index, currentIndex == index, false)
+                }
+            }
+        }
+
     }
 }
 
@@ -252,6 +259,7 @@ private fun androidx.compose.foundation.layout.RowScope.LiquidBottomTab(
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
     onLongClickLabel: String? = null,
+    label: String? = null,
     interactive: Boolean = true,
     content: @Composable () -> Unit,
 ) {
@@ -272,9 +280,10 @@ private fun androidx.compose.foundation.layout.RowScope.LiquidBottomTab(
             )
             .then(
                 if (interactive) {
-                    Modifier.semantics {
+                    Modifier.semantics(mergeDescendants = true) {
                         this.selected = selected
                         role = Role.Tab
+                        label?.let { contentDescription = it }
                     }
                 } else {
                     Modifier

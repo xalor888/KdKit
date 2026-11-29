@@ -15,7 +15,7 @@ import dev.xalor.kdkit.features.Category
  * 技术说明原样留在 `BaseFeature.summary`，在展开区里显示，不丢。
  *
  * 纪律（`SettingsCopyTest` 会查）：
- *  * 恰好覆盖 `FeatureRegistry.all` 的 38 个 id —— 多一个、少一个都红；
+ *  * 恰好覆盖 `FeatureRegistry.all` 的 39 个 id —— 多一个、少一个都红；
  *  * `blurb` ≤ 22 字，且不含类名/旧版本名/括号里的实现细节 —— 否则就又变成技术说明。
  */
 enum class Group(
@@ -29,8 +29,8 @@ enum class Group(
 ) {
     ADS("ads", "去广告", "开屏、横幅、页签、弹窗、信息流，一次关干净", true, true),
     CONTENT("content", "内容与会员", "会员标识、水印、服务端弹窗", true, true),
-    EASE("ease", "省心开关", "强制更新、首次引导、退出守卫", true, true),
-    PK("pk", "答题助手", "口算 / 诗词 / 成语 / 单词 PK 自动作答", true, true),
+    EASE("ease", "省心开关", "强制更新、首次引导、退出守卫、网址检测", true, true),
+    PK("pk", "答题助手", "口算 / 诗词 / 成语 / 单词 / 听力 PK 自动作答", true, true),
     LOOK("look", "界面外观", "Material 3 简约皮肤（H5 与窗口配色）", true, true),
     DIAG("diag", "诊断与抓取", "观测数据写到文件，排障时才需要", false, false),
 }
@@ -40,7 +40,7 @@ data class Copy(val id: String, val group: Group, val label: String, val blurb: 
 
 object SettingsCopy {
 
-    /** 38 条 —— 顺序即列表顺序（组内也按这个顺序）。 */
+    /** 39 条 —— 顺序即列表顺序（组内也按这个顺序）。 */
     val all: List<Copy> = listOf(
         // 去广告
         Copy("rm_splash", Group.ADS, "开屏广告", "打开 App 时那张全屏广告，不再出现"),
@@ -61,12 +61,17 @@ object SettingsCopy {
         // 省心开关
         Copy("skip_update", Group.EASE, "强制更新", "不再被「必须升级」挡住"),
         Copy("skip_onboarding", Group.EASE, "首次引导", "自动点掉隐私同意、年龄、身份选择"),
+        Copy("skip_url_check", Group.EASE, "网址安全检测", "不再把网页判成风险页换空白页"),
         Copy("exit_guard", Group.EASE, "退出守卫", "拦掉 App 的自我退出，方便调试"),
         Copy("settings_entry", Group.EASE, "模块入口", "在快对设置页加一行，点开模块设置"),
         Copy("push_guard", Group.EASE, "推送死锁防护", "挡住推送与主线程互锁，返回不再卡死"),
+        // 反检测归「省心」而不是「诊断」：它默认开，是**日常该一直开着**的环境伪装；
+        // 诊断组的语义是"排障时才开"，而 `recommendedOn` 会把诊断整组关掉 ——
+        // 放在诊断里会导致点一次「推荐配置」就把默认开启的反检测关掉（2026-11-29 修）。
+        Copy("anti_detect", Group.EASE, "反调试绕过", "让 App 的调试检测判定为干净"),
 
         // 答题助手
-        Copy("pk_assist", Group.PK, "PK 自动作答", "口算、诗词、成语、单词 PK 自动提交答案"),
+        Copy("pk_assist", Group.PK, "PK 自动作答", "口算、诗词、成语、单词、听力 PK 自动作答"),
 
         // 界面外观
         Copy("md3_skin", Group.LOOK, "MD3 皮肤", "中性配色、统一圆角、去重阴影"),
@@ -78,7 +83,6 @@ object SettingsCopy {
         Copy("native_probe", Group.DIAG, "签名公式探针", "读 native 字符串并当场验证签名公式"),
         Copy("rc4_probe", Group.DIAG, "解密观测", "记录 RC4 密钥与解密结果"),
         Copy("robust_probe", Group.DIAG, "热修观测", "记录 Robust 补丁是否接管了方法"),
-        Copy("anti_detect", Group.DIAG, "反调试绕过", "让 App 的调试检测判定为干净"),
         Copy("native_exit_guard", Group.DIAG, "原生退出守卫", "挡住 App 的底层退出调用；不可撤销，慎开"),
         Copy("page_request_log", Group.DIAG, "页面代发请求", "记录页面让宿主打出的请求"),
         Copy("web_request_log", Group.DIAG, "网页请求", "记录 WebView 自己发出的请求"),

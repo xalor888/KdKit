@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 现代 libxposed 模块的描述来源：LSPosed 走 ApplicationInfo.loadDescription()，
+         只认 android:description，不再读 legacy 的 xposeddescription。 -->
+    <string name="module_description">快对增强模块 · 去广告 / 口算PK</string>
+</resources>

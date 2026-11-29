@@ -1,5 +1,6 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
@@ -161,7 +162,7 @@ object PopwinGate : SwitchFeature(
      * 拆成独立函数（不在闭包里写判断）是为了可测：`PopwinGate.decide(type, block, observeOnly)`
      * 是纯函数，单测直接调它，不需要 Xposed 环境（见 `PopwinGateTest`）。
      */
-    private fun onDispatch(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam) {
+    private fun onDispatch(p: dev.xalor.kdkit.hook.HookParam) {
         val type = p.args.getOrNull(0)?.toString()
         if (!RateLimit.firstN("popwin.$type", MAX)) return
         val block = KdConfig.getString("popwin_block", DEFAULT_BLOCK.joinToString(","))

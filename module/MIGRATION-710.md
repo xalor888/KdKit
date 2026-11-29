@@ -189,6 +189,11 @@ LSPosed 的 `XSharedPreferences` 返回空 map ⇒ `KdConfig.isOn()` 一律回�
 
 **修法**（`kit/scripts/fix_xposed_prefs_selinux.sh`，`env_up.sh` 已在 set_config 之前调用）：
 
+> **历史记录（2026-11-29 注）**：这一节描述的是**旧 `XSharedPreferences` 发布文件通道**。
+> 模块已迁到现代 libxposed 102，宿主读 `getRemotePreferences`、设置侧走
+> `XposedService`，不再有 `/data/misc/<uuid>/prefs/…` 这个文件，也就不再需要下面的
+> SELinux 放行。保留本节只作为当时排障过程的记录，见 `docs/lsposed-submission.md` §4。
+
 ```bash
 magiskpolicy --live \
   "allow untrusted_app_30 xposed_data dir { search read open getattr }" \

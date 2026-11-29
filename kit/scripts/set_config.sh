@@ -38,11 +38,11 @@ done
 [ -n "$SERIAL" ] || { echo "usage: $0 --adb <serial> [--profile regular|diag|min]" >&2; exit 2; }
 
 PKG=com.kuaiduizuoye.scan
-PUB="$(adb -s "$SERIAL" shell 'ls /data/misc/*/prefs/dev.xalor.kdkit/kdkit.xml 2>/dev/null | head -1' | tr -d '\r')"
+PUB="$(adb -s "$SERIAL" shell 'ls /data/misc/*/prefs/io.github.xalor888.kdkit/kdkit.xml 2>/dev/null | head -1' | tr -d '\r')"
 if [ -z "$PUB" ]; then
   # 文件可能被删过（例如做"默认配置"实验）：目录仍在，就用同一个 <uuid> 路径重建，
   # 不要在这里直接退出 —— 否则恢复配置这件事本身会变成死路（2026-10-11 踩过）。
-  PUB="$(adb -s "$SERIAL" shell 'ls -d /data/misc/*/prefs/dev.xalor.kdkit 2>/dev/null | head -1' | tr -d '\r')/kdkit.xml"
+  PUB="$(adb -s "$SERIAL" shell 'ls -d /data/misc/*/prefs/io.github.xalor888.kdkit 2>/dev/null | head -1' | tr -d '\r')/kdkit.xml"
   case "$PUB" in
     /kdkit.xml|"") echo "找不到发布目录（模块是否已注入过？）" >&2; exit 1 ;;
   esac
@@ -86,7 +86,7 @@ if [ "$VERIFY_ONLY" -eq 0 ] && [ "$EXPECT_TMP" != "$TMP" ]; then cp "$EXPECT_TMP
 # 这与今天在 `check_capture_claimed` / `verify_membership.pull_capture`
 # 修掉的是同一类问题：**一个步骤报告成功，却不验证它真的发生了**。
 if [ "$VERIFY_ONLY" -eq 0 ]; then
-adb -s "$SERIAL" shell "am force-stop dev.xalor.kdkit" >/dev/null 2>&1 || true
+adb -s "$SERIAL" shell "am force-stop io.github.xalor888.kdkit" >/dev/null 2>&1 || true
 fi
 if [ "$VERIFY_ONLY" -eq 0 ] && ! adb -s "$SERIAL" push "$TMP" /data/local/tmp/kdkit-profile.xml >/dev/null; then
   echo "[config] **推送失败**：$SERIAL 不在线或 /data/local/tmp 不可写" >&2
@@ -97,7 +97,7 @@ if [ "$VERIFY_ONLY" -eq 0 ]; then
 # 模块自己的 App prefs 是**设置页读的**（`KdConfig.isOn` 走 `getSharedPreferences`）。
 # 只写发布目录时，设置页会显示"0 项布尔"、与实际生效集合对不上（实测 UI 说 13/38、
 # 宿主 `HookCore gates` 说 effective-on 18）—— 这是 B2「配置双源一致」要消灭的那个差。
-APP_PREFS=/data/data/dev.xalor.kdkit/shared_prefs/kdkit.xml
+APP_PREFS=/data/data/io.github.xalor888.kdkit/shared_prefs/kdkit.xml
 adb -s "$SERIAL" shell "mkdir -p \$(dirname '$PUB'); cp -f /data/local/tmp/kdkit-profile.xml '$PUB'; chmod 644 '$PUB'; \
   mkdir -p \$(dirname '$APP_PREFS'); cp -f /data/local/tmp/kdkit-profile.xml '$APP_PREFS' 2>/dev/null; \
   chown u0_a214:u0_a214 '$APP_PREFS' 2>/dev/null; chmod 660 '$APP_PREFS' 2>/dev/null; true"

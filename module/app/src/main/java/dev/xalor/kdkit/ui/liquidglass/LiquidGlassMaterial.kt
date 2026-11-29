@@ -50,7 +50,7 @@ fun Modifier.liquidGlassSurface(
 
         // ① 主体
         drawRoundRect(
-            color = if (light) Color(0xFAF4F4F6) else Color(0xFA1C1C1E),
+            color = if (light) Color(0xF2F3F2F7) else Color(0xF21A1A20),
             cornerRadius = r,
         )
         // ③ 下缘压暗
@@ -62,7 +62,7 @@ fun Modifier.liquidGlassSurface(
         )
         // ④ 描边
         drawRoundRect(
-            color = if (light) Color(0x33000000) else Color(0x33FFFFFF),
+            color = if (light) Color(0x66000000) else Color(0x55FFFFFF),
             cornerRadius = r,
             style = Stroke(width = 1.dp.toPx()),
         )
@@ -71,6 +71,6 @@ fun Modifier.liquidGlassSurface(
 /** 选中指示器：实色高光（不使用任何 Brush，避免踩到同一个 hwui 崩溃点）。 */
 fun Modifier.liquidLensHighlight(progress: Float, light: Boolean): Modifier = this
     .background(
-        if (light) Color.White.copy(alpha = 0.72f)
-        else Color.White.copy(alpha = 0.22f),
+        if (light) Color.White.copy(alpha = 0.52f)
+        else Color.White.copy(alpha = 0.18f),
     )

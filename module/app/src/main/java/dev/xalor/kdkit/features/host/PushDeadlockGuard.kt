@@ -1,10 +1,11 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
-import de.robv.android.xposed.XC_MethodHook
-import de.robv.android.xposed.XposedBridge
+import dev.xalor.kdkit.hook.MethodHook
+import dev.xalor.kdkit.hook.Bridge
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
 import dev.xalor.kdkit.util.KdLog
@@ -83,11 +84,11 @@ object PushDeadlockGuard : SwitchFeature(
 
         // ② 主钩子：主线程上的百度推送回调一律转投后台线程
         val b = runCatching {
-            XposedBridge.hookAllMethods(
+            Bridge.hookAllMethods(
                 Handler::class.java,
                 "dispatchMessage",
-                object : XC_MethodHook() {
-                    override fun beforeHookedMethod(param: MethodHookParam) {
+                object : MethodHook() {
+                    override fun beforeHookedMethod(param: HookParam) {
                         // 最热的两个判断放最前面，非主线程/关掉开关时开销接近零
                         if (Looper.myLooper() != Looper.getMainLooper()) return
                         if (!dev.xalor.kdkit.config.KdConfig.isOn(id, defaultOn)) return
@@ -114,7 +115,7 @@ object PushDeadlockGuard : SwitchFeature(
                         }
                     }
                 },
-            ).size
+            )
         }.getOrElse {
             KdLog.e("PushDeadlockGuard dispatchMessage hook failed", it)
             0

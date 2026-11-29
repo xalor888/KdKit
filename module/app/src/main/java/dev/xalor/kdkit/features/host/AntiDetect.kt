@@ -1,9 +1,10 @@
 package dev.xalor.kdkit.features.host
 
+import dev.xalor.kdkit.hook.HookParam
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
-import de.robv.android.xposed.XC_MethodHook
+import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
@@ -37,11 +38,11 @@ import java.util.concurrent.atomic.AtomicInteger
  *
  * | SDK | 类 | 探测 |
  * |---|---|---|
- * | 快手 Weapon | `com.kuaishou.weapon.p0.an` | `ClassLoader.loadClass("de.robv.android.xposed.XposedBridge")`、`XposedBridge.jar`、包名集合 |
+ * | 快手 Weapon | `com.kuaishou.weapon.p0.an` | `ClassLoader.loadClass("de.robv.android.xposed.XposedBridge")`、`Bridge.jar`、包名集合 |
  * | 快手 Weapon | `com.kuaishou.weapon.p0.ac` / `z` | `FileReader("/proc/self/maps")` + `BufferedReader.readLine()` 扫映射 |
  * | 快手 Weapon | `com.kuaishou.weapon.p0.aj` / `af` | `System.getenv("PATH")`、`su`、`su -v`、`/sbin/.magisk`、`/proc/<pid>/mounts` |
  * | 快手 Weapon | `com.kuaishou.weapon.p0.ak` | `data/dalvik-cache/xposed_*.dex` |
- * | KSAd | `com.kwad.sdk.utils.s$e$1/2` | `getPackageInfo("de.robv.android.xposed.installer")`、栈帧里的 `XposedBridge.main` |
+ * | KSAd | `com.kwad.sdk.utils.s$e$1/2` | `getPackageInfo("de.robv.android.xposed.installer")`、栈帧里的 `Bridge.main` |
  * | 百度 MobAds | `...mobads...DeviceUtils` | `/sbin/.magisk`、`/data/adb/magisk` |
  *
  * 因此这里在**框架层**（`java.io.File` / `java.lang.Runtime` / `java.lang.Class` /
@@ -71,13 +72,24 @@ object AntiDetect : SwitchFeature(
 
     // ── 覆盖面（子选项）───────────────────────────────────────────────
     private const val VECTOR_KEY = "anti_detect_vectors"
-    private const val VECTOR_DEFAULT = "pkg,file,exec,class,maps"
+    private const val VECTOR_DEFAULT = "pkg,file,exec,class,maps,prop"
+
+    /**
+     * 2026-11-29 之前的默认串。
+     *
+     * 老用户设备上 `anti_detect_vectors` 已经落盘成这串字面量；新加的 `prop` 向量
+     * （`SystemProperties.get` 的 `ro.debuggable` / `ro.secure` 等）如果不做这层映射，
+     * 升级后会**静默不生效**，而 UI 上开关仍是"开"。只有"恰好等于旧默认值"才升级，
+     * 用户自己改过的串一律尊重。
+     */
+    private const val VECTOR_LEGACY_DEFAULT = "pkg,file,exec,class,maps"
 
     override val options: List<KdOption> = listOf(
         KdOption(
             key = VECTOR_KEY,
             title = "反检测覆盖面",
-            summary = "逗号分隔：pkg 包名 / file 文件 / exec su 探测 / class Xposed 类 / maps 进程映射；" +
+            summary = "逗号分隔：pkg 包名 / file 文件 / exec su 探测 / class Xposed 类 / maps 进程映射 / " +
+                "prop 系统属性；" +
                 "all=全开，留空=只保留反调试（用来二分定位「哪条过滤影响了宿主」）",
             kind = KdOption.Kind.STRING,
             default = VECTOR_DEFAULT,
@@ -94,7 +106,8 @@ object AntiDetect : SwitchFeature(
      * 配置串没变就不重新切分。`KdConfig.getString` 自带 TTL 缓存，切开关 2 秒内生效。
      */
     private fun vectorOn(name: String): Boolean {
-        val raw = KdConfig.getString(VECTOR_KEY, VECTOR_DEFAULT)
+        val stored = KdConfig.getString(VECTOR_KEY, VECTOR_DEFAULT)
+        val raw = if (stored == VECTOR_LEGACY_DEFAULT) VECTOR_DEFAULT else stored
         if (raw != vectorSrc) {
             vectorSet = raw.split(',', ';', ' ', '|')
                 .map { it.trim().lowercase() }
@@ -136,8 +149,8 @@ object AntiDetect : SwitchFeature(
         // 一旦某个重载返回别的类型，写 false 会让调用方拿到一个 `Boolean.FALSE`
         // 而不是它期望的类型 —— 与"只改判定、不动其它逻辑"的自述冲突（审查 P2-11）。
         // 现状（7.9.0）：`dj.f.a()` 只有一个重载且返回 `Z`，见 check_hook_result_types.py。
-        val bridge = Xp.hookAll("dj.f", "a", cl = Xp.classLoader, cb = object : XC_MethodHook() {
-            override fun beforeHookedMethod(param: MethodHookParam) {
+        val bridge = Xp.hookAll("dj.f", "a", cl = Xp.classLoader, cb = object : MethodHook() {
+            override fun beforeHookedMethod(param: HookParam) {
                 // `hookAll` 没有 gate 形参 ⇒ 回调里自己判（与上面三个 hook 的语义一致）。
                 if (!KdConfig.isOn(id, GatePolicy.defaultFor(id))) return
                 if (!Xp.returnsBoolean(param)) {
@@ -175,14 +188,25 @@ object AntiDetect : SwitchFeature(
      */
     private fun installProbes(): Int {
         var n = 0
-        if (vectorOn("pkg")) n += safe("pkg") { installPackageFilters() }
-        if (vectorOn("file")) n += safe("file") { installFileFilters() }
-        if (vectorOn("exec")) n += safe("exec") { installExecFilters() }
-        if (vectorOn("maps")) n += safe("maps") { installMapsFilters() }
+        // 每个向量装了几条要单独可读：全部加总成一个数字时，"某个向量一条都没装上"
+        // 会淹没在总数里，而它恰恰是最常见的失效形态（类名对不上 / 方法被内联）。
+        val per = LinkedHashMap<String, Int>()
+        fun vector(name: String, block: () -> Int) {
+            if (!vectorOn(name)) return
+            val k = safe(name, block)
+            per[name] = k
+            n += k
+        }
+        vector("pkg") { installPackageFilters() }
+        vector("file") { installFileFilters() + installNioFilters() }
+        vector("exec") { installExecFilters() }
+        vector("maps") { installMapsFilters() }
+        vector("prop") { installPropFilters() }
         // **类过滤必须最后装**：装完它之后，`de.robv.android.xposed.*` 的解析会被拦。
-        // 前面的安装过程（`Xp.hook*`）要反射 `XposedHelpers`/`XC_MethodHook` 等类，
+        // 前面的安装过程（`Xp.hook*`）要反射 `XposedHelpers`/`MethodHook` 等类，
         // 先装就会把自己也拦掉（症状是后面每条钩子都"装不上"且不报原因）。
-        if (vectorOn("class")) n += safe("class") { installClassFilters() }
+        vector("class") { installClassFilters() }
+        KdLog.i("AntiDetect vectors: " + per.entries.joinToString(" ") { "${it.key}=${it.value}" })
         return n
     }
 
@@ -261,10 +285,10 @@ object AntiDetect : SwitchFeature(
     }
 
     /** `getPackageInfo("de.robv...")` 在真机上就是 `NameNotFoundException`，这里保持一致。 */
-    private fun denyPackage(p: XC_MethodHook.MethodHookParam, what: String) {
+    private fun denyPackage(p: HookParam, what: String) {
         val name = p.args.firstOrNull() as? String ?: return
         if (!blockedPkg(name)) return
-        p.setThrowable(PackageManager.NameNotFoundException(name))
+        p.throwable = PackageManager.NameNotFoundException(name)
         fnote("$what $name")
     }
 
@@ -334,8 +358,64 @@ object AntiDetect : SwitchFeature(
         return k
     }
 
+    // ── (2b) NIO：Files.exists / readAllLines / lines ─────────────────────
+
+    /**
+     * `java.nio.file.Files` 是 `java.io.File` 之外的**第二条文件通道**。
+     *
+     * 只钩 `File.exists()` 挡不住 `Files.exists(Paths.get("/data/adb"))` —— 后者直接走
+     * `UnixFileSystem`，与 `File` 完全不相交。7.11.2 的百度 MobAds 设备指纹就用 NIO 路径；
+     * 之前审计把它归在"非 Java 通道"里，其实 Java 侧就能补上。
+     *
+     * 只做**读侧**：存在性查询返回 false，`readAllLines` 过滤敏感行。不碰写操作。
+     */
+    private fun installNioFilters(): Int {
+        var k = 0
+        val existsHooks = arrayOf("exists", "isDirectory", "isRegularFile", "isSymbolicLink")
+        for (name in existsHooks) {
+            k += Xp.hookAllBefore("java.nio.file.Files", name, cl = null, gate = id) { p ->
+                runCatching {
+                    val path = p.args.firstOrNull()?.toString() ?: return@runCatching
+                    if (!blockedPath(path)) return@runCatching
+                    p.result = false
+                    fnote("Files.$name $path")
+                }.onFailure { warn("nio.$name", it) }
+            }
+        }
+        k += Xp.hookAllAfter("java.nio.file.Files", "readAllLines", cl = null, gate = id) { p ->
+            runCatching {
+                val path = p.args.firstOrNull()?.toString() ?: return@runCatching
+                val src = p.result as? List<*> ?: return@runCatching
+                val isMaps = path.contains("/proc/") && path.contains("maps")
+                if (!isMaps && !blockedPath(path)) return@runCatching
+                var dropped = 0
+                val out = ArrayList<String>(src.size)
+                for (e in src) {
+                    val line = e as? String
+                    if (line != null && blockedPath(line)) dropped++ else if (line != null) out.add(line)
+                }
+                if (dropped == 0) return@runCatching
+                p.result = out
+                fnote("Files.readAllLines $path -$dropped")
+            }.onFailure { warn("nio.readAllLines", it) }
+        }
+        k += Xp.hookAllAfter("java.nio.file.Files", "lines", cl = null, gate = id) { p ->
+            runCatching {
+                val path = p.args.firstOrNull()?.toString() ?: return@runCatching
+                val isMaps = path.contains("/proc/") && path.contains("maps")
+                if (!isMaps && !blockedPath(path)) return@runCatching
+                val src = p.result as? java.util.stream.Stream<*> ?: return@runCatching
+                @Suppress("UNCHECKED_CAST")
+                p.result = (src as java.util.stream.Stream<String>)
+                    .filter { line -> !blockedPath(line) }
+                fnote("Files.lines $path")
+            }.onFailure { warn("nio.lines", it) }
+        }
+        return k
+    }
+
     /** `File.exists/isFile/isDirectory` 命中敏感路径 ⇒ 按"不存在"回答。 */
-    private fun denyFile(p: XC_MethodHook.MethodHookParam, what: String) {
+    private fun denyFile(p: HookParam, what: String) {
         val f = p.thisObject as? File ?: return
         if (!blockedPath(f.path)) return
         p.result = false
@@ -343,7 +423,7 @@ object AntiDetect : SwitchFeature(
     }
 
     /**
-     * 路径标记。**全部忽略大小写比较**（宿主里 `XposedBridge.jar` 与 `xposed` 两种写法都有）。
+     * 路径标记。**全部忽略大小写比较**（宿主里 `Bridge.jar` 与 `xposed` 两种写法都有）。
      *
      * `/data/adb` 是 Magisk / KernelSU / APatch 的公共根，比逐个列 `magisk` 目录更稳。
      */
@@ -364,7 +444,25 @@ object AntiDetect : SwitchFeature(
 
     private fun blockedPath(p: String): Boolean {
         for (m in PATH_MARKS) if (p.contains(m, ignoreCase = true)) return true
-        return false
+        // `su` 二进制本身不带任何关键字：7.11.2 的 Weapon 用
+        // `File("/system/xbin", "su").exists()` / `File("/sbin/su")` 逐个目录试，
+        // 路径里只有 `/system/xbin/su`。只认**文件名恰好是 root 工具名**，
+        // 不做子串匹配（`/system/bin/supersu_helper` 之类不会被误伤）。
+        return isRootBinaryPath(p)
+    }
+
+    private val ROOT_BINARIES = setOf("su", "magisk", "ksud", "supersu", "daemonsu")
+
+    private fun isRootBinaryPath(p: String): Boolean {
+        val name = p.substringAfterLast('/').trim().lowercase()
+        if (name !in ROOT_BINARIES) return false
+        val dir = p.substringBeforeLast('/', "")
+        // `File.list()` 返回的是**裸条目名**（`"su"`），没有目录前缀；这种也要挡。
+        if (dir.isEmpty()) return true
+        // 有目录时只挡系统 bin 目录；`/sdcard/su` 这种用户自己的文件不动。
+        return dir == "/sbin" || dir.endsWith("/bin") || dir.endsWith("/xbin") ||
+            dir.startsWith("/system") || dir.startsWith("/data/local") ||
+            dir.startsWith("/debug_ramdisk")
     }
 
     // ── (3) su 探测：Runtime.exec / ProcessBuilder.start ──────────────────
@@ -393,7 +491,7 @@ object AntiDetect : SwitchFeature(
         k += Xp.hookAllBefore("java.lang.Runtime", "exec", cl = null, gate = id) { p ->
             runCatching {
                 val cmd = commandOf(p.args.firstOrNull()) ?: return@runCatching
-                if (!isRootProbe(cmd)) return@runCatching
+                if (!isRootProbe(cmd) && !isSdkShellProbe(cmd)) return@runCatching
                 p.result = ProbeProcess()
                 fnote("Runtime.exec(${cmd.take(40)})")
             }.onFailure { warn("exec.runtime", it) }
@@ -402,7 +500,7 @@ object AntiDetect : SwitchFeature(
             runCatching {
                 val pb = p.thisObject as? ProcessBuilder ?: return@runCatching
                 val cmd = pb.command().joinToString(" ")
-                if (!isRootProbe(cmd)) return@runCatching
+                if (!isRootProbe(cmd) && !isSdkShellProbe(cmd)) return@runCatching
                 p.result = ProbeProcess()
                 fnote("ProcessBuilder.start(${cmd.take(40)})")
             }.onFailure { warn("exec.pb", it) }
@@ -436,6 +534,93 @@ object AntiDetect : SwitchFeature(
             low.contains("su -v") || low.contains("su --version")
     }
 
+    /** 只认真正的 shell 解释器（`toybox sh` 也算），不碰 `sh -c` 之外的普通子进程。 */
+    private fun isShellCommand(cmd: String): Boolean {
+        val c = cmd.trim().lowercase()
+        if (c.isEmpty()) return false
+        val head = c.substringBefore(' ').substringAfterLast('/')
+        if (head in SHELL_NAMES) return true
+        return head == "toybox" && c.split(' ').getOrNull(1) == "sh"
+    }
+
+    private val SHELL_NAMES = setOf("sh", "bash", "ash", "mksh", "dash")
+
+    /**
+     * `Runtime.exec("sh")` + 往 stdin 写 `su -v` / ` which su ` 的探测（7.11.2 的
+     * `com.kuaishou.weapon.p0.aa.b(String)` 就是这种形态）。
+     *
+     * 命令串本身看不出是 root 探测（首 token 是 `sh`），所以只能看**调用方**：
+     * 栈上出现风控 SDK 的包名才拦截。宿主自己的 `CpuMonitor` 也起 `sh` 读 /proc，
+     * 但它不在这些包名下，因此不受影响 —— 这是"只挡探测、不动宿主功能"的边界。
+     */
+    private fun isSdkShellProbe(cmd: String): Boolean {
+        if (!isShellCommand(cmd)) return false
+        return callerIsRiskSdk()
+    }
+
+    private val RISK_SDK_PREFIX = arrayOf(
+        "com.kuaishou.weapon",
+        "com.kwad.",
+        "com.baidu.mobads",
+        "com.baidu.techain",
+    )
+
+    private fun callerIsRiskSdk(): Boolean {
+        val frames = Thread.currentThread().stackTrace
+        var i = 0
+        while (i < frames.size && i < 32) {
+            val cls = frames[i].className
+            for (p in RISK_SDK_PREFIX) if (cls.startsWith(p)) return true
+            i++
+        }
+        return false
+    }
+
+    // ── (3b) 系统属性：ro.debuggable / ro.secure / ro.kernel.qemu ─────────
+
+    /**
+     * 7.11.2 的 Weapon 用反射读 `android.os.SystemProperties`（`p0.aj.d()/e()` 读
+     * `ro.secure` / `ro.debuggable`，`kwad` 的模拟器判定读 `ro.kernel.qemu`）。
+     * 这不是文件、不是包名、也不是 exec —— 前五类向量全都看不到它。
+     *
+     * 只改写**安全标志**这一类键，且值固定成真机常见值；`ro.build.*` 之类只改会暴露
+     * debug/test 的几项。其它键原样透传（宿主大量读 `ro.miui.*` 做机型适配）。
+     */
+    private val PROP_CLEAN = mapOf(
+        "ro.debuggable" to "0",
+        "ro.secure" to "1",
+        "ro.adb.secure" to "1",
+        "ro.kernel.qemu" to "0",
+        "ro.boot.qemu" to "0",
+        "service.adb.root" to "0",
+        "ro.build.tags" to "release-keys",
+        "ro.build.type" to "user",
+        "ro.boot.verifiedbootstate" to "green",
+        "ro.boot.flash.locked" to "1",
+        "ro.boot.veritymode" to "enforcing",
+    )
+
+    private fun installPropFilters(): Int {
+        var k = 0
+        k += Xp.hookAllBefore("android.os.SystemProperties", "get", cl = null, gate = id) { p ->
+            runCatching {
+                val key = p.args.firstOrNull() as? String ?: return@runCatching
+                val clean = PROP_CLEAN[key] ?: return@runCatching
+                p.result = clean
+                fnote("SystemProperties.get $key")
+            }.onFailure { warn("prop.get", it) }
+        }
+        k += Xp.hookAllBefore("android.os.SystemProperties", "getInt", cl = null, gate = id) { p ->
+            runCatching {
+                val key = p.args.firstOrNull() as? String ?: return@runCatching
+                val clean = PROP_CLEAN[key]?.toIntOrNull() ?: return@runCatching
+                p.result = clean
+                fnote("SystemProperties.getInt $key")
+            }.onFailure { warn("prop.getint", it) }
+        }
+        return k
+    }
+
     // ── (4) Xposed 类：Class.forName / ClassLoader.loadClass ─────────────
 
     /**
@@ -445,13 +630,15 @@ object AntiDetect : SwitchFeature(
      * 去解析 `XposedHelpers` 会被同一条规则拦掉 —— 症状是后面每条钩子静默失败。
      */
     private val SELF_CLASSES = arrayOf(
-        "de.robv.android.xposed.XposedBridge",
-        "de.robv.android.xposed.XposedHelpers",
-        "de.robv.android.xposed.XC_MethodHook",
-        "de.robv.android.xposed.XC_MethodReplacement",
+        // 迁到 libxposed 后要预热的是**我们的**钩子层，不是老的 de.robv.*
+        "dev.xalor.kdkit.hook.Bridge",
+        "dev.xalor.kdkit.hook.Helpers",
+        "dev.xalor.kdkit.hook.MethodHook",
+        "dev.xalor.kdkit.hook.MethodReplacement",
+        "io.github.libxposed.api.XposedInterface",
     )
 
-    /** 模块自己的 ClassLoader：它对 `de.robv.*` 的解析一律放行（见 [SELF_CLASSES]）。 */
+    /** 模块自己的 ClassLoader：它对 [SELF_CLASSES] 的解析一律放行。 */
     private val selfLoader: ClassLoader? = AntiDetect::class.java.classLoader
 
     private fun installClassFilters(): Int {
@@ -476,7 +663,64 @@ object AntiDetect : SwitchFeature(
         k += Xp.hookAllBefore("java.lang.ClassLoader", "loadClass", cl = null, gate = id) { p ->
             runCatching { denyClass(p, "ClassLoader.loadClass", true) }.onFailure { warn("class.load", it) }
         }
+        // 栈帧扫描：KSAd 的 `HookDetection` 会遍历 `Thread.getStackTrace()`，只要有一帧
+        // 是 `de.robv.android.xposed.XposedBridge` 就判定已注入。类加载过滤挡不住它 ——
+        // 帧里的类名是**字符串**，不需要成功加载类。
+        k += Xp.hookAllAfter("java.lang.Thread", "getStackTrace", cl = null, gate = id) { p ->
+            runCatching {
+                val src = p.result as? Array<*> ?: return@runCatching
+                val out = filterFrames(src) ?: return@runCatching
+                p.result = out
+                fnote("Thread.getStackTrace -${src.size - out.size}")
+            }.onFailure { warn("class.stack", it) }
+        }
+        k += Xp.hookAllAfter("java.lang.Thread", "getAllStackTraces", cl = null, gate = id) { p ->
+            runCatching {
+                val src = p.result as? Map<*, *> ?: return@runCatching
+                var dropped = 0
+                val out = LinkedHashMap<Any?, Any?>(src.size)
+                for ((t, frames) in src) {
+                    val arr = frames as? Array<*> ?: run { out[t] = frames; continue }
+                    val filtered = filterFrames(arr)
+                    if (filtered == null) out[t] = frames else {
+                        dropped += arr.size - filtered.size
+                        out[t] = filtered
+                    }
+                }
+                if (dropped == 0) return@runCatching
+                p.result = out
+                fnote("Thread.getAllStackTraces -$dropped")
+            }.onFailure { warn("class.stacks", it) }
+        }
+        // **`Throwable.getStackTrace()` 是另一条独立通道**（2026-11-29 补）：
+        // 7.11.2 的 `com.kuaishou.weapon.p0.aj.k()` 与 `kwad` 的
+        // `com.kwad.sdk.utils.s$e$2.cH()` 都是 `new Exception(); throw; catch; getStackTrace()`，
+        // 完全不经过 `Thread.getStackTrace`。只钩后者等于没挡这两家最直接的检测。
+        k += Xp.hookAllAfter("java.lang.Throwable", "getStackTrace", cl = null, gate = id) { p ->
+            runCatching {
+                val src = p.result as? Array<*> ?: return@runCatching
+                val out = filterFrames(src) ?: return@runCatching
+                p.result = out
+                fnote("Throwable.getStackTrace -${src.size - out.size}")
+            }.onFailure { warn("class.trace", it) }
+        }
         return k
+    }
+
+    /** 命中框架帧就返回过滤后的新数组；没命中返回 null（不复制）。 */
+    private fun filterFrames(src: Array<*>): Array<StackTraceElement>? {
+        var hit = false
+        for (e in src) {
+            val cls = (e as? StackTraceElement)?.className ?: continue
+            if (isHookClassName(cls) || cls.contains("kdkit", ignoreCase = true)) { hit = true; break }
+        }
+        if (!hit) return null
+        val out = ArrayList<StackTraceElement>(src.size)
+        for (e in src) {
+            val f = e as? StackTraceElement ?: continue
+            if (!isHookClassName(f.className) && !f.className.contains("kdkit", ignoreCase = true)) out.add(f)
+        }
+        return out.toTypedArray()
     }
 
     /**
@@ -487,7 +731,7 @@ object AntiDetect : SwitchFeature(
      *  2. 只拦"宿主 loader（= 进程的 system ClassLoader）"发起的解析：
      *     风控 SDK 用的正是 `ClassLoader.getSystemClassLoader().loadClass(...)`。
      */
-    private fun denyClass(p: XC_MethodHook.MethodHookParam, what: String, isLoadClass: Boolean) {
+    private fun denyClass(p: HookParam, what: String, isLoadClass: Boolean) {
         val name = p.args.firstOrNull() as? String ?: return
         if (!isHookClassName(name)) return
         if (isLoadClass) {
@@ -498,7 +742,7 @@ object AntiDetect : SwitchFeature(
             // 与 loadClass 同一条豁免（三参数重载才看得到 loader）。
             if (p.args.getOrNull(2) === selfLoader) return
         }
-        p.setThrowable(ClassNotFoundException(name))
+        p.throwable = ClassNotFoundException(name)
         fnote("$what $name")
     }
 
@@ -515,6 +759,9 @@ object AntiDetect : SwitchFeature(
 
     /** 当前线程是否正处在"读 /proc/self/maps 族"的窗口里。 */
     private val mapsWindow = ThreadLocal<Boolean>()
+
+    /** 当前线程是否正处在"读 /proc/<pid>/status"的窗口里（TracerPid 在这里）。 */
+    private val statusWindow = ThreadLocal<Boolean>()
 
     /** 跳过循环的重入深度（避免 after 钩子里再调原方法时无限递归）。 */
     private val skipDepth = ThreadLocal<Int>()
@@ -541,13 +788,17 @@ object AntiDetect : SwitchFeature(
         return k
     }
 
-    private fun markMaps(p: XC_MethodHook.MethodHookParam) {
+    private fun markMaps(p: HookParam) {
         val path = when (val a = p.args.firstOrNull()) {
             is String -> a
             is File -> a.path
             else -> return
         }
-        if (path.contains("/proc/") && path.contains("maps")) mapsWindow.set(true)
+        if (!path.contains("/proc/")) return
+        if (path.contains("maps")) mapsWindow.set(true)
+        // 7.11.2 的 Weapon `p0.ab` 读 `/proc/<pid>/status` 找 TracerPid；
+        // Bugly / MobAds 也读同一个文件（VmSize / Threads），所以这里**只改那一行**。
+        if (path.endsWith("/status")) statusWindow.set(true)
     }
 
     /**
@@ -557,7 +808,11 @@ object AntiDetect : SwitchFeature(
      * 读完（`readLine()` 返回 null）就把窗口关掉：maps 只读一次，窗口随之结束，
      * 之后同一线程上任何读文件都不再被扫描。
      */
-    private fun filterMapsLine(p: XC_MethodHook.MethodHookParam) {
+    private fun filterMapsLine(p: HookParam) {
+        if (statusWindow.get() == true) {
+            filterStatusLine(p)
+            return
+        }
         if (mapsWindow.get() != true) return
         val line = p.result as? String
         if (line == null) {
@@ -580,6 +835,26 @@ object AntiDetect : SwitchFeature(
         }
         p.result = cur
         fnote("maps dropped $dropped line(s)")
+    }
+
+    /**
+     * `/proc/<pid>/status` 里的 `TracerPid:` 行改写为 0。
+     *
+     * **不能丢行**：探测代码通常是 `readLine()` 循环 + `line.contains("TracerPid")`，
+     * 丢行会让它读到 EOF 拿到 null 再 NPE（Weapon 的 catch 会把它记成
+     * `RISK_EXCEPTION_HAPPEN`，反而更像"环境异常"）。改写值则与"没被调试"完全一致。
+     */
+    private fun filterStatusLine(p: HookParam) {
+        val line = p.result as? String
+        if (line == null) {
+            statusWindow.set(false) // EOF：窗口结束
+            return
+        }
+        if (!line.startsWith("TracerPid")) return
+        val clean = "TracerPid:\t0"
+        if (line == clean) return
+        p.result = clean
+        fnote("status TracerPid -> 0")
     }
 
     // ── 装机自检：把"过滤后的回答"写一行 ────────────────────────────────
@@ -607,7 +882,7 @@ object AntiDetect : SwitchFeature(
     }
 
     private fun selfCheck(whenTag: String) {
-        val ctx = android.app.AndroidAppHelper.currentApplication() ?: run {
+        val ctx = actCurrentApplication() ?: run {
             KdLog.w("AntiDetect selfcheck: 还拿不到 Application，跳过")
             return
         }
@@ -619,9 +894,23 @@ object AntiDetect : SwitchFeature(
         val kdkitUnderDataApp = runCatching { File("/data/app").list()?.any { it.contains("kdkit") } }.getOrDefault(false)
         val suExit = runCatching { Runtime.getRuntime().exec("su").waitFor() }.getOrDefault(-999)
         val forNameOk = runCatching { Class.forName("de.robv.android.xposed.XposedBridge"); true }.getOrDefault(false)
+        // 属性向量只改「读到的值」，所以必须**从宿主进程里读一次**才算证据：
+        // 反射路径与 Weapon 用的完全一致（`Class.forName("android.os.SystemProperties")`
+        // → `getMethod("get", String::class.java)`），返回值被改写就说明过滤真的生效。
+        val propDebug = runCatching {
+            val c = Class.forName("android.os.SystemProperties")
+            val m = c.getMethod("get", String::class.java)
+            m.invoke(null, "ro.debuggable") as? String
+        }.getOrNull()
+        val propSecure = runCatching {
+            val c = Class.forName("android.os.SystemProperties")
+            val m = c.getMethod("get", String::class.java)
+            m.invoke(null, "ro.secure") as? String
+        }.getOrNull()
         KdLog.i(
             "AntiDetect selfcheck[$whenTag]: pkgs=${pkgs?.size} seesModule=$seesModule seesFramework=$seesFramework " +
-                "/data/adb=$adbDir /data/app~kdkit=$kdkitUnderDataApp exec(su).exit=$suExit forName(XposedBridge)=$forNameOk",
+                "/data/adb=$adbDir /data/app~kdkit=$kdkitUnderDataApp exec(su).exit=$suExit forName(XposedBridge)=$forNameOk " +
+                "prop(ro.debuggable)=$propDebug prop(ro.secure)=$propSecure",
         )
     }
 
@@ -632,21 +921,28 @@ object AntiDetect : SwitchFeature(
     }
 
     /**
-     * 过滤类命中：前 [MAX_FILTER_LOG] 条逐条记（证明每条过滤都真的生效过），
-     * 之后每 5 分钟一条心跳（证明它**持续**在工作，而不是只在启动时生效过一次）。
+     * 过滤类命中：**按通道**各记前 [MAX_FILTER_LOG] 条，之后每 5 分钟一条心跳。
+     *
+     * 通道 = `what` 的第一个词（`File.exists` / `Files.readAllLines` / `SystemProperties.get` …）。
+     * 为什么不能全局计数：`File.exists /su` 一轮探测就能刷掉 8 条额度，后面的向量
+     * （属性、maps、栈帧）即使真的命中，日志里也只剩每 5 分钟一行心跳 ——
+     * 排查时会误判成"这个向量没装上"（2026-11-29 就这样误判过一次）。
      */
     private fun fnote(what: String) {
-        val k = filterHits.incrementAndGet()
+        val channel = what.substringBefore(' ')
+        val k = filterHits.computeIfAbsent(channel) { AtomicInteger(0) }.incrementAndGet()
+        totalFilterHits.incrementAndGet()
         if (k <= MAX_FILTER_LOG) {
-            KdLog.i("AntiDetect: filtered $what (#$k)")
+            KdLog.i("AntiDetect: filtered $what (#$k on $channel)")
             return
         }
-        if (RateLimit.every("antidetect.filter.heartbeat", 300_000)) {
-            KdLog.i("AntiDetect: filter heartbeat #$k ($what)")
+        if (RateLimit.every("antidetect.filter.heartbeat.$channel", 300_000)) {
+            KdLog.i("AntiDetect: filter heartbeat $channel #$k ($what)")
         }
     }
 
-    private val filterHits = AtomicInteger(0)
+    private val filterHits = java.util.concurrent.ConcurrentHashMap<String, AtomicInteger>()
+    private val totalFilterHits = AtomicInteger(0)
     private val MAX_FILTER_LOG = 8
 
     /**
@@ -669,3 +965,9 @@ object AntiDetect : SwitchFeature(
     private val MAX_LOG = 6
 
 }
+
+/** 当前进程的 Application（现代 API 不再提供 `AndroidAppHelper`）。反射取，避免隐藏 API 依赖。 */
+private fun actCurrentApplication(): android.app.Application? = runCatching {
+    val c = Class.forName("android.app.ActivityThread")
+    c.getMethod("currentApplication").invoke(null) as? android.app.Application
+}.getOrNull()

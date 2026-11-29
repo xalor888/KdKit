@@ -1,6 +1,7 @@
 package dev.xalor.kdkit.features.host
 
-import de.robv.android.xposed.XC_MethodHook
+import dev.xalor.kdkit.hook.HookParam
+import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
 import dev.xalor.kdkit.util.Capture
@@ -61,7 +62,7 @@ object H5BridgeLog : SwitchFeature(
      * （可能延迟回调、可能多次回调、也可能根本不回）。硬凑配对会造出看起来很确定、
      * 实际是猜的关联 —— 那比不配对更糟。所以两条记录各自带 `callbackFun`，配对留给读者。
      */
-    private fun recordReturn(p: de.robv.android.xposed.XC_MethodHook.MethodHookParam) {
+    private fun recordReturn(p: dev.xalor.kdkit.hook.HookParam) {
         val payload = p.args.getOrNull(0) as? String ?: return
         val funName = runCatching {
             val f = p.thisObject?.javaClass?.getDeclaredField("callbackFun")
@@ -73,7 +74,7 @@ object H5BridgeLog : SwitchFeature(
         Capture.append("H5RET ${funName ?: "?"} count=$count len=${payload.length} ${payload.take(400)}")
     }
 
-    private fun record(param: de.robv.android.xposed.XC_MethodHook.MethodHookParam) {
+    private fun record(param: dev.xalor.kdkit.hook.HookParam) {
         val action = param.args.firstOrNull { it is String } as? String ?: return
         if (action.isEmpty()) return
         val json = param.args.firstOrNull { it is JSONObject } as? JSONObject

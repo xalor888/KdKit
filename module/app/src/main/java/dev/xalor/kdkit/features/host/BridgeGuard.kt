@@ -1,6 +1,7 @@
 package dev.xalor.kdkit.features.host
 
-import de.robv.android.xposed.XC_MethodHook
+import dev.xalor.kdkit.hook.HookParam
+import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
@@ -112,7 +113,7 @@ object BridgeGuard : SwitchFeature(
         )
     }
 
-    private fun decide(param: XC_MethodHook.MethodHookParam) {
+    private fun decide(param: HookParam) {
         val action = param.args.firstOrNull { it is String } as? String ?: return
         val json = param.args.firstOrNull { it is JSONObject } as? JSONObject
         val url = json?.optString("url").orEmpty()
@@ -132,7 +133,7 @@ object BridgeGuard : SwitchFeature(
         //
         // 现状：7.9.0 的两个重载都是 `V`（`check_bridge_guard_void.py` 逐条断言）。
         // 这里加运行时判断，是为了让下个版本即使变成非 void 也只是"拦截失效"而不是"宿主崩"。
-        // `MethodHookParam.method` 声明成 `Member`，`returnType` 在 `Method` 上 —— 要转。
+        // `HookParam.method` 声明成 `Member`，`returnType` 在 `Method` 上 —— 要转。
         val hooked = param.method as? java.lang.reflect.Method
         if (hooked == null || hooked.returnType != Void.TYPE) {
             if (nonVoidWarned.compareAndSet(false, true)) {

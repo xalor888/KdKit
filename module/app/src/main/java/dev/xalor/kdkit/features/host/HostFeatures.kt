@@ -1,7 +1,6 @@
 package dev.xalor.kdkit.features.host
 
-import de.robv.android.xposed.XC_MethodHook
-import de.robv.android.xposed.XposedHelpers
+import dev.xalor.kdkit.hook.Helpers
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
@@ -58,33 +57,35 @@ object ReqHeaders : SwitchFeature(
         KdLog.i("ReqHeaders armed (hooks=$n, budget=$BUDGET)")
     }
 
-    /** Volley 的规范钩点：`com.android.volley.v.getHeaders()`（每个请求都会走） */
-    private fun hookVolleyHeaders(gate: String): Int = try {
-        XposedHelpers.findAndHookMethod("com.android.volley.v", Xp.classLoader,
-            "getHeaders", object : XC_MethodHook() {
-                override fun afterHookedMethod(p: MethodHookParam) {
-                    if (!KdConfig.isOn(gate, false)) return
-                    if (!RateLimit.firstN("hdr.volley", BUDGET)) return
-                    val m = p.result as? Map<*, *> ?: return
-                    val url = runCatching {
-                        XposedHelpers.callMethod(p.thisObject, "getUrl").toString()
-                    }.getOrNull() ?: ""
-                    val short = url.substringAfter("://").substringBefore('?')
-                    val line = m.entries.joinToString(" | ") { (k, v) -> "$k=${v.toString().take(64)}" }
-                    // 业务域 `__pid`：决定服务端按哪个域校验。重放工具此前不看它，
-                    // 于是"pid 带错"会被误归因成"签名不对"。
-                    // 链路：volley 请求对象 → HWRequest.mInputBase → InputBase.__pid。
-                    // 拿不到就写 `-`，不猜也不省略（省略会让人以为这个接口没有域）。
-                    val pid = pidOf(p.thisObject)
-                    KdLog.i("HDR(v) $short pid=$pid :: ${line.take(MAX)}")
-                    Capture.append("HDR(v) $short pid=$pid :: $line")
-                }
-            })
-        1
-    } catch (t: Throwable) {
-        KdLog.w("ReqHeaders: volley hook failed: ${t.message}")
-        0
-    }
+    /**
+     * Volley 的规范钩点：`com.android.volley.v.getHeaders()`（每个请求都会走）。
+     *
+     * 走 [Xp.hook] 而不是直接调 `Helpers.findAndHookMethod`：后者的**返回值是"挂了几个重载"**，
+     * 失败时是 0，而旧代码无论成败都 `1`。于是 `armed (hooks=3)` 在三条全没挂上时照样打印，
+     * 台账里也一条都没有 —— 这就是真机上 `hot features with no hooks: req_headers` 的来源
+     * （2026-11-29 实测）。`Xp.hook` 同时补齐改名候选与 `HookAudit` 记账。
+     */
+    private fun hookVolleyHeaders(gate: String): Int = if (Xp.hook(
+            "com.android.volley.v", "getHeaders",
+            gate = gate,
+            onAfter = { p ->
+                if (!RateLimit.firstN("hdr.volley", BUDGET)) return@hook
+                val m = p.result as? Map<*, *> ?: return@hook
+                val url = runCatching {
+                    Helpers.callMethod(p.thisObject, "getUrl").toString()
+                }.getOrNull() ?: ""
+                val short = url.substringAfter("://").substringBefore('?')
+                val line = m.entries.joinToString(" | ") { (k, v) -> "$k=${v.toString().take(64)}" }
+                // 业务域 `__pid`：决定服务端按哪个域校验。重放工具此前不看它，
+                // 于是"pid 带错"会被误归因成"签名不对"。
+                // 链路：volley 请求对象 → HWRequest.mInputBase → InputBase.__pid。
+                // 拿不到就写 `-`，不猜也不省略（省略会让人以为这个接口没有域）。
+                val pid = pidOf(p.thisObject)
+                KdLog.i("HDR(v) $short pid=$pid :: ${line.take(MAX)}")
+                Capture.append("HDR(v) $short pid=$pid :: $line")
+            },
+        )
+    ) 1 else 0
 
     /**
      * 从 volley 请求对象读出业务域 `__pid`。
@@ -105,45 +106,35 @@ object ReqHeaders : SwitchFeature(
     }
 
     /** 静态头表：`public static getStaticHeaders()Ljava/util/Map;` */
-    private fun hookStaticHeaders(gate: String): Int = try {
-        XposedHelpers.findAndHookMethod("com.baidu.homework.common.net.Net", Xp.classLoader,
-            "getStaticHeaders", object : XC_MethodHook() {
-                override fun afterHookedMethod(p: MethodHookParam) {
-                    if (!KdConfig.isOn(gate, false)) return
-                    if (!RateLimit.firstN("hdr.static", 4)) return
-                    val m = p.result as? Map<*, *> ?: return
-                    val line = m.entries.joinToString(" | ") { (k, v) -> "$k=${v.toString().take(64)}" }
-                    KdLog.i("HDR(static) ${line.take(MAX)}")
-                    Capture.append("HDR(static) $line")
-                }
-            })
-        1
-    } catch (t: Throwable) {
-        KdLog.w("ReqHeaders: getStaticHeaders hook failed: ${t.message}")
-        0
-    }
+    private fun hookStaticHeaders(gate: String): Int = if (Xp.hook(
+            "com.baidu.homework.common.net.Net", "getStaticHeaders",
+            gate = gate,
+            onAfter = { p ->
+                if (!RateLimit.firstN("hdr.static", 4)) return@hook
+                val m = p.result as? Map<*, *> ?: return@hook
+                val line = m.entries.joinToString(" | ") { (k, v) -> "$k=${v.toString().take(64)}" }
+                KdLog.i("HDR(static) ${line.take(MAX)}")
+                Capture.append("HDR(static) $line")
+            },
+        )
+    ) 1 else 0
 
     /** 每次请求的头表：`d(String,String,String,HashMap)`（synthetic，但会被调用） */
-    private fun hookPerRequestHeaders(gate: String): Int = try {
-        XposedHelpers.findAndHookMethod("com.baidu.homework.common.net.Net", Xp.classLoader,
-            "d", String::class.java, String::class.java, String::class.java, HashMap::class.java,
-            object : XC_MethodHook() {
-                override fun beforeHookedMethod(p: MethodHookParam) {
-                    if (!KdConfig.isOn(gate, false)) return
-                    if (!RateLimit.firstN("hdr.request", BUDGET)) return
-                    val m = p.args.getOrNull(3) as? Map<*, *> ?: return
-                    val url = (p.args.getOrNull(0) as? String) ?: ""
-                    val short = url.substringAfter("://").substringBefore('?')
-                    val line = m.entries.joinToString(" | ") { (k, v) -> "$k=${v.toString().take(64)}" }
-                    KdLog.i("HDR $short :: ${line.take(MAX)}")
-                    Capture.append("HDR $short :: $line")
-                }
-            })
-        1
-    } catch (t: Throwable) {
-        KdLog.w("ReqHeaders: per-request hook failed: ${t.message}")
-        0
-    }
+    private fun hookPerRequestHeaders(gate: String): Int = if (Xp.hook(
+            "com.baidu.homework.common.net.Net", "d",
+            String::class.java, String::class.java, String::class.java, HashMap::class.java,
+            gate = gate,
+            onBefore = { p ->
+                if (!RateLimit.firstN("hdr.request", BUDGET)) return@hook
+                val m = p.args.getOrNull(3) as? Map<*, *> ?: return@hook
+                val url = (p.args.getOrNull(0) as? String) ?: ""
+                val short = url.substringAfter("://").substringBefore('?')
+                val line = m.entries.joinToString(" | ") { (k, v) -> "$k=${v.toString().take(64)}" }
+                KdLog.i("HDR $short :: ${line.take(MAX)}")
+                Capture.append("HDR $short :: $line")
+            },
+        )
+    ) 1 else 0
 }
 
 /**
