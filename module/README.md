@@ -1,7 +1,7 @@
 # KdKit — 快对增强模块
 
 A WeKit-style module for **`com.kuaiduizuoye.scan`（快对）**: ad removal plus a 口算/语文/单词 PK
-assistant, with a **MIUIX-native two-page settings UI**（概览 / 选项 + 悬浮胶囊底栏）.
+assistant, with a **Mochi / Liquid Glass two-page settings UI**（概览 / 选项 + 悬浮玻璃标签栏）.
 
 **范式**：模块骨架（入口 / HookCore / FeatureRegistry / 配置通道 / 日志 / 抓取）与
 [`PARADIGM.md`](PARADIGM.md) 一致；`baicizhan-kit` 的 BCZKit 按同一份契约移植。
@@ -24,9 +24,13 @@ module/
     features/pk/PkAssist.kt        WebView JS injection
     features/pk/PkScript.kt        the PK userscript
     ui/MainActivity.kt             Compose settings UI entry
-    ui/SettingsScreen.kt           概览 / 选项两页 + 悬浮胶囊底栏
-    ui/MiuixSettings.kt            MIUIX 组件封装（Section / Card / 底栏）
-    ui/theme/KdTheme.kt            MIUIX 主题（MiuixTheme + Material 桥接）
+    ui/SettingsScreen.kt           概览 / 选项两页 + 悬浮玻璃标签栏
+    ui/MochiUi.kt                  分组色板 + 列表行首图标块
+    ui/OptionEditors.kt            子选项编辑器（开关 / 文本）
+    ui/OobeFlow.kt                 四步引导
+    ui/AboutPage.kt                关于与更新
+    ui/KdIcons.kt                  自绘图标集（含 SVG path 解析）
+    ui/theme/KdTheme.kt            全应用唯一的 MochiTheme
 ```
 
 ## Build
@@ -365,26 +369,33 @@ $ python3 kit/scripts/module_report.py --adb emulator-5558 --out work/module_rep
 另外：
 观察类（`h5_bridge_log`）与防护类（`bridge_guard`）共用同一个文件，kit 侧一次 pull 就能出全部报表。
 
-## 设置界面（v1.6，设计见 [`UI.md`](UI.md)）
+## 设置界面（v1.7，设计见 [`UI.md`](UI.md) §18）
 
-界面是 **2 页（概览 / 选项）+ MIUIX 悬浮胶囊底栏**；选项页顶部用 6 分组 `TabRow` 切换：
+界面是 **2 页（概览 / 选项）+ Liquid Glass 悬浮标签栏**，组件全部来自
+[`Mochi-Compose`](../reference/Mochi-Compose)；玻璃由它传递依赖的
+[`Backdrop`](../reference/AndroidLiquidGlass) 渲染，主题只在 `ui/theme/KdTheme.kt` 配一次。
 
 | 页面 | 内容 |
 |---|---|
 | 概览 | 健康卡（libxposed 远程配置 N 项）、搜索、推荐配置 / 恢复默认 / 全部关闭、6 个分组进度、外观、关于 |
-| 选项 | 顶部 6 分组 TabRow：广告(7) / 内容(5) / 省心(7) / 答题(1) / 外观(1) / 诊断(22)；组级全开 / 全关 |
+| 选项 | 顶部 6 分组折行 chips：广告(7) / 内容(5) / 省心(7) / 答题(1) / 外观(1) / 诊断(22)；组级全开 / 全关 |
 
 | 元素 | 说明 |
 |---|---|
-| 顶栏 | 大标题 + `已启用 N / 43 · 快对 7.11.2`；滚动时收成小标题 |
+| 底栏 | `MochiTabScaffold`：玻璃胶囊浮在内容之上，选中态实心图标 + 玻璃块，滚动时收起；列表最后一项靠 `LocalMochiBottomBarInset` 自动让位，不再硬编码 clearance |
+| 顶栏 | 大标题 + `已启用 N / 43 · 快对 7.11.2`；滚动时收成小标题并带边缘模糊 |
 | 行 | 人话标题 + 一句话说明 + 开关；**点行**打开详情对话框（技术说明、标识、热/冷、子选项） |
 | 批量 | 组头「全开 / 全关」；概览「推荐配置 / 恢复默认 / 全部关闭」 |
-| 材质 | 全部走 MIUIX 默认色：页面 `surface`、卡片 `surfaceContainer`；**不再自绘玻璃** |
+| 图标 | 自绘（`ui/KdIcons.kt`，24 网格 / 2px 圆头），不用图标库：线性图标在 17dp 色块里会糊 |
+| 材质 | 玻璃开关决定 `mochiGlassMaterials()` 或纯色 `MochiMaterials()`，布局与控件不变 |
 
 43 个功能仍然全部可达；`SettingsCopy` 的 39 条文案与 `SettingsCopyTest` 不变。子选项通过行详情里的
 `OptionsSection` 可编辑（布尔 switch / 字符串输入）。反检测 `anti_detect` 归「省心」并默认开启。
 
-截图：`work/ui_v6/overview-light.png`、`ads-light.png`、`content-light.png`、`appearance-light.png`、`diagnostics-light.png`、`overview-dark.png`、`content-dark.png`、`appearance-dark.png`、`feature-detail.png`。
+截图见 `docs/screenshots/`：`after-overview-light.png`、`after-overview-bottom.png`、
+`after-options-light.png`、`after-detail-dialog.png`、`after-detail-editor.png`、
+`after-about-light.png`、`after-overview-dark.png`、`after-oobe-welcome.png`；
+同目录下的 `before-*.png` 是 MIUIX 版对照。
 
 文案纪律（`ui/SettingsCopyTest`）：文案恰好覆盖 39 个 id；副标题 ≤ 22 字且不含类名/括号实现细节；标题 ≤ 8 字；「去广告」组不混入非广告功能。
 
