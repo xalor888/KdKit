@@ -2,7 +2,9 @@ name: Release
 
 on:
   push:
-    tags: [ 'v*' ]
+    # `v*` 是历史 tag；`<versionCode>-<versionName>`（如 `14-1.5.1`）是 LSPosed
+    # 官方仓库要求的格式，两种都要能触发发布。
+    tags: [ 'v*', '[0-9]*-*' ]
   workflow_dispatch:
 
 permissions:
@@ -78,12 +80,26 @@ jobs:
           grep -q 'CN=KdKit' /tmp/apksigner.txt
           grep -q 'SHA-256 digest: 31fcbb1b32e019954b8d80f5837d64b8c15f1f78eaeba3400970c5092050cf37' /tmp/apksigner.txt
 
+      # 签名对了不代表管理器认它是现代模块：AAR 的 manifest merge 能把
+      # `xposedminversion` 带回最终 APK，而源码里一条都没有。这道断言只读产物，
+      # 缺了它，legacy 横幅会绕过所有源码门禁直接发出去。
+      - name: Verify modern module artifact
+        run: module/scripts/check_modern_apk.sh module/app/build/outputs/apk/release/app-release.apk
+
       - name: Name artifact after the tag
         run: |
           set -euo pipefail
-          cp module/app/build/outputs/apk/release/app-release.apk "KdKit-${GITHUB_REF_NAME}.apk"
-          sha256sum "KdKit-${GITHUB_REF_NAME}.apk" | tee "KdKit-${GITHUB_REF_NAME}.apk.sha256"
-          ls -l "KdKit-${GITHUB_REF_NAME}.apk"
+          # tag 有两种形态：`v1.5.1`（旧）与 `14-1.5.1`（LSPosed 官方）。
+          # 资产名统一为 `KdKit-<versionName>.apk`，索引里的 releaseUrl 才不会 404。
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          if [[ "$TAG" =~ ^([0-9]+)-(.+)$ ]]; then
+            VER="${BASH_REMATCH[2]}"
+          fi
+          cp module/app/build/outputs/apk/release/app-release.apk "KdKit-${VER}.apk"
+          sha256sum "KdKit-${VER}.apk" | tee "KdKit-${VER}.apk.sha256"
+          echo "VER=${VER}" >> "$GITHUB_ENV"
+          ls -l "KdKit-${VER}.apk"
 
       # LSPosed / Vector 的"模块仓库"读的是静态 JSON（repo.json + modules.json）。
       # md5 / size 必须和刚发出去的 APK 完全一致，所以在这里用脚本回写、再提交回 main，
@@ -107,9 +123,21 @@ jobs:
         continue-on-error: true
         run: |
           set -euo pipefail
-          VER="${GITHUB_REF_NAME#v}"
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
           CODE="$(grep -oE 'versionCode = [0-9]+' module/app/build.gradle.kts | head -1 | grep -oE '[0-9]+')"
-          python3 kit/scripts/gen_repo_index.py "KdKit-${GITHUB_REF_NAME}.apk" "$VER" "$CODE"
+          if [[ "$TAG" =~ ^([0-9]+)-(.+)$ ]]; then
+            CODE="${BASH_REMATCH[1]}"
+            VER="${BASH_REMATCH[2]}"
+          fi
+          # 索引里的 releaseUrl 指向哪个仓库的 release。默认个人仓库；
+          # 发到 LSPosed 官方仓库后把仓库变量 KD_RELEASE_BASE 设成
+          # https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases/download
+          ARGS=(--tag "$TAG")
+          if [ -n "${KD_RELEASE_BASE:-}" ]; then
+            ARGS+=(--release-base "$KD_RELEASE_BASE")
+          fi
+          python3 kit/scripts/gen_repo_index.py "KdKit-${VER}.apk" "$VER" "$CODE" "${ARGS[@]}"
           git config user.name "kdkit-bot"
           git config user.email "kdkit-bot@users.noreply.github.com"
           git add docs/modules.json
@@ -127,3 +155,5 @@ jobs:
             done
             echo "::warning::索引推送失败，请手动补一次 docs/modules.json"
           fi
+        env:
+          KD_RELEASE_BASE: ${{ vars.KD_RELEASE_BASE }}

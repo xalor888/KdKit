@@ -25,11 +25,16 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "dev.xalor.kdkit"
+        // 官方 LSPosed 仓库要求仓库名 = 包名，且只接受两种可验证的命名空间：
+        // `io.github.<用户名>.*`（免域名）或自持域名的根域 TXT 记录。
+        // `dev.xalor.kdkit` 的根域 `xalor.dev` 未注册 ⇒ 机器人判 invalid。
+        // 这里只改**安装包名**，Kotlin 包/入口类仍是 `dev.xalor.kdkit.*`，
+        // 因此 java_init.list、provider authority 与源码目录都不动。
+        applicationId = "io.github.xalor888.kdkit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
-        versionName = "1.4.3"
+        versionCode = 16
+        versionName = "1.5.3"
     }
 
     buildFeatures {
@@ -97,7 +102,17 @@ android {
 }
 
 dependencies {
-    compileOnly(files("../libs/XposedBridgeApi-82.jar"))
+    // libxposed：现代模块 API（102 = LSPosed 当前 API 等级）。
+    // compileOnly：类由框架在运行时提供，不进 APK。
+    compileOnly("io.github.libxposed:api:102.0.0")
+
+    // libxposed service：**设置应用侧**写远程配置的官方通道。
+    // 它是普通 implementation（不是 compileOnly）：`XposedServiceHelper` / `RemotePreferences`
+    // 与 `XposedProvider` 必须真的在 APK 里，守护进程会在模块 uid 启动时通过
+    // `io.github.xalor888.kdkit.XposedService` 这个 ContentProvider 把 IXposedService binder 推进来。
+    // 宿主侧的读取不走它，走 `XposedInterface.getRemotePreferences()`。
+    implementation("io.github.libxposed:service:102.0.0")
+
     testImplementation("junit:junit:4.13.2")
 
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
