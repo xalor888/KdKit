@@ -9,10 +9,10 @@ on:
 
 permissions:
   contents: write
-  # 更新索引后同一流程里直接把 docs/ 发布到 Pages。
-  # 不用"等 Pages 工作流被 push 触发"：用 GITHUB_TOKEN 推的提交不会触发其它 workflow。
-  pages: write
-  id-token: write
+  # 索引提交推回 main 后，用 workflow_dispatch 触发 pages.yml 去部署。
+  # 本 workflow 自己不做 Pages 部署：它跑在 tag ref 上，而 github-pages environment
+  # 的部署分支策略只允许 main，upload/deploy-pages 会直接被拒。
+  actions: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -74,7 +74,7 @@ jobs:
           set -euo pipefail
           APK=module/app/build/outputs/apk/release/app-release.apk
           test -f "$APK"
-          BT="$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/* | sort -V | tail -1)"
+          BT="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
           "$BT/apksigner" verify --print-certs "$APK" | tee /tmp/apksigner.txt
           # 证书 DN 必须是发布证书，回退 debug 签名时这里会失败
           grep -q 'CN=KdKit' /tmp/apksigner.txt
@@ -115,14 +115,16 @@ jobs:
           generate_release_notes: true
           draft: false
 
-      - name: Deploy LSPosed index to Pages
-        uses: actions/configure-pages@v5
       - name: Update LSPosed repo index
+        id: index
         # 容错：索引只是下载页的元数据，抢推失败**绝不能**拖累 APK 发布
         # （2026-11-15 真踩到：本地同时推了 main，这里 push 被 reject，整条 release 变红、APK 没发）
         continue-on-error: true
         run: |
           set -euo pipefail
+          # deploy=false：索引没能落到 main，此时部署只会把旧内容再发一遍。
+          # 只有"已推送"或"本来就没变"才值得触发 Pages。
+          echo "deploy=false" >> "$GITHUB_OUTPUT"
           TAG="${GITHUB_REF_NAME}"
           VER="${TAG#v}"
           CODE="$(grep -oE 'versionCode = [0-9]+' module/app/build.gradle.kts | head -1 | grep -oE '[0-9]+')"
@@ -143,11 +145,13 @@ jobs:
           git add docs/modules.json
           if git diff --cached --quiet; then
             echo "index unchanged"
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore(repo): LSPosed index for ${GITHUB_REF_NAME} [skip ci]"
             # 先同步远端再推；冲突时以本次生成的索引为准（它对应刚发的 APK）
             for i in 1 2 3; do
               if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+                echo "deploy=true" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
               git rebase --abort || true
@@ -157,3 +161,81 @@ jobs:
           fi
         env:
           KD_RELEASE_BASE: ${{ vars.KD_RELEASE_BASE }}
+
+      # 把刚提交的索引真正发到 Pages。
+      #
+      # 为什么不在本 workflow 里 upload-pages-artifact + deploy-pages：
+      #   release 在 tag ref 上跑，而 github-pages environment 配了"只允许 main"的
+      #   部署分支策略，直接部署会被拒（实测报错：
+      #   `Tag "..." is not allowed to deploy to github-pages due to environment protection rules`）。
+      #
+      # 为什么也不靠 push 自然触发 pages.yml：
+      #   GITHUB_TOKEN 推出去的提交不会触发其它 workflow 的 push 事件，所以去掉
+      #   `[skip ci]` 也没用（`[skip ci]` 只是额外的保险）。workflow_dispatch 是官方
+      #   例外——它一定会创建 run，因此这里显式触发 pages.yml。
+      - name: Trigger Pages deploy for the fresh index
+        # 索引已在 main 上（刚推上去，或本来就没变）才部署。
+        if: steps.index.outputs.deploy == 'true'
+        timeout-minutes: 20
+        # 与上面的索引提交一致：Pages 出问题**不能**拖累 APK 发布
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          latest_dispatch_run() {
+            gh run list --workflow pages.yml --event workflow_dispatch --branch main \
+              --limit 1 --json databaseId --jq '.[0].databaseId // empty'
+          }
+
+          # 触发一次 pages.yml 并等它跑完；失败返回非 0。
+          deploy_once() {
+            local before latest run_id
+            before="$(latest_dispatch_run)"
+            gh workflow run pages.yml --ref main
+            run_id=""
+            for _ in $(seq 1 12); do
+              sleep 5
+              latest="$(latest_dispatch_run)"
+              if [ -n "$latest" ] && [ "$latest" != "$before" ]; then
+                run_id="$latest"
+                break
+              fi
+            done
+            if [ -z "$run_id" ]; then
+              echo "::warning::已触发 pages.yml，但 60s 内没查到新的 run，请到 Actions 页面确认"
+              return 1
+            fi
+            echo "Pages run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${run_id}"
+            gh run watch "$run_id" --exit-status --interval 10
+          }
+
+          # deploy-pages 偶发查不到刚上传的 artifact（2026-11-29 run 46264699410），
+          # 重跑即恢复。所以失败后整条 Pages 流程再走一次，而不是盲目 sleep。
+          if deploy_once; then
+            echo "索引已发布到 Pages"
+          else
+            echo "::warning::首次 Pages 部署失败，重试一次"
+            if ! deploy_once; then
+              echo "::warning::Pages 部署仍失败，线上索引可能还是旧版；可手动 gh workflow run pages.yml 补一次"
+              exit 1
+            fi
+          fi
+
+          # 这条链路曾经"看起来绿了、线上还是旧版"，所以最后直接问线上要答案。
+          # Pages CDN 有几秒到几十秒的传播延迟，给足重试窗口再判失败。
+          URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/modules.json"
+          want="$VER"
+          for i in $(seq 1 12); do
+            live="$(curl -fsS --max-time 15 "${URL}?cb=$(date +%s)" | python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["version"])' 2>/dev/null || true)"
+            if [ "$live" = "$want" ]; then
+              echo "线上索引已是 ${live}：${URL}"
+              exit 0
+            fi
+            echo "第 ${i} 次检查：线上=${live:-<读不到>} 期望=${want}"
+            sleep 10
+          done
+          echo "::warning::Pages 部署成功但 ${URL} 仍是 ${live:-<读不到>}（期望 ${want}）；CDN 可能还在传播，稍后手动确认"
+          exit 1
