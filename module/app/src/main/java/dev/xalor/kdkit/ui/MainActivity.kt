@@ -7,14 +7,10 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,26 +18,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdConfigBridge
-import dev.xalor.kdkit.ui.liquidglass.LocalLiquidGlassBlur
-import dev.xalor.kdkit.ui.liquidglass.LocalLiquidGlassEnabled
 import dev.xalor.kdkit.ui.theme.KdTheme
-import dev.xalor.kdkit.ui.theme.LocalKdDark
 import dev.xalor.kdkit.ui.theme.UiPrefs
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import ui.feice.mochi.effect.overscroll.ProvideMochiOverscroll
+import ui.feice.mochi.theme.MochiDefaults
+import ui.feice.mochi.utils.mochiEnableEdgeToEdge
 
 /**
  * 唯一 Activity：路由（引导 / 设置 / 关于）+ 主题 + 系统栏适配。
  *
  * ### 状态栏 / 导航栏
  *
- * `enableEdgeToEdge()` 把内容铺到全屏，然后用 **`WindowInsetsControllerCompat`** 按主题
- * 切换状态栏与导航栏图标明暗（浅色主题→深色图标，深色主题→浅色图标）。
- * 每一页自己用 `statusBarsPadding()` / `navigationBarsPadding()` 让出安全区 ——
- * 之前"状态栏没适配"就是只做了前者、忘了后者。
+ * `mochiEnableEdgeToEdge()` 把内容铺到全屏（必须在 `super.onCreate` 之前），
+ * 之后状态栏 / 导航栏图标明暗由最外层 `MochiTheme` 按 `colors.isDark` 自动写窗口 ——
+ * 页面不再自己调 `WindowInsetsControllerCompat`，也不手写 `statusBarsPadding()`：
+ * Mochi 的标题骨架和标签页骨架已经把安全区算进去了。
  *
  * ### 启动速度
  *
@@ -51,7 +44,8 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        // 必须在 super.onCreate 之前：它要改 window 的 decorFitsSystemWindows
+        mochiEnableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         // KdConfig.attachApp 只读一个 SharedPreferences（快），留在 onCreate；
@@ -82,18 +76,15 @@ class MainActivity : ComponentActivity() {
                 }, "kdkit-publisher").start()
             }
 
-            KdTheme(themeMode = mode) {
-                val dark = LocalKdDark.current
-                // 系统栏图标明暗跟随主题；每次主题切换都会重新执行
-                SideEffect { applyBarIcons(dark) }
+            KdTheme(themeMode = mode, glass = glass) {
                 // 关于页是设置页之上的一层；系统返回键要回设置页，而不是直接退出整个应用。
                 BackHandler(enabled = about) { about = false }
 
-                CompositionLocalProvider(
-                    LocalLiquidGlassEnabled provides glass,
-                    LocalLiquidGlassBlur provides 1f,
-                ) {
-                    val page: @Composable () -> Unit = {
+                // 全局越界回弹（Cresto）：Mochi 的标题骨架自己也会建一份，这里保证自定义滚动容器也有
+                ProvideMochiOverscroll {
+                    // 根节点铺分组底色（浅灰 / 深黑），卡片才有"浮起来"的层次；
+                    // 不能用纯白，否则白卡片叠白底、分组直接糊在一起。
+                    Box(Modifier.fillMaxSize().background(MochiDefaults.groupedBackground())) {
                         when {
                             !oobeDone -> OobeFlow(onDone = { oobeDone = true })
                             about -> AboutPage(
@@ -114,27 +105,8 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     }
-                    // 根节点不再套 graphicsLayer：全屏 RenderNode + 小米窗口打开模糊
-                    // 会在 libhwui 的 MiBackgroundBlurBlend 里崩（见 LiquidGlassMaterial.kt）。
-                    Box(Modifier.fillMaxSize()) {
-                        // 用 MIUIX 的 `surface` 而不是 `background`：前者是页面底（浅灰），
-                        // 后者是纯白，只适合做卡片/输入框。根节点也统一，避免切换页面时闪白。
-                        Box(Modifier.fillMaxSize().background(MiuixTheme.colorScheme.surface)) { page() }
-                    }
                 }
             }
-        }
-    }
-
-    /** 浅色主题 → 深色图标；深色主题 → 浅色图标。 */
-    private fun applyBarIcons(dark: Boolean) {
-        val w = window ?: return
-        val c = WindowInsetsControllerCompat(w, w.decorView)
-        c.isAppearanceLightStatusBars = !dark
-        c.isAppearanceLightNavigationBars = !dark
-        WindowCompat.getInsetsController(w, w.decorView).apply {
-            isAppearanceLightStatusBars = !dark
-            isAppearanceLightNavigationBars = !dark
         }
     }
 }

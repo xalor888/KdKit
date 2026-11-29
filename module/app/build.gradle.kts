@@ -118,16 +118,11 @@ dependencies {
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.material:material-icons-extended")
 
-    // Miuix：整套设置页（标题 / 分组 / 卡片 / 开关行 / 下拉 / 弹窗）都用它
-    implementation("top.yukonga.miuix.kmp:miuix-ui:0.9.3")
-    implementation("top.yukonga.miuix.kmp:miuix-preference:0.9.3")
-
-    // 液态玻璃（与本地 murexide-plus 同版本）：Kyant 的 backdrop + 连续曲率形状
-    implementation("io.github.kyant0:backdrop:2.0.1")
-    implementation("io.github.kyant0:shapes:1.2.1")
+    // Mochi：整套 UI（iOS 26 分组列表 / 开关 / 分段控件 / 弹窗 / 大标题页 / 悬浮玻璃标签栏）。
+    // 它**不依赖 material3**，主题、字体、控件配色全部自己提供。
+    // 液态玻璃本身由它传递依赖的 Kyant `backdrop` 渲染（MochiGlass），不需要我们直接引入。
+    implementation("io.github.feice11:mochi-compose:0.3.0")
 
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.core:core-ktx:1.13.1")
