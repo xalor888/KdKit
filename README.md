@@ -147,7 +147,7 @@ https://xalor888.github.io/KdKit/repo.json
   全部移除；`material3` / `material-icons-extended` 也一起移出依赖
 - 图标改成自绘（`ui/KdIcons.kt`，24 网格 / 2px 圆头，带 SVG path 解析），不再用图标库：
   线性图标缩到 17dp 色块里笔画会糊成一团
-- 列表最后一项不再被悬浮底栏遮住：改用 `LocalMochiBottomBarInset` 自动让位，删掉硬编码的 88dp
+- 底栏让位改成 `LocalMochiBottomBarInset` 自动计算：删掉硬编码的 88dp 补偿，列表末项自己停在胶囊上方
 - 修复健康卡图标名写错（`checkmark-circle` 不存在，会退化成空心圆）
 - 修复详情弹窗「恢复默认」被按钮内边距挤掉一个字（只剩「恢复默」）
 - 修复引导首屏只有一张卡、中间空一大块；「使用说明」页组头与页标题重复
