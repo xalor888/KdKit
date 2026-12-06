@@ -9,6 +9,7 @@ import dev.xalor.kdkit.features.ads.RemoveSplashAd
 import dev.xalor.kdkit.features.ads.RemoveTabAd
 import dev.xalor.kdkit.features.host.AntiDetect
 import dev.xalor.kdkit.features.host.AllowScreenshot
+import dev.xalor.kdkit.features.host.BookDownload
 import dev.xalor.kdkit.features.host.BookHdUnlock
 import dev.xalor.kdkit.features.host.BookZoomUnlock
 import dev.xalor.kdkit.features.host.BlockAdSdk
@@ -76,6 +77,7 @@ object FeatureRegistry {
         AllowScreenshot,
         BookHdUnlock,
         BookZoomUnlock,
+        BookDownload,
         PolicyLinkOpen,
         SkipOnboarding,
         SkipSafeUrlCheck,

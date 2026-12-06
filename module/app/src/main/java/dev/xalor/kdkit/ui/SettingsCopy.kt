@@ -44,7 +44,7 @@ object SettingsCopy {
     val all: List<Copy> = listOf(
         // 去广告
         Copy("rm_splash", Group.ADS, "开屏广告", "打开 App 时那张全屏广告，不再出现"),
-        Copy("rm_main_banner", Group.ADS, "主页/我的 横幅", "主页横幅，以及「我的」页最近书籍下方的运营浮窗广告"),
+        Copy("rm_main_banner", Group.ADS, "主页/我的 横幅", "主页横幅和「我的」页的运营浮窗"),
         Copy("rm_tab_ad", Group.ADS, "页签广告", "首页、我的等页签里的广告卡片"),
         Copy("rm_popup", Group.ADS, "弹窗广告", "突然弹出的广告窗"),
         Copy("rm_feed_ad", Group.ADS, "信息流广告", "答案页、详情页里混在内容中的广告"),
@@ -70,6 +70,7 @@ object SettingsCopy {
         // 放在诊断里会导致点一次「推荐配置」就把默认开启的反检测关掉（2026-11-29 修）。
         Copy("anti_detect", Group.EASE, "反调试绕过", "让 App 的调试检测判定为干净"),
         Copy("allow_screenshot", Group.EASE, "允许截屏", "书籍阅读、大图浏览页截屏不再全黑"),
+        Copy("book_download", Group.CONTENT, "整本下载", "书籍答案页一键存图到相册"),
         Copy("book_hd_unlock", Group.CONTENT, "书籍高清解锁", "书籍图片页按有高清特权处理"),
         Copy("book_zoom_unlock", Group.CONTENT, "书籍自由放大", "书籍图片可放大到 12 倍"),
         Copy("policy_link_open", Group.EASE, "隐私政策链接可点", "摘要页的隐私政策改用内置页打开"),

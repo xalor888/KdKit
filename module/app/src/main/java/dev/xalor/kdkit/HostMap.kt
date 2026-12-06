@@ -230,6 +230,15 @@ object HostMap {
             "com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment",
             "com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment",
             "com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment"),
+        // 答案页的页图列表适配器：`f(List<String> urls, String bookId)` 是**唯一**把
+        // 这一本的页图 URL 列表交给 UI 的地方（`BookDownload` 从这里取数）。
+        // 7.10.2~7.11.2 = `com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter`，
+        // 7.12.0 = `com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter`；
+        // `f` 在 `:663` 三棵树同号同签名。
+        Rename("book.answerAdapter",
+            "com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter",
+            "com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter",
+            "com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter"),
     )
 
     /** 基线名 / 1865 名 / id 三种写法都能查到同一条。 */

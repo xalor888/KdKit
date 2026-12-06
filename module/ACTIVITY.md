@@ -209,6 +209,7 @@
 | `bridge_guard` | `GUARD blocked=<action> reason=<why> url=<url> #n` | cap+log | 5000 |
 | `anti_detect` | `AntiDetect: neutralised <判定点> (#n)` → 之后 `AntiDetect: heartbeat #n` | log | 前 6 条 + 5 分钟心跳 |
 | `book_hd_unlock` | `BOOKHD hd forced` / `BOOKHD buyDialog forced`（`KdLog` 同步 `BookHdUnlock: …`） | cap+log | 每类前 5 条 |
+| `book_download` | `BOOKDL start book=<id> pages=<n>` / `BOOKDL done 已保存 <ok>/<n> → Pictures/KdKit` | cap+log | 每次下载各 1 条 |
 | `book_zoom_unlock` | `BOOKZOOM <before> -> <after>`（启动时 1 条） | cap+log | 启动 1 条 |
 | `policy_link_open` | `POLICY opened <url>`（`KdLog` 同步 `PolicyLinkOpen: opened …`） | cap+log | 前 10 条 |
 | `allow_screenshot` | `SCREENSHOT allow \| scope=<book\|web\|window>`（`KdLog` 同步 `AllowScreenshot: cleared FLAG_SECURE`） | cap+log | 每个 scope 前 5 条 |
