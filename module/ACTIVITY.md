@@ -208,6 +208,7 @@
 | `rc4_probe` | `RC4KEYSTR <key> \| len=` / `RC4KEY <hex>` / `RC4PT <明文>` / `RC4UP <明文>` / `RC4PT(nontext) len=… b64=…` / `RC4UP(nontext) len=… b64=…` | cap | 每类 2000 |
 | `bridge_guard` | `GUARD blocked=<action> reason=<why> url=<url> #n` | cap+log | 5000 |
 | `anti_detect` | `AntiDetect: neutralised <判定点> (#n)` → 之后 `AntiDetect: heartbeat #n` | log | 前 6 条 + 5 分钟心跳 |
+| `allow_screenshot` | `SCREENSHOT allow \| scope=<book\|web\|window>`（`KdLog` 同步 `AllowScreenshot: cleared FLAG_SECURE`） | cap+log | 每个 scope 前 5 条 |
 | `bridge_action_log` | `BRIDGE downloadMedia type=<n> url=…` / `BRIDGE getuserinfo asked identity=…` / `BRIDGE payorder submit len=<n> keys=<k>:<键名> pid=vip`（**只记长度与键名，不记 `payInfo` 的值**） / `BRIDGE decodeHttpRequest url=<host+path> shouldDecode=<0\|1\|?> params=keys=<n>:<键名>`（**URL 已剥 query/fragment；`?` = 页面没传该键，与传 `0` 不是同一条路径**） | cap | 每类 200 |
 | `page_request_log` | `PAGEREQ from=<action> url=<host+path> params=keys=<n>:<键名> method=<0\|1\|?>`（**钩 `dr.f.a` 单一汇聚点** ⇒ 覆盖宿主全部“页面代发请求”的 action，新加 action 不必改代码；`from` 是发起方的 action 类名，剥掉了 `$1` 这类匿名编号；`method` 0=GET / 1=POST，`?` = 取不到；URL 已剥 query） | cap | 500 |
 | `skip_update` | `UPDATE suppressed force-update popup` / `UPDATE forceUp <a> -> 0` | cap+log | 每次 1 条 |

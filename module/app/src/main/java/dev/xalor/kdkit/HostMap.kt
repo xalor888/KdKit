@@ -172,6 +172,11 @@ object HostMap {
         Rename("vip.limitModel", "com.kuaiduizuoye.scan.web.VipLimitViewModel",
             "com.kuaiduizuoye.scan.web.VipLimitViewModel",
             "com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel"),
+        // 整本书图片浏览页（B1 允许截屏的钩子目标）：7.12.0 搬进 `bookdetail.pages.picture`。
+        Rename("host.bookPicturePage",
+            "com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity",
+            "com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity",
+            "com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity"),
     )
 
     /** 基线名 / 1865 名 / id 三种写法都能查到同一条。 */
@@ -241,22 +246,36 @@ object HostMap {
      *  * `CommonWebPictureBrowseActivity.o2→K1`、`v2→R1`。
      */
     private val MEMBERS = listOf(
+        // `oo.f`（RC4）整类平移。判定方式不是"名字看着像"，而是三路对齐：
+        //   ① 描述符逐条相同；② 方法体里的 `RC4Helper` 串与 `invoke-direct Loo/f;->x(` 调用边；
+        //   ③ Robust 补丁号在 `.method` 表里的**升序名次**（`PatchProxy` 的 `const/16 v5`
+        //      在两棵树里按同一顺序分配，只是起始值不同：7112 `0x526a..`，7120 `0x4c4f..`）。
+        //   三条同时成立才写进表；`m(String)String` 在 7120 里**已不存在**（旧版它只是
+        //   `p(String,false)` 的公开别名），所以表里没有它 —— 写一条假映射比 MISSING 更糟。
+        MemberRename("vm.g#g", "g", "g", "f"),
         MemberRename("vm.g#h", "h", "h", "g"),
         MemberRename("vm.g#i", "i", "i", "h"),
-        MemberRename("vm.g#z", "z", "z", "v"),
+        MemberRename("vm.g#j", "j", "j", "i"),
         MemberRename("vm.g#k", "k", "k", "j"),
-        MemberRename("vm.g#t", "t", "t", "q"),
+        MemberRename("vm.g#l", "l", "l", "k"),
+        MemberRename("vm.g#n", "n", "n", "l"),
         MemberRename("vm.g#o", "o", "o", "m"),
         MemberRename("vm.g#p", "p", "p", "n"),
+        MemberRename("vm.g#q", "q", "q", "o"),
+        MemberRename("vm.g#r", "r", "r", "p"),
+        MemberRename("vm.g#t", "t", "t", "q"),
         MemberRename("vm.g#u", "u", "u", "r"),
-        MemberRename("vm.g#l", "l", "l", "k"),
-        MemberRename("vm.g#m", "m", "m", "g"),
+        MemberRename("vm.g#y", "y", "y", "u"),
+        MemberRename("vm.g#z", "z", "z", "v"),
         MemberRename("com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog#P", "P", "P", "Q"),
         // 注意顺序：P 的 7120 名就是基线 Q，所以基线 Q 这一行必须排在它**后面**，
         // 让 `类#Q` 这个键最终指向 Q 自己的映射（Q→R）。
         MemberRename("com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog#Q", "Q", "Q", "R"),
         MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#o2", "o2", "o2", "K1"),
         MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#v2", "v2", "v2", "R1"),
+        MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#q2", "q2", "q2", "M1"),
+        // 整本书图片浏览页的 `FLAG_SECURE` 设置点：`i4()V`（1860/1865/1870/1880）→ `E3()V`（1890）。
+        MemberRename("com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity#i4", "i4", "i4", "E3"),
     )
 
     private val MEMBER_BY_KEY: Map<String, MemberRename> = buildMap {

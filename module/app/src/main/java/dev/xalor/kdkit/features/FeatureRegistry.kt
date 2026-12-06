@@ -8,6 +8,7 @@ import dev.xalor.kdkit.features.ads.RemovePopupAd
 import dev.xalor.kdkit.features.ads.RemoveSplashAd
 import dev.xalor.kdkit.features.ads.RemoveTabAd
 import dev.xalor.kdkit.features.host.AntiDetect
+import dev.xalor.kdkit.features.host.AllowScreenshot
 import dev.xalor.kdkit.features.host.BlockAdSdk
 import dev.xalor.kdkit.features.host.BridgeActionLog
 import dev.xalor.kdkit.features.host.BridgeGuard
@@ -69,6 +70,7 @@ object FeatureRegistry {
         LogSink,
         // 宿主
         AntiDetect,
+        AllowScreenshot,
         SkipOnboarding,
         SkipSafeUrlCheck,
         ExitGuard,

@@ -258,12 +258,16 @@ object Xp {
             HookAudit.record(owner.get(), "$className.$methodName", false)
             return 0
         }
+        // 方法名也可能随版本平移（`oo.f` 整类）。不翻译会钩到**同名但语义不同**的重载 ——
+        // 2026-12-06 在 1890 上实测：`vm.g.z` 直接失败，而 `vm.g.m` 变成了
+        // `m(String,RC4,Z)`（解密主路径），日志却显示"已装好"。
+        val realName = HostMap.member(className, methodName)
         var n = 0
         for (m in c.declaredMethods) {
-            if (m.name != methodName) continue
+            if (m.name != realName) continue
             try { Bridge.hookMethod(m, cb); n++ } catch (_: Throwable) {}
         }
-        HookAudit.record(owner.get(), "${c.name}.$methodName", n > 0)
+        HookAudit.record(owner.get(), "${c.name}.$realName", n > 0)
         return n
     }
 
@@ -280,9 +284,10 @@ object Xp {
             HookAudit.record(owner.get(), "$className.$methodName", false)
             return 0
         }
+        val realName = HostMap.member(className, methodName)
         var n = 0
         for (m in c.declaredMethods) {
-            if (m.name != methodName) continue
+            if (m.name != realName) continue
             try {
                 Bridge.hookMethod(m, object : MethodHook() {
                     override fun beforeHookedMethod(param: HookParam) {
@@ -293,7 +298,7 @@ object Xp {
                 n++
             } catch (_: Throwable) {}
         }
-        HookAudit.record(owner.get(), "${c.name}.$methodName", n > 0)
+        HookAudit.record(owner.get(), "${c.name}.$realName", n > 0)
         return n
     }
 
@@ -310,9 +315,10 @@ object Xp {
             HookAudit.record(owner.get(), "$className.$methodName", false)
             return 0
         }
+        val realName = HostMap.member(className, methodName)
         var n = 0
         for (m in c.declaredMethods) {
-            if (m.name != methodName) continue
+            if (m.name != realName) continue
             try {
                 Bridge.hookMethod(m, object : MethodHook() {
                     override fun afterHookedMethod(param: HookParam) {
@@ -323,7 +329,7 @@ object Xp {
                 n++
             } catch (_: Throwable) {}
         }
-        HookAudit.record(owner.get(), "${c.name}.$methodName", n > 0)
+        HookAudit.record(owner.get(), "${c.name}.$realName", n > 0)
         return n
     }
 }
