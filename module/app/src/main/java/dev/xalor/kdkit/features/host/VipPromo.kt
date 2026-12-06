@@ -182,6 +182,46 @@ object VipPromo : SwitchFeature(
             )
         ) n++
 
+        // 8) 视频播放页的「开通VIP，百万视频免费看」特权弹窗（`VipPrivilege`）。
+        //
+        // 2026-12-07 真机（7.12.0/1890，`VideoPlayerActivity`）截图
+        // `work/7120_evidence/dark/08_video_promo.png` 里，视频下方那条
+        // 「立即开通」就是它：布局 `0x7f0c00c9`（`VipPrivilege.initDialog` 里 inflate），
+        // 入口是 H5 bridge action `VipQuestionPrivilegeAction.onAction`。
+        // 钩 `initDialog(Activity,String×5)` 直接不建 Dialog —— 比隐藏视图更干净，
+        // 也不会留下一个能点的透明遮罩。
+        val activityCls = Xp.clazzOrNull("android.app.Activity")
+        if (activityCls != null && Xp.hook(
+                "com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege", "initDialog",
+                activityCls, String::class.java, String::class.java, String::class.java,
+                String::class.java, String::class.java,
+                gate = g, onBefore = { p ->
+                    if (Xp.returnsVoid(p)) {
+                        p.result = null
+                        KdLog.i("VipPromo: blocked VipPrivilege.initDialog")
+                        Capture.mark("PROMO blocked video vip privilege dialog")
+                    }
+                },
+            )
+        ) n++
+
+        // 9) 播放器蒙层里的 VIP 遮罩（`MaskVipNormalView`，布局 `0x7f0c03fd`）。
+        // 它由播放器 SDK 自己 attach 到 controller 上，`hideMask()` 是 SDK 的收起入口；
+        // 这里在 `showUpdateUIData()` 之后强制 `hideMask()` + GONE，把整块蒙层拿掉。
+        if (Xp.hook(
+                "com.zybang.sdk.player.ui.component.mask.MaskVipNormalView", "showUpdateUIData",
+                gate = g, onAfter = { p ->
+                    val v = p.thisObject as? android.view.View ?: return@hook
+                    runCatching {
+                        v.javaClass.getMethod("hideMask").invoke(v)
+                    }.onFailure { runCatching { v.visibility = android.view.View.GONE } }
+                    v.visibility = android.view.View.GONE
+                    KdLog.i("VipPromo: hid MaskVipNormalView")
+                    Capture.mark("PROMO hid player vip mask")
+                },
+            )
+        ) n++
+
         KdLog.i("VipPromo installed ($n hooks + h5 provider)")
     }
 

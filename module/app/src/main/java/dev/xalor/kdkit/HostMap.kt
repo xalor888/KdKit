@@ -245,6 +245,12 @@ object HostMap {
             "com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView",
             "com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView",
             "com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView"),
+        // 视频页「开通VIP，百万视频免费看」特权弹窗：7.10.2~7.11.2 = `activity.vip.vipquestion`，
+        // 7.12.0 = `vip.components.question`；`initDialog(Activity,String×5)` 在 `:719` 三棵树同号。
+        Rename("vip.questionPrivilege",
+            "com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege",
+            "com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege",
+            "com.kuaiduizuoye.scan.vip.components.question.VipPrivilege"),
     )
 
     /** 基线名 / 1865 名 / id 三种写法都能查到同一条。 */

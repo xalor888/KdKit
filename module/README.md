@@ -171,7 +171,7 @@ from this network (see `settings.gradle.kts`).
 | `page_request_log` | 页面代发请求来源观测 | 宿主 | 关 | 钩宿主**唯一**的“页面代发请求”出口 `dr.f.a(…)`，记录是哪个 action 让宿主把请求打到哪（URL 剥 query、params 只记键名、method 只记 0/1）；覆盖 `encryptDataRequest` / `core_httpRequest` 等 3 个 action，**新加 action 不必改代码**；只观测不改行为。**真机未验证** | 是 | `page_request_log_url` |
 | `skip_update` | 跳过强制更新 | 宿主 | 关 | 服务端下发"必须升级"时不再弹强制更新窗（钩 `ei.y.L()`，可逆）；可选连 `forceUp` 判定一起改（会写偏好） | 是 | `update_force_neutralise` |
 | `vip_limit_probe` | 重练额度检查观测 | 宿主 | 关 | 记录 App 对 `examRHW` 等产品的额度判定（允许吗、已用几次）；只观测不拦截 | 是 | `vip_limit_probe_result` |
-| `rm_vip_promo` | 会员推广清理 | 宿主 | 开 | 关掉底部会员支付弹窗（`MainBottomPayDialog` 两个 public 入口 + `DialogFragment.show` 兜底）、服务端 `winVIPBottom` 分支（`hh.y.F`）与页面内的开通入口（JS 内容级过滤）；**不改会员判定** | 是 | `rm_vip_promo_h5` |
+| `rm_vip_promo` | 会员推广清理 | 宿主 | 开 | 关掉底部会员支付弹窗（`MainBottomPayDialog` 两个 public 入口 + `DialogFragment.show` 兜底）、服务端 `winVIPBottom` 分支（`hh.y.F`）、「我的」页会员卡与商城横幅、视频页 `VipPrivilege.initDialog` 与播放器 `MaskVipNormalView` 蒙层，以及页面内的开通入口（JS 内容级过滤）；**不改会员判定** | 是 | `rm_vip_promo_h5` |
 | `vip_unlock` | 会员状态解锁（客户端） | 宿主 | 关 | 让客户端判定为会员（`bk.a.p/n`）；**服务端鉴权不受影响**，见 `NEW_TARGETS.md` §5.6 | 是 | `vip_unlock_tbx` `vip_unlock_silent` |
 | `md3_skin` | Material 3 简约皮肤 | 宿主 | 开 | H5 注入中性配色/16 圆角/去重阴影/统一字体（`WebInjector` provider 不占钩子）；原生只改窗口级颜色（`Activity.onCreate` 后设状态栏、导航栏、窗口底色） | 是 | `md3_native_window` `md3_native_bg` `md3_h5` `md3_theme` `md3_glass` `md3_level` `md3_primary` |
 | `dark_mode` | 全 App 深色 | 宿主 | 关 | 原生侧 `Activity.onCreate`/`onResume` 后遍历 `decorView`，只把**亮色背景**（亮度 > 0.55）换成深色、深色文字换成浅色，跳过图片/视频/WebView；H5 侧注入按背景亮度逐块换色的脚本（不用 `filter: invert()`） | 是 | `dark_h5` |
