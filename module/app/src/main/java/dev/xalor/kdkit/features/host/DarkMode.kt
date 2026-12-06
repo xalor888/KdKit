@@ -93,6 +93,11 @@ object DarkMode : SwitchFeature(
             h.postDelayed({ traverse(act) }, 0)
             h.postDelayed({ traverse(act) }, 250)
             h.postDelayed({ traverse(act) }, 900)
+            // 页面里的 Fragment（「我的」页的 RecyclerView 就是）常常在 1 秒后才 inflate
+            // 完 / 才把文字色设回去（2026-12-07 真机：「我的资料」「我的学习」两个小标题
+            // 在 900ms 之后又被宿主刷回 #141414）。补三轮晚一点的遍历。
+            h.postDelayed({ traverse(act) }, 2000)
+            h.postDelayed({ traverse(act) }, 4000)
         }
 
         if (Xp.hook("android.app.Activity", "onCreate", Bundle::class.java, gate = g, onAfter = { p ->
@@ -134,6 +139,35 @@ object DarkMode : SwitchFeature(
                 val a = Color.alpha(c)
                 if (a == 0 || luminance(c) >= 0.5f) return@hook
                 p.args[0] = withAlpha(if (luminance(c) > 0.25f) TEXT_MUTED_ON_DARK else TEXT_ON_DARK, a)
+            })
+        ) n++
+        // XML 里 `android:textColor="@color/xxx"` 走的是 ColorStateList 这条重载
+        // （2026-12-07 真机：「我的资料」「我的学习」两个小标题在深色下几乎看不见，
+        //  说明 Int 版本没覆盖到）。这里逐 state 换色，保留 pressed/disabled 的差异。
+        if (Xp.hook("android.widget.TextView", "setTextColor", ColorStateList::class.java, gate = g, onBefore = { p ->
+                if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hook
+                val cs = p.args[0] as? ColorStateList ?: return@hook
+                // `ColorStateList.states/colors` 是 @hide（平台内部 API），用反射取。
+                // `mStateSpecs` 是 `int[][]`，`mColors` 是 `int[]`，两者等长。
+                val stateSpecs = runCatching {
+                    ColorStateList::class.java.getField("mStateSpecs")
+                        .apply { isAccessible = true }.get(cs) as? Array<IntArray>
+                }.getOrNull() ?: return@hook
+                val colors = runCatching {
+                    ColorStateList::class.java.getField("mColors")
+                        .apply { isAccessible = true }.get(cs) as? IntArray
+                }.getOrNull() ?: return@hook
+                if (colors.isEmpty()) return@hook
+                val out = IntArray(colors.size)
+                var changed = false
+                for (i in colors.indices) {
+                    val c = colors[i]
+                    val a = Color.alpha(c)
+                    if (a == 0 || luminance(c) >= 0.5f) { out[i] = c; continue }
+                    out[i] = withAlpha(if (luminance(c) > 0.25f) TEXT_MUTED_ON_DARK else TEXT_ON_DARK, a)
+                    changed = true
+                }
+                if (changed) p.args[0] = ColorStateList(stateSpecs, out)
             })
         ) n++
 
