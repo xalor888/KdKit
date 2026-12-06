@@ -127,7 +127,7 @@ object RemoveTabAd : SwitchFeature(
 object RemoveMainBannerAd : SwitchFeature(
     id = "rm_main_banner",
     title = "主页横幅广告",
-    summary = "移除主页顶部的横幅广告图片（改开关即时生效）",
+    summary = "移除主页横幅与「我的」页最近书籍下方的运营浮窗广告（改开关即时生效）",
     category = Category.ADS,
     hot = true,
 ) {
@@ -137,6 +137,21 @@ object RemoveMainBannerAd : SwitchFeature(
         val fragment = Xp.clazzOrNull("androidx.fragment.app.Fragment")
         if (fragment != null && Xp.hook("$PKG.activity.main.widget.MainAdvertiseImageView", "show", fragment, gate = g, onBefore = { it.result = null })) n++
         if (Xp.hook("$PKG.activity.main.widget.MainAdvertiseImageView", "showOrHideAdvertise", Boolean::class.javaPrimitiveType, gate = g, onBefore = { it.result = null })) n++
+        // 运营浮窗广告位（`AdConfig.growWindow` / `mineFloating`）。
+        //
+        // 数据源是 `kf.i0` 的两个静态读取方法（`HostMap` id `ads.floatWindow`）：
+        //  * `g()` = 首页 `MAIN_FLOATING_DATA`（`MainAdvertiseImageView$d.a(vi.a)` 读它）；
+        //  * `h()` = 「我的」页 `MINE_FLOATING_DATA`（`MineFragment.z0()` 读它）。
+        //
+        // 2026-12-06 真机（7.12.0/1890）实测：「我的」页最近书籍卡片**下面**那条彩色
+        // 宣传图（露出半截）就是 `h()` 下发的 `AdConfig$MineFloatingItem`，渲染进
+        // `MineFragment.o0`（`android.widget.RelativeLayout`），不是最近书籍本身、也不是 H5。
+        // 返回空列表后 `z0()` 走 `:cond_4` 分支把 `o0` 置 GONE。
+        //
+        // 方法名三棵树一致、行号一致（`:2699` / `:2847`），只有类名搬包。
+        val emptyList = java.util.Collections.emptyList<Any>()
+        if (Xp.hook("hh.x0", "g", gate = g, onBefore = { it.result = emptyList })) n++
+        if (Xp.hook("hh.x0", "h", gate = g, onBefore = { it.result = emptyList })) n++
         KdLog.i("RemoveMainBannerAd installed ($n hooks)")
     }
 }

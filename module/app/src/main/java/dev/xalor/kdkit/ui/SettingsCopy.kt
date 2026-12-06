@@ -44,7 +44,7 @@ object SettingsCopy {
     val all: List<Copy> = listOf(
         // 去广告
         Copy("rm_splash", Group.ADS, "开屏广告", "打开 App 时那张全屏广告，不再出现"),
-        Copy("rm_main_banner", Group.ADS, "主页横幅", "主页顶部的横幅广告图片"),
+        Copy("rm_main_banner", Group.ADS, "主页/我的 横幅", "主页横幅，以及「我的」页最近书籍下方的运营浮窗广告"),
         Copy("rm_tab_ad", Group.ADS, "页签广告", "首页、我的等页签里的广告卡片"),
         Copy("rm_popup", Group.ADS, "弹窗广告", "突然弹出的广告窗"),
         Copy("rm_feed_ad", Group.ADS, "信息流广告", "答案页、详情页里混在内容中的广告"),

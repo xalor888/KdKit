@@ -213,6 +213,23 @@ object HostMap {
             "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
             "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
             "com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView"),
+        // 「运营浮窗」广告的数据源：`g()` = 首页 MAIN_FLOATING_DATA，`h()` = 「我的」页
+        // MINE_FLOATING_DATA。两个方法在 1860/7112/7120 三棵树里**行号完全一致**
+        // （`:2699` / `:2847`），方法名也没变，只有类名搬了：
+        //   7.10.2/1860 `hh.x0` → 6.21.11~7.11.2 `fh.x0` → 7.12.0 `kf.i0`。
+        // 「我的」页那条彩色横幅（最近书籍卡片下面）就是 `MineFragment.z0()` 读 `h()` 渲染的
+        // —— 它是**原生** `AdConfig.MineFloatingItem`，不是 H5，也不是最近书籍本身。
+        Rename("ads.floatWindow", "hh.x0", "fh.x0", "kf.i0"),
+        // 「我的」页顶部的会员卡（`ConfMyCard`）：`MineFragment` 的子类
+        // 7.10.2/1860 `activity.mine.fragment.MineAiFragment` →
+        // 6.21.11~7.11.2 同名 → 7.12.0 `mine.pages.mine.MineAiFragment`。
+        // 它的 `vipCardTemplate`（G04 模板）会下载并播放一段 Lottie 动画当卡面背景，
+        // 2026-12-06 真机（7.12.0/1890）看到的那条彩色带就是这段动画从
+        // 「最近书籍」卡片与「我的资料」卡片之间的 32dp 间隙透出来的。
+        Rename("mine.aiFragment",
+            "com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment",
+            "com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment",
+            "com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment"),
     )
 
     /** 基线名 / 1865 名 / id 三种写法都能查到同一条。 */
@@ -312,6 +329,9 @@ object HostMap {
         MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#q2", "q2", "q2", "M1"),
         // 整本书图片浏览页的 `FLAG_SECURE` 设置点：`i4()V`（1860/1865/1870/1880）→ `E3()V`（1890）。
         MemberRename("com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity#i4", "i4", "i4", "E3"),
+        // 会员卡 Lottie 的**应用点**：`(View,View,TemplateItems,String,ConfMyCard,LottieAnimationView,i)V`。
+        // 1860/1865/1870/1880 叫 `Z0`，1890 叫 `b1`（描述符逐条相同，`:516` 同号）。
+        MemberRename("com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment#Z0", "Z0", "Z0", "b1"),
     )
 
     private val MEMBER_BY_KEY: Map<String, MemberRename> = buildMap {
