@@ -63,7 +63,7 @@ if [ -f "$MODPATH/kdkit.apk" ]; then
     && ui_print "- KdKit: APK 已安装" \
     || ui_print "! KdKit: pm install 失败（可开机后在文件管理器里手动安装 $MODPATH/kdkit.apk）"
 else
-  ui_print "! KdKit: 模块包里没有 kdkit.apk（MODPATH=$MODPATH）"
+  ui_print "! KdKit: 模块包里没有 kdkit.apk（MODPATH=${MODPATH}）"
 fi
 
 mkdir -p /data/adb/kdkit

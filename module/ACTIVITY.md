@@ -6,8 +6,8 @@
 
 ## 判据（这一节是"怎么读"，不是结论）
 
-* **有抓取行的功能 30 个**：数它们自己写的前缀行数 —— 这是"确实执行过"的硬证据；
-* **只写 logcat 的功能 13 个**：结构上不写抓取，本表给 `—`，不代表没工作；
+* **有抓取行的功能 37 个**：数它们自己写的前缀行数 —— 这是"确实执行过"的硬证据；
+* **只写 logcat 的功能 12 个**：结构上不写抓取，本表给 `—`，不代表没工作；
 * **出现份数**：在多少份输入里出现过。只在 1 份里出现 = 那一轮跑过，不能推断"一直在跑"；
 * 计数为 0 的**不等于失效** —— 默认关的功能没触发、或该轮没走到那条业务路径，都是 0。要区分"没开"与"钩子失效"，看 `module_report.py` 的 audit 行。
 
@@ -23,7 +23,12 @@
 | `ad_probe` | 34 | 2/5 | — | — |
 | `nav_log` | 21 | 1/5 | — | — |
 | `bridge_guard` | 14 | 2/5 | — | — |
+| `allow_screenshot` | 0 | 0/5 | — | — |
+| `book_download` | 0 | 0/5 | — | — |
+| `book_hd_unlock` | 0 | 0/5 | — | — |
+| `book_zoom_unlock` | 0 | 0/5 | — | — |
 | `bridge_action_log` | 0 | 0/5 | — | — |
+| `dark_mode` | 0 | 0/5 | — | — |
 | `exit_guard` | 0 | 0/5 | — | — |
 | `http_body_probe` | 0 | 0/5 | — | — |
 | `md3_skin` | 0 | 0/5 | — | — |
@@ -32,9 +37,11 @@
 | `page_request_log` | 0 | 0/5 | — | — |
 | `parent_ctrl_probe` | 0 | 0/5 | — | — |
 | `parent_ctrl_write` | 0 | 0/5 | — | — |
+| `policy_link_open` | 0 | 0/5 | — | — |
 | `popwin_gate` | 0 | 0/5 | — | — |
 | `req_headers` | 0 | 0/5 | — | — |
 | `rm_adconfig` | 0 | 0/5 | — | — |
+| `rm_splash` | 0 | 0/5 | — | — |
 | `rm_vip_promo` | 0 | 0/5 | — | — |
 | `robust_probe` | 0 | 0/5 | — | — |
 | `route_log` | 0 | 0/5 | — | — |
@@ -48,7 +55,7 @@
 
 ## 二、只写 logcat 的功能（本表结构上无法计数）
 
-这 13 个功能改变行为或只走 `KdLog`，**不写抓取文件**。它们的"是否在工作"只能由模块日志的安装行 + 行为差异判断，不能由本表判断：
+这 12 个功能改变行为或只走 `KdLog`，**不写抓取文件**。它们的"是否在工作"只能由模块日志的安装行 + 行为差异判断，不能由本表判断：
 
 | feature | 为什么没有抓取行 |
 |---|---|
@@ -60,7 +67,6 @@
 | `rm_feed_ad` | 移除信息流广告：同上 |
 | `rm_main_banner` | 移除主页横幅：同上 |
 | `rm_popup` | 移除弹窗：同上 |
-| `rm_splash` | 移除开屏广告：钩子改返回值，不落盘 |
 | `rm_tab_ad` | 移除 Tab 广告：同上 |
 | `web_picture_watermark` | 行为改变类，不落盘 |
 | `push_guard` | 百度推送死锁防护：只 `KdLog`（安装行 + 每次搬运 1 条） |
@@ -72,7 +78,12 @@
 
 | feature | 读法 |
 |---|---|
+| `allow_screenshot` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `book_download` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `book_hd_unlock` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `book_zoom_unlock` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `bridge_action_log` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `dark_mode` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `exit_guard` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `http_body_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `md3_skin` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
@@ -81,9 +92,11 @@
 | `page_request_log` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `parent_ctrl_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `parent_ctrl_write` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `policy_link_open` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `popwin_gate` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `req_headers` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `rm_adconfig` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `rm_splash` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `rm_vip_promo` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `robust_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `route_log` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
@@ -112,7 +125,11 @@
 |---|---|---|---|
 | `ADBLOCK` | `rm_adconfig` | 见功能源码 | **未验证** |
 | `AD_BLOCK` | `rm_adconfig` | `RemoveAdSlotConfig` | **未验证** |
+| `BOOKDL` | `book_download` | 见功能源码 | **未验证** |
+| `BOOKHD` | `book_hd_unlock` | 见功能源码 | **未验证** |
+| `BOOKZOOM` | `book_zoom_unlock` | 见功能源码 | **未验证** |
 | `BRIDGE` | `bridge_action_log` | `module/NEW_TARGETS.md` §4（`FeDownloadMediaAction` / `GetUserInfoWebAction`） | **未验证** |
+| `DARK` | `dark_mode` | 见功能源码 | **未验证** |
 | `EXITCALL` | `exit_guard` | `ExitGuard.hookAll` — `module/README.md` 功能表 | **未验证** |
 | `EXITSTACK` | `exit_guard` | 同上（同一处两行） | **未验证** |
 | `FORMULA` | `native_probe` | `NativeProbe` | **未验证** |
@@ -125,6 +142,7 @@
 | `PAGEREQ` | `page_request_log` | 见功能源码 | **未验证** |
 | `PCTRL` | `parent_ctrl_probe` | 见功能源码 | **未验证** |
 | `PCTRLW` | `parent_ctrl_write` | 见功能源码 | **未验证** |
+| `POLICY` | `policy_link_open` | 见功能源码 | **未验证** |
 | `POPWIN` | `popwin_gate` | 见功能源码 | **未验证** |
 | `PROMO` | `rm_vip_promo` | 见功能源码 | **未验证** |
 | `RC4UP` | `rc4_probe` | `RC4Probe.encrypt` 钩子 | **未验证** |
@@ -132,8 +150,10 @@
 | `RESPBODY` | `http_body_probe` | 见功能源码 | **未验证** |
 | `ROBUST` | `robust_probe` | 见功能源码 | **未验证** |
 | `ROUTE` | `route_log` | `RouteLog` 钩子 | **未验证** |
+| `SCREENSHOT` | `allow_screenshot` | 见功能源码 | **未验证** |
 | `SETTINGS` | `settings_entry` | 见功能源码 | **未验证** |
 | `SIGN_RESULT` | `sign_observer` | `SignObserver` | **未验证** |
+| `SPLASH` | `rm_splash` | 见功能源码 | **未验证** |
 | `UPDATE` | `skip_update` | `module/NEW_TARGETS.md` §2（`ei.y.L`） | **未验证** |
 | `VIP` | `vip_unlock` | `module/NEW_TARGETS.md` §3（`bk.a.p` / `VipCurrentStatusWebAction`） | **未验证** |
 | `VIPLIMIT` | `vip_limit_probe` | 见功能源码 | **未验证** |

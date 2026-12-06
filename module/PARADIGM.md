@@ -646,6 +646,9 @@ variant 分支。所以契约必须是 `(kind, variant) -> keys`。
 | `HybridWebView.dispatchActionToListeners` | `BridgeGuard.kt:70` | `H5BridgeLog.kt:41` |
 | `WebView.loadUrl`（两个重载） | `NavLog.kt:41`（before） | `WebInjector.kt:125`（after） |
 | `android.app.Activity.onCreate` | `NavLog.kt:51`（after，只记一行 `NAVACT`） | `Md3Skin.kt:98`（after，设状态栏/窗口色） |
+| `android.app.Activity.onCreate`（第三个参与者，2026-12-06 深色模式） | `NavLog.kt:51` / `Md3Skin.kt:98` | `DarkMode.kt:103`（after，遍历 decorView 压暗） |
+| `android.app.Activity.onResume` | `DarkMode.kt:109`（after，遍历压暗） | `SkipOnboarding.kt:43`（after，找引导弹窗） |
+| `android.view.View.setBackground` | `DarkMode.kt:128`（after，`darken(v)` 改背景） | `Md3Skin.kt:136`（after，浅色下中性化大色块） |
 
 **`WebView.loadUrl` 的相互作用**（2026-11-02 补登记）：
 
@@ -668,6 +671,31 @@ variant 分支。所以契约必须是 `(kind, variant) -> keys`。
 * 但有一条真实顺序含义：`Md3Skin` 在 after 里设 `statusBarColor`，若宿主某个 Activity
   在 `onCreate` **之后**自己再设一次（沉浸式页面就是这么干的），皮肤会被覆盖 ——
   这不是钩点冲突，是 App 自己的后写赢，已记在 `UI.md` §11.2 的边界里。
+
+**`Activity.onCreate` 的第三个参与者 `DarkMode`**（2026-12-06 补登记，深色模式引入）：
+
+* 三者都用 **after**、都不写 `param.result` ⇒ **没有任何短路**；
+* `NavLog` 只记一行 `NAVACT`，`Md3Skin` 只对宿主包 Activity 改窗口色，`DarkMode` 遍历
+  decorView 把亮色底压暗（只在 `dark_mode` 开、且 `md3_level=dark` 或 `dark_mode` 自己开时）；
+* **耦合点**：`DarkMode` 与 `Md3Skin` 都改窗口/视图配色，但方向相反 ——
+  `Md3Skin` 是**浅色**皮肤（设 `statusBarColor` 为浅色），`DarkMode` 是**深色**（压暗）。
+  两者同时开会互相覆盖，谁后跑谁赢；它们由不同开关控制（`md3_skin` vs `dark_mode`），
+  **不应同时开**。这是配置层的互斥，不是钩点冲突；钩点本身都只读 `thisObject`，互不短路。
+
+**`Activity.onResume` 的相互作用**（2026-12-06 补登记）：
+
+* 两者都用 **after**、都不写 `param.result` ⇒ **没有短路**；
+* `DarkMode` 每次 resume 重新遍历压暗（应对宿主晚 inflate 的视图），`SkipOnboarding` 只在
+  `skip_onboarding` 开时去找引导弹窗；
+* 互不依赖：任一关掉另一个照常；顺序只影响"谁先读 decorView"。
+
+**`View.setBackground` 的相互作用**（2026-12-06 补登记）：
+
+* 两者都用 **after**、都不写 `param.result` ⇒ **没有短路**（after 里改 `args` 已无意义）；
+* `DarkMode` 的 `darken(v)` 把近均匀浅色背景压暗；`Md3Skin` 在**浅色**模式下把高饱和大色块
+  中性化。二者都只在各自开关开、且处于各自模式时生效 ⇒ 正常不会同时改同一个 View；
+* 耦合点：若两个都开，`DarkMode` 压暗后的背景 `Md3Skin` 不会再判成"高饱和亮色"，
+  所以后跑的 `Md3Skin` 基本空转 —— 方向一致（都往深/中性走），不打架。
 
 **TYPE-ONLY 不算共享**：`HybridWebView$ReturnCallback` 在三个文件里都以**类型**出现
 （字段/参数/new），但它不是被钩的方法 —— 真正被钩的是 `$ReturnCallback.call`，

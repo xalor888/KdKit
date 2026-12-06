@@ -27,7 +27,7 @@
 
 ## 它能做什么
 
-47 个开关，分成 6 组。**43 个是热开关** —— 拨完 1~2 秒生效，绝大多数不用重开快对。
+49 个开关，分成 6 组。**45 个是热开关** —— 拨完 1~2 秒生效，绝大多数不用重开快对。
 
 | 组 | 项数 | 解决的问题 |
 |---|---|---|
@@ -200,9 +200,9 @@ https://xalor888.github.io/KdKit/repo.json
 
 | 项 | 数量 |
 |---|---|
-| 钩子目标 | 169 条钩子目标，逐条对着 7.11.2 的解包树校验（169/169 解析成功） |
-| 钩子签名 | 137 条逐字节比对（`check_hook_signatures`） |
-| 功能 | 47 个，`FeatureRegistry.all` 是唯一事实源 |
+| 钩子目标 | 208 条钩子目标、165 条钩子签名，逐条对着 7.12.0 的解包树校验（208/208 解析成功，165/165 签名吻合） |
+| 钩子签名 | 165 条逐字节比对（`check_hook_signatures`） |
+| 功能 | 49 个，`FeatureRegistry.all` 是唯一事实源 |
 | 工具链 | `kit/python/` 等 29 个模块，加 `kit/scripts/` 下 134 个 python 工具 + 13 个 shell 脚本 |
 
 ### 构建
@@ -222,7 +222,7 @@ bash scripts/verify.sh --no-device   # 没有连设备时
 ```
 module/           Kotlin + Compose + libxposed 的模块本体
   app/src/main/java/dev/xalor/kdkit/
-    features/     47 个功能，每个一个 object，钩点与说明写在同一文件
+    features/     49 个功能，每个一个 object，钩点与说明写在同一文件
     hook/         对 libxposed 的薄封装（Bridge / Helpers / MethodHook）
     ui/           Mochi 设置页（概览 / 选项 / 关于 / 引导）
     config/       配置通道（框架远程 prefs）

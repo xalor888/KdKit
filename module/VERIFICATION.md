@@ -22,17 +22,17 @@
 | `rm_feed_ad` | 信息流广告 | ADS | true | ? | 0 | 2/2 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `rm_main_banner` | 主页横幅广告 | ADS | true | ? | 0 | 4/4 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `rm_popup` | 弹窗广告 | ADS | true | ? | 0 | 1/1 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
-| `rm_splash` | 开屏广告 | ADS | true | ? | 0 | 3/3 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
+| `rm_splash` | 开屏广告 | ADS | true | ? | 0 | 4/4 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `rm_tab_ad` | Tab 广告 | ADS | true | ? | 0 | 4/4 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `sign_observer` | 签名 / 密钥观测 | MISC | false | ? | 10268 | 8/8 | **强** | 未验证 | R7 以它为主题 + 证据文件 | `work/dpsdk/token_offline_r6.txt` |
 | `skip_onboarding` | 跳过首次启动引导 | HOST | false | ? | 0 | 2/2 | **强** | 未验证 | R11 以它为主题 + 证据文件 | `module/README.md`<br>`work/dpsdk/R11_skip_on.png` |
 | `web_request_log` | 页面自有请求记录 | HOST | false | ? | 0 | 共享:WebInjector | **强** | 未验证 | R119 以它为主题 + 证据文件 | `work/TRIAGE.md` |
-| `allow_screenshot` | 允许截屏 | HOST | false | ? | 0 | 4/4 | **弱** | 未验证 | 钩子目标 4/4 在 APK 中解析成功（含形参签名），但尚无真机/实验证据 | - |
-| `book_download` | 书籍整本下载 | HOST | true | ? | 0 | 3/3 | **弱** | 未验证 | 钩子目标 3/3 在 APK 中解析成功（含形参签名），但尚无真机/实验证据 | - |
-| `book_hd_unlock` | 书籍高清解锁 | HOST | false | ? | 0 | 2/2 | **弱** | 未验证 | 钩子目标 2/2 在 APK 中解析成功（含形参签名），但尚无真机/实验证据 | - |
-| `book_zoom_unlock` | 书籍自由放大 | HOST | false | ? | 0 | 2/2 | **弱** | 未验证 | 钩子目标 2/2 在 APK 中解析成功（含形参签名），但尚无真机/实验证据 | - |
+| `allow_screenshot` | 允许截屏 | HOST | false | ? | 0 | 4/4 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
+| `book_download` | 书籍整本下载 | HOST | true | ? | 0 | 3/3 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
+| `book_hd_unlock` | 书籍高清解锁 | HOST | false | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
+| `book_zoom_unlock` | 书籍自由放大 | HOST | false | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `bridge_action_log` | 高价值桥 action 观测 | HOST | false | ? | 0 | 4/4 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
-| `dark_mode` | 全 App 深色 | HOST | false | ? | 0 | 2/2 | **弱** | 未验证 | 钩子目标 2/2 在 APK 中解析成功（含形参签名），但尚无真机/实验证据 | - |
+| `dark_mode` | 全 App 深色 | HOST | false | ? | 0 | 8/8 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `http_body_probe` | HTTP 请求/响应体观测 | HOST | false | ? | 0 | 5/5 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `log_sink` | App 日志收录 | MISC | true | ? | 3568 | 6/6 | **中** | 未验证 | 可计数记录（本轮 3568 条） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `md3_skin` | Material 3 简约皮肤 | HOST | true | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
@@ -41,11 +41,11 @@
 | `page_request_log` | 页面代发请求来源观测 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `parent_ctrl_probe` | 家长模式闸门观测 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `parent_ctrl_write` | 家长模式提交观测 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
-| `policy_link_open` | 隐私政策链接可点 | HOST | false | ? | 0 | 1/1 | **弱** | 未验证 | 钩子目标 1/1 在 APK 中解析成功（含形参签名），但尚无真机/实验证据 | - |
+| `policy_link_open` | 隐私政策链接可点 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `popwin_gate` | 服务端弹窗总闸门 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `push_guard` | 百度推送死锁防护 | HOST | true | ? | 0 | 1/1 | **弱** | 未验证 | 钩子目标 1/1 在 APK 中解析成功（含形参签名），但尚无真机/实验证据 | - |
 | `rc4_probe` | 解密观测 | HOST | true | ? | 1271 | 4/4 | **中** | 未验证 | 可计数记录（本轮 1271 条） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
-| `rm_vip_promo` | 会员推广清理 | HOST | true | ? | 0 | 8/8 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
+| `rm_vip_promo` | 会员推广清理 | HOST | true | ? | 0 | 10/10 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `robust_probe` | 热修复补丁面观测 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `route_log` | 路由观测 | HOST | true | ? | 0 | 3/3 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `settings_entry` | 设置页 KdKit 入口 | HOST | true | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |

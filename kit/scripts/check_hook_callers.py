@@ -58,6 +58,16 @@ KNOWN_DEAD = {
     'com.byazt.nd.BrushMaskView.*': '加固壳残留 View，全 APK 0 引用（去水印误报）',
     # 加固壳 com.byazt.* 里的残留 View，全 APK 0 引用（2026-10-25 侦察确认）。
     # 它是"去水印"线索的误报来源：钩它不会有任何效果。
+    # ── 2026-12-06 7.12.0 适配新增的两类"正常入口不是 invoke"的目标 ──────────
+    # 它们不是死代码，但静态调用方判定看不见它们真正的入口，于是会落 NEEDS-REVIEW。
+    # 每一条都写清"为什么 0 invoke 调用方是正常的"，不为了让门禁变绿而塞名字。
+    'com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity.onResume':
+        '生命周期覆写：全 APK 只有 super.onResume() 调用（invoke-super 不算外部分派）；'
+        '真正的入口是 framework 的 Activity.performResume，静态不可见。钩它在运行时照常触发',
+    'com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView.<init>':
+        '布局 inflate 构造：这个 View 只由 XML（res/layout/APKTOOL_RENAMED_0x7f0c01d5.xml）'
+        '声明、由 LayoutInflater 反射实例化，smali 里 0 个 new-instance/invoke-direct <init>。'
+        '钩构造器在运行时照常触发',
 }
 
 
@@ -346,7 +356,16 @@ def classify(root, module_dir):
     resolved = []
     for c, m, w in rows:
         rc, _a = hook_vocab.resolve_target(c, ver, module_dir)
-        rm, _ma = hook_vocab.resolve_member(c, m, ver, module_dir) if m else (m, None)
+        # 方法名平移表按 `类#方法` 登记，而类名可能先被 `resolve_target` 翻到另一侧
+        # （例如 7.12.0 上 `BookCompleteDetailsPictureBrowseActivity` 搬进了
+        # `bookdetail.pages.picture`，`i4→E3` 的 MemberRename 就挂在基线类名下）。
+        # 只传基线类名会让 7.12.0 的方法平移整段失效 ⇒ 门禁把 `E3` 当成不存在的 `i4`。
+        # 两个键都试：先按**翻译后的类名**查，查不到再按基线类名查（表里两种都登记了）。
+        rm, _ma = (m, None)
+        if m:
+            rm, _ma = hook_vocab.resolve_member(rc, m, ver, module_dir)
+            if _ma is None and rc != c:
+                rm, _ma = hook_vocab.resolve_member(c, m, ver, module_dir)
         resolved.append((c, m, w, rc, rm))
     rows = resolved
     # 只解析我们 hook 的类的定义（6 万文件里几十个），invoke 仍全量扫

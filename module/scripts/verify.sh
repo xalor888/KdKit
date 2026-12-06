@@ -242,8 +242,11 @@ run_gate "③ 功能表/子选项一致" python3 scripts/check_feature_parity.py
 
 if [ "$SKIP_APK" -eq 0 ]; then
   # 解包树可切换：同一套门禁要能分别对 7.11.2（旧版回归）与 7.12.0（新主基线）跑。
-  # 默认 `work/apktool_out`（7.10.2 软链/副本）；换版时 `KD_APK_TREE=work/apktool_out_7120 ./module/scripts/verify.sh`。
-  APK_TREE="${KD_APK_TREE:-work/apktool_out}"
+  # 默认查**主基线**那棵树（`HostVersion.BASELINE_VERSION_CODE = 1890` ⇒ 7.12.0）。
+  # 旧版回归时显式 `KD_APK_TREE=work/apktool_out_7112 ./module/scripts/verify.sh`。
+  # 2026-12-06：主基线升到 7.12.0 后，默认仍指向 7.10.2 会让 ④⑤⑥⑨ 验的是旧树，
+  # 与"基线"名不副实；这里同步到 7.12.0 那棵（`work/apktool_out` 保留为 7.10.2 软链）。
+  APK_TREE="${KD_APK_TREE:-work/apktool_out_7120}"
   APK_ABS="$ROOT/$APK_TREE"
   case "$APK_TREE" in /*) APK_ABS="$APK_TREE" ;; esac
   if [ -d "$APK_ABS" ]; then
@@ -270,8 +273,8 @@ if [ "$SKIP_APK" -eq 0 ]; then
     # ⑤⑥ 直接**消失** —— 读报告的人会以为"这轮只有 10 道门"，而不是"3 道没跑"。
     # 消失与跳过是不同的：跳过的会让人问"为什么跳过"，消失的连问都不会问。
     for g in "④ 钩子目标" "⑤ 钩子签名" "⑥ 钩子调用方"; do
-      echo "▶ $g ... SKIP（没有 $APK_TREE）"
-      RESULTS+=("SKIP  ${g}（未解码 APK：$APK_TREE）")
+      echo "▶ $g ... SKIP（没有 ${APK_TREE}）"
+      RESULTS+=("SKIP  ${g}（未解码 APK：${APK_TREE}）")
     done
   fi
 else
@@ -329,7 +332,11 @@ run_gate "⑧ 钩点共享登记" bash -c "cd '$ROOT' && python3 kit/scripts/che
 #
 #   它仍然是门禁：每次跑都会把数字与清单打出来，于是"暴露面突然变大"是可发现的。
 #   升级 APK 后如果 GUARDED 跳变，请按 `module/PARADIGM.md` §11 复核钩点。
-run_gate "⑨ 热修复暴露面" bash -c "cd '$ROOT' && python3 kit/scripts/check_robust_coverage.py --quiet --fail-over 60 >/dev/null && echo measured"
+# **必须和 ④⑤⑥ 看同一棵树**（2026-12-06 修）：⑨ 原来写死 `work/apktool_out`，而 ④⑤⑥ 认
+# `KD_APK_TREE`。主基线升到 7.12.0 后，`KD_APK_TREE=work/apktool_out_7120` 那一轮里
+# ④⑤⑥ 查的是 1890、⑨ 却去查 1860 —— 1860 上 GUARDED=71（>60）⇒ 假红，
+# 而同一批钩子在 1890 上只有 19。判据必须对同一批静态输入给出同一批结论（§5）。
+run_gate "⑨ 热修复暴露面" bash -c "cd '$ROOT' && python3 kit/scripts/check_robust_coverage.py --smali '${APK_ABS:-$ROOT/work/apktool_out}' --quiet --fail-over 60 >/dev/null && echo measured"
 
 # ⑩ smali_usage 读预算余量 —— 防止"结论随目标位置漂移"再次发生。
 #
