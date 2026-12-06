@@ -239,6 +239,12 @@ object HostMap {
             "com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter",
             "com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter",
             "com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter"),
+        // 首页「按住 问问」的自绘文本控件。7.10.2~7.11.2 = `activity.main.widget.homeai`，
+        // 7.12.0 = `home.pages.aihome.component`；`mPaint` 字段与方法体逐行一致。
+        Rename("home.customTextView",
+            "com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView",
+            "com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView",
+            "com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView"),
     )
 
     /** 基线名 / 1865 名 / id 三种写法都能查到同一条。 */

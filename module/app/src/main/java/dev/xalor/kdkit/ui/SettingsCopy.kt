@@ -79,6 +79,7 @@ object SettingsCopy {
         Copy("pk_assist", Group.PK, "PK 自动作答", "口算、诗词、成语、单词、听力 PK 自动作答"),
 
         // 界面外观
+        Copy("dark_mode", Group.LOOK, "全 App 深色", "原生页面与网页一起换成深色配色"),
         Copy("md3_skin", Group.LOOK, "MD3 皮肤", "中性配色、统一圆角、去重阴影"),
 
         // 诊断与抓取

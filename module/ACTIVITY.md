@@ -224,6 +224,7 @@
 | `watermark_off` | `WatermarkOff: …`（构造器 after 钩子，`WATERMARK off applied` 落抓取） | cap+log | 见实现 |
 | `rm_vip_promo` | `PROMO blocked dialog show` / `PROMO blocked winVIPBottom`（`VipPromo: …` 同步进 log）；页面内推广入口由注入 JS 隐藏，不落抓取 | log+cap | 去重 |
 | `md3_skin` | `MD3 window themed`（原生窗口配色）；H5 侧注入样式不落抓取 | log+cap | 每个 Activity 1 条 |
+| `dark_mode` | `DARK <Activity> recoloured=<n>`（原生遍历改了 n 个 View）；H5 侧注入脚本不落抓取 | cap+log | 每个 Activity 每轮 1 条 |
 | **`robust_probe`** | `ROBUST patch <类> #<序号> supported=<true\|false\|?> redirect=<bool>` / `ROBUST stack <类> #<序号> <调用方>`。`redirect=false` ⇒ 该类未被补丁涉及；`supported=true` ⇒ 原方法体没执行。**只观测，不拦截补丁** | cap+log | 单进程 400 条；`supported=true` 另进 logcat |
 | **`popwin_gate`** | `POPWIN seen type=<类型> block=<bool> action=<PASS\|OBSERVE\|BLOCK>` | cap+log | 每类型 60 条 |
 | 基础设施 | `=== KdKit host=<版本>/<code> baseline=<bool>` / `=== HookCore start process=…` / `=== HookCore audit: ready n/m features, hooks N ok / M failed -> skipped: …` | cap | 启动各 1 行 |
