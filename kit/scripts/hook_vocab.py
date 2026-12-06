@@ -271,18 +271,32 @@ def repo_path(relative: str) -> str:
 # 表的一行就是 `Rename("id", "基线名", "1865 名")`。**这个文本形状是契约**：
 # `HostMap.kt` 的注释里也写着同一句，改格式会让这里解析不到（`host_map()` 返回空表 ⇒
 # 所有目标退回"按字面量查"，1865 一侧立刻变红，不会静默错判）。
-HOSTMAP_RE = _re.compile(r'Rename\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\)')
+# `(?<![A-Za-z])` 是必须的：`MemberRename(` 里也含 `Rename(`，不加边界会把
+# 方法名平移表当成类名映射读进来（键变成 `vm.g#h` 这种垃圾）。
+HOSTMAP_RE = _re.compile(
+    r'(?<![A-Za-z])Rename\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"'
+    r'(?:\s*,\s*"([^"]*)")?\s*\)')
+#: 方法名平移：`MemberRename("类#基线方法", "基线", "1865", "7120"?)`。
+#: 与 `HOSTMAP_RE` 同一套"第 4 列可选"的约定。
+MEMBER_RE = _re.compile(
+    r'MemberRename\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"'
+    r'(?:\s*,\s*"([^"]*)")?\s*\)')
 
 #: 1865 = 内测包 6.21.11；1870 = 正式 7.11.0；1880 = 正式 7.11.2 ——
 #: 三者共用同一侧映射（1870/1880 的 14 对类逐条核过，2026-11-29）。
 VERSION_CODE_1865 = 1865
 VERSION_CODE_7110 = 1870
 VERSION_CODE_7112 = 1880
+VERSION_CODE_7120 = 1890
 
 #: 所有已知的"新侧"版本号；`resolve_target()` 用这一个集合判定。
 NEW_SIDE_VERSION_CODES = (VERSION_CODE_1865, VERSION_CODE_7110, VERSION_CODE_7112)
 
+#: 7.12.0/1890 —— 第三套映射（`HostMap` 的 `v7120` 列）。与上面三版**不共用**任何名字。
+SEVEN120_VERSION_CODES = (VERSION_CODE_7120,)
+
 _HOSTMAP_CACHE = {}
+_MEMBER_CACHE = {}
 _VERSION_CACHE = {}
 
 
@@ -307,10 +321,14 @@ def host_map(module_dir: str = None):
             ident, base, new = (m.group(1).replace('\\$', '$'),
                                 m.group(2).replace('\\$', '$'),
                                 m.group(3).replace('\\$', '$'))
-            entry = (ident, base, new)
+            # 第 4 列（7.12.0/1890 侧）可选：不写 ⇒ 与基线同名（None）。
+            seven = m.group(4).replace('\\$', '$') if m.group(4) else None
+            entry = (ident, base, new, seven)
             table[ident] = entry
             table[base] = entry
             table[new] = entry
+            if seven:
+                table[seven] = entry
     _HOSTMAP_CACHE[module_dir] = table
     return table
 
@@ -348,8 +366,63 @@ def resolve_target(cls: str, version_code, module_dir: str = None):
     entry = host_map(module_dir).get(cls)
     if not entry:
         return cls, None
-    _ident, base, new = entry
-    want = new if version_code in NEW_SIDE_VERSION_CODES else base
+    _ident, base, new, seven = entry
+    if version_code in SEVEN120_VERSION_CODES:
+        # 1890：**只用自己那一列**（没填 ⇒ 与基线同名）。1890 里基线短名多半还在，
+        # 但指向别的类，拿它兜底会"钩到错的方法"（见 `HostMap.candidates` 的注释）。
+        want = seven or base
+    elif version_code in NEW_SIDE_VERSION_CODES:
+        want = new
+    else:
+        want = base
     if want == cls:
         return cls, None
     return want, f'{cls}->{want}'
+
+
+def member_map(module_dir: str = None):
+    """读 `HostMap.kt` 的 `MemberRename(...)` 行 -> {'类#方法': (基线, 1865, 7120?)}。
+
+    与 `host_map()` 一样三种键都登记，但键里带 `类#` 前缀，所以类名映射不会串味。
+    方法名平移在 7.12.0 是**少数类**（`oo.f` 整类、支付弹窗一个入口、大图浏览页两个方法），
+    逐条依据见 `MIGRATION-7120.md`。
+    """
+    import os
+    if module_dir is None:
+        module_dir = repo_path('module/app/src/main/java/dev/xalor/kdkit')
+    if module_dir in _MEMBER_CACHE:
+        return _MEMBER_CACHE[module_dir]
+    path = os.path.join(module_dir, 'HostMap.kt')
+    table = {}
+    if os.path.isfile(path):
+        for m in MEMBER_RE.finditer(read_text(path)):
+            ident, base, new = (m.group(1).replace('\\$', '$'),
+                                m.group(2).replace('\\$', '$'),
+                                m.group(3).replace('\\$', '$'))
+            seven = m.group(4).replace('\\$', '$') if m.group(4) else None
+            entry = (ident, base, new, seven)
+            table[ident] = entry
+            cls = ident.split('#', 1)[0]
+            table[f'{cls}#{base}'] = entry
+            table[f'{cls}#{new}'] = entry
+            if seven:
+                table[f'{cls}#{seven}'] = entry
+    _MEMBER_CACHE[module_dir] = table
+    return table
+
+
+def resolve_member(cls: str, method: str, version_code, module_dir: str = None):
+    """把 `类#方法` 解析到**这棵树**该查的方法名。表外原样返回。"""
+    entry = member_map(module_dir).get(f'{cls}#{method}')
+    if not entry:
+        return method, None
+    _ident, base, new, seven = entry
+    if version_code in SEVEN120_VERSION_CODES:
+        want = seven or base
+    elif version_code in NEW_SIDE_VERSION_CODES:
+        want = new
+    else:
+        want = base
+    if want == method:
+        return method, None
+    return want, f'{method}->{want}'

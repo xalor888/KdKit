@@ -339,27 +339,38 @@ def classify(root, module_dir):
     "某个目标被降级成 NEEDS-REVIEW" 这类事实只能靠人眼看输出发现。
     """
     rows = hook_targets(module_dir)
+    # 类名/方法名都按这棵树翻译（与 ④⑤ 同一张 HostMap 表）—— 不翻译的话，
+    # 7.12.0 上钩 `hh.y` 会去数 `hh.y` 的调用方（0 个），而真实目标是 `qj.b`。
+    # 这一层以前只对基线生效，因为 1865 的短名恰好"错类也在"，掩盖了缺陷。
+    ver = hook_vocab.tree_version(root)
+    resolved = []
+    for c, m, w in rows:
+        rc, _a = hook_vocab.resolve_target(c, ver, module_dir)
+        rm, _ma = hook_vocab.resolve_member(c, m, ver, module_dir) if m else (m, None)
+        resolved.append((c, m, w, rc, rm))
+    rows = resolved
     # 只解析我们 hook 的类的定义（6 万文件里几十个），invoke 仍全量扫
-    defined, callers, meta = build_index(root, {c for c, _m, _w in rows})
+    defined, callers, meta = build_index(root, {c for _c, _m, _w, c, _rm in rows})
 
     out = []
-    for cls, meth, where in rows:
+    for cls, meth, where, checked_cls, checked_meth in rows:
         slots = []
         # 平台类（android.* / java.*）不参与判定：它们的调用方在 framework 里
         if re.match(r'^(android|java|javax|kotlin|dalvik)\.', cls):
             out.append({'class': cls, 'method': meth, 'where': where,
                         'status': 'OK(platform)'})
             continue
-        if cls not in defined:
+        # 用**这棵树真实的名字**查定义与调用方（基线树上是恒等映射）。
+        if checked_cls not in defined:
             status = 'MISSING-CLASS'
-        elif meth != '<init>' and meth not in defined[cls]:
+        elif checked_meth != '<init>' and checked_meth not in defined[checked_cls]:
             status = 'MISSING-METHOD'
         else:
-            sites = callers.get((cls, meth), set())
+            sites = callers.get((checked_cls, checked_meth), set())
             # 自调用（同一个 .smali 文件里的 invoke）不算"被外部使用"
             self_file = None
             for d in smali_dirs(root):
-                cand = os.path.join(d, cls.replace('.', os.sep) + '.smali')
+                cand = os.path.join(d, checked_cls.replace('.', os.sep) + '.smali')
                 if os.path.exists(cand):
                     self_file = os.path.relpath(cand, root)
                     break
@@ -368,31 +379,31 @@ def classify(root, module_dir):
             # dispatchActionToListeners 调用 —— 那是真实业务入口）。
             external = {s for s in sites if s[0] != self_file}
             # 同文件、但**来自其它方法**的调用 = 真实入口（不是递归）
-            in_class_other = {s for s in sites if s[0] == self_file and s[2] != meth}
+            in_class_other = {s for s in sites if s[0] == self_file and s[2] != checked_meth}
             if external:
                 status = 'OK'
-            elif cls in meta['feaction']:
+            elif checked_cls in meta['feaction']:
                 # @FeAction 的 action 由 FeActionDispatcher 按 name 反射调用 ⇒ 静态 0 调用方是**设计如此**
                 status = 'OK(reflective)'
             elif sites:
-                if (cls, meth) in meta['private']:
+                if (checked_cls, checked_meth) in meta['private']:
                     # private 只可能被同类调用 ⇒ 正常形态
                     status = 'OK(private)'
                 elif in_class_other:
                     # 同类的**别的方法**在调它 ⇒ 真实业务入口
                     status = 'OK(in-class)'
-                elif subclasses_of(root, cls):
+                elif subclasses_of(root, checked_cls):
                     # 有子类 ⇒ 走虚表分发，钩父类能覆盖子类未重写的实现
                     status = 'OK(polymorphic)'
                 else:
                     # 只有自己递归、没有子类 —— 真的可疑
                     status = 'SELF-ONLY'
             else:
-                if dead_reason(cls, meth):
+                if dead_reason(cls, meth) or dead_reason(checked_cls, checked_meth):
                     status = 'KNOWN-DEAD'
-                elif (cls, meth) in meta['private']:
+                elif (checked_cls, checked_meth) in meta['private']:
                     status = 'NO-CALLER'
-                elif slots := super_slot_sites(root, cls, meth, callers, self_file):
+                elif slots := super_slot_sites(root, checked_cls, checked_meth, callers, self_file):
                     # ③ 层（向上）：本方法是对**祖先槽位**的覆写，且那个槽位被分派调用过。
                     # 例：`ql.a.getBody` 覆写 `com.android.volley.v.getBody`（**祖父类**），
                     # 后者在 ZybHurlStack 与 lk.l0 里各有 `invoke-virtual`。
@@ -404,9 +415,10 @@ def classify(root, module_dir):
                     # 标 NEEDS-REVIEW 而不是 NO-CALLER —— 它需要人看一眼，但不是"确定死"。
                     status = 'NEEDS-REVIEW'
         row = {'class': cls, 'method': meth, 'where': where, 'status': status,
-               'call_sites': len(callers.get((cls, meth), ())),
+               'checked_class': checked_cls, 'checked_method': checked_meth,
+               'call_sites': len(callers.get((checked_cls, checked_meth), ())),
                'callers_detail': sorted({(c[0], c[2])
-                                         for c in callers.get((cls, meth), ())})[:6]}
+                                         for c in callers.get((checked_cls, checked_meth), ())})[:6]}
         if slots:
             row['super_slot'] = slots[0][4]
             row['slot_call_sites'] = [(s[0], s[2], s[3]) for s in slots][:6]
