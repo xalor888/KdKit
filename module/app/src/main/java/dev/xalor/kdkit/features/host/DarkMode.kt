@@ -165,9 +165,11 @@ object DarkMode : SwitchFeature(
                 Int::class.javaPrimitiveType,
             ),
         )) {
-            if (Xp.hook(CUSTOM_TEXT_VIEW, "<init>", *ctor, gate = g, onAfter = { p ->
-                    if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hook
-                    val v = p.thisObject as? View ?: return@hook
+            // 构造器必须走 [Xp.hookCtor]：`Xp.hook` 底层是 `findAndHookMethod`，它不认 `<init>`，
+            // 真机上会稳定报 `no overload matched`（2026-12-07 logcat 实测）。
+            if (Xp.hookCtor(CUSTOM_TEXT_VIEW, *ctor, gate = g, onAfter = { p ->
+                    if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hookCtor
+                    val v = p.thisObject as? View ?: return@hookCtor
                     inGuard.set(true)
                     runCatching { paintTextOf(v) }
                     inGuard.set(false)
