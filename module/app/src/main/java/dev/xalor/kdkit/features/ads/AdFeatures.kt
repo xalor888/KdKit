@@ -35,6 +35,28 @@ object RemoveSplashAd : SwitchFeature(
         if (Xp.hook("dj.a", "j", android.app.Activity::class.java, gate = g, onBefore = { it.result = null })) n++
         if (Xp.hook("dj.a", "k", gate = g, onBefore = { it.result = false })) n++
         if (Xp.hook("dj.a", "g", gate = g, onBefore = { it.result = false })) n++
+
+        // 真正的开屏广告位在 `InitActivity`，**不在** `dj.a`（2026-12-07 真机实测：
+        // `rm_splash=true` 且 3 个 dj.a 钩子全部装成功，冷启仍然满屏「双十二大促」）。
+        //
+        // `AliasActivityDefault` 只是 launcher 别名，target 是 `InitActivity`；
+        // `InitActivity.onCreate` → `ff.e.a(this, 0x7f0c0065)` 装载布局，其中
+        // `0x7f09091b` 那张 match_parent 的 ImageView 就是开屏广告位；
+        // 私有方法 `x()` 负责：按宽高设 scaleType → `p0.setVisibility(0)`（露出容器）
+        // → `kf.i0.d(0x68L)` 取服务端 `KdapiConfAppBannersV3` 的 splash 位 → Glide 载图。
+        //
+        // 钩 `x()` 的 before 直接 return：容器不露、不取 banner、不载图。
+        if (Xp.hook("com.kuaiduizuoye.scan.activity.init.InitActivity", "x", gate = g, onBefore = {
+                if (Xp.returnsVoid(it)) {
+                    it.result = null
+                    if (RateLimit.firstN("splash.init", 5)) {
+                        KdLog.i("RemoveSplashAd: blocked InitActivity.x (splash banner)")
+                        Capture.append("SPLASH blocked InitActivity.x")
+                    }
+                }
+            })
+        ) n++
+
         KdLog.i("RemoveSplashAd installed ($n hooks)")
     }
 }
