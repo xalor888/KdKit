@@ -70,6 +70,9 @@ object SettingsCopy {
         // 放在诊断里会导致点一次「推荐配置」就把默认开启的反检测关掉（2026-11-29 修）。
         Copy("anti_detect", Group.EASE, "反调试绕过", "让 App 的调试检测判定为干净"),
         Copy("allow_screenshot", Group.EASE, "允许截屏", "书籍阅读、大图浏览页截屏不再全黑"),
+        Copy("book_hd_unlock", Group.CONTENT, "书籍高清解锁", "书籍图片页按有高清特权处理"),
+        Copy("book_zoom_unlock", Group.CONTENT, "书籍自由放大", "书籍图片可放大到 12 倍"),
+        Copy("policy_link_open", Group.EASE, "隐私政策链接可点", "摘要页的隐私政策改用内置页打开"),
 
         // 答题助手
         Copy("pk_assist", Group.PK, "PK 自动作答", "口算、诗词、成语、单词、听力 PK 自动作答"),

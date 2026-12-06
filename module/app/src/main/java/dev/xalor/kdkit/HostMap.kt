@@ -177,6 +177,42 @@ object HostMap {
             "com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity",
             "com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity",
             "com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity"),
+        // 「我的」页商城横幅（VIP/开通推广位）：`AdConfig.mineMallBanners` 的唯一渲染器。
+        // 7.12.0 从 `activity.mine.adapter` 搬到 `mine.pages.mine.adapter`（类名不变）。
+        Rename("mine.mallBanner",
+            "com.kuaiduizuoye.scan.activity.mine.adapter.MallBannerAdapter",
+            "com.kuaiduizuoye.scan.activity.mine.adapter.MallBannerAdapter",
+            "com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter"),
+        // 书籍 HD 特权判定（`o.c()` = 有 HD 特权；`o.f(String)` = 今天还弹不弹购买窗）。
+        // 7.10.2/1860 = `qi.p0`，6.21.11~7.11.2 = `oi.p0`，7.12.0 = `zg.o`；
+        // 三个文件逐行同构（唯一差异：1890 多一个 `h(SaleClarity)` 写入方），见 MIGRATION-7120.md。
+        Rename("book.hdPrivilege", "qi.p0", "oi.p0", "zg.o"),
+        // 书籍图片浏览的缩放上限常量：`b:F = 5.0f`（`<clinit>` 里 `const/high16 0x40a00000`）。
+        // 7.10.2/1860 = `cn.c`，6.21.11~7.11.2 = `an.c`，7.12.0 = `to.c`（三份逐行一致）。
+        Rename("book.zoomConst", "cn.c", "an.c", "to.c"),
+        // 隐私政策摘要里的链接点击处理（`ClickableSpan.onClick`）：
+        // 7.10.2/1860 = `tg.f`，6.21.11~7.11.2 = `rg.f`，7.12.0 = `ff.f`
+        // （`<init>(String,Activity)` / `onClick(View)` / `updateDrawState` 逐行一致）。
+        Rename("policy.linkSpan", "tg.f", "rg.f", "ff.f"),
+        // 隐私政策摘要页本身（`q()` 硬编码 HTML，`u(String,TextView)` 把 URLSpan 换成上面那个 span）。
+        Rename("policy.summary", "tg.k", "rg.k", "ff.k"),
+        // 宿主内置 WebView 页（隐私政策链接的落点）：
+        // 7.10.2~7.11.2 = `activity.common`，7.12.0 = `hybrid.pages.web`。
+        Rename("hybrid.cachePage",
+            "com.kuaiduizuoye.scan.activity.common.CommonCacheHybridActivity",
+            "com.kuaiduizuoye.scan.activity.common.CommonCacheHybridActivity",
+            "com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity"),
+        // 「我的」页 RecyclerView 的商城横幅 ViewHolder（`AdConfig.mineMallBanners` 的承载者）。
+        Rename("mine.mallBannerVh",
+            "com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter\$MallBannerViewHolder",
+            "com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter\$MallBannerViewHolder",
+            "com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter\$MallBannerViewHolder"),
+        // 书籍图片浏览的 `TouchImageView`（`zoomMax` 字段就在它上面）：
+        // 7.10.2~7.11.2 = `activity.scan.widget`，7.12.0 = `bookdetail.pages.picture.zoom`。
+        Rename("book.touchImage",
+            "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
+            "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
+            "com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView"),
     )
 
     /** 基线名 / 1865 名 / id 三种写法都能查到同一条。 */

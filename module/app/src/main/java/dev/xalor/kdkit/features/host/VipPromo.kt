@@ -34,6 +34,8 @@ object VipPromo : SwitchFeature(
     hot = true,
 ) {
     private const val DIALOG = "com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog"
+    private const val MALL_BANNER_VH =
+        "com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter\$MallBannerViewHolder"
 
     override val options: List<KdOption> = listOf(
         KdOption(
@@ -108,6 +110,33 @@ object VipPromo : SwitchFeature(
                 !KdConfig.isOn("rm_vip_promo_h5", false)
             ) "" else HIDE_PROMO_JS
         }
+
+        // 6) 「我的」页顶部那条商城横幅（暑假作业封面 + 「去解锁」）。
+        //
+        // 它不是 H5，也不是 `MineMembershipCardsView`，而是 `AdConfig.mineMallBanners`
+        // 下发的原生 BannerPagerView（渲染器 `MallBannerAdapter`，7.12.0 搬到
+        // `mine.pages.mine.adapter`）。钩它的 ViewHolder 构造器把整行 GONE 掉 ——
+        // 比钩 adapter 更靠上游：数据照样下发，但一个 View 都不挂到 RecyclerView 上。
+        //
+        // 2026-12-06 真机（7.12.0/1890）截图：`work/7120_evidence/mine5.png` 里那排
+        // 五张暑假作业封面 + 金色「去解锁」就是它；钩上后同一页不再出现（见 REPORT.md）。
+        // 类名三侧：1860/7112 `activity.mine.adapter` → 1890 `mine.pages.mine.adapter`
+        // （`HostMap` id `mine.mallBannerVh`）。
+        // 调用点写基线字面量，类名翻译交给 `Xp`（`HostMap` id `mine.mallBannerVh`）。
+        val viewCls = Xp.clazzOrNull("android.view.View")
+        if (viewCls != null && Xp.hookCtor(
+                MALL_BANNER_VH, viewCls, gate = g, onAfter = { p ->
+                    val vh = p.thisObject ?: return@hookCtor
+                    runCatching {
+                        val itemView = vh.javaClass.getField("itemView").get(vh) as android.view.View
+                        itemView.visibility = android.view.View.GONE
+                        itemView.layoutParams = itemView.layoutParams.also { it.height = 0 }
+                        KdLog.i("VipPromo: hid MineAdapter.MallBannerViewHolder")
+                        Capture.mark("PROMO hid mine mall banner")
+                    }
+                },
+            )
+        ) n++
 
         KdLog.i("VipPromo installed ($n hooks + h5 provider)")
     }

@@ -7,6 +7,9 @@
 | feature | 标题 | 分类 | 默认 | 当前 | 记录数 | 静态钩子 | 验证等级 | 真机 | 依据 | 代表证据 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `ad_probe` | 广告位读取观测 | ADS | false | ? | 34 | 5/5 | **强** | 未验证 | R37 以它为主题 + 证据文件 | `module/README.md` |
+| `book_hd_unlock` | 书籍高清解锁 | HOST | false | ? | 0 | 2/2 | **中** | 未验证 | 钩子目标 2/2 解析成功（`o.c` / `o.f`），三棵树同构 | `module/MIGRATION-7120.md` |
+| `book_zoom_unlock` | 书籍自由放大 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 钩 `<clinit>` 改静态字段 `b:F`，三棵树逐行一致（5.0f） | `module/MIGRATION-7120.md` |
+| `policy_link_open` | 隐私政策链接可点 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 钩 `ClickableSpan.onClick`（`tg.f`→`rg.f`→`ff.f`） | `module/MIGRATION-7120.md` |
 | `allow_screenshot` | 允许截屏 | HOST | false | ? | 0 | 3/3 | **中** | 未验证 | 钩子目标 3/3 在 APK 中解析成功（2 个 Activity 方法 + 平台 `Window.setFlags`）；真机对照见 `REPORT.md` | `module/MIGRATION-7120.md` |
 | `anti_detect` | 反调试检测绕过 | HOST | true | ? | 0 | 28/28 | **强** | 未验证 | R12 以它为主题 + 证据文件 | `module/README.md`<br>`work/dpsdk/FINDINGS.md` |
 | `block_ad_sdk` | 广告 SDK 阻断 | ADS | false | ? | 0 | 4/4 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |

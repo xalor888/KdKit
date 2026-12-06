@@ -150,7 +150,7 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
 | ㉰ | 负对照无残留 | `../kit/scripts/check_negctl_leftovers.py` | `kit/` 或 `module/` 里躺着一个 `*.negctl.bak` ⇒ 上一轮负对照没有善终，源文件**现在**是注入态（2026-11-05→09 这样假通过了三天）；备份在而源文件没了 ⇒ 源文件被吞，要从归档恢复 |
 | ㉱ | 版本差异有出处 | `../kit/scripts/check_version_delta_documented.py` | `rename_match.json` 里的 `NEW`/`GONE` 类必须出现在 `MIGRATION-*.md` 或 `work/reverse*/*.md`；少一条 ⇒ 下一轮适配的人会去追"其实只是换了分包"的类（7.10.0：116→15） |
 | ㉲ | dpsdk 检测面未漂 | `../kit/scripts/dpsdk_detect_baseline.py` | `libdpsdk.so` 的哈希/导出符号/检测串及其内联引用状态与 `work/baselines/dpsdk_detect.json` 不一致 ⇒ 检测面变了，必须重读 `work/dpsdk/DELTA-*.md` 并 `--save` |
-| ㉵ | 配置双源一致 | `../kit/scripts/check_config_dual_source.py` | 发布目录（宿主读）与模块 App prefs（设置页读）的条目集合必须逐条相等；否则"设置页说 19/44、宿主说 18"这种差会一直存在而无人发现（无设备时退 2） |
+| ㉵ | 配置双源一致 | `../kit/scripts/check_config_dual_source.py` | 发布目录（宿主读）与模块 App prefs（设置页读）的条目集合必须逐条相等；否则"设置页说 19/47、宿主说 18"这种差会一直存在而无人发现（无设备时退 2） |
 | ㉳ | 套锁契约不破 | `../kit/scripts/check_lock_contract.py` | 跨进程锁必须可重入：`with_lock.py` 注入 `KD_LOCK_HELD`、重入分支在取锁循环之前、`verify.sh`/`run_negative_controls.py` 的自锁守卫都认它。缺一条 ⇒ 调用方套锁时**子进程等父进程的锁**，死锁无信号（2026-11-09 04:0x：`verify_r3.log` 只有一行 `[lock] 持有 …`，一道门都没跑） |
 | ㉴ | 现代模块产物 | `./scripts/check_modern_apk.sh` | 最终 APK 里仍有 `xposedminversion`（管理器判 legacy 的唯一依据）⇒ 显示「此模块使用了已废弃且即将移除的功能」；或 `META-INF/xposed/*` 三件套不全、`targetApiVersion < 101`、设置侧 `XposedProvider` 缺失 ⇒ 现代路径根本不会启用。源码与 smali 门禁都看不见这一类，只有读打出来的清单才能发现（无 release 产物时退 2） |
 
@@ -635,7 +635,7 @@ variant 分支。所以契约必须是 `(kind, variant) -> keys`。
 
 ### 10.1 为什么单独一节
 
-模块有 44 个功能，各自装钩子。**钩点冲突不会让门禁变红、不会崩溃、不会打日志** ——
+模块有 47 个功能，各自装钩子。**钩点冲突不会让门禁变红、不会崩溃、不会打日志** ——
 它只是让某个功能安静地少收数据。这类问题只能靠"主动列出来"发现。
 
 实测当前有 2 处**跨文件**共享：
