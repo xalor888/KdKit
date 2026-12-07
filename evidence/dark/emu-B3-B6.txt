@@ -1,0 +1,24 @@
+# B3 开屏广告 / B6 全 App 深色 —— emulator-5558（Android 16/SDK36，快对 7.12.0/1890，KdKit 1.6.0/59，Vector 2.2）
+# 冷启入口: com.kuaiduizuoye.scan/.AliasActivityDefault（launcher 别名 → InitActivity）
+
+## B3 开屏广告
+capture:
+08:56:13.619 === HookCore gates hot=45 on=25 off=20
+08:56:13.620 === HookCore audit: ready 47/49 features, hooks 174 ok / 0 failed
+RemoveSplashAd installed (4 hooks)
+RemoveSplashAd: blocked InitActivity.x (splash banner)
+截图 evidence/dark/emu-home-dark.png —— 冷启 3s 内直接进 AI 首页，无「双十二大促」开屏广告
+
+## B6 深色（首页）
+DarkMode installed (10 hooks + h5 provider)
+DarkMode: MainActivity recoloured 22 views
+DarkMode: MainActivity recoloured 4 views
+DarkMode: MainActivity recoloured 6 views
+对比度（WCAG 2.1，区域众数色 vs 亮度 p99.5）：背景 #10121A / 正文 #E9E9F2 = 15.49:1
+
+## B3 补充：「我的」页 VIP 推广
+capture: PROMO hid membership card view（会员卡彩带已消失）
+截图 evidence/dark/emu-mine-dark.png —— 顶部只剩头像 + 登录入口，无会员卡推广位
+
+## 证据来源
+全部来自 emulator-5558（adb root）。真机 68d27120 停在锁屏，未参与本轮验证。

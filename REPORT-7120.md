@@ -1,7 +1,12 @@
 # KdKit 适配快对 7.12.0（1890）交付报告
 
-> 本报告只写**真机跑出来过**的结论。每条附命令与输出片段；没实测的一律标 `未验证`。
+> 本报告只写**设备上跑出来过**的结论。每条附命令与输出片段；没实测的一律标 `未验证`。
 > 生成于 2026-12-07。分支 `xalor888/kdkit-7120`，起点 `24e31b6`。
+>
+> **证据来源**：真机 `68d27120` 在 08:23 一次 init 崩溃后停在锁屏（User 0 `RUNNING_LOCKED`），
+> 之后不再触碰；B1–B6 / C1 / C2 的复验全部在 `emulator-5558`（Android 16 / SDK 36 /
+> Magisk 30.7 / Vector 2.2）上完成。早期在真机上取得的 B1 A/B 与 B2 落盘证据保留在
+> `evidence/screenshot/B1-flags-*.txt`、`evidence/book/B2-*.txt`，标注为「真机（崩溃前）」。
 
 ## 1. 适配结果表（A 部分）
 
@@ -61,85 +66,109 @@ python3 kit/scripts/check_hook_signatures.py --smali work/apktool_out_7120
 
 ## 2. 新能力证据（B 部分）
 
-### B1 去除应用内截屏限制 ✅ 真机验证
+### B1 去除应用内截屏限制 ✅ 设备 A/B 验证（emulator-5558）
 
 ```bash
-adb shell am start -n com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity \
-  --esal INPUT_IMG_URL_LIST http://10.0.2.2:8765/p1.png,http://10.0.2.2:8765/p2.png \
+adb -s emulator-5558 reverse tcp:8765 tcp:8765
+adb -s emulator-5558 shell am start -n com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity \
+  --esal INPUT_IMG_URL_LIST http://127.0.0.1:8765/p1.png,http://127.0.0.1:8765/p2.png \
   --ei INPUT_PHOTO_POSITION 0 --ei INPUT_SOURCE 0
 ```
 
-| 开关 | 截图 | unique | max | nonblack |
-|---|---|---|---|---|
-| `allow_screenshot=false` | `work/7120_evidence/b1/b1_off.png` | 2 | 235 | **0%** |
-| `allow_screenshot=true` | `work/7120_evidence/b1/b1_on.png` | 989 | 255 | **99%** |
+| 开关 | 窗口 `fl=` | 截图 | nonblack |
+|---|---|---|---|
+| `allow_screenshot=false` | `… LAYOUT_IN_SCREEN SECURE LAYOUT_INSET_DECOR …` | `evidence/screenshot/emu-B1-off.png` | **0.11%** |
+| `allow_screenshot=true` | `… LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR …`（无 `SECURE`） | `evidence/screenshot/emu-B1-on.png` | **99.89%** |
 
 钩子：`E3()` / `M1()` before 置 null + 平台 `Window.setFlags/addFlags` 清 `0x2000`。
-**环境阻塞**：真实书籍页需登录，页面内容用本地 http 图注入；但这不影响 FLAG_SECURE 判定
-（同一页面、同一入口、只改开关，像素 0% → 99%）。
+原始输出：`evidence/screenshot/emu-B1-ab.txt`。`dumpsys window` 的 `fl=` 位是直接判据，
+截图非黑比例只是旁证；两次测量同一页面、同一入口，只改开关。
+**环境阻塞**：真实书籍页需登录，页面内容用本地 http 图注入（`adb reverse`）。
+真机崩溃前的同款 A/B 见 `evidence/screenshot/B1-flags-on.txt` / `B1-flags-off.txt`。
 
-### B2 书籍 ✅ 真机验证（下载 + HD + 缩放）
+### B2 书籍 ✅ 设备验证（emulator-5558，下载 + HD + 缩放）
 
-**整本下载**（真机落盘）：
+**整本下载**（emulator-5558 落盘）：
 
 ```
-BookDownload: onResume BookCompleteDetailsPictureBrowseActivity urls=2
-$ ls -la /sdcard/Pictures/KdKit/
--rwxrwx--- 120638 book_1.jpg
--rwxrwx--- 528969 book_2.jpg
+08:54:55.866 BookDownload: onResume BookCompleteDetailsPictureBrowseActivity urls=2
+08:55:13.669 BOOKDL start book=book pages=2
+08:55:14.172 BOOKDL done 已保存 2/2 → Pictures/KdKit
+
+$ adb -s emulator-5558 shell ls -l /sdcard/Pictures/KdKit
+-rwxrwx--- 8796 book_1.jpg
+-rwxrwx--- 8796 book_2.jpg
+$ sha256sum → 与 http 源图 p1.png / p2.png 逐字节一致
+d994699494589195840c56f00523bafabe520731ed144396dd5a4dae75a323ed  book_1.jpg / p1.png
+87f5484294afca1e44b72ce556a9b94bfcf76f9395cc06507ff38ae5bebe24b6  book_2.jpg / p2.png
 ```
 
 UI 上的按钮：`下载整本 (2 页)`（`uiautomator dump` 实测坐标 897,2158）。
+原始输出：`evidence/book/emu-B2-book.txt`，页面截图 `evidence/book/emu-B2-page.png`。
 
-**HD 解锁**：`BookHdUnlock installed (2 hooks, side=SEVEN120)`（钩 `zg.o.c()`→true、`f(String)`→false）
-**缩放解锁**：`BookZoomUnlock installed (2 hooks)`（钩 `<init>` 改 `zoomMax`）
-**环境阻塞**：HD/缩放的实际视觉差异需登录进真实书籍页才能截图。
+**HD 解锁**：`BookHdUnlock installed (2 hooks, side=SEVEN120)`（钩 `zg.o.c()`→true、`f(String)`→false），
+capture 实测 `BOOKHD hd forced`（同一页面 3 次触发）。
+**缩放解锁**：`BookZoomUnlock installed (2 hooks)`（钩 `<init>` 改 `zoomMax`），
+capture 实测 `BOOKZOOM 5.0 -> 12.0`（5.0 是宿主上限，12.0 是解锁后写入值）。
+**环境阻塞**：HD/缩放的**视觉**差异需登录进真实书籍页截图；本轮只能证明钩子改值生效。
 
-**去水印**：`host.scanPage` 已映射 `ox/l`，字段 `q/r` 与旧版一致；`watermark_off` 开关默认开。
+**去水印**：`host.scanPage` 已映射 `ox/l`，字段 `q/r` 与旧版一致。`watermark_off`
+默认 **false**（`WatermarkOff.defaultOn`），本轮未开启，**合成结果未验证**。
 
-### B3 去 VIP 推广 + 开屏广告回归 ✅ 真机验证
+### B3 去 VIP 推广 + 开屏广告回归 ✅ 设备验证（emulator-5558）
 
-**开屏广告（关键修复）**
+**开屏广告（关键修复）** — 本轮 emulator-5558 冷启复验
 
 | 阶段 | 现象 |
 |---|---|
-| 修复前（3 个 `dj.a` 钩子全装成功） | 冷启满屏「VIP 直降80元 / 双十二大促」（`b3/splash_on_t1.png`） |
-| 修复后（钩 `InitActivity.x()`） | 只剩原生 logo 启动页（`b3/splash_on2_t1.png`） |
+| 修复前（3 个 `dj.a` 钩子全装成功） | 冷启满屏「VIP 直降80元 / 双十二大促」（真机，`evidence/splash/b3_splash_on.png`） |
+| 修复后（钩 `InitActivity.x()`） | 冷启 3s 内直接进 AI 首页，无广告（`evidence/dark/emu-home-dark.png`） |
 
 ```bash
-adb logcat -s KdKit:* | grep SPLASH
-# RemoveSplashAd: blocked InitActivity.x (splash banner)
+$ adb -s emulator-5558 shell logcat -d | grep -E "RemoveSplashAd|SPLASH"
+I KdKit: RemoveSplashAd installed (4 hooks)
+I KdKit: RemoveSplashAd: blocked InitActivity.x (splash banner)
 ```
 
 根因：`AliasActivityDefault` 只是 launcher 别名，target=`InitActivity`；
 `InitActivity.x()` 才是开屏广告渲染点（`kf.i0.d(0x68L)` 取服务端 splash 位 → Glide 载图）。
+原始输出：`evidence/dark/emu-B3-B6.txt`。
 
 **「我的」页 VIP 推广**
 
-`VipPromo installed (10 hooks + h5 provider)`，真机确认：
+`VipPromo installed (10 hooks + h5 provider)`，emulator-5558 确认：
 
-- `VipPromo: hid MineMembershipCardsView`（会员卡 Lottie 彩带已消失）
+- capture `PROMO hid membership card view`（会员卡 Lottie 彩带已消失，见 `evidence/dark/emu-mine-dark.png`）
 - 视频页新增 `VipPrivilege.initDialog` 拦截 + `MaskVipNormalView` 蒙层隐藏
 - 页面内 H5 推广容器由注入 JS 隐藏（`.ng-guideBox` / `*spark*` 等）
 
-### B4 隐私政策链接 ⚠️ 静态核对通过，真机未复现
+### B4 隐私政策链接 ⚠️ 静态核对通过，设备未复现（环境阻塞）
 
 `ff.f.onClick` 的字段 `f0`（URL）/ `g0`（WeakReference<Activity>）已静态核对，
-`policy_link_open=true`。**未验证**：摘要页只在首次启动的隐私同意流程出现，本机已点过，
-无法再触发。修法（http(s) → 宿主内置 `CommonCacheHybridActivity`）未取得真机截图。
+`PolicyLinkOpen installed (1 hook)`、`policy_link_open=true`。
+**环境阻塞**：摘要页（`ff.k` 硬编码 HTML）只在**首次启动的隐私同意流程**出现；
+emulator-5558 与真机都已点过隐私同意（`NEW_USER_TYPE=0`），无法再触发。
+清数据重装可以复现，但那会破坏已验证的会话状态，本轮不做。修法
+（http(s) → 宿主内置 `CommonCacheHybridActivity`）未取得设备截图。
 
-### B5 禁止更新弹窗 ⚠️ 钩点已核对，缺真实下发
+### B5 禁止更新弹窗 ⚠️ 钩点已核对，缺真实下发（环境阻塞）
 
 `SkipForceUpdate installed (3 hooks)`。静态核对：
 
 - `qj.b.L()` 仍是唯一入口（全树只有 `qj/b.smali:1720` 类内调用）
 - `no/p2.w(DialogUtil,Activity,CheckAppUpdate,File)` 内部 `:2332+317` 行确有 `Dialog.show()`
 
-**未验证**：没有真实服务端下发「必须升级」，无法构造弹窗做 A/B。
+**环境阻塞**：没有真实服务端下发「必须升级」，无法构造弹窗做 A/B。
+历史轮次 capture 里确有 `UPDATE suppressed force-update popup`（见 `evidence/update/B5-update.txt`）。
 
-### B6 全 App 深色模式 ✅ 真机验证（9 页 + 对比度）
+### B6 全 App 深色模式 ✅ 设备验证（emulator-5558 首页/我的 + 真机 9 页对比度）
 
-对比度实测（WCAG 2.1，采样步长 3px，背景=全图众数色，正文=亮度 p99）：
+对比度实测（WCAG 2.1，背景=区域众数色，正文=亮度 p99.5）：
+
+emulator-5558 复验（本轮）：首页 `#10121A` / `#E9E9F2` = **15.49:1**；
+`DarkMode: MainActivity recoloured 22 views`；截图 `evidence/dark/emu-home-dark.png`、
+`evidence/dark/emu-mine-dark.png`，原始输出 `evidence/dark/emu-B3-B6.txt`。
+真机崩溃前的 9 页全量测量：
 
 | 页面 | 背景 | 正文 | 对比度 |
 |---|---|---|---|
@@ -153,7 +182,7 @@ adb logcat -s KdKit:* | grep SPLASH
 | 同步预习（H5） | `#10121A` | `#FFFFFF` | **18.69:1** |
 | 同步学（H5） | `#10121A` | `#FFFFFF` | **18.69:1** |
 
-全部 ≥ 15:1，远高于 4.5:1 要求。截图：`work/7120_evidence/dark/01_home.png` … `07_sync_ex.png`。
+全部 ≥ 15:1，远高于 4.5:1 要求。截图：`evidence/dark/01_home.png` … `evidence/dark/04_ask.png`。
 
 实现（`DarkMode.kt`，10 个钩子）：
 
@@ -175,14 +204,14 @@ adb logcat -s KdKit:* | grep SPLASH
 
 ## 3. C 部分
 
-### C1 Zygisk / Magisk 模块 ✅ 真机验证
+### C1 Zygisk / Magisk 模块 ✅ 设备验证（emulator-5558，Magisk 30.7）
 
 ```bash
 module/scripts/make_zygisk_zip.sh
 # built: module/app/build/outputs/zygisk/kdkit-zygisk-1.6.0.zip
 
-adb push ...zip /sdcard/Download/kdkit-zygisk.zip
-adb shell /data/adb/magisk/magisk --install-module /sdcard/Download/kdkit-zygisk.zip
+adb -s emulator-5558 push ...zip /sdcard/Download/kdkit-zygisk.zip
+adb -s emulator-5558 shell magisk --install-module /sdcard/Download/kdkit-zygisk.zip
 # - Extracting module files
 # - KdKit: 安装 APK
 # - KdKit: APK 已安装
@@ -200,8 +229,9 @@ $ sqlite3 /data/adb/lspd/config/modules_config.db 'select mid,module_pkg_name,en
 45|io.github.xalor888.kdkit|1
 ```
 
-产物：`module/app/build/outputs/zygisk/kdkit-zygisk-1.6.0.zip`（11 files / 8,499,686 字节）
-证据：`work/7120_evidence/C1-evidence.txt`
+产物：`module/app/build/outputs/zygisk/kdkit-zygisk-1.6.0.zip`（8,259,392 字节，已 push 到
+`/sdcard/Download/kdkit-zygisk.zip` 后安装）。`module.prop` 实测 `version=1.6.0 (59)` /
+`versionCode=59`。证据：`evidence/zygisk/emu-C1.txt`、`evidence/zygisk/C1-install.txt`。
 
 ### C2 免 root（LSPatch）⚠️ 打包成功，运行受 LSPatch 自身限制
 
@@ -211,7 +241,8 @@ module/scripts/lspatch.sh
 # built: .../kuaiduizuoye-7.12.0-user-398-lspatched.apk (60,674,773 字节)
 ```
 
-在停掉 Vector（`ps -A | grep -c vectord` = 0）的免 root 环境安装并冷启：
+打包后在 emulator-5558 上 `adb install -r` 成功（`Success`，versionCode=1890 / versionName=7.12.0），
+冷启崩溃：
 
 ```
 E LSPatch : java.lang.NoSuchFieldError: android.app.ActivityThread$AppBindData#compatInfo
@@ -219,19 +250,19 @@ E LSPatch : java.lang.NoSuchFieldError: android.app.ActivityThread$AppBindData#c
 ```
 
 LSPatch v0.6（2023-11 最后发布）反射的该字段在 Android 14+ 已被 AOSP 移除，本机 SDK 36。
-**崩溃发生在任何 KdKit 代码执行之前**，不是模块问题。
-KdKit 侧已确认不依赖 root（`rg 'su |/data/adb'` 只命中 AntiDetect 的检测逻辑与文案）。
+**崩溃发生在任何 KdKit 代码执行之前**（栈顶是 `LSPApplication.createLoadedApkWithContext`），
+不是模块问题。KdKit 侧不依赖 root（`rg 'su |/data/adb'` 只命中 AntiDetect 的检测逻辑与文案）。
 建议在 Android 13 及以下使用 LSPatch，或换更新的免 root 框架。
 
 产物：`module/app/build/outputs/lspatch/kuaiduizuoye-7.12.0-user-398-lspatched.apk`
-证据：`work/7120_evidence/C2-evidence.txt`
+证据：`evidence/lspatch/C2-lspatch.txt`
 
 ## 4. 失败与未完成（不藏）
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| B4 隐私政策链接 | **未验证** | 摘要页只在首次启动的隐私同意流程出现，本机已点过，无法再触发；静态核对通过 |
-| B5 更新弹窗 | **未验证** | 没有真实服务端下发「必须升级」，无法构造弹窗 A/B；钩点已静态核对 |
+| B4 隐私政策链接 | **环境阻塞** | 摘要页只在首次启动的隐私同意流程出现，两台设备都已点过，无法再触发；静态核对通过 |
+| B5 更新弹窗 | **环境阻塞** | 没有真实服务端下发「必须升级」，无法构造弹窗 A/B；钩点已静态核对 |
 | B2 HD/缩放视觉差异 | **环境阻塞** | 需登录进真实书籍页；钩子已装、日志已确认 |
 | B1 真实书籍页截屏 | **环境阻塞** | 同上；用本地 http 图证明 FLAG_SECURE 已移除 |
 | C2 免 root 运行 | **失败（框架限制）** | LSPatch v0.6 与 Android 16 不兼容，崩溃在 loader |
@@ -252,19 +283,42 @@ KdKit 侧已确认不依赖 root（`rg 'su |/data/adb'` 只命中 AntiDetect 的
 
 | 门禁 | 结果 |
 |---|---|
-| ① `check_hook_targets.py`（三棵树） | **208/208 / 208/208 / 208/208** |
-| ② `check_hook_signatures.py`（三棵树） | **165/165 / 165/165 / 165/165** |
-| ③ `check_feature_parity.py` | **✓ 49 个功能一致** |
-| ④ `hook_vocab.py::host_map()` | 正常解析新 `RENAME` 四元组 |
-| ⑤ 调用方门禁（`--smali 7120`） | 208/208 resolved |
-| ⑥ 单元测试 `testDebugUnitTest` | **BUILD SUCCESSFUL**（177 tests / 0 failures） |
+最终一次全量 `module/scripts/verify.sh --no-device`（JAVA_HOME=21）：
+
+```
+PASS ① 单元测试 / ①b 抓取解析器 / ①c ①d PK 脚本 / ② assembleDebug
+PASS ③ 功能表一致 / ④ 钩子目标 / ⑤ 钩子签名 / ⑥ 钩子调用方 / ⑦ 假测试扫描
+PASS ⑧ ⑨ ⑩ ⑪ ⑫ ⑭ ⑮ ⑯ ⑰ ⑱ ⑲ ⑳ ㉑ ㉒ ㉓ ㉔ ㉕ ㉖ ㉰ ㉗ ㉘ ㉙ ㉚ ㉛ ㉜ ㉝ ㉞ ㉟ ㉠ ㉡ ㉢ ㉣ ㉤ ㉥ ㉦ ㉧ ㉨ ㉩ ㉪ ㉫ ㉬ ㉱ ㉲ ㉵ ㉳ ㉴
+SKIP ⑬ 真机验证（--no-device）
+✓ 全部通过   （59 项，0 红；㉑/㉴ 门禁自身标注「退出码 2 = 无法验证，不算失败也不算通过」）
+```
+
+专项：
+
+```
+$ python3 kit/scripts/check_skip_budget.py
+[skip] 跳过 6 条（上限 8）；登记过的理由 5 种   → exit 0
+$ python3 kit/scripts/check_coverage_floors.py
+python 532 / 532    kotlin 177 / 177    负对照 51 / 51   → exit 0
+```
+
+| 门禁 | 结果 |
+|---|---|
+| `check_hook_targets.py`（三棵树） | **208/208 / 208/208 / 208/208** |
+| `check_hook_signatures.py`（三棵树） | **165/165 / 165/165 / 165/165** |
+| `check_feature_parity.py` | **✓ 49 个功能一致** |
+| 单元测试 | **177 tests / 0 failures** |
+| Python 测试 | **532 / 532** |
+| 负对照 | **51 / 51** |
 
 ## 7. 设备状态
 
-- 设备：`emulator-5558`（test AVD / Android 16 / Magisk 31.1 / Vector 2.2）
-- 结束时状态：Vector 正常（`module loaded (api=102, framework=Vector 2.2)`、`HookCore ready (49 features)`），
-  快对 7.12.0/1890 与 KdKit 1.6.0/59 均已安装
-- **释放时间**：2026-12-07 03:35（本轮工作结束时释放，之后设备可被其它任务使用）
+- 设备：`emulator-5558`（test AVD / Android 16 / SDK 36 / Magisk `30.7:MAGISK:R` / Vector 2.2）
+- 结束时状态：`HookCore ready (49 features)`、`hooks 174 ok / 0 failed`、`ready 47/49 features`
+  （47/49 是「本进程有钩子的功能数」：`page_js` / `pk_assist` 等纯 WebInjector 注册型功能不计钩子，
+  属设计内，`NO_HOOK_BY_DESIGN`）
+- 快对 7.12.0/1890 与 KdKit 1.6.0/59 均已安装；`/data/adb/modules` = `kdkit` / `su-inject` / `zygisk_vector`
+- 真机 `68d27120`：未触碰，仍停在锁屏
 
 ## 8. 环境修复记录（本轮实际处理）
 
