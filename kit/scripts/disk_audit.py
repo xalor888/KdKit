@@ -54,7 +54,15 @@ def du_sizes(base):
         if r.returncode == 0 and r.stdout:
             out[os.path.relpath(p, ROOT)] = int(r.stdout.split()[0]) // 1024  # MB
     r = subprocess.run(['du', '-sk', ROOT], capture_output=True, text=True, timeout=120)
-    out['<整个仓库>'] = int(r.stdout.split()[0]) // 1024 if r.returncode == 0 else 0
+    repo_mb = int(r.stdout.split()[0]) // 1024 if r.returncode == 0 else 0
+    # **`work` 可能是软链**（Orca worktree 里 `work -> 主检出/work`）。`du -sk ROOT`
+    # 默认不跟随软链 ⇒ 在这种布局下 `<整个仓库>` 只剩几十 MB（worktree 自身），
+    # 而真正占地方的 `work/`（5 GB+）完全没算进去 —— 于是"整个仓库超限"这条判据
+    # 永远不触发，负对照里"把上限调到 1 GB"也就永远绿（2026-12-07 实测，`main` 上也一样）。
+    # 判据改成"仓库自身 + work 实占"的较大者：真检出里两者本就包含，取 max 不重复计数；
+    # 软链布局里补上 work 那一块。
+    work_mb = sum(v for k, v in out.items() if k != '<整个仓库>')
+    out['<整个仓库>'] = max(repo_mb, work_mb)
     return out
 
 
@@ -106,6 +114,11 @@ def main(argv):
     # ── 判据 ──────────────────────────────────────────────────────────────
     bad = []
     for k, v, d, _note in rows:
+        # `<整个仓库>` 的"一轮增长"没有意义（它就是 work 合计的镜像；软链布局首次运行时
+        # 基线是旧的小值 ⇒ 一次性 +5 GB）。总量由下面的 `--max-mb` 单独判，
+        # 这里只判**单项**增长。
+        if k == '<整个仓库>':
+            continue
         if d > a.max_grow_mb:
             bad.append(f'{k} 一轮内 +{d} MB（上限 {a.max_grow_mb}）')
     total = next((v for k, v, _d, _n in rows if k == '<整个仓库>'), 0)

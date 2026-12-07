@@ -90,3 +90,12 @@ REQBODY json len=88 {"a":1}
 16:42:16.500 PROMO blocked winVIPBottom
 16:42:16.501 MD3 window themed
 16:42:16.500 SETTINGS entry opened from CommonCacheHybridActivity
+16:42:17.000 SPLASH blocked InitActivity.x
+16:42:17.001 SCREENSHOT allow | scope=book
+16:42:17.002 BOOKDL start book=12345 pages=2
+16:42:17.003 BOOKDL done saved=2/2
+16:42:17.004 BOOKHD hd forced
+16:42:17.005 BOOKHD buyDialog forced
+16:42:17.006 BOOKZOOM 5.0 -> 20.0
+16:42:17.007 DARK MainActivity recoloured=37
+16:42:17.008 POLICY opened https://www.kuaiduizuoye.com/privacy

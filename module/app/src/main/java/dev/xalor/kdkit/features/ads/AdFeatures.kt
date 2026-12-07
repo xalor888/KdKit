@@ -35,6 +35,28 @@ object RemoveSplashAd : SwitchFeature(
         if (Xp.hook("dj.a", "j", android.app.Activity::class.java, gate = g, onBefore = { it.result = null })) n++
         if (Xp.hook("dj.a", "k", gate = g, onBefore = { it.result = false })) n++
         if (Xp.hook("dj.a", "g", gate = g, onBefore = { it.result = false })) n++
+
+        // 真正的开屏广告位在 `InitActivity`，**不在** `dj.a`（2026-12-07 真机实测：
+        // `rm_splash=true` 且 3 个 dj.a 钩子全部装成功，冷启仍然满屏「双十二大促」）。
+        //
+        // `AliasActivityDefault` 只是 launcher 别名，target 是 `InitActivity`；
+        // `InitActivity.onCreate` → `ff.e.a(this, 0x7f0c0065)` 装载布局，其中
+        // `0x7f09091b` 那张 match_parent 的 ImageView 就是开屏广告位；
+        // 私有方法 `x()` 负责：按宽高设 scaleType → `p0.setVisibility(0)`（露出容器）
+        // → `kf.i0.d(0x68L)` 取服务端 `KdapiConfAppBannersV3` 的 splash 位 → Glide 载图。
+        //
+        // 钩 `x()` 的 before 直接 return：容器不露、不取 banner、不载图。
+        if (Xp.hook("com.kuaiduizuoye.scan.activity.init.InitActivity", "x", gate = g, onBefore = {
+                if (Xp.returnsVoid(it)) {
+                    it.result = null
+                    if (RateLimit.firstN("splash.init", 5)) {
+                        KdLog.i("RemoveSplashAd: blocked InitActivity.x (splash banner)")
+                        Capture.append("SPLASH blocked InitActivity.x")
+                    }
+                }
+            })
+        ) n++
+
         KdLog.i("RemoveSplashAd installed ($n hooks)")
     }
 }
@@ -127,7 +149,7 @@ object RemoveTabAd : SwitchFeature(
 object RemoveMainBannerAd : SwitchFeature(
     id = "rm_main_banner",
     title = "主页横幅广告",
-    summary = "移除主页顶部的横幅广告图片（改开关即时生效）",
+    summary = "移除主页横幅与「我的」页最近书籍下方的运营浮窗广告（改开关即时生效）",
     category = Category.ADS,
     hot = true,
 ) {
@@ -137,6 +159,21 @@ object RemoveMainBannerAd : SwitchFeature(
         val fragment = Xp.clazzOrNull("androidx.fragment.app.Fragment")
         if (fragment != null && Xp.hook("$PKG.activity.main.widget.MainAdvertiseImageView", "show", fragment, gate = g, onBefore = { it.result = null })) n++
         if (Xp.hook("$PKG.activity.main.widget.MainAdvertiseImageView", "showOrHideAdvertise", Boolean::class.javaPrimitiveType, gate = g, onBefore = { it.result = null })) n++
+        // 运营浮窗广告位（`AdConfig.growWindow` / `mineFloating`）。
+        //
+        // 数据源是 `kf.i0` 的两个静态读取方法（`HostMap` id `ads.floatWindow`）：
+        //  * `g()` = 首页 `MAIN_FLOATING_DATA`（`MainAdvertiseImageView$d.a(vi.a)` 读它）；
+        //  * `h()` = 「我的」页 `MINE_FLOATING_DATA`（`MineFragment.z0()` 读它）。
+        //
+        // 2026-12-06 真机（7.12.0/1890）实测：「我的」页最近书籍卡片**下面**那条彩色
+        // 宣传图（露出半截）就是 `h()` 下发的 `AdConfig$MineFloatingItem`，渲染进
+        // `MineFragment.o0`（`android.widget.RelativeLayout`），不是最近书籍本身、也不是 H5。
+        // 返回空列表后 `z0()` 走 `:cond_4` 分支把 `o0` 置 GONE。
+        //
+        // 方法名三棵树一致、行号一致（`:2699` / `:2847`），只有类名搬包。
+        val emptyList = java.util.Collections.emptyList<Any>()
+        if (Xp.hook("hh.x0", "g", gate = g, onBefore = { it.result = emptyList })) n++
+        if (Xp.hook("hh.x0", "h", gate = g, onBefore = { it.result = emptyList })) n++
         KdLog.i("RemoveMainBannerAd installed ($n hooks)")
     }
 }

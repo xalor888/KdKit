@@ -78,41 +78,179 @@ object HostMap {
     const val VERSION_CODE_1865 = 1865L
     const val VERSION_CODE_7110 = 1870L
     const val VERSION_CODE_7112 = 1880L
+    /** 7.12.0 / 1890 —— 第三套 R8 映射（2026-12-06 实测：14 条宿主角里 13 条整体重排）。 */
+    const val VERSION_CODE_7120 = 1890L
 
     /**
-     * 一个"逻辑目标"在两个宿主里的混淆名。
+     * 宿主处于**哪一套混淆映射**。三侧各自独立，不能把"未知"当成任何一侧。
+     *
+     * * [LEGACY] —— 7.10.2/1860 及更早（表里的"基线字面量"侧）；
+     * * [NEW]    —— 6.21.11/1865、7.11.0/1870、7.11.2/1880（共用一套映射）；
+     * * [SEVEN120] —— 7.12.0/1890（整体重排，见 `module/MIGRATION-7120.md`）。
+     */
+    enum class HostSide { LEGACY, NEW, SEVEN120 }
+
+    /**
+     * 一个"逻辑目标"在各宿主里的混淆名。
      *
      * 文本格式被 `kit/scripts/hook_vocab.py::HOSTMAP_RE` 解析 —— 加条目照抄这一行的形状。
+     * [v7120] 为 null 表示这一侧仍与基线同名（7.12.0 里没重排），而不是"不知道"。
      */
-    data class Rename(val id: String, val baseline: String, val v1865: String)
+    data class Rename(
+        val id: String,
+        val baseline: String,
+        val v1865: String,
+        val v7120: String? = null,
+    )
+
+    /**
+     * 一个"逻辑目标"的**方法名**在各宿主里的写法（类名不变、方法名重排时用）。
+     *
+     * 7.12.0 只有少数类动了方法名：`oo.f`（RC4）整类平移、`MainBottomPayDialog.P→Q`、
+     * `CommonWebPictureBrowseActivity.o2→K1 / v2→R1`。证据逐条在 `MIGRATION-7120.md`。
+     * 文本格式同样被 `hook_vocab.MEMBER_RE` 解析 —— 照抄这一行的形状。
+     */
+    data class MemberRename(
+        val id: String,
+        val baseline: String,
+        val v1865: String,
+        val v7120: String? = null,
+    )
 
     // 表本体。顺序无关；id 唯一。**每加一行都要能在两棵树上验证**（ADS.md 的流程）。
     private val RENAMES = listOf(
-        Rename("ads.splash", "dj.a", "bj.a"),
-        Rename("ads.slot", "di.a", "bi.a"),
-        Rename("ads.popup.showArg", "fh.a", "dh.a"),
-        Rename("crypto", "vm.g", "tm.g"),
+        Rename("ads.splash", "dj.a", "bj.a", "gg.a"),
+        Rename("ads.slot", "di.a", "bi.a", "tf.c"),
+        Rename("ads.popup.showArg", "fh.a", "dh.a", "qj.a"),
+        Rename("crypto", "vm.g", "tm.g", "oo.f"),
         // ── 宿主角（features/host 下；证据逐条见 `work/compat1865/HOST.md`） ─────────────
         // 服务端弹窗总闸门：`PopwinGate.H`（10 个 win* 分支）/ `SkipForceUpdate.L` / `VipPromo.F`。
-        Rename("host.popwin", "hh.y", "fh.y"),
+        Rename("host.popwin", "hh.y", "fh.y", "qj.b"),
         // 强制更新的判定输入：`SkipForceUpdate.k(CheckAppUpdate)`。
-        Rename("host.updateModel", "um.z2", "sm.z2"),
+        Rename("host.updateModel", "um.z2", "sm.z2", "no.p2"),
         // 家长模式门面：`ParentCtrlProbe.f()` 读侧 + `ParentModeWriteProbe.l(...)` 写侧。
-        Rename("host.parentmode", "ul.b", "sl.b"),
+        Rename("host.parentmode", "ul.b", "sl.b", "tl.b"),
         // 页面请求的 7 参发出点：`PageRequestLog.a(回调,url,params,type,method,headers,extra)`。
-        Rename("host.pagehelper", "ps.f", "ns.f"),
+        Rename("host.pagehelper", "ps.f", "ns.f", "qu.f"),
         // 上面那条的首参接口（`ps.f$e` 的匿名实现是发起方 action）。
-        Rename("host.pagehelper.cb", "ps.f\$e", "ns.f\$e"),
+        Rename("host.pagehelper.cb", "ps.f\$e", "ns.f\$e", "qu.f\$e"),
         // Compose 侧另一个 `d` 子类：`HttpBodyProbe` 钩它的 `getBody()`。
-        Rename("host.bodyClass", "kl.a", "il.a"),
+        Rename("host.bodyClass", "kl.a", "il.a", "hk.a"),
         // 反调试判定三件套：`AntiDetect` 的 `d()`/`a()`/`c(Context)`。
-        Rename("host.antidetect", "dj.f", "bj.f"),
+        Rename("host.antidetect", "dj.f", "bj.f", "gg.g"),
         // 会员判定类：`VipUnlock.p()`（vip）/ `.n()`（tbxVip）。
-        Rename("host.vipGate", "aj.a", "yi.a"),
+        Rename("host.vipGate", "aj.a", "yi.a", "cp.a"),
         // 扫描/合成页的会话对象：`WatermarkOff` 钩其 14 形参构造器置 `r`/`q` 字段。
-        Rename("host.scanPage", "ov.l", "mv.l"),
+        Rename("host.scanPage", "ov.l", "mv.l", "ox.l"),
         // 三方广告 SDK 四个 `init*` 的公共形参接口（`getSdk` 回调）。
-        Rename("fastad.initArg", "yc.a", "wc.a"),
+        Rename("fastad.initArg", "yc.a", "wc.a", "vc.a"),
+        // ── 纯搬包（类名不变、包路径整体搬；7.12.0 侧见 MIGRATION-7120.md） ──────────
+        Rename("ads.mainBanner", "com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView",
+            "com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView",
+            "com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView"),
+        Rename("ads.feed.container", "com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView",
+            "com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView",
+            "com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView"),
+        Rename("ads.feed.image", "com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView",
+            "com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView",
+            "com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView"),
+        Rename("ads.popup.dialog", "com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog",
+            "com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog",
+            "com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog"),
+        Rename("vip.payDialog", "com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog",
+            "com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog",
+            "com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog"),
+        Rename("vip.membershipCard", "com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView",
+            "com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView",
+            "com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView"),
+        Rename("vip.statusAction", "com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction",
+            "com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction",
+            "com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction"),
+        Rename("pay.fetchInfos", "com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction",
+            "com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction",
+            "com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction"),
+        Rename("vip.limitModel", "com.kuaiduizuoye.scan.web.VipLimitViewModel",
+            "com.kuaiduizuoye.scan.web.VipLimitViewModel",
+            "com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel"),
+        // 整本书图片浏览页（B1 允许截屏的钩子目标）：7.12.0 搬进 `bookdetail.pages.picture`。
+        Rename("host.bookPicturePage",
+            "com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity",
+            "com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity",
+            "com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity"),
+        // 「我的」页商城横幅（VIP/开通推广位）：`AdConfig.mineMallBanners` 的唯一渲染器。
+        // 7.12.0 从 `activity.mine.adapter` 搬到 `mine.pages.mine.adapter`（类名不变）。
+        Rename("mine.mallBanner",
+            "com.kuaiduizuoye.scan.activity.mine.adapter.MallBannerAdapter",
+            "com.kuaiduizuoye.scan.activity.mine.adapter.MallBannerAdapter",
+            "com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter"),
+        // 书籍 HD 特权判定（`o.c()` = 有 HD 特权；`o.f(String)` = 今天还弹不弹购买窗）。
+        // 7.10.2/1860 = `qi.p0`，6.21.11~7.11.2 = `oi.p0`，7.12.0 = `zg.o`；
+        // 三个文件逐行同构（唯一差异：1890 多一个 `h(SaleClarity)` 写入方），见 MIGRATION-7120.md。
+        Rename("book.hdPrivilege", "qi.p0", "oi.p0", "zg.o"),
+        // 书籍图片浏览的缩放上限常量：`b:F = 5.0f`（`<clinit>` 里 `const/high16 0x40a00000`）。
+        // 7.10.2/1860 = `cn.c`，6.21.11~7.11.2 = `an.c`，7.12.0 = `to.c`（三份逐行一致）。
+        Rename("book.zoomConst", "cn.c", "an.c", "to.c"),
+        // 隐私政策摘要里的链接点击处理（`ClickableSpan.onClick`）：
+        // 7.10.2/1860 = `tg.f`，6.21.11~7.11.2 = `rg.f`，7.12.0 = `ff.f`
+        // （`<init>(String,Activity)` / `onClick(View)` / `updateDrawState` 逐行一致）。
+        Rename("policy.linkSpan", "tg.f", "rg.f", "ff.f"),
+        // 隐私政策摘要页本身（`q()` 硬编码 HTML，`u(String,TextView)` 把 URLSpan 换成上面那个 span）。
+        Rename("policy.summary", "tg.k", "rg.k", "ff.k"),
+        // 宿主内置 WebView 页（隐私政策链接的落点）：
+        // 7.10.2~7.11.2 = `activity.common`，7.12.0 = `hybrid.pages.web`。
+        Rename("hybrid.cachePage",
+            "com.kuaiduizuoye.scan.activity.common.CommonCacheHybridActivity",
+            "com.kuaiduizuoye.scan.activity.common.CommonCacheHybridActivity",
+            "com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity"),
+        // 「我的」页 RecyclerView 的商城横幅 ViewHolder（`AdConfig.mineMallBanners` 的承载者）。
+        Rename("mine.mallBannerVh",
+            "com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter\$MallBannerViewHolder",
+            "com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter\$MallBannerViewHolder",
+            "com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter\$MallBannerViewHolder"),
+        // 书籍图片浏览的 `TouchImageView`（`zoomMax` 字段就在它上面）：
+        // 7.10.2~7.11.2 = `activity.scan.widget`，7.12.0 = `bookdetail.pages.picture.zoom`。
+        Rename("book.touchImage",
+            "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
+            "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
+            "com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView"),
+        // 「运营浮窗」广告的数据源：`g()` = 首页 MAIN_FLOATING_DATA，`h()` = 「我的」页
+        // MINE_FLOATING_DATA。两个方法在 1860/7112/7120 三棵树里**行号完全一致**
+        // （`:2699` / `:2847`），方法名也没变，只有类名搬了：
+        //   7.10.2/1860 `hh.x0` → 6.21.11~7.11.2 `fh.x0` → 7.12.0 `kf.i0`。
+        // 「我的」页那条彩色横幅（最近书籍卡片下面）就是 `MineFragment.z0()` 读 `h()` 渲染的
+        // —— 它是**原生** `AdConfig.MineFloatingItem`，不是 H5，也不是最近书籍本身。
+        Rename("ads.floatWindow", "hh.x0", "fh.x0", "kf.i0"),
+        // 「我的」页顶部的会员卡（`ConfMyCard`）：`MineFragment` 的子类
+        // 7.10.2/1860 `activity.mine.fragment.MineAiFragment` →
+        // 6.21.11~7.11.2 同名 → 7.12.0 `mine.pages.mine.MineAiFragment`。
+        // 它的 `vipCardTemplate`（G04 模板）会下载并播放一段 Lottie 动画当卡面背景，
+        // 2026-12-06 真机（7.12.0/1890）看到的那条彩色带就是这段动画从
+        // 「最近书籍」卡片与「我的资料」卡片之间的 32dp 间隙透出来的。
+        Rename("mine.aiFragment",
+            "com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment",
+            "com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment",
+            "com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment"),
+        // 答案页的页图列表适配器：`f(List<String> urls, String bookId)` 是**唯一**把
+        // 这一本的页图 URL 列表交给 UI 的地方（`BookDownload` 从这里取数）。
+        // 7.10.2~7.11.2 = `com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter`，
+        // 7.12.0 = `com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter`；
+        // `f` 在 `:663` 三棵树同号同签名。
+        Rename("book.answerAdapter",
+            "com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter",
+            "com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter",
+            "com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter"),
+        // 首页「按住 问问」的自绘文本控件。7.10.2~7.11.2 = `activity.main.widget.homeai`，
+        // 7.12.0 = `home.pages.aihome.component`；`mPaint` 字段与方法体逐行一致。
+        Rename("home.customTextView",
+            "com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView",
+            "com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView",
+            "com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView"),
+        // 视频页「开通VIP，百万视频免费看」特权弹窗：7.10.2~7.11.2 = `activity.vip.vipquestion`，
+        // 7.12.0 = `vip.components.question`；`initDialog(Activity,String×5)` 在 `:719` 三棵树同号。
+        Rename("vip.questionPrivilege",
+            "com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege",
+            "com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege",
+            "com.kuaiduizuoye.scan.vip.components.question.VipPrivilege"),
     )
 
     /** 基线名 / 1865 名 / id 三种写法都能查到同一条。 */
@@ -121,37 +259,123 @@ object HostMap {
             put(r.id, r)
             put(r.baseline, r)
             put(r.v1865, r)
+            r.v7120?.let { put(it, r) }
         }
     }
 
-    /** 1865 指纹：这个类名只在 1865 里存在（基线里没有 `tm.g`，1865 里没有 `vm.g`）。 */
-    private const val FINGERPRINT_1865 = "tm.g"
+    /** 只在 1865/1870/1880 侧存在的类名（基线里没有 `tm.g`，1890 里也没有）。 */
+    private const val FINGERPRINT_NEW = "tm.g"
+    /** 只在 7.12.0/1890 侧存在的类名（`oo.f` 是 RC4 类的新名，`gg.a` 是开屏控制器的新名）。 */
+    private const val FINGERPRINT_7120 = "oo.f"
 
     @Volatile
-    private var cached1865: Boolean? = null
+    private var cachedSide: HostSide? = null
 
-    /** 当前宿主是不是 1865（结果缓存；见类注释的三档判定）。 */
-    fun is1865(): Boolean = cached1865 ?: detect().also { cached1865 = it }
+    /** 当前宿主处于哪一侧（结果缓存；见类注释的三档判定）。 */
+    fun side(): HostSide = cachedSide ?: detect().also { cachedSide = it }
+
+    /** 兼容旧调用点：宿主是否属于"新侧"（1865/1870/1880），7.12.0 不算。 */
+    fun is1865(): Boolean = side() == HostSide.NEW
 
     /** 仅供测试/诊断：丢掉缓存（宿主进程内不会用到）。 */
     fun forgetVersion() {
-        cached1865 = null
+        cachedSide = null
     }
 
-    private fun detect(): Boolean {
+    private fun detect(): HostSide {
         val code = HostVersion.versionCode
-        if (code == VERSION_CODE_1865 || code == VERSION_CODE_7110 || code == VERSION_CODE_7112) return true
-        if (code > 0) return false
-        // 版本行还没读到：用类名指纹。找不到指纹就按基线（与旧行为一致）。
-        return fingerprintSays1865()
+        when (code) {
+            VERSION_CODE_1865, VERSION_CODE_7110, VERSION_CODE_7112 -> return HostSide.NEW
+            VERSION_CODE_7120 -> return HostSide.SEVEN120
+        }
+        if (code > 0) return HostSide.LEGACY
+        // 版本行还没读到：用类名指纹。先判 7120（它的指纹更"新"），再判新侧，最后按基线。
+        if (fingerprint(FINGERPRINT_7120)) return HostSide.SEVEN120
+        if (fingerprint(FINGERPRINT_NEW)) return HostSide.NEW
+        return HostSide.LEGACY
     }
 
-    private fun fingerprintSays1865(): Boolean {
+    private fun fingerprint(name: String): Boolean {
         val cl = Xp.classLoader ?: return false
         return try {
-            Helpers.findClass(FINGERPRINT_1865, cl) != null
+            Helpers.findClass(name, cl) != null
         } catch (_: Throwable) {
             false
+        }
+    }
+
+    /** 某条映射在 [s] 侧的名字（`v7120` 未填 ⇒ 与基线同名）。 */
+    private fun nameFor(r: Rename, s: HostSide): String = when (s) {
+        HostSide.LEGACY -> r.baseline
+        HostSide.NEW -> r.v1865
+        HostSide.SEVEN120 -> r.v7120 ?: r.baseline
+    }
+
+    /**
+     * 方法名平移表。键是 `类#基线方法名`（类名用**基线字面量**，与调用点一致）。
+     *
+     * 7.12.0 只有三类动了方法名，逐条依据见 `MIGRATION-7120.md`：
+     *  * `oo.f`（RC4）整类方法平移（`h→g`、`i→h`、`k→j`、`t→q`、`o→m`、`p→n`、`u→r`、`z→v`）；
+     *  * `MainBottomPayDialog.P(qj/a)` → `Q(qj/a)`（另一个入口 `Q(FragmentActivity)` 变 `R`）；
+     *  * `CommonWebPictureBrowseActivity.o2→K1`、`v2→R1`。
+     */
+    private val MEMBERS = listOf(
+        // `oo.f`（RC4）整类平移。判定方式不是"名字看着像"，而是三路对齐：
+        //   ① 描述符逐条相同；② 方法体里的 `RC4Helper` 串与 `invoke-direct Loo/f;->x(` 调用边；
+        //   ③ Robust 补丁号在 `.method` 表里的**升序名次**（`PatchProxy` 的 `const/16 v5`
+        //      在两棵树里按同一顺序分配，只是起始值不同：7112 `0x526a..`，7120 `0x4c4f..`）。
+        //   三条同时成立才写进表；`m(String)String` 在 7120 里**已不存在**（旧版它只是
+        //   `p(String,false)` 的公开别名），所以表里没有它 —— 写一条假映射比 MISSING 更糟。
+        MemberRename("vm.g#g", "g", "g", "f"),
+        MemberRename("vm.g#h", "h", "h", "g"),
+        MemberRename("vm.g#i", "i", "i", "h"),
+        MemberRename("vm.g#j", "j", "j", "i"),
+        MemberRename("vm.g#k", "k", "k", "j"),
+        MemberRename("vm.g#l", "l", "l", "k"),
+        MemberRename("vm.g#n", "n", "n", "l"),
+        MemberRename("vm.g#o", "o", "o", "m"),
+        MemberRename("vm.g#p", "p", "p", "n"),
+        MemberRename("vm.g#q", "q", "q", "o"),
+        MemberRename("vm.g#r", "r", "r", "p"),
+        MemberRename("vm.g#t", "t", "t", "q"),
+        MemberRename("vm.g#u", "u", "u", "r"),
+        MemberRename("vm.g#y", "y", "y", "u"),
+        MemberRename("vm.g#z", "z", "z", "v"),
+        MemberRename("com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog#P", "P", "P", "Q"),
+        // 注意顺序：P 的 7120 名就是基线 Q，所以基线 Q 这一行必须排在它**后面**，
+        // 让 `类#Q` 这个键最终指向 Q 自己的映射（Q→R）。
+        MemberRename("com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog#Q", "Q", "Q", "R"),
+        MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#o2", "o2", "o2", "K1"),
+        MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#v2", "v2", "v2", "R1"),
+        MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#q2", "q2", "q2", "M1"),
+        // 整本书图片浏览页的 `FLAG_SECURE` 设置点：`i4()V`（1860/1865/1870/1880）→ `E3()V`（1890）。
+        MemberRename("com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity#i4", "i4", "i4", "E3"),
+        // 会员卡 Lottie 的**应用点**：`(View,View,TemplateItems,String,ConfMyCard,LottieAnimationView,i)V`。
+        // 1860/1865/1870/1880 叫 `Z0`，1890 叫 `b1`（描述符逐条相同，`:516` 同号）。
+        MemberRename("com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment#Z0", "Z0", "Z0", "b1"),
+    )
+
+    private val MEMBER_BY_KEY: Map<String, MemberRename> = buildMap {
+        for (m in MEMBERS) {
+            put(m.id, m)
+            val cls = m.id.substringBefore('#')
+            put("$cls#${m.baseline}", m)
+            put("$cls#${m.v1865}", m)
+            m.v7120?.let { put("$cls#$it", m) }
+        }
+    }
+
+    /**
+     * 把调用点写的 `类#方法名` 翻译到当前宿主那一侧。
+     *
+     * 表外/无平移 ⇒ 原样返回。`cls` 必须是**基线字面量**（与 `candidates` 的入参同一套写法）。
+     */
+    fun member(cls: String, method: String): String {
+        val r = MEMBER_BY_KEY["$cls#$method"] ?: return method
+        return when (side()) {
+            HostSide.LEGACY -> r.baseline
+            HostSide.NEW -> r.v1865
+            HostSide.SEVEN120 -> r.v7120 ?: r.baseline
         }
     }
 
@@ -162,7 +386,15 @@ object HostMap {
      */
     fun candidates(logicalOrObfuscated: String): List<String> {
         val r = BY_KEY[logicalOrObfuscated] ?: return listOf(logicalOrObfuscated)
-        return if (is1865()) listOf(r.v1865, r.baseline) else listOf(r.baseline, r.v1865)
+        return when (side()) {
+            // 基线侧：老行为（基线名 + 新侧兜底）。
+            HostSide.LEGACY -> listOf(r.baseline, r.v1865).distinct()
+            // 1865/1870/1880：新名 + 基线兜底（与加 1890 之前逐字节相同）。
+            HostSide.NEW -> listOf(r.v1865, r.baseline).distinct()
+            // 1890：**只用自己的名字**。1890 里 `di.a`/`fh.a`/`aj.a` 等基线短名仍存在，
+            // 但指向的是别的类 —— 拿基线名兜底会"钩到错的方法"，比 MISSING 更难发现。
+            HostSide.SEVEN120 -> listOf(r.v7120 ?: r.baseline)
+        }
     }
 
     /** 当前宿主应该用的名字（表外的名字原样返回）。 */
@@ -187,12 +419,8 @@ object HostMap {
 
     /** 一行诊断：把"这一侧用的是哪个名字"写进启动日志，换版排障时不用再猜。 */
     fun describe(): String {
-        val side = if (!is1865()) "baseline" else when (HostVersion.versionCode) {
-            VERSION_CODE_7110 -> "7110"
-            VERSION_CODE_7112 -> "7112"
-            else -> "1865"
-        }
-        val mapped = RENAMES.joinToString(",") { "${it.id}=${if (is1865()) it.v1865 else it.baseline}" }
-        return "HostMap side=$side host=${HostVersion.versionName}/${HostVersion.versionCode} $mapped"
+        val s = side()
+        val mapped = RENAMES.joinToString(",") { "${it.id}=${nameFor(it, s)}" }
+        return "HostMap side=$s host=${HostVersion.versionName}/${HostVersion.versionCode} $mapped"
     }
 }

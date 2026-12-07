@@ -1,0 +1,10 @@
+# B2 书籍整本下载 —— 真机落盘
+--- ls
+total 24
+-rwxrwx--- 1 u0_a233 media_rw 8796 2026-12-07 08:11 book_1.jpg
+-rwxrwx--- 1 u0_a233 media_rw 8796 2026-12-07 08:11 book_2.jpg
+--- sha vs source
+d994699494589195840c56f00523bafabe520731ed144396dd5a4dae75a323ed  /sdcard/Pictures/KdKit/book_1.jpg
+87f5484294afca1e44b72ce556a9b94bfcf76f9395cc06507ff38ae5bebe24b6  /sdcard/Pictures/KdKit/book_2.jpg
+d994699494589195840c56f00523bafabe520731ed144396dd5a4dae75a323ed  /tmp/kddev/p1.png
+87f5484294afca1e44b72ce556a9b94bfcf76f9395cc06507ff38ae5bebe24b6  /tmp/kddev/p2.png
