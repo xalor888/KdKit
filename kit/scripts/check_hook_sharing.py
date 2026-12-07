@@ -110,6 +110,14 @@ def shared_targets(targets_json=None):
                 if usage.get('verdict') == 'TYPE-ONLY':
                     continue
                 meth = r.get('method') or ''
+                # **没有方法名 = 只是把这个类当类型用**（`Xp.clazzOrNull("android.app.Activity")`
+                # 取 Class 去传给 `Xp.hook` 当形参类型），它不是被钩的方法。
+                # §10.1 已写明"TYPE-ONLY 不算共享"，但那条只在文本路径用 `[TYPE-ONLY]`
+                # 标记过滤；JSON 路径里这类行的 `verdict` 是 `OK(platform)`（平台类），
+                # 于是 `android.app.Activity` 被 `SkipForceUpdate`/`VipPromo` 各取一次 Class
+                # 就算成"共享"—— 假红。按"有无方法名"过滤，与文本路径口径一致。
+                if not meth:
+                    continue
                 key = r['class'] + ('.' + meth if meth else '')
                 by[key].append((where, ''))
             result = {k: v for k, v in by.items() if len({f for f, _ in v}) > 1}
@@ -118,23 +126,42 @@ def shared_targets(targets_json=None):
             print(f'[sharing] 复用门禁 ④ 的报告：{targets_json}'
                   f'（省掉一次 ~19s 的 smali 扫描）')
             return result
-    out = subprocess.run([sys.executable, os.path.join(HERE, 'check_hook_targets.py')],
-                         capture_output=True, text=True, cwd=ROOT, timeout=600).stdout
+    # 没给 `--targets-json` 时，**仍然走 ④ 的结构化 JSON**，而不是解析它的**人读文本**。
+    #
+    # 为什么（2026-12-06）：文本行的形状是 `  OK(platform)    android.view.View   (file:53)`，
+    # 当钩点是"只取 Class 当类型用"（没有方法名）时，那一行**类名与状态列不可区分** ——
+    # `_TARGET_RE` 把 `android.view.View` 当成"方法名"、把 `OK(platform)` 当成"类名"，
+    # 于是 `Xp.clazzOrNull("android.view.View")` 被误算成一次"钩点"，与另一个
+    # `clazzOrNull` 撞成"共享"。JSON 里 `method` 是空、`usage.verdict` 是 `OK(platform)`，
+    # 两者都能精确区分。**能读结构化数据就不要读它渲染出来的文本**。
+    import tempfile
+    fd, tmp = tempfile.mkstemp(suffix='.json')
+    os.close(fd)
+    try:
+        subprocess.run([sys.executable, os.path.join(HERE, 'check_hook_targets.py'),
+                        '--json', tmp], capture_output=True, text=True, cwd=ROOT, timeout=600)
+        try:
+            with open(tmp, encoding='utf-8') as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            data = {'rows': []}
+    finally:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
     by = defaultdict(list)
-    for line in out.splitlines():
-        m = _TARGET_RE.match(line)
-        if not m:
+    for r in data.get('rows', []):
+        usage = r.get('usage') if isinstance(r.get('usage'), dict) else {}
+        if usage.get('verdict') == 'TYPE-ONLY':
             continue
-        # **TYPE-ONLY 不是钩点**：它只是"把这个类当类型用"（字段/参数/new）。
-        # `HybridWebView$ReturnCallback` 在三个文件里都以类型出现，但它**不是**被钩的方法 ——
-        # 真正被钩的是 `$ReturnCallback.call`，而那个只被 H5BridgeLog 一个文件钩。
-        # 不排除 TYPE-ONLY 就会报出一堆"共享"，而共享表要回答的是
-        # "两个功能钩同一个方法时会互相影响吗"——类型引用不影响。
-        if '[TYPE-ONLY]' in line:
+        meth = r.get('method') or ''
+        if not meth:
             continue
-        by[m.group(1)].append((m.group(2).strip(), m.group(3)))
+        where = (r.get('where', '') or '').split(':')[0]
+        by[r['class'] + '.' + meth].append((where, ''))
     result = {k: v for k, v in by.items() if len({f for f, _ in v}) > 1}
-    if out:                       # 只在解析真的产出内容时缓存
+    if data.get('rows'):          # 只在解析真的产出内容时缓存（否则"工具坏了"会看起来像"没有共享"）
         _SHARED_CACHE['v'] = result
     return result
 

@@ -49,7 +49,8 @@ here has a rule:
 `EXITSTACK` / `BRIDGE` / `BRIDGE decodeHttpRequest` / `VIP` / `VIPLIMIT` / `UPDATE` /
 `ONBOARD` / `APPSIGN` / `WEBREQ` /
 `HDR` / `HDR(v)` / `HDR(static)` / `NETERR` / `REQBODY` / `RESPBODY` / `POPWIN` /
-`WATERMARK` / `=== <mark>`.
+`WATERMARK` / `SPLASH` / `SCREENSHOT` / `BOOKDL` / `BOOKHD` / `BOOKZOOM` / `DARK` /
+`POLICY` / `=== <mark>`.
 
 CLI (handy for "what is actually in this file?"):
 
@@ -94,6 +95,14 @@ FEATURE_IDS = (
     'push_guard',
     # 2026-11-29：跳过 H5 网址安全检测（只写 KdLog，无抓取前缀）
     'skip_url_check',
+    # 2026-12-06：7.12.0 适配新增的六项能力（B1/B2/B3/B4/B6）。
+    # 它们都会写抓取行（见各自 RULES），所以既有 id 也要有规则，否则 ⑳/①b 一起红。
+    'allow_screenshot',   # B1 去 FLAG_SECURE          —— `SCREENSHOT allow | scope=…`
+    'book_download',      # B2 整本下载                —— `BOOKDL start|done …`
+    'book_hd_unlock',     # B2 书籍 HD 解锁            —— `BOOKHD hd|buyDialog forced`
+    'book_zoom_unlock',   # B2 书籍缩放解锁            —— `BOOKZOOM <before> -> <max>`
+    'dark_mode',          # B6 全 App 深色            —— `DARK <Activity> recoloured=N`
+    'policy_link_open',   # B4 隐私政策走内置 WebView —— `POLICY opened <url>`
 )
 
 TS_RE = re.compile(r'^(\d{2}:\d{2}:\d{2}\.\d{3})\s+(.*)$', re.S)
@@ -520,6 +529,61 @@ def _f_mark(m):
     return {'text': m.group(1).strip()}
 
 
+def _f_splash(m):
+    """`SPLASH blocked InitActivity.x` —— 开屏广告被拦下的那一次。
+
+    `what` 是被拦的方法（7.12.0 上是 `InitActivity.x`，历史版本是 `dj.a.*`）。
+    保留原文而不是归类成布尔：它回答的是"拦的是**哪个**渲染点"，
+    这正是 7.12.0 那次"3 个钩子全装成功、广告照出"的核心信息。
+    """
+    return {'what': m.group('what').strip()}
+
+
+def _f_screenshot(m):
+    """`SCREENSHOT allow | scope=book` —— 清掉 FLAG_SECURE 的那一次。
+
+    `scope` 是命中的路径（`book` / `web` / `window` / `window.add`）。
+    精确路径与平台兜底要能分开：前者证明页面级钩点对，后者只证明兜底生效。
+    """
+    return {'scope': m.group('scope')}
+
+
+def _f_bookdl(m):
+    """`BOOKDL start book=<id> pages=<n>` / `BOOKDL done <msg>`。
+
+    `phase` 区分开始与结束；`book` / `pages` 只在 start 里有，
+    `msg` 只在 done 里有（`saved=2/2` / `fail=1` 之类），所以缺的字段写 None 而不是猜。
+    """
+    g = m.groupdict()
+    d = {'phase': g['phase']}
+    if g.get('book') is not None:
+        d['book'] = g['book']
+        d['pages'] = int(g['pages'])
+    if g.get('msg') is not None:
+        d['msg'] = g['msg'].strip()
+    return d
+
+
+def _f_bookhd(m):
+    """`BOOKHD hd forced` / `BOOKHD buyDialog forced` —— 哪个 HD 闸门被打开。"""
+    return {'where': m.group('where')}
+
+
+def _f_bookzoom(m):
+    """`BOOKZOOM 5.0 -> 20.0` —— 缩放上限从旧值抬到新值。"""
+    return {'before': float(m.group('before')), 'after': float(m.group('after'))}
+
+
+def _f_dark(m):
+    """`DARK MainActivity recoloured=37` —— 深色遍历改了哪些页、改了多少个 View。"""
+    return {'activity': m.group('activity'), 'recoloured': int(m.group('recoloured'))}
+
+
+def _f_policy(m):
+    """`POLICY opened <url>` —— 隐私政策/协议链接被改走宿主内置 WebView。"""
+    return {'url': m.group('url').strip()}
+
+
 def _f_popwin(m):
     """`POPWIN seen type=winAd block=true action=BLOCK` — 服务端弹窗分派观测。
 
@@ -845,6 +909,33 @@ RULES = (
     ('RESPBODY', 'http_body_probe', 'unreadable',
      re.compile(r'^RESPBODY unreadable fields=(?P<fields>.*)$'),
      lambda m: {'fields': [f for f in m.group('fields').split(',') if f]}),
+    # ── 7.12.0 适配新增的六项能力（2026-12-06）───────────────────────────────
+    # 每个功能都自己写一行抓取，若这里没有规则，真实抓取里这些行会落 UNKNOWN，
+    # 而 ⑳（写入前缀有规则）与 ①b（抓取解析器）会同时红 —— 这正是 PR #6 首轮的问题。
+    #
+    # 开屏广告（rm_splash）：`SPLASH blocked InitActivity.x`
+    #   —— `what` 记的是被拦的渲染点，7.12.0 真身是 `InitActivity.x()`（不是 `dj.a`）。
+    ('SPLASH', 'rm_splash', None,
+     re.compile(r'^SPLASH blocked (?P<what>.+?)\s*$'), _f_splash),
+    # 去截屏限制（allow_screenshot）：`SCREENSHOT allow | scope=book`
+    ('SCREENSHOT', 'allow_screenshot', None,
+     re.compile(r'^SCREENSHOT allow \| scope=(?P<scope>\S+)\s*$'), _f_screenshot),
+    # 整本下载（book_download）：`BOOKDL start book=<id> pages=<n>` / `BOOKDL done <msg>`
+    ('BOOKDL', 'book_download', None,
+     re.compile(r'^BOOKDL (?P<phase>start|done)\b(?: book=(?P<book>\S+) pages=(?P<pages>\d+)| (?P<msg>.*))?\s*$'),
+     _f_bookdl),
+    # 书籍 HD 解锁（book_hd_unlock）：`BOOKHD hd forced` / `BOOKHD buyDialog forced`
+    ('BOOKHD', 'book_hd_unlock', None,
+     re.compile(r'^BOOKHD (?P<where>\S+) forced\s*$'), _f_bookhd),
+    # 书籍缩放解锁（book_zoom_unlock）：`BOOKZOOM 5.0 -> 20.0`
+    ('BOOKZOOM', 'book_zoom_unlock', None,
+     re.compile(r'^BOOKZOOM (?P<before>[0-9.]+) -> (?P<after>[0-9.]+)\s*$'), _f_bookzoom),
+    # 全 App 深色（dark_mode）：`DARK MainActivity recoloured=37`
+    ('DARK', 'dark_mode', None,
+     re.compile(r'^DARK (?P<activity>[\w.$]+) recoloured=(?P<recoloured>\d+)\s*$'), _f_dark),
+    # 隐私政策链接（policy_link_open）：`POLICY opened <url>`
+    ('POLICY', 'policy_link_open', None,
+     re.compile(r'^POLICY opened (?P<url>.+?)\s*$'), _f_policy),
     # ── session marker (Capture.mark) ─────────────────────────────────────────
     ('MARK', None, None, re.compile(r'^=== (.+)$'), _f_mark),
 )
