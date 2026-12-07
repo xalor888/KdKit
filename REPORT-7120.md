@@ -343,3 +343,43 @@ exec .../emulator -avd test -port 5558 -no-window -no-audio -no-snapshot \
 Vector 的 `modules_config.db` 里存的还是旧路径 → 钩子静默不加载。
 C1 的 `service.sh` 会在开机时自动校正这一条（`update modules set apk_path=...`），
 本轮也是靠它 + 手动 `sqlite3 update` 恢复的。
+
+## 9. 发版结果（59-1.6.0）
+
+tag `59-1.6.0` → commit `ad328b5`（PR #6 head），release workflow
+[47727373503](https://github.com/xalor888/KdKit/actions/runs/47727373503) 全绿（14 步 success）。
+
+| 项 | 值 |
+|---|---|
+| Release | https://github.com/xalor888/KdKit/releases/tag/59-1.6.0 |
+| APK | `KdKit-1.6.0.apk`，8,497,055 字节 |
+| sha256 | `8dad59a42d86c717f75d849ff61da1bd0547fd8f986c5999bff57fb48a2f5c89`（与 `*.apk.sha256` 逐字一致） |
+| 签名 DN | `CN=KdKit, O=xalor, C=CN` |
+| 证书 SHA-256 | `31fcbb1b32e019954b8d80f5837d64b8c15f1f78eaeba3400970c5092050cf37` |
+| APK versionCode / versionName | 59 / 1.6.0 |
+| 现代模块校验 | `targetApiVersion=102`、`XposedProvider exported=true`、无 `assets/xposed_init` |
+| LSPosed 索引（Pages） | https://xalor888.github.io/KdKit/modules.json → `version=1.6.0` / `versionCode=59` / `md5=9ed6806c…` / `size=8497055`（与下载到的 APK 实测 md5、size 一致） |
+
+### 9.1 发版过程中发现并修掉的 CI 缺陷
+
+`release.yml` 的「Update LSPosed repo index」步骤原来写的是：
+
+```bash
+git commit -m "chore(repo): LSPosed index for ${GITHUB_REF_NAME} [skip ci]"
+git pull --rebase -X theirs origin main && git push origin HEAD:main
+```
+
+tag 打在**特性分支**上时（本次 `59-1.6.0` → `xalor888/kdkit-7120`，领先 main 16 个提交），
+`pull --rebase` 会把整条 tag 历史搬到 main 之上 —— **PR #6 的 76 个文件被静默合入 main**，
+违反「不合并 PR #6」的要求。已按下面两步处理：
+
+1. `75b870c` revert 掉误入的 `1ef7069`，main 回到 `24e31b6` + 仅 `docs/modules.json` 更新。
+   CI（[47728878085](https://github.com/xalor888/KdKit/actions/runs/47728878085)）通过；
+   PR #6 仍是 `OPEN / MERGEABLE / CLEAN`，`changedFiles=76` 未被改动。
+2. `44f5bcd` 改 workflow：生成索引后先 `git checkout -- docs/modules.json` 清干净工作区，
+   `git fetch origin main` 后从 `FETCH_HEAD` 建临时分支，只覆盖 `docs/modules.json` 单独提交。
+   本地用真实仓库克隆复现验证：新逻辑产生的提交 diff 只有 `docs/modules.json`。
+   该提交已在 PR #6 分支上，CI 通过。
+
+> 这一条是我自己造成的问题（发版流程本身如此），不是 PR #6 的代码缺陷；
+> 已发的 tag `59-1.6.0` 与 APK 不受影响，LSPosed 索引也已经是正确内容。
