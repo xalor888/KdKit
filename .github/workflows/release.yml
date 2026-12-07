@@ -142,19 +142,35 @@ jobs:
           python3 kit/scripts/gen_repo_index.py "KdKit-${VER}.apk" "$VER" "$CODE" "${ARGS[@]}"
           git config user.name "kdkit-bot"
           git config user.email "kdkit-bot@users.noreply.github.com"
-          git add docs/modules.json
-          if git diff --cached --quiet; then
+          # 生成结果先留一份，再把工作区恢复干净：下面要切到 origin/main，
+          # 工作区还留着未提交的 docs/modules.json 会让 checkout 直接失败。
+          cp docs/modules.json "$RUNNER_TEMP/kd-modules.json"
+          git checkout -- docs/modules.json
+          git fetch -q origin main
+          if git show FETCH_HEAD:docs/modules.json | diff -q - "$RUNNER_TEMP/kd-modules.json" >/dev/null; then
             echo "index unchanged"
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "chore(repo): LSPosed index for ${GITHUB_REF_NAME} [skip ci]"
-            # 先同步远端再推；冲突时以本次生成的索引为准（它对应刚发的 APK）
+            # 索引提交必须**建立在 origin/main 之上**，不能 rebase 当前 tag 提交。
+            #
+            # 2026-12-07 实测踩到：tag 打在特性分支上（59-1.6.0 → xalor888/kdkit-7120，
+            # 领先 main 16 个提交）时，旧写法 `git pull --rebase -X theirs origin main`
+            # 会把 tag 那 16 个提交一起搬上 main —— PR #6 的 76 个文件被静默合入，
+            # 违反了「只发版、不合并 PR」的要求，事后要靠 revert 才清掉。
+            #
+            # 索引只改 docs/modules.json 一个文件，所以正确做法是：切到 origin/main，
+            # 把生成结果盖上去，单独提交一次。这样无论 tag 打在哪里，推上去的永远
+            # 只有这一条索引提交。
             for i in 1 2 3; do
-              if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+              if git fetch origin main \
+                 && git checkout -q -B __kd_index FETCH_HEAD \
+                 && cp "$RUNNER_TEMP/kd-modules.json" docs/modules.json \
+                 && git add docs/modules.json \
+                 && git commit -q -m "chore(repo): LSPosed index for ${GITHUB_REF_NAME} [skip ci]" \
+                 && git push origin HEAD:main; then
                 echo "deploy=true" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
-              git rebase --abort || true
               sleep $((i * 3))
             done
             echo "::warning::索引推送失败，请手动补一次 docs/modules.json"

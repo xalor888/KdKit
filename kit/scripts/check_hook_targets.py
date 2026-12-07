@@ -372,9 +372,12 @@ def main(argv):
     resolved = []
     for cls, meth, where in targets:
         checked, alias = vocab.resolve_target(cls, ver, a.module)
-        resolved.append((cls, meth, where, checked, alias))
+        # 方法名也可能随版本平移（7.12.0 的 RC4 整类、支付弹窗一个入口、大图浏览页两个方法）。
+        # 平移表的键是**基线类名**，与调用点写法一致。
+        real_meth, malias = vocab.resolve_member(cls, meth, ver, a.module) if meth else (meth, None)
+        resolved.append((cls, meth, where, checked, alias, real_meth, malias))
     if any(alias for *_x, alias in resolved):
-        n_alias = sum(1 for *_x, alias in resolved if alias)
+        n_alias = sum(1 for r in resolved if r[4] or r[6])
         print(f'[check] host-map: tree={ver} — {n_alias} 个目标的类名来自 HostMap 翻译'
               f'（源码写基线名，这棵树里叫另一个名字）')
 
@@ -394,26 +397,26 @@ def main(argv):
             print(f'  ✗ {c!r}{"." + m if m else ""}   ({w})')
         bad += len(malformed)
 
-    usage = usage_of(a.smali, [(c, m, w) for _l, m, w, c, _a in resolved],
+    usage = usage_of(a.smali, [(r[3], r[5], r[2]) for r in resolved],
                      enabled=not a.no_callers)
-    for cls, meth, where, checked, alias in resolved:
+    for cls, meth, where, checked, alias, real_meth, malias in resolved:
         path = index.get(checked)
         if path is None and re.match(r'^(android|java|javax|dalvik|libcore)\.', cls):
             status = 'OK(platform)'
         elif path is None:
             status = 'MISSING-CLASS'
-        elif meth is None or meth == '':
+        elif real_meth is None or real_meth == '':
             # `meth is None` 来自 `Xp.clazzOrNull("a.b.C")`（只解析类，不钩方法）；
             # `meth == ''` 是 `collect_targets` 对同一种用法的另一条产出路径
             # （正则里方法名分组没匹配到 → 空串）。两者都必须按"只校验类"处理，
             # 否则会误报 MISSING-METHOD（2026-10-25 踩过：aj.a / cu.l 被误判）。
             status = vocab.VERDICT_LOAD
-        elif meth in method_names(path):
+        elif real_meth in method_names(path):
             status = vocab.VERDICT_OK
         else:
             status = 'MISSING-METHOD'
 
-        use = usage.get((checked, meth))
+        use = usage.get((checked, real_meth))
         if status in (vocab.VERDICT_OK, vocab.VERDICT_LOAD) and use is not None:
             if use.verdict == 'DEAD':
                 # 类/方法都在，但 APK 里没有任何字节提到它 ⇒ 钩了必然空转。
@@ -428,9 +431,11 @@ def main(argv):
             bad += 1
         rows.append({'class': cls, 'method': meth, 'where': where, 'status': status,
                      'checked': checked, 'alias': alias,
+                     'checked_method': real_meth, 'method_alias': malias,
                      'usage': use.to_dict() if use is not None else None})
         print(f'  {status:15s} {cls}{"." + meth if meth else ""}   ({where})'
               + (f'   [alias→{checked}]' if alias else '')
+              + (f'   [method {malias}]' if malias else '')
               + (f'   [{use.label()}]' if use is not None else ''))
 
     print(f'[check] {len(targets) - bad}/{len(targets)} resolved')
