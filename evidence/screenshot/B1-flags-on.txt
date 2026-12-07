@@ -1,7 +1,0 @@
-# B1 允许截屏 —— 真机 A/B（窗口 FLAG_SECURE 位）
-# 设备 68d27120 / Moto M332BF / SDK37 / KernelSU root
-# 页面: BookCompleteDetailsPictureBrowseActivity（该页 E3() 会 setFlags(0x2000)）
-
-## allow_screenshot=true
-      fl=KEEP_SCREEN_ON LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
-logcat: 

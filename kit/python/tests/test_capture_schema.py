@@ -297,27 +297,6 @@ class ParseEveryPrefix(unittest.TestCase):
         ('16:42:16.601 SETTINGS launch failed ActivityNotFoundException: no Activity found',
          'SETTINGS', 'settings_entry', None,
          {'event': 'launch failed ActivityNotFoundException: no Activity found'}),
-
-        # 2026-12-06：7.12.0 适配的六项新能力，每个都写一行抓取。
-        ('16:42:17.000 SPLASH blocked InitActivity.x',
-         'SPLASH', 'rm_splash', None, {'what': 'InitActivity.x'}),
-        ('16:42:17.001 SCREENSHOT allow | scope=book',
-         'SCREENSHOT', 'allow_screenshot', None, {'scope': 'book'}),
-        ('16:42:17.002 BOOKDL start book=12345 pages=2',
-         'BOOKDL', 'book_download', None, {'phase': 'start', 'book': '12345', 'pages': 2}),
-        ('16:42:17.003 BOOKDL done saved=2/2',
-         'BOOKDL', 'book_download', None, {'phase': 'done', 'msg': 'saved=2/2'}),
-        ('16:42:17.004 BOOKHD hd forced',
-         'BOOKHD', 'book_hd_unlock', None, {'where': 'hd'}),
-        ('16:42:17.005 BOOKHD buyDialog forced',
-         'BOOKHD', 'book_hd_unlock', None, {'where': 'buyDialog'}),
-        ('16:42:17.006 BOOKZOOM 5.0 -> 20.0',
-         'BOOKZOOM', 'book_zoom_unlock', None, {'before': 5.0, 'after': 20.0}),
-        ('16:42:17.007 DARK MainActivity recoloured=37',
-         'DARK', 'dark_mode', None, {'activity': 'MainActivity', 'recoloured': 37}),
-        ('16:42:17.008 POLICY opened https://www.kuaiduizuoye.com/privacy',
-         'POLICY', 'policy_link_open', None,
-         {'url': 'https://www.kuaiduizuoye.com/privacy'}),
 ]
 
     def test_each_prefix(self):

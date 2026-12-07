@@ -5,7 +5,6 @@ import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.hook.Helpers
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
-import dev.xalor.kdkit.HostMap
 import dev.xalor.kdkit.features.SwitchFeature
 import dev.xalor.kdkit.util.Capture
 import dev.xalor.kdkit.util.KdLog
@@ -118,12 +117,7 @@ object SignObserver : SwitchFeature(
             record("NET ENCRYPT out", fmt(p.result))
         }
         // String-level crypto primitives behind yl.f.j / yl.f.s
-        val prims = mutableListOf("o", "p", "u")
-        // 7.12.0 里旧的 `m(String)String` **已不存在**（它只是 `p(String,false)` 的公开别名）。
-        // 1890 上同名的 `m` 变成了 `m(String,RC4,Z)` —— 那是解密主路径，语义完全不同，
-        // 挂上去会把"prim"日志和真实链路混在一起。所以按版本侧显式跳过，而不是留一条假映射。
-        if (HostMap.side() != HostMap.HostSide.SEVEN120) prims += "m"
-        for (m in prims) {
+        for (m in listOf("o", "p", "u", "m")) {
             n += hook("vm.g", m) { p ->
                 if (pairsBudget("prim")) record("H5 $m in", fmt(p.args.firstOrNull()))
                 record("H5 $m out", fmt(p.result))

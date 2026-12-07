@@ -8,11 +8,6 @@ import dev.xalor.kdkit.features.ads.RemovePopupAd
 import dev.xalor.kdkit.features.ads.RemoveSplashAd
 import dev.xalor.kdkit.features.ads.RemoveTabAd
 import dev.xalor.kdkit.features.host.AntiDetect
-import dev.xalor.kdkit.features.host.AllowScreenshot
-import dev.xalor.kdkit.features.host.BookDownload
-import dev.xalor.kdkit.features.host.DarkMode
-import dev.xalor.kdkit.features.host.BookHdUnlock
-import dev.xalor.kdkit.features.host.BookZoomUnlock
 import dev.xalor.kdkit.features.host.BlockAdSdk
 import dev.xalor.kdkit.features.host.BridgeActionLog
 import dev.xalor.kdkit.features.host.BridgeGuard
@@ -26,7 +21,6 @@ import dev.xalor.kdkit.features.host.NetErrorProbe
 import dev.xalor.kdkit.features.host.PageRequestLog
 import dev.xalor.kdkit.features.host.ParentCtrlProbe
 import dev.xalor.kdkit.features.host.ParentModeWriteProbe
-import dev.xalor.kdkit.features.host.PolicyLinkOpen
 import dev.xalor.kdkit.features.host.PageJs
 import dev.xalor.kdkit.features.host.PopwinGate
 import dev.xalor.kdkit.features.host.RC4Probe
@@ -75,11 +69,6 @@ object FeatureRegistry {
         LogSink,
         // 宿主
         AntiDetect,
-        AllowScreenshot,
-        BookHdUnlock,
-        BookZoomUnlock,
-        BookDownload,
-        PolicyLinkOpen,
         SkipOnboarding,
         SkipSafeUrlCheck,
         ExitGuard,
@@ -108,7 +97,6 @@ object FeatureRegistry {
         RobustProbe,
         H5DebugConsole,
         Md3Skin,
-        DarkMode,
         SettingsEntry,
         PushDeadlockGuard,
     )

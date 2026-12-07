@@ -531,9 +531,7 @@ class StaticHookColumnIsPerFeature(unittest.TestCase):
         # **这说明"`-`"有两种含义**：真的没有静态证据，或者门禁不认这种写法 ——
         # 后者是门禁的缺陷，不是功能的缺陷，修的是门禁而不是把期望值改成 None。
         want = {
-            # 2026-12-06：7.12.0 适配给开屏广告补了真身钩点 `InitActivity.x()`
-            # （原来的 3 个 `dj.a.*` 钩子装成功但广告照出），3 → 4。
-            'rm_splash': (4, 4),
+            'rm_splash': (3, 3),
             'rm_tab_ad': (4, 4),
             'rm_feed_ad': (2, 2),
             'req_headers': (3, 3),   # hookStatic / PerRequest / Volley 各一条
