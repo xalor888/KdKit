@@ -494,22 +494,15 @@ def main(argv):
     # （它们是好的，只是名字换了 —— 假红比漏报更快教人无视门禁）。
     for r in rows:
         r['checked'], r['alias'] = vocab.resolve_target(r['class'], ver, a.module)
-        # 方法名平移（7.12.0 的 RC4 整类 / 支付弹窗一个入口 / 大图浏览页两个方法）：
-        # 类名翻译完之后再翻方法名，键用**基线类名**（与调用点写法一致）。
-        if r.get('method'):
-            r['checked_method'], r['method_alias'] = vocab.resolve_member(
-                r['class'], r['method'], ver, a.module)
-        else:
-            r['checked_method'], r['method_alias'] = r.get('method'), None
     bad = unknown = 0
     out = []
     for r in rows:
         path = idx.get(r['checked'])
         if path is None:
             status = 'OK(platform)' if re.match(r'^(android|java|javax)\.', r['class']) else 'MISSING-CLASS'
-        elif r['checked_method'] not in descriptors(path):
+        elif r['method'] not in descriptors(path):
             status = 'MISSING-METHOD'
-        elif r['checked_method'] == '<init>':
+        elif r['method'] == '<init>':
             # Xp.hookCtor 已正确走 findAndHookConstructor ⇒ 这里可以真正比对参数
             if r['sig'] is None:
                 status = 'UNKNOWN(constructor signature not statically resolvable)'
@@ -530,9 +523,9 @@ def main(argv):
         elif r['sig'] is None:
             status = 'UNKNOWN(signature not statically resolvable)'
             # 无法静态推出时，把 APK 里的真实签名附上 —— 把"需要人工核对"变成"可以直接核对"。
-            r['actual'] = sorted(descriptors(path)[r['checked_method']])
+            r['actual'] = sorted(descriptors(path)[r['method']])
         else:
-            variants = descriptors(path)[r['checked_method']]
+            variants = descriptors(path)[r['method']]
             if sig_matches(r['sig'], variants):
                 # **全是占位符的签名不算"校验通过"**：`(*)` 匹配任何参数个数，
                 # 等于这条钩子没受检。把它单独标成 `OK(opaque)`，

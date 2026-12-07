@@ -34,11 +34,6 @@ object VipPromo : SwitchFeature(
     hot = true,
 ) {
     private const val DIALOG = "com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog"
-    private const val MALL_BANNER_VH =
-        "com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter\$MallBannerViewHolder"
-    private const val MINE_AI_FRAGMENT =
-        "com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment"
-    private const val TEMPLATE_ITEMS = "com.kuaiduizuoye.scan.common.net.model.v1.ConfMyCard\$TemplateItems"
 
     override val options: List<KdOption> = listOf(
         KdOption(
@@ -107,193 +102,18 @@ object VipPromo : SwitchFeature(
             )
         ) n++
 
-        // 5) 页面内的开通入口（H5）。
-        //
-        // 拆成两段，开关粒度不同：
-        //  * [HIDE_PROMO_CONTAINER_JS] 跟着主开关 `rm_vip_promo`（默认开）——
-        //    它只认「推广容器」：带 spark/guide/banner/vip/promo 类名、文案命中
-        //    解锁/换装/开通会员…、且面积 ≤ 视口 30% 的块。2026-12-06 真机（7.12.0/1890）
-        //    首页那张「快来解锁小火花换装玩法吧～ 去解锁」是 H5 自己插进来的
-        //    `div.ng-container--spark`（CDP 实测），原先只扫 `<button>/<a>` 的规则碰不到它。
-        //  * [HIDE_PROMO_JS] 仍是可选（`rm_vip_promo_h5`，默认关）—— 那是按按钮文案
-        //    隐藏，范围一算错就会把承载内容的容器一起藏掉（2026-11-14 拍题答疑页整页空白）。
+        // 5) 页面内的开通入口（H5，可选、默认关）。
         WebInjector.register("rm_vip_promo_h5") {
-            val main = KdConfig.isOn("rm_vip_promo", defaultOn)
-            when {
-                !main -> ""
-                KdConfig.isOn("rm_vip_promo_h5", false) -> HIDE_PROMO_CONTAINER_JS + "\n;\n" + HIDE_PROMO_JS
-                else -> HIDE_PROMO_CONTAINER_JS
-            }
+            if (!KdConfig.isOn("rm_vip_promo", defaultOn) ||
+                !KdConfig.isOn("rm_vip_promo_h5", false)
+            ) "" else HIDE_PROMO_JS
         }
-
-        // 6) 「我的」页顶部那条商城横幅（暑假作业封面 + 「去解锁」）。
-        //
-        // 它不是 H5，也不是 `MineMembershipCardsView`，而是 `AdConfig.mineMallBanners`
-        // 下发的原生 BannerPagerView（渲染器 `MallBannerAdapter`，7.12.0 搬到
-        // `mine.pages.mine.adapter`）。钩它的 ViewHolder 构造器把整行 GONE 掉 ——
-        // 比钩 adapter 更靠上游：数据照样下发，但一个 View 都不挂到 RecyclerView 上。
-        //
-        // 2026-12-06 真机（7.12.0/1890）截图：`work/7120_evidence/mine5.png` 里那排
-        // 五张暑假作业封面 + 金色「去解锁」就是它；钩上后同一页不再出现（见 REPORT.md）。
-        // 类名三侧：1860/7112 `activity.mine.adapter` → 1890 `mine.pages.mine.adapter`
-        // （`HostMap` id `mine.mallBannerVh`）。
-        // 调用点写基线字面量，类名翻译交给 `Xp`（`HostMap` id `mine.mallBannerVh`）。
-        val viewCls = Xp.clazzOrNull("android.view.View")
-        if (viewCls != null && Xp.hookCtor(
-                MALL_BANNER_VH, viewCls, gate = g, onAfter = { p ->
-                    val vh = p.thisObject ?: return@hookCtor
-                    runCatching {
-                        val itemView = vh.javaClass.getField("itemView").get(vh) as android.view.View
-                        itemView.visibility = android.view.View.GONE
-                        itemView.layoutParams = itemView.layoutParams.also { it.height = 0 }
-                        KdLog.i("VipPromo: hid MineAdapter.MallBannerViewHolder")
-                        Capture.mark("PROMO hid mine mall banner")
-                    }
-                },
-            )
-        ) n++
-
-        // 7) 「我的」页顶部会员卡（`ConfMyCard`）的 Lottie 卡面动画。
-        //
-        // 2026-12-06 真机（7.12.0/1890）复查：主人指的"VIP 推广还在"里，其中一条是
-        // 「我的」页最近书籍卡片与「我的资料」卡片之间露出的那条**彩色横条**。
-        // 用 `dumpsys activity top` 定位后确认它不是 H5、也不是 `MineFloatingItem`：
-        // 它是布局 `0x7f0c01e6` 里 `0x7f0909f8` 那个 `SecureLottieAnimationView`，
-        // 由 `MineAiFragment` 按服务端 `ConfMyCard.vipCardTemplate`（templateType=G04）
-        // 下载 Lottie 并循环播放 —— 也就是会员卡的动态卡面背景。
-        //
-        // 钩 `b1`（基线 `Z0`）的 before：直接把两个 View 都 GONE、不下载/不播放动画。
-        // 注意签名里 `p1`/`p2` 是同一布局里的两个容器，宿主在 `b1` 开头就会
-        // `p1.setVisibility(8); p2.setVisibility(0)` —— 这里反过来做，卡面整体不显示。
-        val lottie = Xp.clazzOrNull("com.airbnb.lottie.LottieAnimationView")
-        val templateItems = Xp.clazzOrNull(TEMPLATE_ITEMS)
-        val lottieComposition = Xp.clazzOrNull("com.airbnb.lottie.i")
-        if (lottie != null && templateItems != null && lottieComposition != null && Xp.hook(
-                MINE_AI_FRAGMENT, "Z0", viewCls, viewCls, templateItems, String::class.java,
-                cardModel, lottie, lottieComposition,
-                gate = g, onBefore = { p ->
-                    (p.args.getOrNull(0) as? android.view.View)?.visibility = android.view.View.GONE
-                    (p.args.getOrNull(1) as? android.view.View)?.visibility = android.view.View.GONE
-                    (p.args.getOrNull(5) as? android.view.View)?.visibility = android.view.View.GONE
-                    if (Xp.returnsVoid(p)) p.result = null
-                    KdLog.i("VipPromo: skipped mine vip card lottie")
-                    Capture.mark("PROMO skipped mine vip card lottie")
-                },
-            )
-        ) n++
-
-        // 8) 视频播放页的「开通VIP，百万视频免费看」特权弹窗（`VipPrivilege`）。
-        //
-        // 2026-12-07 真机（7.12.0/1890，`VideoPlayerActivity`）截图
-        // `work/7120_evidence/dark/08_video_promo.png` 里，视频下方那条
-        // 「立即开通」就是它：布局 `0x7f0c00c9`（`VipPrivilege.initDialog` 里 inflate），
-        // 入口是 H5 bridge action `VipQuestionPrivilegeAction.onAction`。
-        // 钩 `initDialog(Activity,String×5)` 直接不建 Dialog —— 比隐藏视图更干净，
-        // 也不会留下一个能点的透明遮罩。
-        val activityCls = Xp.clazzOrNull("android.app.Activity")
-        if (activityCls != null && Xp.hook(
-                "com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege", "initDialog",
-                activityCls, String::class.java, String::class.java, String::class.java,
-                String::class.java, String::class.java,
-                gate = g, onBefore = { p ->
-                    if (Xp.returnsVoid(p)) {
-                        p.result = null
-                        KdLog.i("VipPromo: blocked VipPrivilege.initDialog")
-                        Capture.mark("PROMO blocked video vip privilege dialog")
-                    }
-                },
-            )
-        ) n++
-
-        // 9) 播放器蒙层里的 VIP 遮罩（`MaskVipNormalView`，布局 `0x7f0c03fd`）。
-        // 它由播放器 SDK 自己 attach 到 controller 上，`hideMask()` 是 SDK 的收起入口；
-        // 这里在 `showUpdateUIData()` 之后强制 `hideMask()` + GONE，把整块蒙层拿掉。
-        if (Xp.hook(
-                "com.zybang.sdk.player.ui.component.mask.MaskVipNormalView", "showUpdateUIData",
-                gate = g, onAfter = { p ->
-                    val v = p.thisObject as? android.view.View ?: return@hook
-                    runCatching {
-                        v.javaClass.getMethod("hideMask").invoke(v)
-                    }.onFailure { runCatching { v.visibility = android.view.View.GONE } }
-                    v.visibility = android.view.View.GONE
-                    KdLog.i("VipPromo: hid MaskVipNormalView")
-                    Capture.mark("PROMO hid player vip mask")
-                },
-            )
-        ) n++
 
         KdLog.i("VipPromo installed ($n hooks + h5 provider)")
     }
 
     /**
-     * 隐藏 H5 里的**推广容器**（跟着主开关走，默认开）。
-     *
-     * 判据刻意写得"窄而准"，因为这一段默认生效：
-     *  1. 类名必须带 `spark|guide|banner|vip|promo|advert|unlock` 之一
-     *     （宿主自己的引导卡是 `ng-guideBox` / `ng-container--spark`）；
-     *  2. 文案必须命中推广词（解锁 / 换装 / 开通会员 / 限时特惠 …）；
-     *  3. 高度 ≤ 视口 30%、面积 ≤ 视口 25% —— 整页/半屏的容器一律不动；
-     *  4. 命中的是**最外层**那个容器，隐藏它一次即可，不再往上找祖先。
-     *
-     * 2026-12-06 真机验证：注入前首页有 `.ng-guideBox`（「快来解锁小火花换装玩法吧～」+
-     * 「去解锁」），注入后 `getComputedStyle(.ng-guideBox).display == "none"`，截图无该卡片。
-     */
-    private const val HIDE_PROMO_CONTAINER_JS = """
-(function(){
-  if (window.__kdkit_vip_container) return; window.__kdkit_vip_container = 1;
-  // 强类名：宿主自己的推广/解锁容器（`ng-container--spark`、`*promo*`、`*vip*` …）。
-  // 这类元素在首屏常常**还没布局**（getBoundingClientRect().height == 0），
-  // 所以强类名**不看高度**——它本来就不可见，提前 display:none 没有副作用，
-  // 反而能挡住它布局完成后的那一次闪现。
-  var STRONG = /(spark|promo|advert|unlock|vipcard|vipbanner)/i;
-  // 弱类名：`guide` / `banner` 这类太通用，必须量到真实尺寸并卡面积。
-  var WEAK = /(guide|banner|vip)/i;
-  var RE = /(解锁|换装|开通会员|会员专享|限时特惠|限时优惠|首月|续费|升级会员|立即开通)/;
-  function sweep(){
-    var vh = window.innerHeight, vw = window.innerWidth, hits = 0;
-    var nodes = document.querySelectorAll('[class]');
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      if (el.__kdkit_promo_container) continue;
-      var cls = el.className;
-      if (typeof cls !== 'string' || cls.length === 0) continue;
-      var strong = STRONG.test(cls);
-      if (!strong && !WEAK.test(cls)) continue;
-      var t = (el.innerText || '').trim();
-      if (t.length === 0 || t.length > 40 || !RE.test(t)) continue;
-      var r = el.getBoundingClientRect();
-      if (strong) {
-        // 强类名只排除"整页/半屏"这种明显是内容容器的情况。
-        if (r.height > vh * 0.6) continue;
-      } else {
-        if (r.height <= 0) continue;
-        if (r.height > vh * 0.30 || r.width * r.height > vw * vh * 0.25) continue;
-      }
-      el.style.setProperty('display', 'none', 'important');
-      el.__kdkit_promo_container = 1;
-      hits++;
-    }
-    return hits;
-  }
-  sweep();
-  // 首屏：Vue 常常先挂空容器再填内容，高度从 0 变成 200+ 不伴随 childList 变更，
-  // 只靠 MutationObserver 会漏。这里在前 12 秒里每 400ms 扫一次。
-  var n = 0;
-  var timer = setInterval(function(){
-    sweep();
-    if (++n >= 30) clearInterval(timer);
-  }, 400);
-  try {
-    new MutationObserver(function(){
-      clearTimeout(window.__kdkit_vipc_t);
-      window.__kdkit_vipc_t = setTimeout(sweep, 300);
-    }).observe(document.documentElement, {childList: true, subtree: true});
-  } catch (e) {}
-})();
-"""
-
-    /**
-     * 短文案 + 推广词 ⇒ 隐藏**直接可点击**的那一个元素（可选，`rm_vip_promo_h5`）。
+     * 短文案 + 推广词 ⇒ 隐藏**直接可点击**的那一个元素。
      *
      * 2026-11-14 修：旧实现向上找 3 层"可点击祖先"，在拍题答疑页把承载内容的整块容器
      * 一起隐藏 —— 用户看到整页空白。现在只允许隐藏：

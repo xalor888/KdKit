@@ -322,36 +322,6 @@ def one_line(rec) -> str:
     if kind == 'SIGN_RESULT':
         return f'- `{ts}` **SIGN result** `{str(f.get("value"))[:MAX]}`'
 
-    # 2026-12-06：7.12.0 适配的六项新能力（B1/B2/B3/B4/B6）各自写一行抓取。
-    # 没有这些分支时整行会渲染成 `__UNKNOWN__`，而统计表却按 kind 计数 —— 两处不一致。
-    if kind == 'SPLASH':
-        return (f'- `{ts}` **SPLASH 已拦** `{f.get("what")}` '
-                f'_(开屏广告未展示；真机截图为证)_')
-
-    if kind == 'SCREENSHOT':
-        return (f'- `{ts}` **SCREENSHOT 已清 FLAG_SECURE** scope=`{f.get("scope")}` '
-                f'_(截屏/录屏不再全黑)_')
-
-    if kind == 'BOOKDL':
-        if f.get('phase') == 'start':
-            return (f'- `{ts}` **BOOKDL 开始** book=`{f.get("book")}` '
-                    f'pages={f.get("pages")}')
-        return f'- `{ts}` **BOOKDL 结束** {f.get("msg")}'
-
-    if kind == 'BOOKHD':
-        return f'- `{ts}` **BOOKHD** `{f.get("where")}` 已强制为可用 _(HD 闸门打开)_'
-
-    if kind == 'BOOKZOOM':
-        return (f'- `{ts}` **BOOKZOOM** 缩放上限 {f.get("before")} → {f.get("after")} '
-                f'_(放大解锁)_')
-
-    if kind == 'DARK':
-        return (f'- `{ts}` **DARK** `{f.get("activity")}` 压暗 '
-                f'{f.get("recoloured")} 个 View')
-
-    if kind == 'POLICY':
-        return f'- `{ts}` **POLICY** 走内置 WebView 打开 `{str(f.get("url"))[:MAX]}`'
-
     if kind == 'MARK':
         return f'\n### `{ts}` 会话标记: {f.get("text")}\n'
 

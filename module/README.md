@@ -122,7 +122,7 @@ from this network (see `settings.gradle.kts`).
 
 ## Feature set
 
-共 **49 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
+共 **43 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
 `热` 列 = 钩子常驻、开关在调用点判定 ⇒ **改完即时生效，不必重启快对**；空白表示冷开关（需重启宿主）。
 `选项` 列 = 该功能在设置页展开后可见的子选项（由代码里的 `KdOption` 声明，门禁校验）。
 `默认` 列就是 `BaseFeature.defaultOn`，设置页首次打开时的状态。
@@ -132,7 +132,7 @@ from this network (see `settings.gradle.kts`).
 | `rm_splash` | 开屏广告 | 广告 | 开 | 启动/切回前台时不再展示开屏广告 | 是 | — |
 | `rm_adconfig` | 广告配置拦截 | 广告 | 开 | 拦截广告位配置读取，从源头禁用全部内置广告位 | 是 | — |
 | `rm_tab_ad` | Tab 广告 | 广告 | 开 | 移除首页 / 我的 等页签内嵌广告卡片 | 是 | — |
-| `rm_main_banner` | 主页/我的 横幅广告 | 广告 | 开 | 移除主页横幅，以及「我的」页最近书籍下方的运营浮窗广告（`kf.i0.g/h`） | 是 | — |
+| `rm_main_banner` | 主页横幅广告 | 广告 | 开 | 移除主页顶部的横幅广告图片 | 是 | — |
 | `rm_feed_ad` | 信息流广告 | 广告 | 开 | 清空 Adx 下发的自渲染广告（答案页、详情页等） | 是 | — |
 | `rm_popup` | 弹窗广告 | 广告 | 开 | 拦截广告弹窗的展示 | 是 | — |
 | `ad_probe` | 广告位读取观测 | 广告 | 关 | 只记录不拦截：把 App 对 `aj.a` 各广告位的调用与返回写进抓取文件 | 是 | — |
@@ -159,11 +159,6 @@ from this network (see `settings.gradle.kts`).
 | `page_js` | 页面脚本注入（`page_js_script`） | 宿主 | 关 | 执行配置通道里的 `page_js_script` 字符串（给 `kit` 的 `call_page_js.py` 用） | 是 | `page_js_script` |
 | `web_request_log` | 页面自有请求记录 | 宿主 | 关 | 记录 WebView 自己发出的请求（不经过宿主 OkHttp 的那批） | 是 | `web_request_log_bodies` |
 | `anti_detect` | 反调试检测绕过 | 宿主 | 开 | **反调试**：`AntiDebugThread` 的 4 个判定点（`isDebuggerConnected` / `TracerPid` / `FLAG_DEBUGGABLE` / bridge）全部返回"干净"，Frida 可附加。**环境探测面**（2026-11-14 新增，宿主里的快手 Weapon / KSAd / 百度 MobAds 都在查）：① 包名——`getInstalledPackages`/`getInstalledApplications` 里删掉 `io.github.xalor888.kdkit` 与常见框架包，`getPackageInfo`/`getApplicationInfo` 对它们抛 `NameNotFoundException`；② 文件——`File.exists/isFile/isDirectory` 对含 `kdkit`/`xposed`/`de.robv`/`magisk`/`/data/adb` 的路径返回 false，`list`/`listFiles` 过滤同一批条目；③ `su` 探测——`Runtime.exec`/`ProcessBuilder.start` 命中 root 探测命令时返回退出码 1 的空进程（只认 su/magisk/`which su` 白名单）；④ Xposed 类——`ClassLoader.loadClass` 解析 `de.robv.android.xposed.*` 抛 `ClassNotFoundException`（模块自身 loader 豁免）；`Class.forName` 同规则但**延后 15 秒装**（加固宿主在 `InitializationProvider` 期间会反射重入 `forName`，启动路径上直接钩必崩，见 `work/anti_detect_audit.md`）；⑤ `/proc/self/maps`——`BufferedReader.readLine` 丢掉含 `Xposed`/`frida`/`magisk` 的行（只过滤读，不动进程）。每条都有 `gate=id` 热开关与白名单，异常只降级为限流日志 | 是 | `anti_detect_vectors` |
-| `book_download` | 书籍整本下载 | 宿主 | 开 | 在书籍答案页/整本图片浏览页加「下载整本」，存到 `Pictures/KdKit`（走宿主自己的页图 URL 列表，不改鉴权） | 是 | — |
-| `book_hd_unlock` | 书籍高清解锁 | 宿主 | 关 | 书籍图片页按「有 HD 特权」处理（`zg.o.c()` 恒真），并让购买弹窗判定 `o.f()` 恒假；服务端鉴权与下发清晰度不变 | 是 | — |
-| `book_zoom_unlock` | 书籍自由放大 | 宿主 | 关 | 把全局缩放上限 `to/c.b`（写死 5.0f）抬到 12f；`BookDetailCompleteTouchImageView` 与 Fragment 的 `cmpl-float` 都读它 | 是 | — |
-| `policy_link_open` | 隐私政策链接可点 | 宿主 | 关 | 摘要页的 `ClickableSpan.onClick` 对 http(s) 直接用宿主内置 `CommonCacheHybridActivity` 打开，跳过 `resolveActivity` | 是 | — |
-| `allow_screenshot` | 允许截屏 | 宿主 | 关 | 去掉书籍整本图片浏览（`BookCompleteDetailsPictureBrowseActivity.E3`）与网页大图浏览（`CommonWebPictureBrowseActivity.M1`）的 `FLAG_SECURE`，并兜底钩 `Window.setFlags` 清掉 `0x2000` 位；截屏/录屏不再全黑 | 是 | — |
 | `rc4_probe` | 解密观测 | 宿主 | 开 | 记录 Baidu RC4 的密钥与解密结果（解 `homeRecentList` 等加密字段） | 是 | `rc4_probe_uplink` |
 | `bridge_action_log` | 高价值桥 action 观测 | 宿主 | 关 | 结构化记录 `downloadMedia`（页面往相册写哪张图）、`getuserinfo`（谁在打听身份）、`fetchPayInfos`（页面在驱动下单：payload 长度 + 键名，不落值）、`decodeHttpRequest`（页面借宿主签名手代发请求：URL 已剥 query、params 只记键名） | 是 | `bridge_action_log_url` |
 | `parent_ctrl_write` | 家长模式写侧形状观测 | 宿主 | 关 | 钩 `dj.e.l(ParentCtrlData,int,Callback)`，记录提交快照（四个闸门 + from + userMode）；只观测不改行为 | 是 | — |
@@ -171,10 +166,9 @@ from this network (see `settings.gradle.kts`).
 | `page_request_log` | 页面代发请求来源观测 | 宿主 | 关 | 钩宿主**唯一**的“页面代发请求”出口 `dr.f.a(…)`，记录是哪个 action 让宿主把请求打到哪（URL 剥 query、params 只记键名、method 只记 0/1）；覆盖 `encryptDataRequest` / `core_httpRequest` 等 3 个 action，**新加 action 不必改代码**；只观测不改行为。**真机未验证** | 是 | `page_request_log_url` |
 | `skip_update` | 跳过强制更新 | 宿主 | 关 | 服务端下发"必须升级"时不再弹强制更新窗（钩 `ei.y.L()`，可逆）；可选连 `forceUp` 判定一起改（会写偏好） | 是 | `update_force_neutralise` |
 | `vip_limit_probe` | 重练额度检查观测 | 宿主 | 关 | 记录 App 对 `examRHW` 等产品的额度判定（允许吗、已用几次）；只观测不拦截 | 是 | `vip_limit_probe_result` |
-| `rm_vip_promo` | 会员推广清理 | 宿主 | 开 | 关掉底部会员支付弹窗（`MainBottomPayDialog` 两个 public 入口 + `DialogFragment.show` 兜底）、服务端 `winVIPBottom` 分支（`hh.y.F`）、「我的」页会员卡与商城横幅、视频页 `VipPrivilege.initDialog` 与播放器 `MaskVipNormalView` 蒙层，以及页面内的开通入口（JS 内容级过滤）；**不改会员判定** | 是 | `rm_vip_promo_h5` |
+| `rm_vip_promo` | 会员推广清理 | 宿主 | 开 | 关掉底部会员支付弹窗（`MainBottomPayDialog` 两个 public 入口 + `DialogFragment.show` 兜底）、服务端 `winVIPBottom` 分支（`hh.y.F`）与页面内的开通入口（JS 内容级过滤）；**不改会员判定** | 是 | `rm_vip_promo_h5` |
 | `vip_unlock` | 会员状态解锁（客户端） | 宿主 | 关 | 让客户端判定为会员（`bk.a.p/n`）；**服务端鉴权不受影响**，见 `NEW_TARGETS.md` §5.6 | 是 | `vip_unlock_tbx` `vip_unlock_silent` |
 | `md3_skin` | Material 3 简约皮肤 | 宿主 | 开 | H5 注入中性配色/16 圆角/去重阴影/统一字体（`WebInjector` provider 不占钩子）；原生只改窗口级颜色（`Activity.onCreate` 后设状态栏、导航栏、窗口底色） | 是 | `md3_native_window` `md3_native_bg` `md3_h5` `md3_theme` `md3_glass` `md3_level` `md3_primary` |
-| `dark_mode` | 全 App 深色 | 宿主 | 关 | 原生侧 `Activity.onCreate`/`onResume` 后遍历 `decorView`，只把**亮色背景**（亮度 > 0.55）换成深色、深色文字换成浅色，跳过图片/视频/WebView；H5 侧注入按背景亮度逐块换色的脚本（不用 `filter: invert()`） | 是 | `dark_h5` |
 | `watermark_off` | 去水印（客户端开关） | 宿主 | 关 | 代用户打开 App 自带的「去除水印」（钩 `cu/l` 构造器置字段 `r`，`ext` 里带 `"2"`）；服务端计次/鉴权不变 | 是 | `watermark_off_writing` `watermark_off_entity` |
 | `settings_entry` | 设置页 KdKit 入口 | 宿主 | 开 | 在快对「设置」页注入一行「KdKit 模块设置」（`zyb://app-vue/page/newSetUp` 是 Vue H5 页，`WebInjector` provider 注入 DOM）；点击走 `kdkit://open-settings`，由 `com.zuoyebang.common.web.WebViewClient.shouldOverrideUrlLoading` 消费并启动模块设置页 | 否 | — |
 | `push_guard` | 百度推送死锁防护 | 宿主 | 开 | 拦住百度推送 `onReceive` 与主线程互锁，返回时不再卡死；冷开关，需重启宿主 |  | — |
@@ -231,7 +225,7 @@ from this network (see `settings.gradle.kts`).
 
 一轮底座重构 + 热开关 + 三个新功能，详见 [`OPTIMIZATION.md`](OPTIMIZATION.md)。最该知道的三件事：
 
-1. **改开关不用再重启快对**：45/49 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
+1. **改开关不用再重启快对**：39/43 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
    剩下 4 个冷开关都因为"装钩子本身不可逆或必须早于宿主初始化"：`native_exit_guard`
    （seccomp 过滤器不可撤销）、`settings_entry`（要赶在设置页首次渲染前注入入口行）、
    `push_guard`（推送 SDK 一启动就建线程，晚装就错过）、`robust_probe`（热修在进程早期接管方法）。
@@ -241,7 +235,7 @@ from this network (see `settings.gradle.kts`).
 
    ```
    [KdKit] host com.kuaiduizuoye.scan 7.11.2 (1880) sdk=36
-   [KdKit] HookCore ready (49 features) in Nms
+   [KdKit] HookCore ready (43 features) in Nms
    ```
 
    失败会点名（`-> RemoveSplashAd:lk.a.j`），不再只有一行淹没在日志里的 warn。
@@ -320,7 +314,7 @@ python3 kit/scripts/acceptance.py --adb emulator-5558     # 其中一项就是�
 ## 每个功能"能拿什么证据说话"：`VERIFICATION.md`
 
 [`VERIFICATION.md`](VERIFICATION.md) 是**自动生成**的验证矩阵（来源：功能注册表 + 当前模块日志/抓取 + 轮次日志），
-49 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
+43 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
 
 等级只表示"我们现在能用什么证据说话"：`强` = 有专门轮次 + 轮次证据；`中` = 有可计数记录；
 `弱` = 只能说"已安装/已启用"。
@@ -384,18 +378,18 @@ $ python3 kit/scripts/module_report.py --adb emulator-5558 --out work/module_rep
 | 页面 | 内容 |
 |---|---|
 | 概览 | 健康卡（libxposed 远程配置 N 项）、搜索、推荐配置 / 恢复默认 / 全部关闭、6 个分组进度、外观、关于 |
-| 选项 | 顶部 6 分组折行 chips：广告(7) / 内容(7) / 省心(9) / 答题(1) / 外观(1) / 诊断(22)；组级全开 / 全关 |
+| 选项 | 顶部 6 分组折行 chips：广告(7) / 内容(5) / 省心(7) / 答题(1) / 外观(1) / 诊断(22)；组级全开 / 全关 |
 
 | 元素 | 说明 |
 |---|---|
 | 底栏 | `MochiTabScaffold`：玻璃胶囊浮在内容之上，选中态实心图标 + 玻璃块，滚动时收起；列表最后一项靠 `LocalMochiBottomBarInset` 自动让位，不再硬编码 clearance |
-| 顶栏 | 大标题 + `已启用 N / 47 · 快对 7.12.0`；滚动时收成小标题并带边缘模糊 |
+| 顶栏 | 大标题 + `已启用 N / 43 · 快对 7.11.2`；滚动时收成小标题并带边缘模糊 |
 | 行 | 人话标题 + 一句话说明 + 开关；**点行**打开详情对话框（技术说明、标识、热/冷、子选项） |
 | 批量 | 组头「全开 / 全关」；概览「推荐配置 / 恢复默认 / 全部关闭」 |
 | 图标 | 自绘（`ui/KdIcons.kt`，24 网格 / 2px 圆头），不用图标库：线性图标在 17dp 色块里会糊 |
 | 材质 | 玻璃开关决定 `mochiGlassMaterials()` 或纯色 `MochiMaterials()`，布局与控件不变 |
 
-49 个功能仍然全部可达；`SettingsCopy` 的 49 条文案与 `SettingsCopyTest` 一一对应。子选项通过行详情里的
+43 个功能仍然全部可达；`SettingsCopy` 的 39 条文案与 `SettingsCopyTest` 不变。子选项通过行详情里的
 `OptionsSection` 可编辑（布尔 switch / 字符串输入）。反检测 `anti_detect` 归「省心」并默认开启。
 
 截图见 `docs/screenshots/`：`after-overview-light.png`、`after-overview-bottom.png`、
@@ -403,7 +397,7 @@ $ python3 kit/scripts/module_report.py --adb emulator-5558 --out work/module_rep
 `after-about-light.png`、`after-overview-dark.png`、`after-oobe-welcome.png`；
 同目录下的 `before-*.png` 是 MIUIX 版对照。
 
-文案纪律（`ui/SettingsCopyTest`）：文案恰好覆盖 47 个 id；副标题 ≤ 22 字且不含类名/括号实现细节；标题 ≤ 8 字；「去广告」组不混入非广告功能。
+文案纪律（`ui/SettingsCopyTest`）：文案恰好覆盖 39 个 id；副标题 ≤ 22 字且不含类名/括号实现细节；标题 ≤ 8 字；「去广告」组不混入非广告功能。
 
 ## 已知坑：配置通道的两个静默失败
 
@@ -440,7 +434,7 @@ prints nothing the install state is broken, so `adb install -r` the APK and re-r
 |---|---|---|
 | 单元测试 | **173/173** | `./gw --offline testDebugUnitTest` |
 | 编译（含 Compose 设置页） | **通过** | `./gw --offline assembleDebug` |
-| 功能表 / 子选项 schema / README 列 | **一致（49 项）** | `python3 scripts/check_feature_parity.py` |
+| 功能表 / 子选项 schema / README 列 | **一致（43 项）** | `python3 scripts/check_feature_parity.py` |
 | 钩子目标（类+方法） | **36/36** | `python3 ../kit/scripts/check_hook_targets.py` |
 | 钩子签名（形参类型） | **24/24 吻合，0 无法判定** | `python3 ../kit/scripts/check_hook_signatures.py` |
 

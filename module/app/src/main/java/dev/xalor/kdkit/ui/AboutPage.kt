@@ -127,7 +127,7 @@ fun AboutPage(onBack: () -> Unit, onReplayOobe: () -> Unit = {}) {
             row(key = "baseline") {
                 MochiListRow(
                     title = "基线 快对 ${HostVersion.BASELINE_VERSION_NAME}",
-                    subtitle = "（${HostVersion.BASELINE_VERSION_CODE}）；兼容 7.11.2 / 7.11.0 / 7.10.x / 内测 1865",
+                    subtitle = "（${HostVersion.BASELINE_VERSION_CODE}）；兼容 7.10.0 / 7.9.0 / 内测 1865",
                     leading = { KdTileIcon("phone", GroupDiagColor) },
                 )
             }

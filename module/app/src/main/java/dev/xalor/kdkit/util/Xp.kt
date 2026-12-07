@@ -183,18 +183,15 @@ object Xp {
         val cb = callback(gate, onBefore, onAfter)
         var last: Throwable? = null
         for (cand in HostMap.candidates(className)) {
-            // 方法名也可能随版本平移（7.12.0 的 `oo.f`/`MainBottomPayDialog`/大图浏览页）；
-            // 平移表按**基线字面量**建键，所以先翻译再找。
-            val realMethod = HostMap.member(className, methodName)
-            val tag = "$cand.$realMethod"
+            val tag = "$cand.$methodName"
             try {
                 // `Helpers.findAndHookMethod` 与经典 API 的**返回值语义不同**：
                 // 经典实现找不到方法会抛 `NoSuchMethodError`，而这里的实现是
                 // "匹配到的重载条数"，找不到就返回 0。只看异常会把 0 条当成成功 ——
                 // 台账记 ok、功能报 armed，实际一条都没挂（2026-11-29 真机
                 // `req_headers` 就是这样：`armed (hooks=3)` + `hot features with no hooks`）。
-                val n = Helpers.findAndHookMethod(cand, cl, realMethod, *paramTypes, cb)
-                if (n <= 0) throw NoSuchMethodException("$cand.$realMethod: no overload matched")
+                val n = Helpers.findAndHookMethod(cand, cl, methodName, *paramTypes, cb)
+                if (n <= 0) throw NoSuchMethodException("$cand.$methodName: no overload matched")
                 HookAudit.record(owner.get(), tag, true)
                 KdLog.d(
                     "hooked $tag" +
@@ -258,16 +255,12 @@ object Xp {
             HookAudit.record(owner.get(), "$className.$methodName", false)
             return 0
         }
-        // 方法名也可能随版本平移（`oo.f` 整类）。不翻译会钩到**同名但语义不同**的重载 ——
-        // 2026-12-06 在 1890 上实测：`vm.g.z` 直接失败，而 `vm.g.m` 变成了
-        // `m(String,RC4,Z)`（解密主路径），日志却显示"已装好"。
-        val realName = HostMap.member(className, methodName)
         var n = 0
         for (m in c.declaredMethods) {
-            if (m.name != realName) continue
+            if (m.name != methodName) continue
             try { Bridge.hookMethod(m, cb); n++ } catch (_: Throwable) {}
         }
-        HookAudit.record(owner.get(), "${c.name}.$realName", n > 0)
+        HookAudit.record(owner.get(), "${c.name}.$methodName", n > 0)
         return n
     }
 
@@ -284,10 +277,9 @@ object Xp {
             HookAudit.record(owner.get(), "$className.$methodName", false)
             return 0
         }
-        val realName = HostMap.member(className, methodName)
         var n = 0
         for (m in c.declaredMethods) {
-            if (m.name != realName) continue
+            if (m.name != methodName) continue
             try {
                 Bridge.hookMethod(m, object : MethodHook() {
                     override fun beforeHookedMethod(param: HookParam) {
@@ -298,7 +290,7 @@ object Xp {
                 n++
             } catch (_: Throwable) {}
         }
-        HookAudit.record(owner.get(), "${c.name}.$realName", n > 0)
+        HookAudit.record(owner.get(), "${c.name}.$methodName", n > 0)
         return n
     }
 
@@ -315,10 +307,9 @@ object Xp {
             HookAudit.record(owner.get(), "$className.$methodName", false)
             return 0
         }
-        val realName = HostMap.member(className, methodName)
         var n = 0
         for (m in c.declaredMethods) {
-            if (m.name != realName) continue
+            if (m.name != methodName) continue
             try {
                 Bridge.hookMethod(m, object : MethodHook() {
                     override fun afterHookedMethod(param: HookParam) {
@@ -329,7 +320,7 @@ object Xp {
                 n++
             } catch (_: Throwable) {}
         }
-        HookAudit.record(owner.get(), "${c.name}.$realName", n > 0)
+        HookAudit.record(owner.get(), "${c.name}.$methodName", n > 0)
         return n
     }
 }

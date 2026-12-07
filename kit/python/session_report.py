@@ -497,47 +497,6 @@ def main(argv):
         w(f'* `watermark_off`：{len(marks)} 次把 App 自带的去水印开关置为开'
           f'（**只证明钩子执行过；产物与计次未验证**）\n')
 
-    # 7d 7.12.0 适配的六项能力（B1 截屏 / B2 书籍下载·HD·缩放 / B3 开屏 / B4 隐私政策 / B6 深色）。
-    # 每一项都写自己的前缀行；没有这一节时，这些 kind 只会出现在 §8 的覆盖表里被计数，
-    # 报告正文里**看不到它们执行过**（`test_every_kind_is_actually_analysed` 会报"抓到了没人读"）。
-    splash = of('SPLASH')
-    shots = of('SCREENSHOT')
-    bookdl = of('BOOKDL')
-    bookhd = of('BOOKHD')
-    bookzoom = of('BOOKZOOM')
-    darks = of('DARK')
-    policies = of('POLICY')
-    if splash or shots or bookdl or bookhd or bookzoom or darks or policies:
-        w('## 7d. 7.12.0 适配能力的痕迹\n')
-        if splash:
-            w(f'* `rm_splash`：开屏广告拦下 {len(splash)} 次'
-              f'（拦截点：{", ".join(sorted({str(r.get("what")) for r in splash}))}）\n')
-        if shots:
-            scopes = Counter(str(r.get('scope')) for r in shots)
-            w(f'* `allow_screenshot`：清掉 FLAG_SECURE {len(shots)} 次'
-              f'（scope：{", ".join(f"{k}×{v}" for k, v in scopes.items())}）\n')
-        if bookdl:
-            starts = [r for r in bookdl if r.get('phase') == 'start']
-            dones = [r for r in bookdl if r.get('phase') == 'done']
-            w(f'* `book_download`：开始 {len(starts)} 次、结束 {len(dones)} 次'
-              + (f'（最近一次：{dones[-1].get("msg")}）' if dones else '') + '\n')
-        if bookhd:
-            wheres = Counter(str(r.get('where')) for r in bookhd)
-            w(f'* `book_hd_unlock`：强制解锁 {len(bookhd)} 次'
-              f'（{", ".join(f"{k}×{v}" for k, v in wheres.items())}）\n')
-        if bookzoom:
-            r0 = bookzoom[-1]
-            w(f'* `book_zoom_unlock`：缩放上限 {r0.get("before")} → {r0.get("after")} '
-              f'（{len(bookzoom)} 次）\n')
-        if darks:
-            pages = Counter(str(r.get('activity')) for r in darks)
-            total_views = sum(int(r.get('recoloured') or 0) for r in darks)
-            w(f'* `dark_mode`：{len(darks)} 页被压暗、共改 {total_views} 个 View'
-              f'（{", ".join(f"{k}×{v}" for k, v in pages.most_common(6))}）\n')
-        if policies:
-            w(f'* `policy_link_open`：{len(policies)} 个隐私/协议链接改走内置 WebView'
-              f'（最近：`{str(policies[-1].get("url"))[:80]}`）\n')
-
     # 7a 热修复补丁面 —— **这一节回答的是"上面所有结论还算不算数"**
     #
     # 为什么它必须有自己的汇总、而不只是逐行渲染：`ROBUST` 的三个字段是三种不同结论，
