@@ -159,6 +159,11 @@ python3 kit/scripts/check_hook_callers.py --smali work/apktool_out_7120 --quiet
 `evidence/hostmap-7130/logcat-after-1.6.2.txt.gz`（为控制仓库体积只保留含 `KdKit` 的行；
 改前冷启动原始 14 602 行、改后 15 108 行，过滤后分别 564 / 540 行）。
 
+发布后用 **正式 Release APK**（`KdKit-1.6.2.apk`，来自 tag `61-1.6.2`）复跑一次冷启动：
+`HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed`，`hook failed` 0 行、
+`hooked` 119 行，与本地构建一致（`evidence/hostmap-7130/release-verify.txt` +
+`logcat-release-1.6.2.txt.gz`）。
+
 功能侧可见证据（改后冷却期，宿主 pid 不变）：
 
 * `blocked ad slot read: di.a.d(501)` —— `rm_adconfig` 在 7.13.0 上真的拦住了广告位读取；
