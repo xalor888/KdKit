@@ -19,6 +19,8 @@ object HookAudit {
     private data class Stat(var ok: Int = 0, var failed: Int = 0, var skipped: Int = 0)
 
     private val byFeature = ConcurrentHashMap<String, Stat>()
+    /** `enable()` 整体失败的功能（与"某条钩子失败"是两种故障，必须分开）。 */
+    private val featureFailed = java.util.Collections.synchronizedSet(mutableSetOf<String>())
     private val failures = java.util.Collections.synchronizedList(mutableListOf<String>())
     private val skipped = java.util.Collections.synchronizedList(mutableListOf<String>())
 
@@ -65,21 +67,68 @@ object HookAudit {
     fun featuresWithNoHooks(): List<String> =
         byFeature.entries.filter { it.value.ok == 0 }.map { it.key }
 
+    /**
+     * 整个功能安装失败（`install()` 抛异常、已回滚）。
+     *
+     * 为什么不并进 `failed` 计数：`failed` 是"某条钩子没装上"，功能其余部分还在跑；
+     * 这里功能**整体不在**，UI 上必须显示"失败"而不是"少挂 1 条"。
+     */
+    fun markFeatureFailed(id: String) {
+        featureFailed += id
+    }
+
+    /** 整体失败的功能（按安装顺序）。 */
+    fun featureFailures(): List<String> = synchronized(featureFailed) { featureFailed.toList() }
+
+    /** 该功能是否整体失败。 */
+    fun isFeatureFailed(id: String): Boolean = id in featureFailed
+
     fun summaryLine(totalFeatures: Int, enabledFeatures: Int): String {
-        val base = "ready $enabledFeatures/$totalFeatures features, hooks ${okCount()} ok / ${failedCount()} failed"
+        // 格式与 `module_report.py` / `hook_matrix.py` 对齐：
+        //   ready N/M features, hooks X ok / Y failed / Z skipped -> failed: ...
+        // N = 真正装上的功能数（不是"应该装"的数量）。
+        val base = "ready $enabledFeatures/$totalFeatures features, " +
+            "hooks ${okCount()} ok / ${failedCount()} failed / ${skippedCount()} skipped"
         val f = failureList()
         val sk = skippedList().distinct()
         val parts = mutableListOf(base)
         if (f.isNotEmpty()) {
             parts += "failed: " + f.take(8).joinToString(", ") + if (f.size > 8) " (+${f.size - 8})" else ""
         }
-        // `skipped` = 目标类根本没找到（clazzOrNull 返回 null），连尝试都没有。
-        // 不点名的话它完全隐形：hook 数比预期少、日志里一行都没有。
+        // `skipped` = 目标类根本没找到（`clazzOrNull` 返回 null），连尝试都没有。
+        // 计数已经在前面的三态里；这里点名具体目标，排查时不用再翻全量日志。
         if (sk.isNotEmpty()) {
             parts += "skipped: " + sk.take(8).joinToString(", ") +
                 if (sk.size > 8) " (+${sk.size - 8})" else ""
         }
+        // 整体失败排最后：它是最严重的一类，但报告脚本按"failed:" 解析，
+        // 追加在末尾不会改变已有字段的位置。
+        val ff = featureFailures()
+        if (ff.isNotEmpty()) {
+            parts += "features failed: " + ff.take(8).joinToString(",") +
+                if (ff.size > 8) " (+${ff.size - 8})" else ""
+        }
         return parts.joinToString(" -> ")
+    }
+
+    /**
+     * `feature × static × runtime` 合并表的**运行期一侧**（一行）。
+     *
+     * 静态侧来自 `kit/scripts/check_hook_targets.py --json` 的 `CALLERS` 列；
+     * 这里只提供"这台设备上真实装了什么"，由 `kit/scripts/hook_matrix.py` 合并。
+     * 只列**有记录**的功能（装过钩子 / 有失败 / 有跳过），空功能由脚本按 0 处理 ——
+     * 50 行逐功能日志会把启动日志淹掉，而它们的信息量相同。
+     *
+     * 格式：`HookCore runtime: id=ok/failed/skipped,...`
+     */
+    fun runtimeLine(): String {
+        val detail = perFeatureDetail()
+        val ids = (detail.keys + featureFailures()).distinct().sorted()
+        val body = ids.joinToString(",") { id ->
+            val (ok, failed, skipped) = detail[id] ?: Triple(0, 0, 0)
+            "$id=$ok/$failed/$skipped"
+        }
+        return "runtime: $body"
     }
 
     fun reset() {
@@ -88,5 +137,6 @@ object HookAudit {
         // 漏掉这一行会让 skipped 跨 reset 累积 —— JUnit 里表现为"上个测试的失败串到下一个"，
         // 生产里表现为"重载模块后 skipped 列表越来越长"。两边都是真 bug。
         skipped.clear()
+        featureFailed.clear()
     }
 }

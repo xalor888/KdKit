@@ -90,6 +90,16 @@ internal object Hooks {
 object Bridge {
 
     /**
+     * 每装上一个钩子，把它的 [XposedInterface.HookHandle] 交给这里。
+     *
+     * 由 `Xp` 在类初始化时接上：`BaseFeature` 回滚时按 feature 逐个 `unhook()`。
+     * 用回调而不是直接依赖 `Xp`，是因为 `Xp` 已经 import 了本对象 —— 反向 import
+     * 会让两个 object 的初始化顺序变成隐式契约（JVM 单测里尤其容易踩到）。
+     */
+    @Volatile
+    internal var handleSink: ((() -> Unit) -> Unit)? = null
+
+    /**
      * 钩一个具体方法/构造器。返回是否装上。
      *
      * [throwThrough] = true 时用 `PASSTHROUGH`：钩子里抛的异常**原样抛给宿主调用方**。
@@ -103,7 +113,7 @@ object Bridge {
     fun hookMethod(m: Executable, cb: MethodHook, throwThrough: Boolean = false): Boolean {
         val iface = Hooks.iface ?: return false
         return try {
-            iface.hook(m)
+            val handle = iface.hook(m)
                 .setExceptionMode(
                     if (throwThrough) XposedInterface.ExceptionMode.PASSTHROUGH
                     // protective：钩子自己抛异常时**不让宿主崩**（等价经典 Xposed 的默认行为）
@@ -112,6 +122,7 @@ object Bridge {
                 .intercept(object : XposedInterface.Hooker {
                     override fun intercept(chain: XposedInterface.Chain): Any? = dispatch(chain, cb)
                 })
+            handleSink?.invoke { handle.unhook() }
             true
         } catch (_: Throwable) {
             false

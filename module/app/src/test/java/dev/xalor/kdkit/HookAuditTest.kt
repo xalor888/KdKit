@@ -62,7 +62,9 @@ class HookAuditTest {
     @Test fun summaryLineIsCleanWhenAllGreen() {
         HookAudit.record("f5", "a.A.m", true)
         val line = HookAudit.summaryLine(5, 5)
-        assertEquals("ready 5/5 features, hooks 1 ok / 0 failed", line)
+        // 三态是这一轮的契约：全绿时 skipped 也必须显式为 0，否则报告分不清
+        // "没有跳过" 与 "解析器不认识这一行"。
+        assertEquals("ready 5/5 features, hooks 1 ok / 0 failed / 0 skipped", line)
     }
 
     @Test fun sharedOwnerBucketedSeparately() {
@@ -70,5 +72,40 @@ class HookAuditTest {
         HookAudit.record(null, "android.webkit.WebView.loadUrl", true)
         assertEquals(1, HookAudit.okCount())
         assertTrue(HookAudit.perFeatureDetail().containsKey("<shared>"))
+    }
+
+    @Test fun featureFailureIsNotAHookFailure() {
+        // 两种故障必须分开：`install()` 整体抛出 ⇒ 功能不在；某条钩子没挂上 ⇒ 功能仍在。
+        HookAudit.record("f6", "a.A.m", true)
+        HookAudit.markFeatureFailed("f6")
+
+        assertEquals(0, HookAudit.failedCount())
+        assertTrue(HookAudit.isFeatureFailed("f6"))
+        assertEquals(listOf("f6"), HookAudit.featureFailures())
+    }
+
+    @Test fun summaryNamesWholeFeatureFailures() {
+        HookAudit.record("f7", "a.A.m", true)
+        HookAudit.markFeatureFailed("watermark_off")
+        val line = HookAudit.summaryLine(50, 49)
+        assertTrue("整体失败必须点名：$line", line.contains("features failed: watermark_off"))
+        assertTrue("原有字段不能动：$line", line.contains("hooks 1 ok / 0 failed"))
+    }
+
+    @Test fun runtimeLineCarriesThreeStates() {
+        HookAudit.record("f8", "a.A.m", true)
+        HookAudit.record("f8", "a.B.m", false)
+        HookAudit.recordSkipped("f8", "a.C (class not found)")
+        HookAudit.markFeatureFailed("f9")
+
+        val line = HookAudit.runtimeLine()
+        assertTrue(line, line.contains("f8=1/1/1"))
+        assertTrue("整体失败也要出现在明细里：$line", line.contains("f9=0/0/0"))
+    }
+
+    @Test fun resetClearsFeatureFailures() {
+        HookAudit.markFeatureFailed("f10")
+        HookAudit.reset()
+        assertTrue(HookAudit.featureFailures().isEmpty())
     }
 }

@@ -11,6 +11,7 @@ import dev.xalor.kdkit.util.Capture
 import dev.xalor.kdkit.util.HookAudit
 import dev.xalor.kdkit.util.KdLog
 import dev.xalor.kdkit.util.RateLimit
+import dev.xalor.kdkit.util.Xp
 
 /**
  * 退出守卫：DProtect（libdpsdk.so）检测到注入 / 调试器时不会自己 `kill`，
@@ -87,7 +88,9 @@ object ExitGuard : SwitchFeature(
     //   record(ok=true)      这个重载挂上了
     //   record(ok=false)     hookMethod 抛了异常
     //   recordSkipped(...)   类找不到 ⇒ 连"尝试"都没有（旧实现只打一行 warn）
-    private fun hookAll(cls: String, method: String): Int {
+    private fun hookAll(cls: String, method: String): Int = Xp.under(id) { hookAllIn(cls, method) }
+
+    private fun hookAllIn(cls: String, method: String): Int {
         val c = try {
             Class.forName(cls, false, javaClass.classLoader)
         } catch (t: Throwable) {

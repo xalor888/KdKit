@@ -75,6 +75,12 @@ abstract class BaseFeature(
             KdLog.d("feature off: $id")
             return
         }
+        // 上一次 install 失败留下的半装钩子必须先撤：`enable()` 可能在诊断页/重载后被再次调用，
+        // 而 `installed` 仍是 false。不撤的话第二次成功会把第一批变成"孤儿钩子"，无法回滚。
+        if (HookAudit.isFeatureFailed(id)) {
+            val stale = runCatching { Xp.unhookAll(id) }.getOrDefault(0)
+            if (stale > 0) KdLog.i("feature retry: $id (dropped $stale stale hooks)")
+        }
         try {
             Xp.under(id) { install() }
             installed = true
@@ -96,7 +102,12 @@ abstract class BaseFeature(
             }
             KdLog.i("feature on: $id (hooks $ok ok / $failed failed${if (hot) ", hot" else ""})")
         } catch (t: Throwable) {
-            KdLog.e("feature failed: $id", t)
+            // 回滚：`install()` 抛异常时，前面几条钩子已经装上了。libxposed 不会因为
+            // "这个功能失败了"自动撤掉它们 —— 一个装到一半的功能比完全没装更难查
+            // （宿主行为变了，UI 上却是"安装失败"）。所以按 feature 归属撤掉。
+            val undone = runCatching { Xp.unhookAll(id) }.getOrDefault(0)
+            HookAudit.markFeatureFailed(id)
+            KdLog.e("feature failed: $id (rolled back $undone hooks)", t)
         }
     }
 }
