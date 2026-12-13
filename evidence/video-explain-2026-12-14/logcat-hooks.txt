@@ -1,0 +1,14 @@
+12-14 03:03:11.907 I/LSPosedFramework( 9201): (com.kuaiduizuoye.scan)[io.github.xalor888.kdkit,KdKit,23f1-1a270c9a01c-2-bc,0,1] [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.n [gate=video_explain_unlock]
+12-14 03:03:11.907 I/KdKit   ( 9201): hooked com.zybang.sdk.player.ui.component.mask.d.n [gate=video_explain_unlock]
+12-14 03:03:11.908 I/LSPosedFramework( 9201): (com.kuaiduizuoye.scan)[io.github.xalor888.kdkit,KdKit,23f1-1a270c9a01c-2-bd,0,1] [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.m [gate=video_explain_unlock]
+12-14 03:03:11.908 I/KdKit   ( 9201): hooked com.zybang.sdk.player.ui.component.mask.d.m [gate=video_explain_unlock]
+12-14 03:03:11.908 I/LSPosedFramework( 9201): (com.kuaiduizuoye.scan)[io.github.xalor888.kdkit,KdKit,23f1-1a270c9a01c-2-be,0,1] [KdKit] hooked com.kuaiduizuoye.scan.video.bridge.MultipleVideoAction.onAction [gate=video_explain_unlock]
+12-14 03:03:11.908 I/KdKit   ( 9201): hooked com.kuaiduizuoye.scan.video.bridge.MultipleVideoAction.onAction [gate=video_explain_unlock]
+12-14 03:03:11.909 I/LSPosedFramework( 9201): (com.kuaiduizuoye.scan)[io.github.xalor888.kdkit,KdKit,23f1-1a270c9a01c-2-bf,0,1] [KdKit] hooked com.kuaiduizuoye.scan.video.bridge.PlatformVerticalVideoAction.onAction [gate=video_explain_unlock]
+12-14 03:03:11.909 I/KdKit   ( 9201): hooked com.kuaiduizuoye.scan.video.bridge.PlatformVerticalVideoAction.onAction [gate=video_explain_unlock]
+12-14 03:03:11.909 I/LSPosedFramework( 9201): (com.kuaiduizuoye.scan)[io.github.xalor888.kdkit,KdKit,23f1-1a270c9a01c-2-c0,0,1] [KdKit] VideoExplainUnlock installed (4 hooks)
+12-14 03:03:11.909 I/KdKit   ( 9201): VideoExplainUnlock installed (4 hooks)
+12-14 03:03:11.909 I/LSPosedFramework( 9201): (com.kuaiduizuoye.scan)[io.github.xalor888.kdkit,KdKit,23f1-1a270c9a01c-2-c1,0,1] [KdKit] feature on: video_explain_unlock (hooks 4 ok / 0 failed, hot)
+12-14 03:03:11.909 I/KdKit   ( 9201): feature on: video_explain_unlock (hooks 4 ok / 0 failed, hot)
+12-14 03:03:11.922 I/LSPosedFramework( 9201): (com.kuaiduizuoye.scan)[io.github.xalor888.kdkit,KdKit,23f1-1a270c9a01c-2-ed,0,1] [KdKit] HookCore ready (50 features) in 105ms
+12-14 03:03:11.922 I/KdKit   ( 9201): HookCore ready (50 features) in 105ms

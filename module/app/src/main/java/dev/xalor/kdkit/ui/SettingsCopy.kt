@@ -53,6 +53,7 @@ object SettingsCopy {
 
         // 内容与会员
         Copy("vip_unlock", Group.CONTENT, "会员标识", "客户端显示为会员；服务端仍按真实状态鉴权"),
+        Copy("video_explain_unlock", Group.CONTENT, "视频讲解", "非会员也能看完整视频；不伪造服务端票据"),
         Copy("watermark_off", Group.CONTENT, "去水印开关", "把 App 自带的「去除水印」开关替你打开"),
         Copy("web_picture_watermark", Group.CONTENT, "大图水印", "图片浏览页给你原图，不带水印文字"),
         Copy("popwin_gate", Group.CONTENT, "服务端弹窗", "按类型拦首页的广告、销售类弹窗"),
@@ -128,6 +129,7 @@ object SettingsCopy {
     /** 门禁/UI 用来核对 `category` 与分组没有明显错配（只查技术分类与分组是否同向）。 */
     fun categoryMismatch(id: String, category: String): Boolean = when (groupOf(id)) {
         Group.ADS -> category != Category.ADS
+        Group.CONTENT -> category !in setOf(Category.HOST, Category.VIDEO)
         Group.PK -> category != Category.PK
         else -> false
     }

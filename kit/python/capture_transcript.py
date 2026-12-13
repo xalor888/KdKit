@@ -352,6 +352,13 @@ def one_line(rec) -> str:
     if kind == 'POLICY':
         return f'- `{ts}` **POLICY** 走内置 WebView 打开 `{str(f.get("url"))[:MAX]}`'
 
+    if kind == 'VEXPLAIN':
+        what = str(f.get('what'))
+        if var == 'sanitize':
+            return (f'- `{ts}` **VEXPLAIN sanitize** `hasBuy={f.get("hasBuy")}` '
+                    f'`freePercent={f.get("freePercent")}` _(播放器参数已改为已购)_')
+        return f'- `{ts}` **VEXPLAIN {var}** `{what[:MAX]}` _(本地门禁已放行)_'
+
     if kind == 'MARK':
         return f'\n### `{ts}` 会话标记: {f.get("text")}\n'
 

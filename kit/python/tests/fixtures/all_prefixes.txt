@@ -99,3 +99,6 @@ REQBODY json len=88 {"a":1}
 16:42:17.006 BOOKZOOM 5.0 -> 20.0
 16:42:17.007 DARK MainActivity recoloured=37
 16:42:17.008 POLICY opened https://www.kuaiduizuoye.com/privacy
+16:42:17.009 VEXPLAIN gate n(int)
+16:42:17.010 VEXPLAIN mask m()
+16:42:17.011 VEXPLAIN sanitize hasBuy=1 freePercent=1

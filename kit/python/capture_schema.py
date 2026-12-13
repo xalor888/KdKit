@@ -103,6 +103,8 @@ FEATURE_IDS = (
     'book_zoom_unlock',   # B2 书籍缩放解锁            —— `BOOKZOOM <before> -> <max>`
     'dark_mode',          # B6 全 App 深色            —— `DARK <Activity> recoloured=N`
     'policy_link_open',   # B4 隐私政策走内置 WebView —— `POLICY opened <url>`
+    # 2026-12-14：视频讲解解锁（7.13.0 门禁）—— `VEXPLAIN gate|sanitize …`
+    'video_explain_unlock',
 )
 
 TS_RE = re.compile(r'^(\d{2}:\d{2}:\d{2}\.\d{3})\s+(.*)$', re.S)
@@ -584,6 +586,17 @@ def _f_policy(m):
     return {'url': m.group('url').strip()}
 
 
+def _f_vexplain(m):
+    """`VEXPLAIN gate n(int)` / `VEXPLAIN sanitize hasBuy=1 freePercent=1` —— 视频门禁命中。"""
+    body = m.group('what').strip()
+    fields = {'what': body, 'variant': body.split(' ', 1)[0]}
+    for key in ('hasBuy', 'freePercent'):
+        found = re.search(rf'\b{key}=([0-9.]+)', body)
+        if found:
+            fields[key] = float(found.group(1)) if '.' in found.group(1) else int(found.group(1))
+    return fields
+
+
 def _f_popwin(m):
     """`POPWIN seen type=winAd block=true action=BLOCK` — 服务端弹窗分派观测。
 
@@ -936,6 +949,9 @@ RULES = (
     # 隐私政策链接（policy_link_open）：`POLICY opened <url>`
     ('POLICY', 'policy_link_open', None,
      re.compile(r'^POLICY opened (?P<url>.+?)\s*$'), _f_policy),
+    # 视频讲解解锁（video_explain_unlock）：`VEXPLAIN gate n(int)` / `VEXPLAIN sanitize hasBuy=1 …`
+    ('VEXPLAIN', 'video_explain_unlock', None,
+     re.compile(r'^VEXPLAIN (?P<what>.+?)\s*$'), _f_vexplain),
     # ── session marker (Capture.mark) ─────────────────────────────────────────
     ('MARK', None, None, re.compile(r'^=== (.+)$'), _f_mark),
 )
