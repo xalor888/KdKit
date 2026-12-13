@@ -6,7 +6,7 @@
 
 ## 判据（这一节是"怎么读"，不是结论）
 
-* **有抓取行的功能 37 个**：数它们自己写的前缀行数 —— 这是"确实执行过"的硬证据；
+* **有抓取行的功能 38 个**：数它们自己写的前缀行数 —— 这是"确实执行过"的硬证据；
 * **只写 logcat 的功能 12 个**：结构上不写抓取，本表给 `—`，不代表没工作；
 * **出现份数**：在多少份输入里出现过。只在 1 份里出现 = 那一轮跑过，不能推断"一直在跑"；
 * 计数为 0 的**不等于失效** —— 默认关的功能没触发、或该轮没走到那条业务路径，都是 0。要区分"没开"与"钩子失效"，看 `module_report.py` 的 audit 行。
@@ -48,6 +48,7 @@
 | `settings_entry` | 0 | 0/5 | — | — |
 | `skip_onboarding` | 0 | 0/5 | — | — |
 | `skip_update` | 0 | 0/5 | — | — |
+| `video_explain_unlock` | 0 | 0/5 | — | — |
 | `vip_limit_probe` | 0 | 0/5 | — | — |
 | `vip_unlock` | 0 | 0/5 | — | — |
 | `watermark_off` | 0 | 0/5 | — | — |
@@ -103,6 +104,7 @@
 | `settings_entry` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `skip_onboarding` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `skip_update` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `video_explain_unlock` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `vip_limit_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `vip_unlock` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `watermark_off` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
@@ -155,6 +157,7 @@
 | `SIGN_RESULT` | `sign_observer` | `SignObserver` | **未验证** |
 | `SPLASH` | `rm_splash` | 见功能源码 | **未验证** |
 | `UPDATE` | `skip_update` | `module/NEW_TARGETS.md` §2（`ei.y.L`） | **未验证** |
+| `VEXPLAIN` | `video_explain_unlock` | 见功能源码 | **未验证** |
 | `VIP` | `vip_unlock` | `module/NEW_TARGETS.md` §3（`bk.a.p` / `VipCurrentStatusWebAction`） | **未验证** |
 | `VIPLIMIT` | `vip_limit_probe` | 见功能源码 | **未验证** |
 | `WATERMARK` | `watermark_off` | `WatermarkOff`（`cu/l` 构造器，`NEW_TARGETS.md` §2.2） | **未验证** |
@@ -238,6 +241,7 @@
 | `skip_update` | `UPDATE suppressed force-update popup` / `UPDATE forceUp <a> -> 0` | cap+log | 每次 1 条 |
 | `push_guard` | `PushDeadlockGuard: offloaded techain msg from main thread (#n)` / `PushDeadlockGuard installed …` | log | 每次 1 条 |
 | `vip_unlock` | `VIP unlock applied` | cap | 前 5 条 + 1 分钟心跳 |
+| `video_explain_unlock` | `VEXPLAIN gate n(int)` / `VEXPLAIN mask m()` / `VEXPLAIN sanitize hasBuy=1 freePercent=1` | cap | `gate`/`mask` 各前 5 条；sanitize 每次 onAction 1 条 |
 | **`net_error_probe`** | `NETERR no=<号> code=<信息> \| <消息>` | cap | 500 条 |
 | **`http_body_probe`** | `REQBODY text <类> len=<n> <body>` / `REQBODY bin <类> len=<n>` / `REQBODY json len=<n> <body>` / `REQBODY params <类> n=<n> <k=v …>` / `RESPBODY text status=<n> len=<n> <body>` / `RESPBODY bin status=<n> len=<n>` / `RESPBODY unreadable fields=…` | cap | 请求 400 / 响应 400 |
 | **`vip_limit_probe`** | `VIPLIMIT ask product=<名> used=<n>` / `VIPLIMIT result allowed=<bool> remaining=<n>` | cap | 各 200 |

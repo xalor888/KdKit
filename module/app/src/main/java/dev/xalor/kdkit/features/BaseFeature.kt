@@ -10,6 +10,7 @@ import dev.xalor.kdkit.util.Xp
 /** Category ids shown in the settings UI. */
 object Category {
     const val ADS = "ads"
+    const val VIDEO = "video"
     const val PK = "pk"
     const val HOST = "host"
     const val MISC = "misc"

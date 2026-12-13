@@ -57,11 +57,11 @@ def registry_count():
 
 class DocNumbersMatchCode(unittest.TestCase):
 
-    def test_registry_has_49(self):
-        # 数字写在这里是**故意的**：它钉住"这一轮文档是按 49 个功能改的"。
+    def test_registry_has_50(self):
+        # 数字写在这里是**故意的**：它钉住"这一轮文档是按 50 个功能改的"。
         # 加/删功能时这条会红，提醒你同步 feature_matrix / module_activity 的 docstring。
         # 2026-12-06：7.12.0 适配新增 6 项（截屏/下载/HD/缩放/深色/隐私政策），43 → 49。
-        self.assertEqual(registry_count(), 49,
+        self.assertEqual(registry_count(), 50,
                          'FeatureRegistry.all 的条目数变了 ⇒ 改所有文档里的数')
 
     def test_readme_hook_target_count(self):
@@ -74,9 +74,11 @@ class DocNumbersMatchCode(unittest.TestCase):
         self.assertIsNotNone(m, 'README 里找不到"N 条钩子目标"')
         got = int(m.group(1))
         # 2026-12-06：169 → 208 —— 7.12.0 适配新增 39 条（深色模式/书籍/截屏/会员推广等），
-        # `check_hook_targets.py` 的实跑数从 169 涨到 208。签名门禁同轮为 165 条。
-        self.assertEqual(got, 208,
-                         f'README 说 {got} 条钩子目标；常量是 208（下文 slow 测会与实跑对比）')
+        # 2026-12-14：209 → 214 —— 视频讲解解锁 4 条调用（mask.d.n/m + 两个 onAction），
+        # 其中 `Xp.hook` 的类/方法字面量 + 两个 onAction 的返回值类型另计 ⇒ 5 个目标；
+        # 签名门禁同轮为 170 条。
+        self.assertEqual(got, 214,
+                         f'README 说 {got} 条钩子目标；常量是 214（下文 slow 测会与实跑对比）')
 
     def test_feature_matrix_docstring(self):
         src = open(os.path.join(ROOT, 'kit', 'scripts', 'feature_matrix.py'),
@@ -109,8 +111,12 @@ class DocNumbersMatchCode(unittest.TestCase):
         hooks = int(m.group(1))
 
         tgt = run('check_hook_targets.py')
-        m2 = re.search(r'(\d+)\s*个目标', tgt)
+        # 只认汇总行 `[check] N/N resolved`。旧正则找的是 `(\d+) 个目标`，
+        # 而脚本从来没有这种汇总句 —— 它先匹配到的是“另有 N 个”这一句旁支，
+        # 于是 slow 测实际在拿 README 的 200 多与“弱证据条数”比。
+        m2 = re.search(r'\[check\]\s*(\d+)/(\d+)\s+resolved', tgt)
         self.assertIsNotNone(m2, tgt[:300])
+        self.assertEqual(m2.group(1), m2.group(2), f'有目标未解析：{m2.group(0)}')
         targets = int(m2.group(1))
 
         readme = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()

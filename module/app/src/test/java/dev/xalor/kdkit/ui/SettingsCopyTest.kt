@@ -52,18 +52,21 @@ class SettingsCopyTest {
     }
 
     @Test
-    fun `ads and pk groups do not mix categories`() {
+    fun `ads content and pk groups do not mix categories`() {
         val bad = SettingsCopy.all.filter { c ->
             val f = FeatureRegistry.byId(c.id)
             f != null && SettingsCopy.categoryMismatch(c.id, f.category)
         }
-        assertTrue("广告组里混进了非广告功能：${bad.map { it.id }}", bad.isEmpty())
+        assertTrue("设置组里混进了不匹配的技术分类：${bad.map { it.id }}", bad.isEmpty())
         // 只做单向核对：**去广告组里的功能必须是 ADS 分类**。
         // 反向不成立是设计选择 —— `ad_probe` 的技术分类仍是 ADS（它观测的就是广告位），
         // 但它是观测类，必须归「诊断与抓取」，否则用户会以为它是去广告开关。
         val adsInCopy = SettingsCopy.items(Group.ADS).map { it.id }.toSet()
         val adsInRegistry = FeatureRegistry.all.filter { it.category == Category.ADS }.map { it.id }.toSet()
-        assertTrue("去广告组里出现了非 ADS 分类的功能：${adsInCopy - adsInRegistry}", adsInCopy.containsAll(adsInRegistry - setOf("ad_probe")))
+        assertTrue(
+            "去广告组里出现了非 ADS 分类的功能：${adsInCopy - adsInRegistry}",
+            adsInCopy.containsAll(adsInRegistry - setOf("ad_probe")),
+        )
     }
 
     @Test
@@ -74,9 +77,9 @@ class SettingsCopyTest {
 
     @Test
     fun `group counts match the design doc`() {
-        // module/UI.md §3 写的 7 / 8 / 9 / 1 / 2 / 22（push_guard、skip_url_check、anti_detect 在省心组） —— 两边一起改才算改完
+        // module/UI.md §3 写的 7 / 9 / 9 / 1 / 2 / 22（push_guard、skip_url_check、anti_detect 在省心组） —— 两边一起改才算改完
         assertEquals(7, SettingsCopy.items(Group.ADS).size)
-        assertEquals(8, SettingsCopy.items(Group.CONTENT).size)
+        assertEquals(9, SettingsCopy.items(Group.CONTENT).size)
         assertEquals(9, SettingsCopy.items(Group.EASE).size)
         assertEquals(1, SettingsCopy.items(Group.PK).size)
         assertEquals(2, SettingsCopy.items(Group.LOOK).size)

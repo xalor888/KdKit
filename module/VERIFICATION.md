@@ -32,7 +32,7 @@
 | `book_hd_unlock` | 书籍高清解锁 | HOST | false | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `book_zoom_unlock` | 书籍自由放大 | HOST | false | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `bridge_action_log` | 高价值桥 action 观测 | HOST | false | ? | 0 | 4/4 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
-| `dark_mode` | 全 App 深色 | HOST | false | ? | 0 | 8/8 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
+| `dark_mode` | 全 App 深色 | HOST | false | ? | 0 | 9/9 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `http_body_probe` | HTTP 请求/响应体观测 | HOST | false | ? | 0 | 5/5 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `log_sink` | App 日志收录 | MISC | true | ? | 3568 | 6/6 | **中** | 未验证 | 可计数记录（本轮 3568 条） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `md3_skin` | Material 3 简约皮肤 | HOST | true | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
@@ -51,6 +51,7 @@
 | `settings_entry` | 设置页 KdKit 入口 | HOST | true | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `skip_update` | 跳过强制更新 | HOST | false | ? | 0 | 3/3 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `skip_url_check` | 跳过网址安全检测 | HOST | true | ? | 0 | 2/2 | **弱** | 未验证 | 钩子目标 2/2 在 APK 中解析成功（含形参签名），但尚无真机/实验证据 | - |
+| `video_explain_unlock` | 视频讲解解锁 | VIDEO | false | ? | 0 | 4/4 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `vip_limit_probe` | 重练额度检查观测 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `vip_unlock` | 会员状态解锁（客户端） | HOST | false | ? | 0 | 3/3 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `watermark_off` | 去水印（客户端开关） | HOST | false | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
