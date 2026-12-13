@@ -33,8 +33,8 @@ android {
         applicationId = "io.github.xalor888.kdkit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 59
-        versionName = "1.6.0"
+        versionCode = 60
+        versionName = "1.6.1"
     }
 
     buildFeatures {
@@ -114,6 +114,10 @@ dependencies {
     implementation("io.github.libxposed:service:102.0.0")
 
     testImplementation("junit:junit:4.13.2")
+    // 纯 JVM 单测里 `org.json` 是 android.jar 的桩（方法体全抛异常），
+    // `VideoExplainUnlock.sanitize` 这类"只改 JSON 字段"的逻辑因此没法测。
+    // 显式换成真实实现：只进单元测试 classpath，不进 APK。
+    testImplementation("org.json:json:20240303")
 
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
     implementation("androidx.compose.ui:ui")

@@ -37,6 +37,7 @@ import dev.xalor.kdkit.features.host.SkipForceUpdate
 import dev.xalor.kdkit.features.host.VipLimitProbe
 import dev.xalor.kdkit.features.host.VipPromo
 import dev.xalor.kdkit.features.host.VipUnlock
+import dev.xalor.kdkit.features.host.VideoExplainUnlock
 import dev.xalor.kdkit.features.host.WatermarkOff
 import dev.xalor.kdkit.features.host.WebPictureWatermark
 import dev.xalor.kdkit.features.host.PushDeadlockGuard
@@ -102,6 +103,7 @@ object FeatureRegistry {
         SkipForceUpdate,
         VipPromo,
         VipUnlock,
+        VideoExplainUnlock,
         VipLimitProbe,
         WatermarkOff,
         WebPictureWatermark,
@@ -115,6 +117,7 @@ object FeatureRegistry {
 
     val categories: List<Pair<String, String>> = listOf(
         Category.ADS to "广告",
+        Category.VIDEO to "视频",
         Category.PK to "口算PK",
         Category.HOST to "宿主",
         Category.MISC to "其他",
