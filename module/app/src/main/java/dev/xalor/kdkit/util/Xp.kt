@@ -46,6 +46,26 @@ object Xp {
     /** 当前正在安装哪个功能的钩子（由 [under] 设置），用于台账归属。 */
     private val owner = ThreadLocal<String?>()
 
+    init {
+        // `Xp` 的所有钩子都经 `Bridge`，所以在 object 初始化时接一次就够。
+        Bridge.handleSink = { unhook ->
+            val o = owner.get() ?: "<shared>"
+            HookHandles.add(o, unhook)
+        }
+    }
+
+    /** 当前功能名下的 handle 数（诊断/测试用）。 */
+    internal fun handleCount(ownerId: String): Int = HookHandles.count(ownerId)
+
+    /**
+     * 撤销 [ownerId] 名下已装的全部钩子，并返回撤销条数。
+     *
+     * 单条 `unhook()` 失败不打断其余条：回滚是"尽量恢复"，一条撤不掉不该让剩下九条留着。
+     */
+    fun unhookAll(ownerId: String): Int {
+        return HookHandles.unhookAll(ownerId)
+    }
+
     /** 在 [ownerId] 名下安装钩子；之后每条 [hook] 都记到它账上。 */
     fun <T> under(ownerId: String, block: () -> T): T {
         val prev = owner.get()

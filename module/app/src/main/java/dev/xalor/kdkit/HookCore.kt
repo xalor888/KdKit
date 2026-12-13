@@ -96,9 +96,20 @@ object HookCore {
         val installMs = SystemClock.elapsedRealtime() - installStartedAt
         KdLog.i("HookCore ready (${FeatureRegistry.all.size} features) in ${installMs}ms")
         Capture.mark("HookCore ready in ${installMs}ms")
-        val line = HookAudit.summaryLine(FeatureRegistry.all.size, expected.size)
+        // `ready N/M`：N 是**真正装上**的功能数（`enable()` 成功），M 是本进程应跑的功能数。
+        // 旧实现传的是 `expected.size` 两次，于是"3 个功能没装上"仍显示 `ready 47/47` ——
+        // 这一行存在的意义就是暴露那个差值，不能再用"应该装"的数量冒充"装上"的数量。
+        val installed = FeatureRegistry.all.count { it.isInstalled }
+        val line = HookAudit.summaryLine(expected.size, installed)
         KdLog.i("HookCore audit: $line")
         Capture.mark("HookCore audit: $line")
+        // 三态明细：一行 `HookCore runtime: id=ok/failed/skipped,...`，
+        // 由 `kit/scripts/hook_matrix.py` 与静态门禁的 CALLERS 列合并成一张表。
+        // 写在**同一处**（而不是让脚本去正则解析 `feature on:` 行），是因为
+        // "装了几条 / 哪几条失败 / 是否整体回滚"只有 `HookAudit` 知道。
+        val runtime = HookAudit.runtimeLine()
+        KdLog.i(runtime)
+        Capture.mark(runtime)
     }
 
     /** 这些功能靠 WebInjector 注入脚本工作，自己没有钩子，"0 hooks" 是正确状态。 */
