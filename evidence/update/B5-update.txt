@@ -1,0 +1,12 @@
+# B5 更新弹窗抑制 —— 真机 capture（历史轮次已记录，本轮钩子已装）
+## 安装证据
+SkipForceUpdate installed (3 hooks)
+SkipForceUpdate installed (3 hooks)
+## capture UPDATE 行（历史 + 本轮）
+15:09:49.715 UPDATE suppressed force-update popup
+15:58:53.706 UPDATE suppressed force-update popup
+18:37:07.963 UPDATE suppressed force-update popup
+19:34:08.911 UPDATE suppressed force-update popup
+21:40:51.532 UPDATE suppressed force-update popup
+21:40:56.982 UPDATE suppressed force-update popup
+## 说明：无真实服务端下发「必须升级」，无法构造 A/B 弹窗；钩点已静态核对（qj.b.L / no/p2.w）。
