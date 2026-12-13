@@ -1,0 +1,8 @@
+# B3 开屏广告拦截 —— 真机
+## capture 行
+08:01:10.636 SPLASH blocked InitActivity.x
+08:01:32.268 SPLASH blocked InitActivity.x
+08:11:45.831 SPLASH blocked InitActivity.x
+## logcat
+## 截图
+evidence/dark/b3_splash_on.png —— 冷启直接进 AI 首页，无「双十二大促」开屏广告

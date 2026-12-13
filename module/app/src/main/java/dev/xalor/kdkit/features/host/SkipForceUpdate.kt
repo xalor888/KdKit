@@ -59,15 +59,34 @@ object SkipForceUpdate : SwitchFeature(
 
     override fun install() {
         var n = 0
-        // ① 闸门：直接跳过整个强制更新流程
+        // ① 闸门 A：`qj/b.L()`（7.12.0，旧名 `hh.y.L()`）—— `H()` 的 winForceUpdate 分支。
         if (Xp.hook("hh.y", "L", gate = id, onBefore = {
                 it.result = null
                 KdLog.i("SkipForceUpdate: suppressed force-update popup (ei.y.L)")
                 Capture.append("UPDATE suppressed force-update popup")
             })
         ) n++
-        // ② 可选：把判定输入改掉（走普通更新而不是完全不提示）
+
+        // ① 闸门 B（7.12.0 新增）：`no/p2.w(DialogUtil,Activity,CheckAppUpdate,File)`。
+        //
+        // 为什么不是 `no/p2.k(CheckAppUpdate)`：静态读完整个方法体才发现，`k()` 是在
+        // `Dialog.show()` **之后**才被调用（`w()` :2698 `Dialog.show()` → :2704 `k()`），
+        // 它只负责落"已提示过"的状态，拦它弹窗已经出来了。
+        // 真正的构建 + show 全在 `w()` 里：`new Dialog(...)` → `inflate(...)` → `setContentView`
+        // → `show()`（`w()` 是 `no/p2$d/$e/$f/$g` 四个内部类的唯一目标）。
+        // 所以 `w()` 的 before 直接 return 才是"不弹"的正确闸门。
+        val dialogUtil = Xp.clazzOrNull("com.baidu.homework.common.ui.dialog.DialogUtil")
+        val activity = Xp.clazzOrNull("android.app.Activity")
         val model = Xp.clazzOrNull("com.kuaiduizuoye.scan.common.net.model.v1.CheckAppUpdate")
+        val file = Xp.clazzOrNull("java.io.File")
+        if (dialogUtil != null && activity != null && model != null && file != null &&
+            Xp.hook("um.z2", "w", dialogUtil, activity, model, file, gate = id, onBefore = {
+                it.result = null
+                KdLog.i("SkipForceUpdate: suppressed update dialog (no/p2.w)")
+                Capture.append("UPDATE suppressed update dialog")
+            })
+        ) n++
+        // ② 可选：把判定输入改掉（走普通更新而不是完全不提示）
         if (model != null) {
             if (Xp.hook("um.z2", "k", model, gate = id, onBefore = { p ->
                     val arg = p.args.firstOrNull() ?: return@hook

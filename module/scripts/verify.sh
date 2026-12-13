@@ -241,16 +241,24 @@ run_gate "② assembleDebug" ./gw --offline assembleDebug
 run_gate "③ 功能表/子选项一致" python3 scripts/check_feature_parity.py
 
 if [ "$SKIP_APK" -eq 0 ]; then
-  if [ -d "$ROOT/work/apktool_out" ]; then
+  # 解包树可切换：同一套门禁要能分别对 7.11.2（旧版回归）与 7.12.0（新主基线）跑。
+  # 默认查**主基线**那棵树（`HostVersion.BASELINE_VERSION_CODE = 1890` ⇒ 7.12.0）。
+  # 旧版回归时显式 `KD_APK_TREE=work/apktool_out_7112 ./module/scripts/verify.sh`。
+  # 2026-12-06：主基线升到 7.12.0 后，默认仍指向 7.10.2 会让 ④⑤⑥⑨ 验的是旧树，
+  # 与"基线"名不副实；这里同步到 7.12.0 那棵（`work/apktool_out` 保留为 7.10.2 软链）。
+  APK_TREE="${KD_APK_TREE:-work/apktool_out_7120}"
+  APK_ABS="$ROOT/$APK_TREE"
+  case "$APK_TREE" in /*) APK_ABS="$APK_TREE" ;; esac
+  if [ -d "$APK_ABS" ]; then
     # 这两个脚本的默认路径是相对**仓库根**的，必须从根目录调用。
     # ④ 只比对类+方法名；⑤ 再比对形参类型 —— 签名写错时 ④ 仍报 OK、运行时却静默失效
     #   （2026-10-25 加，见 kit/scripts/check_hook_signatures.py 的说明）。
-    run_gate "④ 钩子目标" bash -c "cd '$ROOT' && python3 kit/scripts/check_hook_targets.py --json '$ROOT/work/.hook_targets.json'"
-    run_gate "⑤ 钩子签名" bash -c "cd '$ROOT' && python3 kit/scripts/check_hook_signatures.py --quiet"
+    run_gate "④ 钩子目标" bash -c "cd '$ROOT' && python3 kit/scripts/check_hook_targets.py --smali '$APK_ABS' --json '$ROOT/work/.hook_targets.json'"
+    run_gate "⑤ 钩子签名" bash -c "cd '$ROOT' && python3 kit/scripts/check_hook_signatures.py --smali '$APK_ABS' --quiet"
     # ⑥ 目标有没有**调用方** —— 前两道只证明"存在且签名对"，死代码照样全绿。
     #   例：BrushMaskView 在加固壳里 0 引用，钩它永远不执行。
     #   这一步要扫 529MB smali，约 20s，所以只在 ④⑤ 都过之后跑。
-    run_gate "⑥ 钩子调用方" bash -c "cd '$ROOT' && python3 kit/scripts/check_hook_callers.py --quiet"
+    run_gate "⑥ 钩子调用方" bash -c "cd '$ROOT' && python3 kit/scripts/check_hook_callers.py --smali '$APK_ABS' --quiet"
     # ⑥b 反向枚举：**没钩到**的可证明死代码（零引用 UI 子类）。
     #   ⑥ 只检查"模块钩了的那些目标"；`BrushMaskView` 那次失效的根因不是判定错，
     #   是没人想到要把它列为目标。这一层正向扫一遍，给出"别去钩"的清单。
@@ -258,15 +266,15 @@ if [ "$SKIP_APK" -eq 0 ]; then
     #   耗时 ~65s（7416 个类的单遍扫描）⇒ 放在 `--deep` 里，默认不跑，
     #   免得每次改代码都要等一分钟。发布前跑一次即可。
     if [ "$DEEP" -eq 1 ]; then
-      run_gate "⑥b 死代码枚举" bash -c "cd '$ROOT' && python3 kit/scripts/check_hook_callers.py --quiet --dead-ui com/byazt >/dev/null && echo enumerated"
+      run_gate "⑥b 死代码枚举" bash -c "cd '$ROOT' && python3 kit/scripts/check_hook_callers.py --smali '$APK_ABS' --quiet --dead-ui com/byazt >/dev/null && echo enumerated"
     fi
   else
     # **三条都要显式 SKIP**。曾经只写 ④ 一条，于是 `--no-apk` 的报告里
     # ⑤⑥ 直接**消失** —— 读报告的人会以为"这轮只有 10 道门"，而不是"3 道没跑"。
     # 消失与跳过是不同的：跳过的会让人问"为什么跳过"，消失的连问都不会问。
     for g in "④ 钩子目标" "⑤ 钩子签名" "⑥ 钩子调用方"; do
-      echo "▶ $g ... SKIP（没有 work/apktool_out）"
-      RESULTS+=("SKIP  ${g}（未解码 APK）")
+      echo "▶ $g ... SKIP（没有 ${APK_TREE}）"
+      RESULTS+=("SKIP  ${g}（未解码 APK：${APK_TREE}）")
     done
   fi
 else
@@ -324,7 +332,11 @@ run_gate "⑧ 钩点共享登记" bash -c "cd '$ROOT' && python3 kit/scripts/che
 #
 #   它仍然是门禁：每次跑都会把数字与清单打出来，于是"暴露面突然变大"是可发现的。
 #   升级 APK 后如果 GUARDED 跳变，请按 `module/PARADIGM.md` §11 复核钩点。
-run_gate "⑨ 热修复暴露面" bash -c "cd '$ROOT' && python3 kit/scripts/check_robust_coverage.py --quiet --fail-over 60 >/dev/null && echo measured"
+# **必须和 ④⑤⑥ 看同一棵树**（2026-12-06 修）：⑨ 原来写死 `work/apktool_out`，而 ④⑤⑥ 认
+# `KD_APK_TREE`。主基线升到 7.12.0 后，`KD_APK_TREE=work/apktool_out_7120` 那一轮里
+# ④⑤⑥ 查的是 1890、⑨ 却去查 1860 —— 1860 上 GUARDED=71（>60）⇒ 假红，
+# 而同一批钩子在 1890 上只有 19。判据必须对同一批静态输入给出同一批结论（§5）。
+run_gate "⑨ 热修复暴露面" bash -c "cd '$ROOT' && python3 kit/scripts/check_robust_coverage.py --smali '${APK_ABS:-$ROOT/work/apktool_out}' --quiet --fail-over 60 >/dev/null && echo measured"
 
 # ⑩ smali_usage 读预算余量 —— 防止"结论随目标位置漂移"再次发生。
 #

@@ -1,0 +1,13 @@
+# B4 隐私政策链接改走内置 WebView —— 环境阻塞（静态核对通过，真机无法复现）
+
+## 静态核对（PR #6 + 本分支一致）
+- 钩点：`ff.f.onClick`（7.12.0），字段 f0=URL / g0=WeakReference<Activity>
+- 钩子已装：PolicyLinkOpen installed (1 hook)
+- 开关：policy_link_open=true（已通过设置页发布到远程配置）
+
+## 环境阻塞原因
+- 摘要页（`ff.k` 硬编码 HTML）只在**首次启动的隐私同意流程**出现；
+- 本机已点过隐私同意（NEW_USER_TYPE=0），无法再次触发该页；
+- 无真实入口可 A/B。
+
+## 结论：静态核对通过，真机行为未验证。
