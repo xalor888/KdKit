@@ -47,9 +47,17 @@ def adb(serial, cmd):
     # 设备端再解析一次 ⇒ `sh -c cat /path` 里 `sh -c` 只拿到 `cat`，路径变成 $0，
     # 输出为空但不报错（踩过一次：门禁报"读不到 prefs"，其实是命令没执行）。
     quoted = cmd.replace("'", "'\\''")
-    return subprocess.run(['adb'] + (['-s', serial] if serial else []) +
-                          ['shell', f"/system/xbin/su 0 sh -c '{quoted}'"],
-                          capture_output=True, text=True, errors='replace', timeout=60)
+    # `su` 的绝对路径**不能写死**：Magisk 在 `/system/bin/su`，旧教程的
+    # `/system/xbin/su` 在 2026-12 这台 HyperOS 设备上不存在 ⇒ 门禁把
+    # "工具找不到" 报成 "设置页 0 项"（两种红长得一样，修法完全不同）。
+    # 逐个探，找到第一个可执行的再用；都没有才退回 `su`（让 shell 报错）。
+    for su in ('/system/bin/su', '/system/xbin/su', 'su'):
+        r = subprocess.run(['adb'] + (['-s', serial] if serial else []) +
+                           ['shell', f"{su} 0 sh -c '{quoted}'"],
+                           capture_output=True, text=True, errors='replace', timeout=60)
+        if 'inaccessible or not found' not in (r.stderr or ''):
+            return r
+    return r
 
 
 def entries(text):
