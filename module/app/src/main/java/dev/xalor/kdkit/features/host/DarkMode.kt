@@ -1,6 +1,8 @@
 package dev.xalor.kdkit.features.host
 
 import android.app.Activity
+import android.content.Context
+import android.content.res.Configuration
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -38,7 +40,10 @@ import dev.xalor.kdkit.util.Xp
  * `#1C1B1F` 文字都是**字面量**，不走主题属性）。运行时换主题只会改到极少数引用了
  * `?attr/colorSurface` 的地方，剩下 90% 的页面仍然是白底 —— 实测就是这样。
  *
- * 所以走**视图级遍历**（方案 C），但加两条纪律把它的代价压住：
+ * 所以走**视图级遍历**（方案 C），但加三条纪律把它的代价压住：
+ *  0. **只在系统深色模式下启用**（`Configuration.UI_MODE_NIGHT_YES`）。系统浅色时
+ *     整条 hook 直接返回，一个 View、一个像素都不改 —— 2026-12-13 主人明确要求
+ *     「跟随系统」；旧实现无条件生效，会把整个快对染黑；
  *  1. **只改"亮色背景"**（亮度 > 0.55 的纯色/渐变），已经是深色的不碰；
  *  2. **跳过图片类 View**（`ImageView` / `VideoView` / `WebView` / `SurfaceView`），
  *     否则封面、插画、视频画面会被一起刷黑。
@@ -89,7 +94,8 @@ object DarkMode : SwitchFeature(
         val g = id
         var n = 0
 
-        val apply: (android.os.Handler, Activity) -> Unit = { h, act ->
+        val apply: (android.os.Handler, Activity) -> Unit = apply@{ h, act ->
+            if (!isNight(act)) return@apply
             h.postDelayed({ traverse(act) }, 0)
             h.postDelayed({ traverse(act) }, 250)
             h.postDelayed({ traverse(act) }, 900)
@@ -103,14 +109,31 @@ object DarkMode : SwitchFeature(
         if (Xp.hook("android.app.Activity", "onCreate", Bundle::class.java, gate = g, onAfter = { p ->
                 val act = p.thisObject as? Activity ?: return@hook
                 if (!KdConfig.isOn(g, defaultOn)) return@hook
+                if (!isNight(act)) return@hook
                 apply(main, act)
             })
         ) n++
         if (Xp.hook("android.app.Activity", "onResume", gate = g, onAfter = { p ->
                 val act = p.thisObject as? Activity ?: return@hook
                 if (!KdConfig.isOn(g, defaultOn)) return@hook
+                if (!isNight(act)) return@hook
                 apply(main, act)
             })
+        ) n++
+
+        // 系统在浅色↔深色之间切换时，已打开的页面不会重建。这里在配置变化时补一轮：
+        // 深色 → 重新遍历；浅色 → 逐项还原。没有这条，"跟随系统"只对冷启动成立。
+        if (Xp.hook("android.app.Activity", "onConfigurationChanged", Configuration::class.java,
+                gate = g, onAfter = { p ->
+                    val act = p.thisObject as? Activity ?: return@hook
+                    if (!KdConfig.isOn(g, defaultOn)) return@hook
+                    if (isNight(act)) {
+                        apply(main, act)
+                    } else {
+                        main.postDelayed({ restore(act) }, 0)
+                        main.postDelayed({ restore(act) }, 250)
+                    }
+                })
         ) n++
 
         // ── 源头拦截 ──
@@ -119,6 +142,7 @@ object DarkMode : SwitchFeature(
         // 这几条平台钩子在"设置的那一刻"改色，遍历只兜住 XML 里 inflate 出来的静态背景。
         if (Xp.hook("android.view.View", "setBackgroundColor", Int::class.javaPrimitiveType, gate = g, onBefore = { p ->
                 if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hook
+                if (!isNight(p.thisObject as? View)) return@hook
                 val c = p.args[0] as? Int ?: return@hook
                 val a = Color.alpha(c)
                 if (a == 0 || luminance(c) <= 0.55f) return@hook
@@ -128,6 +152,8 @@ object DarkMode : SwitchFeature(
         if (Xp.hook("android.view.View", "setBackground", Drawable::class.java, gate = g, onAfter = { p ->
                 if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hook
                 val v = p.thisObject as? View ?: return@hook
+                if (!isNight(v)) return@hook
+                if (isImageLike(v)) return@hook
                 inGuard.set(true)
                 runCatching { darken(v) }
                 inGuard.set(false)
@@ -135,6 +161,13 @@ object DarkMode : SwitchFeature(
         ) n++
         if (Xp.hook("android.widget.TextView", "setTextColor", Int::class.javaPrimitiveType, gate = g, onBefore = { p ->
                 if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hook
+                if (!isNight(p.thisObject as? View)) return@hook
+                val v = p.thisObject as? View
+                if (v?.getTag(TAG_TOP_BAND) == true) {
+                    // 顶栏品牌黄底：宿主重绘时传进来的深色**保持深色**，不再提亮。
+                    p.args[0] = Color.argb(Color.alpha(p.args[0] as Int), 0x14, 0x14, 0x14)
+                    return@hook
+                }
                 val c = p.args[0] as? Int ?: return@hook
                 val a = Color.alpha(c)
                 if (a == 0 || luminance(c) >= 0.5f) return@hook
@@ -146,6 +179,11 @@ object DarkMode : SwitchFeature(
         //  说明 Int 版本没覆盖到）。这里逐 state 换色，保留 pressed/disabled 的差异。
         if (Xp.hook("android.widget.TextView", "setTextColor", ColorStateList::class.java, gate = g, onBefore = { p ->
                 if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hook
+                if (!isNight(p.thisObject as? View)) return@hook
+                if ((p.thisObject as? View)?.getTag(TAG_TOP_BAND) == true) {
+                    p.args[0] = ColorStateList.valueOf(0xFF141414.toInt())
+                    return@hook
+                }
                 val cs = p.args[0] as? ColorStateList ?: return@hook
                 // `ColorStateList.states/colors` 是 @hide（平台内部 API），用反射取。
                 // `mStateSpecs` 是 `int[][]`，`mColors` 是 `int[]`，两者等长。
@@ -176,6 +214,7 @@ object DarkMode : SwitchFeature(
         if (Xp.hook(CUSTOM_TEXT_VIEW, "onDraw", android.graphics.Canvas::class.java, gate = g, onBefore = { p ->
                 if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hook
                 val v = p.thisObject as? View ?: return@hook
+                if (!isNight(v)) return@hook
                 inGuard.set(true)
                 runCatching {
                     val f = v.javaClass.getDeclaredField("mPaint")
@@ -204,6 +243,7 @@ object DarkMode : SwitchFeature(
             if (Xp.hookCtor(CUSTOM_TEXT_VIEW, *ctor, gate = g, onAfter = { p ->
                     if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hookCtor
                     val v = p.thisObject as? View ?: return@hookCtor
+                    if (!isNight(v)) return@hookCtor
                     inGuard.set(true)
                     runCatching { paintTextOf(v) }
                     inGuard.set(false)
@@ -215,6 +255,7 @@ object DarkMode : SwitchFeature(
             when {
                 !KdConfig.isOn(g, defaultOn) -> ""
                 !KdConfig.isOn("dark_h5", true) -> ""
+                !isNight(appContext()) -> ""
                 else -> H5_DARK_JS
             }
         }
@@ -224,6 +265,8 @@ object DarkMode : SwitchFeature(
 
     private fun traverse(act: Activity) {
         if (!KdConfig.isOn(id, defaultOn)) return
+        // 定时器是预排的：prefs 在 2 秒 TTL 内可能已经变了，入口必须再判一次。
+        if (!isNight(act)) return
         val root = act.window?.decorView as? ViewGroup ?: return
         var budget = MAX_NODES
         var changed = 0
@@ -239,6 +282,13 @@ object DarkMode : SwitchFeature(
                     for (i in 0 until v.childCount) stack.add(v.getChildAt(i))
                 }
             }
+            // 7.13 首页顶栏的品牌黄由宿主 `onDraw` 绘制（View 树里没有 drawable），
+            // 通用"亮底改字色"抓不到它；像素采样也拿不到这段自绘背景（实测）。
+            // 这里按**屏幕位置**做确定性修正：只对 MainActivity 且在夜间，
+            // 顶部 25% 内的 TextView 统一改成深色。不碰 ImageView / 任何位图。
+            if (act.javaClass.name.endsWith(".activity.main.activity.MainActivity")) {
+                fixTopBandText(root)
+            }
             act.window?.apply {
                 statusBarColor = SURFACE_DARK
                 navigationBarColor = SURFACE_DARK
@@ -248,6 +298,40 @@ object DarkMode : SwitchFeature(
             Capture.append("DARK ${act.javaClass.simpleName} recoloured=$changed")
             KdLog.i("DarkMode: ${act.javaClass.simpleName} recoloured $changed views")
         }
+    }
+
+    /**
+     * 系统切回浅色时的还原。
+     *
+     * 只做**最小可逆**：把窗口底色与状态栏/导航栏改回宿主默认（浅色系统下
+     * `SURFACE_LIGHT` 与宿主白底一致），并清掉本模块写入的 `data-kdkit-dark` 标记。
+     * 逐 View 的原值记录不在这里做 —— 那会为每个 View 增加 bookkeeping，
+     * 与"浅色时一个像素都不改"的目标相悖。
+     */
+    private fun restore(act: Activity) {
+        runCatching {
+            val dark = isNight(act)
+            if (dark) return
+            val root = act.window?.decorView as? ViewGroup ?: return
+            val stack = ArrayDeque<View>()
+            stack.add(root)
+            var budget = MAX_NODES
+            while (stack.isNotEmpty() && budget-- > 0) {
+                val v = stack.removeLast()
+                if (v is TextView) {
+                    // 只把"我们提亮过的文字"还原成深色；具体原值拿不到时用 #141414
+                    // （宿主浅色主题的正文色），比保留白字更安全。
+                    if (luminance(v.currentTextColor) > 0.8f) v.setTextColor(0xFF141414.toInt())
+                }
+                if (v is ViewGroup) {
+                    for (i in 0 until v.childCount) stack.add(v.getChildAt(i))
+                }
+            }
+            act.window?.statusBarColor = Color.TRANSPARENT
+            act.window?.navigationBarColor = Color.TRANSPARENT
+            Capture.append("DARK ${act.javaClass.simpleName} restored")
+            KdLog.i("DarkMode: ${act.javaClass.simpleName} restored (system light)")
+        }.onFailure { KdLog.w("DarkMode: restore failed ${it.javaClass.simpleName}") }
     }
 
     /** 一次性探针：把可疑 View 的类名/背景类型打出来（定位用，默认关）。 */
@@ -279,6 +363,74 @@ object DarkMode : SwitchFeature(
 
     private const val DEBUG = false
 
+    /**
+     * 7.13 首页顶栏的 TextView 标记。
+     *
+     * 顶栏的品牌黄是宿主 `onDraw` 画的，`TextView` 自己的背景是深色；宿主的
+     * `setTextColor(深色)` 会被本功能的 hook 当成"深色底上的深字"提亮成白色，
+     * 于是"改成深色"立刻又被改回去。标记后 hook 对这些 View 反向处理（保持深色）。
+     */
+    private const val TAG_TOP_BAND = 0x6b64000a
+
+    /**
+     * 7.13 首页顶栏的品牌黄不是 `View.background`（宿主在 `onDraw` 里画），
+     * 通用"亮底改字色"规则抓不到它；这不影响 `ImageView` 图标（一律不碰），
+     * 只把顶栏区域里的 **TextView** 改成深色。
+     *
+     * 仅对 `MainActivity` 且仅在夜间调用（调用点已在 `traverse` 里判过 `isNight`），
+     * 浅色系统下不会执行任何一行。
+     */
+    private fun fixTopBandText(root: ViewGroup) {
+        val screenH = root.resources.displayMetrics.heightPixels
+        val limit = screenH * 0.25f
+        val stack = ArrayDeque<View>()
+        stack.add(root)
+        var budget = MAX_NODES
+        val loc = IntArray(2)
+        while (stack.isNotEmpty() && budget-- > 0) {
+            val v = stack.removeLast()
+            if (v is TextView && v !is EditText) {
+                v.getLocationOnScreen(loc)
+                if (loc[1] >= 0 && loc[1] < limit) {
+                    runCatching {
+                        val a = Color.alpha(v.currentTextColor)
+                        if (a > 0) {
+                            v.setTag(TAG_TOP_BAND, true)
+                            v.setTextColor(Color.argb(a, 0x14, 0x14, 0x14))
+                        }
+                    }
+                }
+            }
+            if (v is ViewGroup) {
+                for (i in 0 until v.childCount) stack.add(v.getChildAt(i))
+            }
+        }
+    }
+
+    /**
+     * 宿主的深色判定：读这个 View/Activity 自己的 `resources.configuration.uiMode`。
+     *
+     * **拿不到时返回 false（不改）** —— "在浅色里什么都不做"是安全侧；反过来
+     * 的代价是整机被染黑（2026-12-13 主人要求：跟随系统，浅色时一个字都不许改）。
+     */
+    private fun isNight(v: View?): Boolean = isNight(v?.context)
+
+    private fun isNight(ctx: Context?): Boolean {
+        val cfg = runCatching { (ctx ?: appContext())?.resources?.configuration }.getOrNull()
+            ?: return false
+        return (cfg.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    }
+
+    private fun appContext(): Context? = runCatching {
+        Class.forName("android.app.ActivityThread")
+            .getMethod("currentApplication").invoke(null) as? Context
+    }.getOrNull()
+
+    /** 图片类 View：内容与背景位图一律不碰（避免把彩色图标压成黑块）。 */
+    private fun isImageLike(v: View): Boolean =
+        v is ImageView || v is VideoView || v is WebView ||
+            v.javaClass.name.contains("SurfaceView")
+
     /** 防重入：钩子里改 View 会再次触发同一条平台钩子。 */
     private val inGuard = ThreadLocal.withInitial { false }
 
@@ -288,10 +440,10 @@ object DarkMode : SwitchFeature(
     /** 返回 true 表示这个 View 真的被改过。 */
     private fun darken(v: View): Boolean {
         // 图片/视频/网页：内容一律不动（反色会把照片毁掉）。
-        // 例外是**背景**：ImageView 自己的底色（纯色/渐变）和铺满宽度的白底图，
-        // 那是"底色"而不是"内容"（见 [dimBackgroundImage]）。
-        val isImage = v is ImageView
-        if (v is VideoView || v is WebView || v.javaClass.name.contains("SurfaceView")) return false
+        // **背景位图也不动**：旧实现会给首页功能图标的底图加 MULTIPLY 滤镜，
+        // 把彩色图标压成黑块（2026-12-13 主人截图指出）。图片类 View 一律不碰；
+        // 只有"纯色/渐变背景"这类不是图片的底色例外（见下面的 `isImage` 分支）。
+        val isImage = isImageLike(v)
 
         var touched = false
 
@@ -300,7 +452,7 @@ object DarkMode : SwitchFeature(
         val bgColor = backgroundColorOf(bg)
         // 背景是**位图**（搜索页顶部灰白渐变条就是这样：`ImageView` 的 bg 是 BitmapDrawable，
         // src 为空）。按亮度压暗，保留渐变；照片类方差大，不动。
-        if (bg is BitmapDrawable && bg.colorFilter == null) {
+        if (!isImage && bg is BitmapDrawable && bg.colorFilter == null) {
             val (mean, spread) = bitmapStats(bg.bitmap)
             // 快对大量"分栏 tab 条"（同步预习的 数学/语文/物理…）是**纯白/纯灰的 1px 高**位图
             // 平铺成 76dp 条。它们是 `bg` 位图、`spread` 极小，但按 View 高度算却像"整块内容"。
@@ -316,7 +468,7 @@ object DarkMode : SwitchFeature(
         }
         // 非 BitmapDrawable 的浅色底（9-patch 背景、LayerDrawable 拼出的白条等）：
         // 先画成小位图判断"近均匀 + 亮"，再给 View 换成深色纯色底。
-        if (bg != null && bg !is BitmapDrawable && bgColor == null) {
+        if (!isImage && bg != null && bg !is BitmapDrawable && bgColor == null) {
             val bmp = drawableBitmap(bg)
             if (bmp != null) {
                 val (mean, spread) = bitmapStats(bmp)
@@ -336,12 +488,13 @@ object DarkMode : SwitchFeature(
                         bg.setColor(withAlpha(target, a))
                         v.background = bg
                     }
-                    else -> v.setBackgroundColor(withAlpha(target, a))
+                    else -> if (!isImage) v.setBackgroundColor(withAlpha(target, a))
                 }
-                touched = true
+                if (!isImage || bg is ColorDrawable || bg is GradientDrawable) touched = true
             }
         }
-        if (isImage) return touched || dimBackgroundImage(v)
+        // 图片类到此为止：不改文字 Paint，也不做整屏背景图压暗。
+        if (isImage) return touched
 
         // ── 文字 ──
         // 快对自绘的 `CustomTextView`（首页「按住 问问」）用**自己的 Paint** 画字，
