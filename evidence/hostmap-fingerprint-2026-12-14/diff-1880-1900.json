@@ -1,0 +1,231 @@
+[
+ {
+  "id": "ads.splash",
+  "old": "bj.a",
+  "new": "mg.a",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "ads.slot",
+  "old": "bi.a",
+  "new": "zf.c",
+  "verdict": "CHANGED",
+  "methods": 12
+ },
+ {
+  "id": "ads.popup.showArg",
+  "old": "dh.a",
+  "new": "wj.a",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "crypto",
+  "old": "tm.g",
+  "new": "uo.f",
+  "verdict": "RENAME(anchor)",
+  "shared_strings": 11
+ },
+ {
+  "id": "host.popwin",
+  "old": "fh.y",
+  "new": "wj.b",
+  "verdict": "CHANGED",
+  "methods": 38
+ },
+ {
+  "id": "host.updateModel",
+  "old": "sm.z2",
+  "new": "to.p2",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "host.parentmode",
+  "old": "sl.b",
+  "new": "zl.b",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "host.pagehelper",
+  "old": "ns.f",
+  "new": "yu.f",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "host.pagehelper.cb",
+  "old": "ns.f$e",
+  "new": "yu.f$e",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "host.bodyClass",
+  "old": "il.a",
+  "new": "nk.a",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "host.antidetect",
+  "old": "bj.f",
+  "new": "mg.g",
+  "verdict": "CHANGED",
+  "methods": 4
+ },
+ {
+  "id": "host.vipGate",
+  "old": "yi.a",
+  "new": "ip.a",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "host.scanPage",
+  "old": "mv.l",
+  "new": "wx.l",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "fastad.initArg",
+  "old": "wc.a",
+  "new": "bd.a",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "ads.mainBanner",
+  "old": "com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView",
+  "new": "com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "ads.feed.container",
+  "old": "com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView",
+  "new": "com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "ads.feed.image",
+  "old": "com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView",
+  "new": "com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "ads.popup.dialog",
+  "old": "com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog",
+  "new": "com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "vip.payDialog",
+  "old": "com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog",
+  "new": "com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "vip.membershipCard",
+  "old": "com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView",
+  "new": "com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "vip.statusAction",
+  "old": "com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction",
+  "new": "com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "pay.fetchInfos",
+  "old": "com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction",
+  "new": "com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "vip.limitModel",
+  "old": "com.kuaiduizuoye.scan.web.VipLimitViewModel",
+  "new": "com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "host.bookPicturePage",
+  "old": "com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity",
+  "new": "com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "mine.mallBanner",
+  "old": "com.kuaiduizuoye.scan.activity.mine.adapter.MallBannerAdapter",
+  "new": "com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "book.hdPrivilege",
+  "old": "oi.p0",
+  "new": "fh.o",
+  "verdict": "CHANGED",
+  "methods": 9
+ },
+ {
+  "id": "book.zoomConst",
+  "old": "an.c",
+  "new": "zo.c",
+  "verdict": "RENAME",
+  "methods": 0
+ },
+ {
+  "id": "policy.linkSpan",
+  "old": "rg.f",
+  "new": "mf.f",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "policy.summary",
+  "old": "rg.k",
+  "new": "mf.k",
+  "verdict": "RENAME(shape-only)"
+ },
+ {
+  "id": "hybrid.cachePage",
+  "old": "com.kuaiduizuoye.scan.activity.common.CommonCacheHybridActivity",
+  "new": "com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "mine.mallBannerVh",
+  "old": "com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter$MallBannerViewHolder",
+  "new": "com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "book.touchImage",
+  "old": "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
+  "new": "com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "ads.floatWindow",
+  "old": "fh.x0",
+  "new": "qf.i0",
+  "verdict": "CHANGED",
+  "methods": 36
+ },
+ {
+  "id": "mine.aiFragment",
+  "old": "com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment",
+  "new": "com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "book.answerAdapter",
+  "old": "com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter",
+  "new": "com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "home.customTextView",
+  "old": "com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView",
+  "new": "com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView",
+  "verdict": "RENAME(shape-changed)"
+ },
+ {
+  "id": "vip.questionPrivilege",
+  "old": "com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege",
+  "new": "com.kuaiduizuoye.scan.vip.components.question.VipPrivilege",
+  "verdict": "RENAME(shape-changed)"
+ }
+]
