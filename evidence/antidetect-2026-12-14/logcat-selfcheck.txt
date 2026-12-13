@@ -1,0 +1,2 @@
+--------- beginning of main
+12-14 06:25:08.736 20022 20022 I KdKit   : AntiDetect selfcheck[t+6s]: pkgs=392 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true

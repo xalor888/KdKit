@@ -178,6 +178,7 @@ object Xp {
         gate: String? = null,
         onBefore: ((HookParam) -> Unit)? = null,
         onAfter: ((HookParam) -> Unit)? = null,
+        throwThrough: Boolean = false,
     ): Boolean {
         prefetchHostMap()
         val cb = callback(gate, onBefore, onAfter)
@@ -193,7 +194,7 @@ object Xp {
                 // "匹配到的重载条数"，找不到就返回 0。只看异常会把 0 条当成成功 ——
                 // 台账记 ok、功能报 armed，实际一条都没挂（2026-11-29 真机
                 // `req_headers` 就是这样：`armed (hooks=3)` + `hot features with no hooks`）。
-                val n = Helpers.findAndHookMethod(cand, cl, realMethod, *paramTypes, cb)
+                val n = Helpers.findAndHookMethod(cand, cl, realMethod, *paramTypes, cb, throwThrough = throwThrough)
                 if (n <= 0) throw NoSuchMethodException("$cand.$realMethod: no overload matched")
                 HookAudit.record(owner.get(), tag, true)
                 KdLog.d(
@@ -277,6 +278,7 @@ object Xp {
         methodName: String,
         cl: ClassLoader? = classLoader,
         gate: String? = null,
+        throwThrough: Boolean = false,
         cb: (HookParam) -> Unit,
     ): Int {
         prefetchHostMap()
@@ -289,12 +291,16 @@ object Xp {
         for (m in c.declaredMethods) {
             if (m.name != realName) continue
             try {
-                Bridge.hookMethod(m, object : MethodHook() {
-                    override fun beforeHookedMethod(param: HookParam) {
-                        if (!gateOpen(gate)) return
-                        cb(param)
-                    }
-                })
+                Bridge.hookMethod(
+                    m,
+                    object : MethodHook() {
+                        override fun beforeHookedMethod(param: HookParam) {
+                            if (!gateOpen(gate)) return
+                            cb(param)
+                        }
+                    },
+                    throwThrough,
+                )
                 n++
             } catch (_: Throwable) {}
         }

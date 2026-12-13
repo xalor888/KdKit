@@ -99,6 +99,12 @@ android {
     lint {
         abortOnError = false
     }
+    testOptions {
+        unitTests {
+            // Robolectric 需要合并后的资源表（ResolveInfo/ActivityInfo 的包名解析会读它）。
+            isIncludeAndroidResources = true
+        }
+    }
 }
 
 dependencies {
@@ -114,6 +120,10 @@ dependencies {
     implementation("io.github.libxposed:service:102.0.0")
 
     testImplementation("junit:junit:4.13.2")
+    // `getPackageInfo` / `queryIntentActivities` 的过滤必须在真实 `PackageManager` 上验证，
+    // 不能只测"自己解析字符串"的分支。Robolectric 提供 `ApplicationPackageManager`
+    // 实现，`@Config(sdk = [34])` 才能拿到 Android 14（API 34）里的 `VersionedPackage` 重载。
+    testImplementation("org.robolectric:robolectric:4.18.1")
     // 纯 JVM 单测里 `org.json` 是 android.jar 的桩（方法体全抛异常），
     // `VideoExplainUnlock.sanitize` 这类"只改 JSON 字段"的逻辑因此没法测。
     // 显式换成真实实现：只进单元测试 classpath，不进 APK。
