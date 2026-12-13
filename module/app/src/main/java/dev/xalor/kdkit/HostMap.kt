@@ -19,8 +19,9 @@ import dev.xalor.kdkit.util.Xp
  *
  * ### 表怎么读
  *
- * 三个名字：**逻辑 id**（稳定、与混淆无关，日志/文档用它）、**基线名**、**新侧名**
- * （1865/1870/1880 共用同一套 R8 映射）。
+ * 四个名字：**逻辑 id**（稳定、与混淆无关，日志/文档用它）、**基线名**、**新侧名**
+ * （1865/1870/1880 共用同一套 R8 映射）、**7.12.0 名**；7.13.0/1900 是第四套映射，
+ * 单独一列 `v7130`（2026-12-14 实测：19 条宿主角全部换名，方法名不变）。
  * 每一条都是实测出来的**等价类**，不是猜的（`work/compat1865/ADS.md` 有逐条证据）：
  *
  * | id | 7.10.2 / 1860 | 6.21.11 / 1865 | 判定依据 |
@@ -80,27 +81,38 @@ object HostMap {
     const val VERSION_CODE_7112 = 1880L
     /** 7.12.0 / 1890 —— 第三套 R8 映射（2026-12-06 实测：14 条宿主角里 13 条整体重排）。 */
     const val VERSION_CODE_7120 = 1890L
+    /**
+     * 7.13.0 / 1900 —— **第四套** R8 映射（2026-12-14 实测）。
+     *
+     * 这一轮 R8 把短名整体平移了一格：`qj→wj`、`no→to`、`tl→zl`、`qu→yu`、`hk→nk`、
+     * `gg→mg`、`cp→ip`、`oo→uo`、`ox→wx`、`kf→qf`、`zg→fh`、`ff→mf`。方法名、字段、
+     * 绝大多数方法体**逐行不变**（见 `module/MIGRATION-7130.md` 的锚点表）。
+     * 所以这一侧只映射类名，[MEMBERS] 不需要加条目。
+     */
+    const val VERSION_CODE_7130 = 1900L
 
     /**
-     * 宿主处于**哪一套混淆映射**。三侧各自独立，不能把"未知"当成任何一侧。
+     * 宿主处于**哪一套混淆映射**。四侧各自独立，不能把"未知"当成任何一侧。
      *
      * * [LEGACY] —— 7.10.2/1860 及更早（表里的"基线字面量"侧）；
      * * [NEW]    —— 6.21.11/1865、7.11.0/1870、7.11.2/1880（共用一套映射）；
-     * * [SEVEN120] —— 7.12.0/1890（整体重排，见 `module/MIGRATION-7120.md`）。
+     * * [SEVEN120] —— 7.12.0/1890（整体重排，见 `module/MIGRATION-7120.md`）；
+     * * [SEVEN130] —— 7.13.0/1900（第四套映射，短名整体平移，见 `module/MIGRATION-7130.md`）。
      */
-    enum class HostSide { LEGACY, NEW, SEVEN120 }
+    enum class HostSide { LEGACY, NEW, SEVEN120, SEVEN130 }
 
     /**
      * 一个"逻辑目标"在各宿主里的混淆名。
      *
      * 文本格式被 `kit/scripts/hook_vocab.py::HOSTMAP_RE` 解析 —— 加条目照抄这一行的形状。
-     * [v7120] 为 null 表示这一侧仍与基线同名（7.12.0 里没重排），而不是"不知道"。
+     * [v7120] / [v7130] 为 null 表示这一侧仍与基线同名（该版本里没重排），而不是"不知道"。
      */
     data class Rename(
         val id: String,
         val baseline: String,
         val v1865: String,
         val v7120: String? = null,
+        val v7130: String? = null,
     )
 
     /**
@@ -115,35 +127,36 @@ object HostMap {
         val baseline: String,
         val v1865: String,
         val v7120: String? = null,
+        val v7130: String? = null,
     )
 
     // 表本体。顺序无关；id 唯一。**每加一行都要能在两棵树上验证**（ADS.md 的流程）。
     private val RENAMES = listOf(
-        Rename("ads.splash", "dj.a", "bj.a", "gg.a"),
-        Rename("ads.slot", "di.a", "bi.a", "tf.c"),
-        Rename("ads.popup.showArg", "fh.a", "dh.a", "qj.a"),
-        Rename("crypto", "vm.g", "tm.g", "oo.f"),
+        Rename("ads.splash", "dj.a", "bj.a", "gg.a", "mg.a"),
+        Rename("ads.slot", "di.a", "bi.a", "tf.c", "zf.c"),
+        Rename("ads.popup.showArg", "fh.a", "dh.a", "qj.a", "wj.a"),
+        Rename("crypto", "vm.g", "tm.g", "oo.f", "uo.f"),
         // ── 宿主角（features/host 下；证据逐条见 `work/compat1865/HOST.md`） ─────────────
         // 服务端弹窗总闸门：`PopwinGate.H`（10 个 win* 分支）/ `SkipForceUpdate.L` / `VipPromo.F`。
-        Rename("host.popwin", "hh.y", "fh.y", "qj.b"),
+        Rename("host.popwin", "hh.y", "fh.y", "qj.b", "wj.b"),
         // 强制更新的判定输入：`SkipForceUpdate.k(CheckAppUpdate)`。
-        Rename("host.updateModel", "um.z2", "sm.z2", "no.p2"),
+        Rename("host.updateModel", "um.z2", "sm.z2", "no.p2", "to.p2"),
         // 家长模式门面：`ParentCtrlProbe.f()` 读侧 + `ParentModeWriteProbe.l(...)` 写侧。
-        Rename("host.parentmode", "ul.b", "sl.b", "tl.b"),
+        Rename("host.parentmode", "ul.b", "sl.b", "tl.b", "zl.b"),
         // 页面请求的 7 参发出点：`PageRequestLog.a(回调,url,params,type,method,headers,extra)`。
-        Rename("host.pagehelper", "ps.f", "ns.f", "qu.f"),
+        Rename("host.pagehelper", "ps.f", "ns.f", "qu.f", "yu.f"),
         // 上面那条的首参接口（`ps.f$e` 的匿名实现是发起方 action）。
-        Rename("host.pagehelper.cb", "ps.f\$e", "ns.f\$e", "qu.f\$e"),
+        Rename("host.pagehelper.cb", "ps.f\$e", "ns.f\$e", "qu.f\$e", "yu.f\$e"),
         // Compose 侧另一个 `d` 子类：`HttpBodyProbe` 钩它的 `getBody()`。
-        Rename("host.bodyClass", "kl.a", "il.a", "hk.a"),
+        Rename("host.bodyClass", "kl.a", "il.a", "hk.a", "nk.a"),
         // 反调试判定三件套：`AntiDetect` 的 `d()`/`a()`/`c(Context)`。
-        Rename("host.antidetect", "dj.f", "bj.f", "gg.g"),
+        Rename("host.antidetect", "dj.f", "bj.f", "gg.g", "mg.g"),
         // 会员判定类：`VipUnlock.p()`（vip）/ `.n()`（tbxVip）。
-        Rename("host.vipGate", "aj.a", "yi.a", "cp.a"),
+        Rename("host.vipGate", "aj.a", "yi.a", "cp.a", "ip.a"),
         // 扫描/合成页的会话对象：`WatermarkOff` 钩其 14 形参构造器置 `r`/`q` 字段。
-        Rename("host.scanPage", "ov.l", "mv.l", "ox.l"),
+        Rename("host.scanPage", "ov.l", "mv.l", "ox.l", "wx.l"),
         // 三方广告 SDK 四个 `init*` 的公共形参接口（`getSdk` 回调）。
-        Rename("fastad.initArg", "yc.a", "wc.a", "vc.a"),
+        Rename("fastad.initArg", "yc.a", "wc.a", "vc.a", "bd.a"),
         // ── 纯搬包（类名不变、包路径整体搬；7.12.0 侧见 MIGRATION-7120.md） ──────────
         Rename("ads.mainBanner", "com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView",
             "com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView",
@@ -186,16 +199,16 @@ object HostMap {
         // 书籍 HD 特权判定（`o.c()` = 有 HD 特权；`o.f(String)` = 今天还弹不弹购买窗）。
         // 7.10.2/1860 = `qi.p0`，6.21.11~7.11.2 = `oi.p0`，7.12.0 = `zg.o`；
         // 三个文件逐行同构（唯一差异：1890 多一个 `h(SaleClarity)` 写入方），见 MIGRATION-7120.md。
-        Rename("book.hdPrivilege", "qi.p0", "oi.p0", "zg.o"),
+        Rename("book.hdPrivilege", "qi.p0", "oi.p0", "zg.o", "fh.o"),
         // 书籍图片浏览的缩放上限常量：`b:F = 5.0f`（`<clinit>` 里 `const/high16 0x40a00000`）。
         // 7.10.2/1860 = `cn.c`，6.21.11~7.11.2 = `an.c`，7.12.0 = `to.c`（三份逐行一致）。
-        Rename("book.zoomConst", "cn.c", "an.c", "to.c"),
+        Rename("book.zoomConst", "cn.c", "an.c", "to.c", "zo.c"),
         // 隐私政策摘要里的链接点击处理（`ClickableSpan.onClick`）：
         // 7.10.2/1860 = `tg.f`，6.21.11~7.11.2 = `rg.f`，7.12.0 = `ff.f`
         // （`<init>(String,Activity)` / `onClick(View)` / `updateDrawState` 逐行一致）。
-        Rename("policy.linkSpan", "tg.f", "rg.f", "ff.f"),
+        Rename("policy.linkSpan", "tg.f", "rg.f", "ff.f", "mf.f"),
         // 隐私政策摘要页本身（`q()` 硬编码 HTML，`u(String,TextView)` 把 URLSpan 换成上面那个 span）。
-        Rename("policy.summary", "tg.k", "rg.k", "ff.k"),
+        Rename("policy.summary", "tg.k", "rg.k", "ff.k", "mf.k"),
         // 宿主内置 WebView 页（隐私政策链接的落点）：
         // 7.10.2~7.11.2 = `activity.common`，7.12.0 = `hybrid.pages.web`。
         Rename("hybrid.cachePage",
@@ -219,7 +232,7 @@ object HostMap {
         //   7.10.2/1860 `hh.x0` → 6.21.11~7.11.2 `fh.x0` → 7.12.0 `kf.i0`。
         // 「我的」页那条彩色横幅（最近书籍卡片下面）就是 `MineFragment.z0()` 读 `h()` 渲染的
         // —— 它是**原生** `AdConfig.MineFloatingItem`，不是 H5，也不是最近书籍本身。
-        Rename("ads.floatWindow", "hh.x0", "fh.x0", "kf.i0"),
+        Rename("ads.floatWindow", "hh.x0", "fh.x0", "kf.i0", "qf.i0"),
         // 「我的」页顶部的会员卡（`ConfMyCard`）：`MineFragment` 的子类
         // 7.10.2/1860 `activity.mine.fragment.MineAiFragment` →
         // 6.21.11~7.11.2 同名 → 7.12.0 `mine.pages.mine.MineAiFragment`。
@@ -263,10 +276,12 @@ object HostMap {
         }
     }
 
-    /** 只在 1865/1870/1880 侧存在的类名（基线里没有 `tm.g`，1890 里也没有）。 */
+    /** 只在 1865/1870/1880 侧存在的类名（基线里没有 `tm.g`，1890/1900 里也没有）。 */
     private const val FINGERPRINT_NEW = "tm.g"
-    /** 只在 7.12.0/1890 侧存在的类名（`oo.f` 是 RC4 类的新名，`gg.a` 是开屏控制器的新名）。 */
+    /** 只在 7.12.0/1890 侧存在的类名（`oo.f` 是 RC4 类的新名）。 */
     private const val FINGERPRINT_7120 = "oo.f"
+    /** 只在 7.13.0/1900 侧存在的类名（RC4 类在 1900 叫 `uo.f`，1890 里没有）。 */
+    private const val FINGERPRINT_7130 = "uo.f"
 
     @Volatile
     private var cachedSide: HostSide? = null
@@ -287,9 +302,11 @@ object HostMap {
         when (code) {
             VERSION_CODE_1865, VERSION_CODE_7110, VERSION_CODE_7112 -> return HostSide.NEW
             VERSION_CODE_7120 -> return HostSide.SEVEN120
+            VERSION_CODE_7130 -> return HostSide.SEVEN130
         }
         if (code > 0) return HostSide.LEGACY
-        // 版本行还没读到：用类名指纹。先判 7120（它的指纹更"新"），再判新侧，最后按基线。
+        // 版本行还没读到：用类名指纹。从新到旧判，最后按基线。
+        if (fingerprint(FINGERPRINT_7130)) return HostSide.SEVEN130
         if (fingerprint(FINGERPRINT_7120)) return HostSide.SEVEN120
         if (fingerprint(FINGERPRINT_NEW)) return HostSide.NEW
         return HostSide.LEGACY
@@ -304,11 +321,12 @@ object HostMap {
         }
     }
 
-    /** 某条映射在 [s] 侧的名字（`v7120` 未填 ⇒ 与基线同名）。 */
+    /** 某条映射在 [s] 侧的名字（新侧列未填 ⇒ 沿用上一套映射，最后才是基线）。 */
     private fun nameFor(r: Rename, s: HostSide): String = when (s) {
         HostSide.LEGACY -> r.baseline
         HostSide.NEW -> r.v1865
         HostSide.SEVEN120 -> r.v7120 ?: r.baseline
+        HostSide.SEVEN130 -> r.v7130 ?: r.v7120 ?: r.baseline
     }
 
     /**
@@ -362,6 +380,7 @@ object HostMap {
             put("$cls#${m.baseline}", m)
             put("$cls#${m.v1865}", m)
             m.v7120?.let { put("$cls#$it", m) }
+            m.v7130?.let { put("$cls#$it", m) }
         }
     }
 
@@ -376,6 +395,7 @@ object HostMap {
             HostSide.LEGACY -> r.baseline
             HostSide.NEW -> r.v1865
             HostSide.SEVEN120 -> r.v7120 ?: r.baseline
+            HostSide.SEVEN130 -> r.v7130 ?: r.v7120 ?: r.baseline
         }
     }
 
@@ -394,6 +414,10 @@ object HostMap {
             // 1890：**只用自己的名字**。1890 里 `di.a`/`fh.a`/`aj.a` 等基线短名仍存在，
             // 但指向的是别的类 —— 拿基线名兜底会"钩到错的方法"，比 MISSING 更难发现。
             HostSide.SEVEN120 -> listOf(r.v7120 ?: r.baseline)
+            // 1900：同上，且**不拿 1890 名兜底** —— 1900 里 `gg.a`/`tf.c`/`cp.a` 这些 1890 名
+            // 仍存在但已是别的类（只剩 2~5 个方法），兜底就是钩错。没填 7130 列的条目
+            // （纯搬包那几条）说明 1890 的包路径在 1900 原样保留，可以直接用。
+            HostSide.SEVEN130 -> listOf(r.v7130 ?: r.v7120 ?: r.baseline)
         }
     }
 

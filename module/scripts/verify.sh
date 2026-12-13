@@ -242,11 +242,12 @@ run_gate "③ 功能表/子选项一致" python3 scripts/check_feature_parity.py
 
 if [ "$SKIP_APK" -eq 0 ]; then
   # 解包树可切换：同一套门禁要能分别对 7.11.2（旧版回归）与 7.12.0（新主基线）跑。
-  # 默认查**主基线**那棵树（`HostVersion.BASELINE_VERSION_CODE = 1890` ⇒ 7.12.0）。
+  # 默认查**主基线**那棵树（`HostVersion.BASELINE_VERSION_CODE = 1900` ⇒ 7.13.0）。
   # 旧版回归时显式 `KD_APK_TREE=work/apktool_out_7112 ./module/scripts/verify.sh`。
-  # 2026-12-06：主基线升到 7.12.0 后，默认仍指向 7.10.2 会让 ④⑤⑥⑨ 验的是旧树，
-  # 与"基线"名不副实；这里同步到 7.12.0 那棵（`work/apktool_out` 保留为 7.10.2 软链）。
-  APK_TREE="${KD_APK_TREE:-work/apktool_out_7120}"
+  # 2026-12-14：主基线升到 7.13.0 后，默认要指向 1900 那棵树；否则 ④⑤⑥⑨ 验的是旧树，
+  # 与"基线"名不副实。`work/apktool_out_7130` 是 apktool 解出的 7.13.0；
+  # 老版本回归仍可显式 `KD_APK_TREE=work/apktool_out_7120`（1890）或 `work/apktool_out`（1860）。
+  APK_TREE="${KD_APK_TREE:-work/apktool_out_7130}"
   APK_ABS="$ROOT/$APK_TREE"
   case "$APK_TREE" in /*) APK_ABS="$APK_TREE" ;; esac
   if [ -d "$APK_ABS" ]; then
@@ -680,8 +681,13 @@ run_gate "㉲ dpsdk 检测面未漂" bash -c "cd '$ROOT' && python3 kit/scripts/
 # 2026-11-09 实测：设置页显示"0 项布尔 / 已启用 13/38"，宿主 `HookCore gates` 是 effective-on 18。
 # 两个人对同一台设备的描述差 5 个功能，而**没有任何门禁能发现** —— `set_config.sh` 的回读
 # 只验"推的条目在发布目录里"，它不看设置页那一份。无设备时退 2（测不了，不算失败）。
+#
+# **不许在这里写死 `--adb emulator-5558`**：2026-12-14 实测这台机器上连的是
+# `68d27120`，写死的序列号会让门禁去读一台不存在的设备 → 退出码 1（"设置页 0 项"），
+# 看起来像产品缺陷。省略 `--adb` 时脚本取 `adb devices` 里第一台 —— 与 `device.py`
+# 的"默认设备号唯一来源"一致。
 run_gate "㉵ 配置双源一致" --accept " 0 2 " \
-  bash -c "cd '$ROOT' && python3 kit/scripts/check_config_dual_source.py --adb emulator-5558"
+  bash -c "cd '$ROOT' && python3 kit/scripts/check_config_dual_source.py"
 
 # ㉳ 套锁契约不破
 #

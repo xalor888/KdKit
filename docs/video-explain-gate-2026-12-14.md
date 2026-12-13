@@ -124,9 +124,13 @@ showRewardVideoBottomAd ? <div class="bottom-ad-area reward-video" @click="watch
 - 真正的会员判定搬到 `ip.a`：`p()` 在 `:2139`、`n()` 在 `:1800`（行号与 7.12 的 `cp.a` 相同）。
 - 7.12 的 `ip.a`（VoiceController）在 7.13 已不存在。
 
-`HostMap` 目前没有 1900 侧：`detect()` 对未知版本返回 `LEGACY`，于是
-`VipUnlock` 仍按 `aj.a.p` 装钩，**在 7.13.0 上静默失效**。本轮设备审计里
+当时 `HostMap` 还没有 1900 侧：`detect()` 对未知版本返回 `LEGACY`，于是
+`VipUnlock` 仍按 `aj.a.p` 装钩，**在 7.13.0 上静默失效**。当轮设备审计里
 `69 failed` 钩子、7.13 树 `67/170` 签名不符，都是这个原因。
+
+**2026-12-14 已修复**：`HostSide.SEVEN130` 与 19 条 `v7130` 映射见
+`module/MIGRATION-7130.md`；同一台设备（68d27120）冷启动为 `180 ok / 0 failed`，
+四棵解包树全部 `214/214`、签名 `170/170`。
 
 本功能刻意只用**三棵树同名**的类（`mask.d`、`MultipleVideoAction`、
 `PlatformVerticalVideoAction`、`MultipleVideoBean`），所以 7.12 与 7.13 都能装上；
