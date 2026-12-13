@@ -92,7 +92,13 @@ object Xp {
         var last: Throwable? = null
         for (cand in HostMap.candidates(name)) {
             try {
-                return Helpers.findClass(cand, cl)
+                val cls = Helpers.findClass(cand, cl)
+                if (HostMap.verifyFingerprint(name, cls) == false) {
+                    last = IllegalStateException("fingerprint mismatch: $cand")
+                    HookAudit.recordSkipped(owner.get(), "$cand (fingerprint mismatch)")
+                    continue
+                }
+                return cls
             } catch (t: Throwable) {
                 last = t
             }
@@ -113,14 +119,22 @@ object Xp {
     fun clazzOrNull(name: String, cl: ClassLoader? = classLoader): Class<*>? {
         prefetchHostMap()
         val cands = HostMap.candidates(name)
+        var mismatch = false
         for (cand in cands) {
             try {
-                return Helpers.findClass(cand, cl)
+                val cls = Helpers.findClass(cand, cl)
+                if (HostMap.verifyFingerprint(name, cls) == false) {
+                    mismatch = true
+                    HookAudit.recordSkipped(owner.get(), "$cand (fingerprint mismatch)")
+                    KdLog.d("clazzOrNull fingerprint mismatch: $name -> $cand")
+                    continue
+                }
+                return cls
             } catch (_: Throwable) {
                 // 换名候选：继续试下一个
             }
         }
-        HookAudit.recordSkipped(owner.get(), "${cands.joinToString("|")} (class not found)")
+        if (!mismatch) HookAudit.recordSkipped(owner.get(), "${cands.joinToString("|")} (class not found)")
         KdLog.d("clazzOrNull miss: $name (tried $cands)")
         return null
     }
@@ -209,6 +223,13 @@ object Xp {
             val realMethod = HostMap.member(className, methodName)
             val tag = "$cand.$realMethod"
             try {
+                // 先核对指纹：R8 名字回收会让旧短名指向另一个类，类加载本身不会报错。
+                val cls = Helpers.findClass(cand, cl)
+                if (HostMap.verifyFingerprint(className, cls) == false) {
+                    last = IllegalStateException("fingerprint mismatch: $cand")
+                    HookAudit.recordSkipped(owner.get(), "$cand (fingerprint mismatch)")
+                    continue
+                }
                 // `Helpers.findAndHookMethod` 与经典 API 的**返回值语义不同**：
                 // 经典实现找不到方法会抛 `NoSuchMethodError`，而这里的实现是
                 // "匹配到的重载条数"，找不到就返回 0。只看异常会把 0 条当成成功 ——
@@ -253,6 +274,12 @@ object Xp {
         for (cand in HostMap.candidates(className)) {
             val tag = "$cand.<init>"
             try {
+                val cls = Helpers.findClass(cand, cl)
+                if (HostMap.verifyFingerprint(className, cls) == false) {
+                    last = IllegalStateException("fingerprint mismatch: $cand")
+                    HookAudit.recordSkipped(owner.get(), "$cand (fingerprint mismatch)")
+                    continue
+                }
                 // 同 [hook]：返回 0 表示没有构造器匹配，不是"成功"。
                 val n = Helpers.findAndHookConstructor(cand, cl, *paramTypes, cb)
                 if (n <= 0) throw NoSuchMethodException("$cand.<init>: no constructor matched")

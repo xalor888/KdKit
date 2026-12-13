@@ -29,6 +29,11 @@ object HookCore {
         // ③ 抓取文件头一行，把"这个进程从哪开始"标出来（轮转后仍可分段）；
         // ④ 开关热读 TTL 复位，保证读到的是当前发布文件而不是上一次进程的缓存。
         HostVersion.read(ctx)
+        // 映射指纹：与"这一侧用的是哪个名字"（`HostMap.describe`）成对出现。
+        // `mismatch>0` 说明表里的某条已经指向别的类 —— 比"类找不到"更危险，
+        // 因为 `candidates()` 仍会返回一个能装上的名字。
+        runCatching { KdLog.i(HostMap.auditFingerprints()) }
+            .onFailure { KdLog.w("HostMap fp audit failed: $it") }
         // ③ 之前必须先灌「没配置时的缺省值」：热开关的 gate 在回调里问 GatePolicy，
         //   而它依赖 FeatureRegistry 的 defaultOn。漏了这一步就会退回"常量 true"的旧行为。
         GatePolicy.install(FeatureRegistry.all.associate { it.id to it.defaultOn })

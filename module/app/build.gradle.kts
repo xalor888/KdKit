@@ -1,4 +1,5 @@
 import java.io.File
+import java.security.MessageDigest
 import java.util.Properties
 
 plugins {
@@ -141,4 +142,54 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+}
+
+// ── HostMap 指纹表的编译期哈希 ──────────────────────────────────────────────
+//
+// 借鉴 WeKit `GenerateMethodHashesTask`：把"映射解析逻辑"的指纹编译进产物，
+// 而不是靠人手维护版本号。`HostMap.kt` 的任何一个字节变化（新增 Rename、
+// 改指纹、改 candidates 顺序）都会改变 `TABLE_SHA256`，运行期日志/缓存据此失效。
+abstract class GenerateHostMapHashes : DefaultTask() {
+    @get:InputFile
+    abstract val sourceFile: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val text = sourceFile.get().asFile.readText()
+        val hash = MessageDigest.getInstance("SHA-256")
+            .digest(text.toByteArray())
+            .joinToString("") { "%02x".format(it) }
+        val out = outputDir.get().file("dev/xalor/kdkit/GeneratedHostMapHashes.kt").asFile
+        out.parentFile.mkdirs()
+        out.writeText(
+            """
+            package dev.xalor.kdkit
+
+            /**
+             * 由 `generateHostMapHashes` 在编译期生成，不要手改。
+             * `TABLE_SHA256` = 生成时 `HostMap.kt` 的 SHA-256。
+             */
+            internal object GeneratedHostMapHashes {
+                const val TABLE_SHA256 = "$hash"
+            }
+            """.trimIndent() + "\n",
+        )
+    }
+}
+
+val generateHostMapHashes = tasks.register<GenerateHostMapHashes>("generateHostMapHashes") {
+    sourceFile.set(layout.projectDirectory.file("src/main/java/dev/xalor/kdkit/HostMap.kt"))
+    outputDir.set(layout.buildDirectory.dir("generated/hostmap"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.java?.addGeneratedSourceDirectory(
+            generateHostMapHashes,
+            GenerateHostMapHashes::outputDir,
+        )
+    }
 }

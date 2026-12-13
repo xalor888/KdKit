@@ -255,6 +255,10 @@ if [ "$SKIP_APK" -eq 0 ]; then
     # ④ 只比对类+方法名；⑤ 再比对形参类型 —— 签名写错时 ④ 仍报 OK、运行时却静默失效
     #   （2026-10-25 加，见 kit/scripts/check_hook_signatures.py 的说明）。
     run_gate "④ 钩子目标" bash -c "cd '$ROOT' && python3 kit/scripts/check_hook_targets.py --smali '$APK_ABS' --json '$ROOT/work/.hook_targets.json'"
+    # ④c：HostMap 的指纹必须与这棵树逐条吻合。只改 `HostMap.kt` 的 `RENAMES` 而
+    # 忘了重新生成 `FINGERPRINTS` ⇒ 真机上所有钩子会 SKIPPED(fingerprint mismatch)，
+    # 而所有别的门禁都是绿的。这条门只是把那个故障提前到 CI。
+    run_gate "④c HostMap 指纹" bash -c "cd '$ROOT' && python3 kit/scripts/hostmap_fingerprint.py --verify-kotlin '$APK_ABS'"
     run_gate "⑤ 钩子签名" bash -c "cd '$ROOT' && python3 kit/scripts/check_hook_signatures.py --smali '$APK_ABS' --quiet"
     # ⑥ 目标有没有**调用方** —— 前两道只证明"存在且签名对"，死代码照样全绿。
     #   例：BrushMaskView 在加固壳里 0 引用，钩它永远不执行。
