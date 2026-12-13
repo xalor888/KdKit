@@ -538,6 +538,23 @@ def main(argv):
             w(f'* `policy_link_open`：{len(policies)} 个隐私/协议链接改走内置 WebView'
               f'（最近：`{str(policies[-1].get("url"))[:80]}`）\n')
 
+    # 7e 视频讲解解锁 —— 本地播放器门禁与参数改写是两条独立证据：
+    #   gate/mask 命中 ⇒ 播放器的 `n()`/`m()` 被调用过（门禁真的走到了）；
+    #   sanitize 命中 ⇒ `platformRTCVideo` 的 JSON 被改过（入口真的注入了）。
+    # 两者都只证明客户端动作，不证明服务端放流 —— 报告措辞不能写成"视频已解锁"。
+    vexplains = of('VEXPLAIN')
+    if vexplains:
+        w('## 7e. 视频讲解解锁的痕迹\n')
+        forms = Counter(str(r.variant) for r in vexplains)
+        w(f'* `video_explain_unlock`：{len(vexplains)} 次门禁/参数命中'
+          f'（{", ".join(f"{k}×{v}" for k, v in forms.items())}）'
+          f'（**只证明客户端已放行；服务端是否放流未验证**）\n')
+        sanitized = [r for r in vexplains if r.variant == 'sanitize']
+        if sanitized:
+            last = sanitized[-1]
+            w(f'* 最近一次参数改写：`hasBuy={last.get("hasBuy")}` '
+              f'`freePercent={last.get("freePercent")}`\n')
+
     # 7a 热修复补丁面 —— **这一节回答的是"上面所有结论还算不算数"**
     #
     # 为什么它必须有自己的汇总、而不只是逐行渲染：`ROBUST` 的三个字段是三种不同结论，

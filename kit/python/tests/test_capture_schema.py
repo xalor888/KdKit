@@ -318,6 +318,14 @@ class ParseEveryPrefix(unittest.TestCase):
         ('16:42:17.008 POLICY opened https://www.kuaiduizuoye.com/privacy',
          'POLICY', 'policy_link_open', None,
          {'url': 'https://www.kuaiduizuoye.com/privacy'}),
+        # 2026-12-14：视频讲解解锁（7.13.0 本地播放器门禁）。
+        ('16:42:17.009 VEXPLAIN gate n(int)',
+         'VEXPLAIN', 'video_explain_unlock', 'gate', {'what': 'gate n(int)'}),
+        ('16:42:17.010 VEXPLAIN mask m()',
+         'VEXPLAIN', 'video_explain_unlock', 'mask', {'what': 'mask m()'}),
+        ('16:42:17.011 VEXPLAIN sanitize hasBuy=1 freePercent=1',
+         'VEXPLAIN', 'video_explain_unlock', 'sanitize',
+         {'what': 'sanitize hasBuy=1 freePercent=1', 'hasBuy': 1, 'freePercent': 1}),
 ]
 
     def test_each_prefix(self):
