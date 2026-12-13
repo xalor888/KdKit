@@ -1,0 +1,3 @@
+# 正式 Release APK（KdKit-1.6.2.apk，来自 61-1.6.2 tag）在 68d27120 冷启动
+HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+hook failed lines: 0; hooked lines: 119
