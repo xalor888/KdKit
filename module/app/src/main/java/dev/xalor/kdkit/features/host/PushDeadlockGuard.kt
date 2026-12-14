@@ -84,10 +84,11 @@ object PushDeadlockGuard : SwitchFeature(
 
         // ② 主钩子：主线程上的百度推送回调一律转投后台线程
         val b = runCatching {
-            Bridge.hookAllMethods(
-                Handler::class.java,
-                "dispatchMessage",
-                object : MethodHook() {
+            Xp.under(id) {
+                Bridge.hookAllMethods(
+                    Handler::class.java,
+                    "dispatchMessage",
+                    object : MethodHook() {
                     override fun beforeHookedMethod(param: HookParam) {
                         // 最热的两个判断放最前面，非主线程/关掉开关时开销接近零
                         if (Looper.myLooper() != Looper.getMainLooper()) return
@@ -114,8 +115,9 @@ object PushDeadlockGuard : SwitchFeature(
                             KdLog.i("PushDeadlockGuard: offloaded techain msg from main thread (#$n)")
                         }
                     }
-                },
-            )
+                    },
+                )
+            }
         }.getOrElse {
             KdLog.e("PushDeadlockGuard dispatchMessage hook failed", it)
             0

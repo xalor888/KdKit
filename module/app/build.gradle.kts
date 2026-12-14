@@ -1,4 +1,5 @@
 import java.io.File
+import java.security.MessageDigest
 import java.util.Properties
 
 plugins {
@@ -33,8 +34,8 @@ android {
         applicationId = "io.github.xalor888.kdkit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 61
-        versionName = "1.6.2"
+        versionCode = 63
+        versionName = "1.6.4"
     }
 
     buildFeatures {
@@ -99,6 +100,12 @@ android {
     lint {
         abortOnError = false
     }
+    testOptions {
+        unitTests {
+            // Robolectric 需要合并后的资源表（ResolveInfo/ActivityInfo 的包名解析会读它）。
+            isIncludeAndroidResources = true
+        }
+    }
 }
 
 dependencies {
@@ -114,6 +121,10 @@ dependencies {
     implementation("io.github.libxposed:service:102.0.0")
 
     testImplementation("junit:junit:4.13.2")
+    // `getPackageInfo` / `queryIntentActivities` 的过滤必须在真实 `PackageManager` 上验证，
+    // 不能只测"自己解析字符串"的分支。Robolectric 提供 `ApplicationPackageManager`
+    // 实现，`@Config(sdk = [34])` 才能拿到 Android 14（API 34）里的 `VersionedPackage` 重载。
+    testImplementation("org.robolectric:robolectric:4.18.1")
     // 纯 JVM 单测里 `org.json` 是 android.jar 的桩（方法体全抛异常），
     // `VideoExplainUnlock.sanitize` 这类"只改 JSON 字段"的逻辑因此没法测。
     // 显式换成真实实现：只进单元测试 classpath，不进 APK。
@@ -131,4 +142,54 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+}
+
+// ── HostMap 指纹表的编译期哈希 ──────────────────────────────────────────────
+//
+// 借鉴 WeKit `GenerateMethodHashesTask`：把"映射解析逻辑"的指纹编译进产物，
+// 而不是靠人手维护版本号。`HostMap.kt` 的任何一个字节变化（新增 Rename、
+// 改指纹、改 candidates 顺序）都会改变 `TABLE_SHA256`，运行期日志/缓存据此失效。
+abstract class GenerateHostMapHashes : DefaultTask() {
+    @get:InputFile
+    abstract val sourceFile: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val text = sourceFile.get().asFile.readText()
+        val hash = MessageDigest.getInstance("SHA-256")
+            .digest(text.toByteArray())
+            .joinToString("") { "%02x".format(it) }
+        val out = outputDir.get().file("dev/xalor/kdkit/GeneratedHostMapHashes.kt").asFile
+        out.parentFile.mkdirs()
+        out.writeText(
+            """
+            package dev.xalor.kdkit
+
+            /**
+             * 由 `generateHostMapHashes` 在编译期生成，不要手改。
+             * `TABLE_SHA256` = 生成时 `HostMap.kt` 的 SHA-256。
+             */
+            internal object GeneratedHostMapHashes {
+                const val TABLE_SHA256 = "$hash"
+            }
+            """.trimIndent() + "\n",
+        )
+    }
+}
+
+val generateHostMapHashes = tasks.register<GenerateHostMapHashes>("generateHostMapHashes") {
+    sourceFile.set(layout.projectDirectory.file("src/main/java/dev/xalor/kdkit/HostMap.kt"))
+    outputDir.set(layout.buildDirectory.dir("generated/hostmap"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.java?.addGeneratedSourceDirectory(
+            generateHostMapHashes,
+            GenerateHostMapHashes::outputDir,
+        )
+    }
 }

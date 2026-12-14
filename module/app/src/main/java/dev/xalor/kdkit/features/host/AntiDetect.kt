@@ -4,6 +4,7 @@ import dev.xalor.kdkit.hook.HookParam
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import android.content.pm.ResolveInfo
 import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
@@ -230,11 +231,22 @@ object AntiDetect : SwitchFeature(
             runCatching { p.result = filterPkgList(p.result, "getInstalledApplications") }
                 .onFailure { warn("pkg.apps", it) }
         }
-        k += Xp.hookAllBefore("android.app.ApplicationPackageManager", "getPackageInfo", cl = null, gate = id) { p ->
+        // `throwThrough = true`：这两个回调**故意抛 `NameNotFoundException`**。默认的
+        // `PROTECTIVE` 会把它当"钩子写错了"吞掉、继续执行原方法，宿主拿到的仍是真实结果
+        // （2026-12-14 真机自检 `versionedPackage blocked=false(no exception)` 就是这么来的）。
+        k += Xp.hookAllBefore("android.app.ApplicationPackageManager", "getPackageInfo", cl = null, gate = id, throwThrough = true) { p ->
             runCatching { denyPackage(p, "getPackageInfo") }.onFailure { warn("pkg.info", it) }
         }
-        k += Xp.hookAllBefore("android.app.ApplicationPackageManager", "getApplicationInfo", cl = null, gate = id) { p ->
+        k += Xp.hookAllBefore("android.app.ApplicationPackageManager", "getApplicationInfo", cl = null, gate = id, throwThrough = true) { p ->
             runCatching { denyPackage(p, "getApplicationInfo") }.onFailure { warn("pkg.appinfo", it) }
+        }
+        // `queryIntentActivities` 是另一条独立的包名探测面：宿主问“谁能处理这个 Intent”，
+        // 模块的启动 Activity 会出现在返回列表里。WeKit 的 `EnvironmentHider` 同样单独
+        // 过滤这个 API（`C6316iR.java:89-127` 逐个取 `activityInfo.packageName`）。
+        // 不按首参类型分派：它的所有重载都是 `(Intent, int/flags)`，after 只看返回列表。
+        k += Xp.hookAllAfter("android.app.ApplicationPackageManager", "queryIntentActivities", cl = null, gate = id) { p ->
+            runCatching { p.result = filterResolveInfos(p.result, "queryIntentActivities") }
+                .onFailure { warn("pkg.intent", it) }
         }
         return k
     }
@@ -269,6 +281,22 @@ object AntiDetect : SwitchFeature(
         else -> null
     }
 
+    /**
+     * `getPackageInfo` / `getApplicationInfo` 的首参可能是 `String`，也可能是
+     * Android 11+ 的 `VersionedPackage`（`getPackageInfo(VersionedPackage, int)`）。
+     *
+     * 这里用反射取 `.getPackageName()`，而不是直接 `is VersionedPackage`：
+     * 模块 minSdk 26，直接引用 API 29 的类会在这个方法首次执行时触发类校验；
+     * 反射只在它真的出现时才解析，旧宿主上零成本。
+     */
+    internal fun packageNameOf(arg: Any?): String? {
+        if (arg is String) return arg
+        if (arg == null || arg.javaClass.name != "android.content.pm.VersionedPackage") return null
+        return runCatching {
+            arg.javaClass.getMethod("getPackageName").invoke(arg) as? String
+        }.getOrNull()
+    }
+
     /** 命中则返回**去掉命中项的新列表**；没命中返回原对象（不复制、不改调用方的数据）。 */
     private fun filterPkgList(src: Any?, what: String): Any? {
         val list = src as? List<*> ?: return src
@@ -284,9 +312,26 @@ object AntiDetect : SwitchFeature(
         return out
     }
 
+    /** `queryIntentActivities` 的返回列表：按 `activityInfo.packageName` 剔除模块/框架项。 */
+    internal fun filterResolveInfos(src: Any?, what: String): Any? {
+        val list = src as? List<*> ?: return src
+        var hit = false
+        for (e in list) if (blockedPkg(resolvePkg(e))) { hit = true; break }
+        if (!hit) return src
+        val out = ArrayList<Any?>(list.size)
+        var dropped = 0
+        for (e in list) {
+            if (blockedPkg(resolvePkg(e))) dropped++ else out.add(e)
+        }
+        fnote("$what -$dropped")
+        return out
+    }
+
+    private fun resolvePkg(o: Any?): String? = (o as? ResolveInfo)?.activityInfo?.packageName
+
     /** `getPackageInfo("de.robv...")` 在真机上就是 `NameNotFoundException`，这里保持一致。 */
-    private fun denyPackage(p: HookParam, what: String) {
-        val name = p.args.firstOrNull() as? String ?: return
+    internal fun denyPackage(p: HookParam, what: String) {
+        val name = packageNameOf(p.args.firstOrNull()) ?: return
         if (!blockedPkg(name)) return
         p.throwable = PackageManager.NameNotFoundException(name)
         fnote("$what $name")
@@ -660,7 +705,8 @@ object AntiDetect : SwitchFeature(
         // `ClassLoader.loadClass` 显式带着 this(loader)，语义不受 hook 影响 —— 风控 SDK
         // 探针用的正是 `ClassLoader.getSystemClassLoader().loadClass(...)`，只钩这个就够。
         // 详见 `work/anti_detect_audit.md` §验证。
-        k += Xp.hookAllBefore("java.lang.ClassLoader", "loadClass", cl = null, gate = id) { p ->
+        // 同 `getPackageInfo`：命中时**故意抛 `ClassNotFoundException`**，必须 PASSTHROUGH。
+        k += Xp.hookAllBefore("java.lang.ClassLoader", "loadClass", cl = null, gate = id, throwThrough = true) { p ->
             runCatching { denyClass(p, "ClassLoader.loadClass", true) }.onFailure { warn("class.load", it) }
         }
         // 栈帧扫描：KSAd 的 `HookDetection` 会遍历 `Thread.getStackTrace()`，只要有一帧
@@ -907,10 +953,36 @@ object AntiDetect : SwitchFeature(
             val m = c.getMethod("get", String::class.java)
             m.invoke(null, "ro.secure") as? String
         }.getOrNull()
+        // Android 11+ 的 `getPackageInfo(VersionedPackage, int)` 是独立的探测面：
+        // 走反射调用，旧系统（< 29）上返回 null，不会因为类不存在而抛。
+        val versioned = runCatching {
+            if (android.os.Build.VERSION.SDK_INT < 29) return@runCatching "n/a(<29)"
+            val vpCls = Class.forName("android.content.pm.VersionedPackage")
+            val vp = vpCls.getConstructor(String::class.java, Int::class.javaPrimitiveType)
+                .newInstance(KdConfig.MODULE_PKG, 1)
+            val m = pm.javaClass.getMethod("getPackageInfo", vpCls, Int::class.javaPrimitiveType)
+            try {
+                m.invoke(pm, vp, 0)
+                "false(no exception)"
+            } catch (e: java.lang.reflect.InvocationTargetException) {
+                val c = e.cause
+                if (c is PackageManager.NameNotFoundException) "true" else "false(${c?.javaClass?.name})"
+            }
+        }.getOrElse { "error(${it.javaClass.simpleName})" }
+        // 模块自己的 launcher Activity 必须从 `queryIntentActivities` 的结果里消失。
+        // 用 setPackage 把查询范围缩到模块本身：过滤前它必然有 1 条，过滤后 0 条 ——
+        // 这比“全量 launcher 列表里没有模块”更强，后者可能本来就没被列出来。
+        val intentDropped = runCatching {
+            val intent = android.content.Intent(android.content.Intent.ACTION_MAIN)
+                .addCategory(android.content.Intent.CATEGORY_LAUNCHER)
+                .setPackage(KdConfig.MODULE_PKG)
+            pm.queryIntentActivities(intent, 0).isEmpty()
+        }.getOrNull()
         KdLog.i(
             "AntiDetect selfcheck[$whenTag]: pkgs=${pkgs?.size} seesModule=$seesModule seesFramework=$seesFramework " +
                 "/data/adb=$adbDir /data/app~kdkit=$kdkitUnderDataApp exec(su).exit=$suExit forName(XposedBridge)=$forNameOk " +
-                "prop(ro.debuggable)=$propDebug prop(ro.secure)=$propSecure",
+                "prop(ro.debuggable)=$propDebug prop(ro.secure)=$propSecure " +
+                "versionedPackage blocked=$versioned intentActivities dropped=$intentDropped",
         )
     }
 

@@ -59,14 +59,19 @@ FEATURES = {
     'vip_unlock':       ('VipUnlock',     [r'VIP unlock applied']),
 }
 
-# 钩子台账：`HookCore audit: ready 28/28 features, hooks 96 ok / 0 failed -> ...`
+# 钩子台账：`HookCore audit: ready 28/28 features, hooks 96 ok / 0 failed / 0 skipped -> ...`
 # 注意必须带 re.M：日志是**多行**文本，`$` 在无 MULTILINE 时只匹配整串结尾，
 # 于是"台账行不是最后一行"就永远解析不到（实测：94 ok / 0 failed 明明在日志里，
 # 报告却写"本版模块未输出"）。
+# 2026-12-14：三态汇总在 failed 后增加 `/ N skipped`。旧正则要求 `failed` 后直接
+# 是行尾或 ` ->`，于是新格式**一条都匹配不到**（报告会退回"本版未输出"而不报错）。
+# 现在把 skipped 计数做成可选组，兼容新旧两种格式。
 AUDIT_RE = re.compile(
-    r'HookCore audit: .*?hooks (\d+) ok / (\d+) failed'
-    r'(?: -> failed: ([^-]*?))?'
-    r'(?: -> skipped: (.+?))?$', re.M)
+    r'HookCore audit: .*?ready (\d+)/(\d+) features, hooks (\d+) ok / (\d+) failed'
+    r'(?: / (\d+) skipped)?'
+    r'(?: -> failed: ((?:(?! -> ).)+))?'
+    r'(?: -> skipped: ((?:(?! -> ).)+))?'
+    r'(?: -> features failed: ((?:(?! -> ).)+))?$', re.M)
 
 
 def sh(cmd, timeout=180):
@@ -97,14 +102,20 @@ def main(argv):
     audit = AUDIT_RE.findall(modlog)
     audit_line = ''
     if audit:
-        ok, failed, bad, skipped = audit[-1]
+        ready, total, ok, failed, skipped_n, bad, skipped, bad_features = audit[-1]
         audit_line = f'{ok} hooks ok / {failed} failed'
+        if ready:
+            audit_line = f'{ready}/{total} features, ' + audit_line
+        if skipped_n:
+            audit_line += f' / {skipped_n} skipped'
         if bad:
             audit_line += f' -> 装不上: {bad.strip()}'
         # skipped = 目标类根本没找到（clazzOrNull 返回 null），连尝试都没有。
         # 这类过去完全隐形：hook 数比预期少、日志里一行都没有。
         if skipped:
             audit_line += f' -> 从没尝试: {skipped.strip()}'
+        if bad_features:
+            audit_line += f' -> 功能安装失败: {bad_features.strip()}'
 
     if not re.search(r'feature (on|off): ', modlog):
         print('[module] 最新日志里没有 feature on/off 行（宿主可能刚重启）—— '

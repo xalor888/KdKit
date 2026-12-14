@@ -330,6 +330,102 @@ object HostMap {
     }
 
     /**
+     * 由 `kit/scripts/hostmap_fingerprint.py --emit-kotlin` 生成；不要手改。
+     * 指纹 = 类内全部方法签名（去方法名）排序后的 sha256 前 16 位。
+     */
+    internal val FINGERPRINTS: Map<String, Map<HostSide, String>> = mapOf(
+        "ads.splash" to mapOf(HostSide.LEGACY to "41497288e69c9a64", HostSide.NEW to "41497288e69c9a64", HostSide.SEVEN120 to "41497288e69c9a64", HostSide.SEVEN130 to "41497288e69c9a64"),
+        "ads.slot" to mapOf(HostSide.LEGACY to "53214c278396c444", HostSide.NEW to "53214c278396c444", HostSide.SEVEN120 to "53214c278396c444", HostSide.SEVEN130 to "53214c278396c444"),
+        "ads.popup.showArg" to mapOf(HostSide.LEGACY to "fd9e031b3c19684a", HostSide.NEW to "fd9e031b3c19684a", HostSide.SEVEN120 to "fd9e031b3c19684a", HostSide.SEVEN130 to "fd9e031b3c19684a"),
+        "crypto" to mapOf(HostSide.LEGACY to "5e966efaa4f9b9e1", HostSide.NEW to "1fdd5e03f97f5e0d", HostSide.SEVEN120 to "dc2faed62695c217", HostSide.SEVEN130 to "f19455e9f344e359"),
+        "host.popwin" to mapOf(HostSide.LEGACY to "40601ea5cbe13def", HostSide.NEW to "40601ea5cbe13def", HostSide.SEVEN120 to "40601ea5cbe13def", HostSide.SEVEN130 to "40601ea5cbe13def"),
+        "host.updateModel" to mapOf(HostSide.LEGACY to "c752a07058a83113", HostSide.NEW to "785299169c92b449", HostSide.SEVEN120 to "d6171152a5b69cc4", HostSide.SEVEN130 to "8312f580ebf56e01"),
+        "host.parentmode" to mapOf(HostSide.LEGACY to "58793a7f5f100a81", HostSide.NEW to "58793a7f5f100a81", HostSide.SEVEN120 to "58793a7f5f100a81", HostSide.SEVEN130 to "58793a7f5f100a81"),
+        "host.pagehelper" to mapOf(HostSide.LEGACY to "6d3e8a1bac36633d", HostSide.NEW to "bcab8a582d502647", HostSide.SEVEN120 to "50a12c6b959c0091", HostSide.SEVEN130 to "aa2b331aecec8ce8"),
+        "host.pagehelper.cb" to mapOf(HostSide.LEGACY to "398934ab29ef5fa1", HostSide.NEW to "398934ab29ef5fa1", HostSide.SEVEN120 to "398934ab29ef5fa1", HostSide.SEVEN130 to "398934ab29ef5fa1"),
+        "host.bodyClass" to mapOf(HostSide.LEGACY to "8025fda9a01b4dee", HostSide.NEW to "8025fda9a01b4dee", HostSide.SEVEN120 to "8025fda9a01b4dee", HostSide.SEVEN130 to "8025fda9a01b4dee"),
+        "host.antidetect" to mapOf(HostSide.LEGACY to "46681d133523fc1a", HostSide.NEW to "46681d133523fc1a", HostSide.SEVEN120 to "46681d133523fc1a", HostSide.SEVEN130 to "46681d133523fc1a"),
+        "host.vipGate" to mapOf(HostSide.LEGACY to "5a14d02e2bd8f554", HostSide.NEW to "5a14d02e2bd8f554", HostSide.SEVEN120 to "5a14d02e2bd8f554", HostSide.SEVEN130 to "5a14d02e2bd8f554"),
+        "host.scanPage" to mapOf(HostSide.LEGACY to "3dcc01a2fbe40491", HostSide.NEW to "1803d7b24bb70c21", HostSide.SEVEN120 to "49e08f290e8d67a2", HostSide.SEVEN130 to "b6ae70cf98454291"),
+        "fastad.initArg" to mapOf(HostSide.LEGACY to "35fee387dd37408e", HostSide.NEW to "35fee387dd37408e", HostSide.SEVEN120 to "35fee387dd37408e", HostSide.SEVEN130 to "35fee387dd37408e"),
+        "ads.mainBanner" to mapOf(HostSide.LEGACY to "9bab122a8c3d64b2", HostSide.NEW to "9bab122a8c3d64b2", HostSide.SEVEN120 to "9bab122a8c3d64b2", HostSide.SEVEN130 to "9bab122a8c3d64b2"),
+        "ads.feed.container" to mapOf(HostSide.LEGACY to "cc3439bc8a1656c5", HostSide.NEW to "cc3439bc8a1656c5", HostSide.SEVEN120 to "cc3439bc8a1656c5", HostSide.SEVEN130 to "cc3439bc8a1656c5"),
+        "ads.feed.image" to mapOf(HostSide.LEGACY to "70c43a065712db67", HostSide.NEW to "70c43a065712db67", HostSide.SEVEN120 to "5430e56b38712707", HostSide.SEVEN130 to "5430e56b38712707"),
+        "ads.popup.dialog" to mapOf(HostSide.LEGACY to "891dacbd0a59c2ef", HostSide.NEW to "60d467edeecc1557", HostSide.SEVEN120 to "68b5e369c9702e8c", HostSide.SEVEN130 to "873e0e3987ec34f2"),
+        "vip.payDialog" to mapOf(HostSide.LEGACY to "5df4cc2ea7bbbdb5", HostSide.NEW to "20041aaf97d8518d", HostSide.SEVEN120 to "0b63d5adc3c68fc4", HostSide.SEVEN130 to "7efed910f5d28b83"),
+        "vip.membershipCard" to mapOf(HostSide.LEGACY to "eb0f33f433f0fb60", HostSide.NEW to "7e412e469a42b4bb", HostSide.SEVEN120 to "443a84b54ae2f36d", HostSide.SEVEN130 to "1795b2d6ded0c2f6"),
+        "vip.statusAction" to mapOf(HostSide.LEGACY to "f7e02789445779d6", HostSide.NEW to "f7e02789445779d6", HostSide.SEVEN120 to "f7e02789445779d6", HostSide.SEVEN130 to "f7e02789445779d6"),
+        "pay.fetchInfos" to mapOf(HostSide.LEGACY to "c98cff6ed2a38013", HostSide.NEW to "c98cff6ed2a38013", HostSide.SEVEN120 to "c98cff6ed2a38013", HostSide.SEVEN130 to "c98cff6ed2a38013"),
+        "vip.limitModel" to mapOf(HostSide.LEGACY to "e1798c126d81118c", HostSide.NEW to "e22377cec70d60bf", HostSide.SEVEN120 to "584968965828cff6", HostSide.SEVEN130 to "9afddf592cdb87a8"),
+        "host.bookPicturePage" to mapOf(HostSide.LEGACY to "ffc79fc212067509", HostSide.NEW to "23c6bc92515bd855", HostSide.SEVEN120 to "a69c7a5e899457ae", HostSide.SEVEN130 to "63e419586cb4d918"),
+        "mine.mallBanner" to mapOf(HostSide.LEGACY to "73a73a4068e1743f", HostSide.NEW to "73a73a4068e1743f", HostSide.SEVEN120 to "73a73a4068e1743f", HostSide.SEVEN130 to "73a73a4068e1743f"),
+        "book.hdPrivilege" to mapOf(HostSide.LEGACY to "c53b8ef827a01e6b", HostSide.NEW to "c53b8ef827a01e6b", HostSide.SEVEN120 to "c53b8ef827a01e6b", HostSide.SEVEN130 to "c53b8ef827a01e6b"),
+        "book.zoomConst" to mapOf(HostSide.LEGACY to "e3b0c44298fc1c14", HostSide.NEW to "e3b0c44298fc1c14", HostSide.SEVEN120 to "e3b0c44298fc1c14", HostSide.SEVEN130 to "e3b0c44298fc1c14"),
+        "policy.linkSpan" to mapOf(HostSide.LEGACY to "80a2d769f3d347d6", HostSide.NEW to "80a2d769f3d347d6", HostSide.SEVEN120 to "80a2d769f3d347d6", HostSide.SEVEN130 to "80a2d769f3d347d6"),
+        "policy.summary" to mapOf(HostSide.LEGACY to "53634e5bee0937af", HostSide.NEW to "c5e738202f619fc0", HostSide.SEVEN120 to "cbd12792330371bd", HostSide.SEVEN130 to "85e80879f871db01"),
+        "hybrid.cachePage" to mapOf(HostSide.LEGACY to "923bef20550b47c8", HostSide.NEW to "048665ecb02378bc", HostSide.SEVEN120 to "f5c4b2576606ade6", HostSide.SEVEN130 to "b53af4621a0b6361"),
+        "mine.mallBannerVh" to mapOf(HostSide.LEGACY to "f05b7fce6a7f7853", HostSide.NEW to "f05b7fce6a7f7853", HostSide.SEVEN120 to "f05b7fce6a7f7853", HostSide.SEVEN130 to "f05b7fce6a7f7853"),
+        "book.touchImage" to mapOf(HostSide.LEGACY to "5923ead5f1425c8d", HostSide.NEW to "5923ead5f1425c8d", HostSide.SEVEN120 to "e1726f6f2974bda9", HostSide.SEVEN130 to "e1726f6f2974bda9"),
+        "ads.floatWindow" to mapOf(HostSide.LEGACY to "c6ef3e906870d953", HostSide.NEW to "c6ef3e906870d953", HostSide.SEVEN120 to "c6ef3e906870d953", HostSide.SEVEN130 to "c6ef3e906870d953"),
+        "mine.aiFragment" to mapOf(HostSide.LEGACY to "0458083fb856ad1d", HostSide.NEW to "0458083fb856ad1d", HostSide.SEVEN120 to "0458083fb856ad1d", HostSide.SEVEN130 to "0458083fb856ad1d"),
+        "book.answerAdapter" to mapOf(HostSide.LEGACY to "c8fbf91e810ccd61", HostSide.NEW to "c8fbf91e810ccd61", HostSide.SEVEN120 to "cb52a48f085cf937", HostSide.SEVEN130 to "cb52a48f085cf937"),
+        "home.customTextView" to mapOf(HostSide.LEGACY to "2711b19fb9f6575d", HostSide.NEW to "2711b19fb9f6575d", HostSide.SEVEN120 to "2711b19fb9f6575d", HostSide.SEVEN130 to "2711b19fb9f6575d"),
+        "vip.questionPrivilege" to mapOf(HostSide.LEGACY to "b15eae30f2ec335b", HostSide.NEW to "b15eae30f2ec335b", HostSide.SEVEN120 to "663d406357d97ee5", HostSide.SEVEN130 to "663d406357d97ee5"),
+    )
+
+    /**
+     * 运行时核对 `cls` 是否真的是 [logicalId] 对应的那个类。
+     *
+     * 判据与生成器完全一致：`declaredMethods` 的 `(参数)返回` 去重排序后 sha256 前 16 位。
+     * 用 JVM 二进制名（`a.b.C$D` → `La/b/C$D;`）而不是 smali 原样，因为反射没有
+     * `L...;` 的现成入口；
+     * 两者由同一条描述符规则拼装，格式对不上会**一直**判不匹配 —— 所以
+     * `HostMapFingerprintTest` 钉住了数组/内部类/基本类型的拼法。
+     *
+     * 返回 null 表示**没有这条指纹**（表外目标），调用方按老行为继续。
+     */
+    internal fun verifyFingerprint(logicalId: String, cls: Class<*>): Boolean? {
+        // 调用点写的是基线名（`dj.a`），`FINGERPRINTS` 的键是逻辑 id（`host.antidetect`）；
+        // `BY_KEY` 三种写法都能查，所以先从任意写法归一到 id。
+        val id = BY_KEY[logicalId]?.id ?: logicalId
+        val want = FINGERPRINTS[id]?.get(side()) ?: return null
+        val cached = fpCache[cls.name]
+        if (cached != null) return cached == want
+        val selfDesc = "L" + cls.name.replace('.', '/') + ";"
+        val sigs = cls.declaredMethods
+            .map { m ->
+                ("(" + m.parameterTypes.joinToString("") { it.jvmDescriptor } + ")" + m.returnType.jvmDescriptor)
+                    .replace(selfDesc, "LCLASS;")
+            }
+            .toSortedSet()
+            .joinToString("\n")
+        val got = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(sigs.toByteArray())
+            .joinToString("") { "%02x".format(it) }
+            .take(16)
+        fpCache[cls.name] = got
+        return got == want
+    }
+
+    /** 单个进程内每个类的签名指纹只算一次（首次 audit 会把 37 个目标全算一遍）。 */
+    private val fpCache = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    private val Class<*>.jvmDescriptor: String
+        get() = when {
+            this == Void.TYPE -> "V"
+            this == Boolean::class.javaPrimitiveType -> "Z"
+            this == Byte::class.javaPrimitiveType -> "B"
+            this == Char::class.javaPrimitiveType -> "C"
+            this == Short::class.javaPrimitiveType -> "S"
+            this == Int::class.javaPrimitiveType -> "I"
+            this == Long::class.javaPrimitiveType -> "J"
+            this == Float::class.javaPrimitiveType -> "F"
+            this == Double::class.javaPrimitiveType -> "D"
+            isArray -> "[" + componentType.jvmDescriptor
+            else -> "L" + name.replace('.', '/') + ";"
+        }
+
+    /**
      * 方法名平移表。键是 `类#基线方法名`（类名用**基线字面量**，与调用点一致）。
      *
      * 7.12.0 只有三类动了方法名，逐条依据见 `MIGRATION-7120.md`：
@@ -433,7 +529,9 @@ object HostMap {
     fun clazzOrNull(logicalOrObfuscated: String, cl: ClassLoader? = Xp.classLoader): Class<*>? {
         for (cand in candidates(logicalOrObfuscated)) {
             try {
-                return Helpers.findClass(cand, cl)
+                val cls = Helpers.findClass(cand, cl)
+                if (verifyFingerprint(logicalOrObfuscated, cls) == false) continue
+                return cls
             } catch (_: Throwable) {
                 // 试下一个候选
             }
@@ -445,6 +543,40 @@ object HostMap {
     fun describe(): String {
         val s = side()
         val mapped = RENAMES.joinToString(",") { "${it.id}=${nameFor(it, s)}" }
-        return "HostMap side=$s host=${HostVersion.versionName}/${HostVersion.versionCode} $mapped"
+        return "HostMap side=$s table=${GeneratedHostMapHashes.TABLE_SHA256.take(12)} " +
+            "host=${HostVersion.versionName}/${HostVersion.versionCode} $mapped"
+    }
+
+    /**
+     * 进程内核对整张指纹表：`ok` / `mismatch` / `missing` 三档。
+     *
+     * 这是"指纹表是否真的描述这台设备"的**运行期证据**，也是换版后第一眼要看的一行：
+     * 如果 `mismatch>0`，说明 `RENAMES` 的某一侧已经指向了别的类 —— 此时按名字装钩子
+     * 会静默改错对象，应该先修表再发版。
+     */
+    fun auditFingerprints(): String {
+        val s = side()
+        var ok = 0
+        val mismatch = mutableListOf<String>()
+        val missing = mutableListOf<String>()
+        for (r in RENAMES) {
+            val fp = FINGERPRINTS[r.id]?.get(s) ?: continue
+            val name = nameFor(r, s)
+            val cls = try {
+                Helpers.findClass(name, Xp.classLoader)
+            } catch (_: Throwable) {
+                null
+            }
+            if (cls == null) {
+                missing += "${r.id}($name)"
+                continue
+            }
+            if (verifyFingerprint(r.id, cls) == true) ok++ else mismatch += "${r.id}($name)"
+        }
+        val tail = buildString {
+            if (mismatch.isNotEmpty()) append(" mismatch: ").append(mismatch.joinToString(","))
+            if (missing.isNotEmpty()) append(" missing: ").append(missing.joinToString(","))
+        }
+        return "HostMap fp side=$s ok=$ok mismatch=${mismatch.size} missing=${missing.size}$tail"
     }
 }
