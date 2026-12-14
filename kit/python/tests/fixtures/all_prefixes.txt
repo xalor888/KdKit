@@ -88,6 +88,8 @@ REQBODY json len=88 {"a":1}
 16:42:16.212 PCTRL unavailable reason=not_logged_in
 16:42:16.213 PCTRLW unavailable reason=no_write_permission
 16:42:16.500 PROMO blocked winVIPBottom
+16:42:16.502 VIPTAB hidden
+16:42:16.503 IME show (focus preserved)
 16:42:16.501 MD3 window themed
 16:42:16.500 SETTINGS entry opened from CommonCacheHybridActivity
 16:42:17.000 SPLASH blocked InitActivity.x

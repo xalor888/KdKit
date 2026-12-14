@@ -555,6 +555,19 @@ def main(argv):
             w(f'* 最近一次参数改写：`hasBuy={last.get("hasBuy")}` '
               f'`freePercent={last.get("freePercent")}`\n')
 
+    # 7f 身份验证输入与首页 VIP 标签 —— 两条都是"点一下就能看见"的行为，
+    # 报告只证明动作已发生：VIPTAB = 顶栏已隐藏；IME = 键盘已弹/收且焦点未被抢。
+    viptabs = of('VIPTAB')
+    imes = of('IME')
+    if viptabs or imes:
+        w('## 7f. 身份验证输入与首页 VIP 标签\n')
+        if viptabs:
+            w(f'* `rm_vip_tab`：顶栏 VIP tab 已隐藏 {len(viptabs)} 次\n')
+        if imes:
+            actions = Counter(str(r.get('action')) for r in imes)
+            w(f'* `ime_focus_fix`：键盘 action {len(imes)} 次、输入焦点保留'
+              f'（{", ".join(f"{k}×{v}" for k, v in actions.items())}）\n')
+
     # 7a 热修复补丁面 —— **这一节回答的是"上面所有结论还算不算数"**
     #
     # 为什么它必须有自己的汇总、而不只是逐行渲染：`ROBUST` 的三个字段是三种不同结论，

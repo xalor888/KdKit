@@ -27,13 +27,13 @@
 
 ## 它能做什么
 
-50 个开关，分成 6 组。**46 个是热开关** —— 拨完 1~2 秒生效，绝大多数不用重开快对。
+52 个开关，分成 6 组。**48 个是热开关** —— 拨完 1~2 秒生效，绝大多数不用重开快对。
 
 | 组 | 项数 | 解决的问题 |
 |---|---|---|
 | 去广告 | 7 | 开屏、主页横幅、页签、弹窗、信息流、广告位配置、第三方广告 SDK |
-| 内容与会员 | 9 | 会员标识、视频讲解、会员推销弹窗、去水印、大图水印、服务端弹窗、书籍下载/高清/缩放 |
-| 省心开关 | 9 | 强制更新、首次引导、网址安全检测、退出守卫、模块入口、推送死锁、反调试绕过 |
+| 内容与会员 | 10 | 会员标识、视频讲解、会员推销弹窗、去水印、大图水印、服务端弹窗、书籍下载/高清/缩放 |
+| 省心开关 | 10 | 强制更新、首次引导、网址安全检测、退出守卫、模块入口、推送死锁、反调试绕过 |
 | 答题助手 | 1 | 口算 / 诗词 / 成语 / 单词 / 听力 PK 自动作答 |
 | 界面外观 | 1 | 中性配色、统一圆角、去重阴影（H5 与窗口） |
 | 诊断与抓取 | 22 | 排障用：签名、桥、路由、网络、家长模式等观测，默认全关 |
@@ -140,6 +140,16 @@ https://xalor888.github.io/KdKit/repo.json
 
 ## 更新日志
 
+**1.6.5**
+
+- 首页顶栏隐藏 VIP tab（新开关「VIP 标签」，默认开）：从 `AiVipTabConfig.isEnabled()`
+  源头关闭，ViewPager 只建 Home/Mine 两页，页码不会错位；开关关掉即恢复
+- 深色模式修图标变黑：含 ImageView 的容器只改纯色背景，不再压暗位图/加滤镜；
+  页面底与卡片分出 `SURFACE_DARK` / `SURFACE_DARK_ELEVATED` 两级，卡片边界可见
+- 身份验证弹窗可输入（新开关「验证输入」，默认开）：H5 弹键盘时不再
+  `decorView.requestFocus()` 抢走输入框焦点，身份验证页补回 input 可聚焦性
+- 版本号 1.6.4 / 63 → 1.6.5 / 64
+
 **1.6.4**
 
 - 反检测补齐 Android 11+ 的 `getPackageInfo(VersionedPackage, int)` 与 `queryIntentActivities` 列表过滤；
@@ -221,7 +231,7 @@ https://xalor888.github.io/KdKit/repo.json
 |---|---|
 | 钩子目标 | 215 条钩子目标、171 条钩子签名，逐条对着 7.13.0 的解包树校验（215/215 解析成功，171/171 签名吻合）；7.12.0 / 7.11.2 / 7.10.2 三棵旧树同样 215/215、171/171（第四套映射见 `module/MIGRATION-7130.md`） |
 | 钩子签名 | 171 条逐字节比对（`check_hook_signatures`） |
-| 功能 | 50 个，`FeatureRegistry.all` 是唯一事实源 |
+| 功能 | 52 个，`FeatureRegistry.all` 是唯一事实源 |
 | 工具链 | `kit/python/` 等 29 个模块，加 `kit/scripts/` 下 136 个 python 工具 + 13 个 shell 脚本 |
 
 ### 构建
@@ -241,7 +251,7 @@ bash scripts/verify.sh --no-device   # 没有连设备时
 ```
 module/           Kotlin + Compose + libxposed 的模块本体
   app/src/main/java/dev/xalor/kdkit/
-    features/     50 个功能，每个一个 object，钩点与说明写在同一文件
+    features/     52 个功能，每个一个 object，钩点与说明写在同一文件
     hook/         对 libxposed 的薄封装（Bridge / Helpers / MethodHook）
     ui/           Mochi 设置页（概览 / 选项 / 关于 / 引导）
     config/       配置通道（框架远程 prefs）

@@ -71,6 +71,10 @@ object DarkMode : SwitchFeature(
     /** 深色底 / 主文字 / 次文字（对比度见类注释）。 */
     private const val SURFACE_DARK = 0xFF10121A.toInt()
     private const val CARD_DARK = 0xFF1A1D28.toInt()
+    /**
+     * 卡片 / 分组层。比页面底稍亮，专治"整本书详情页卡片和正文全糊成一块黑"。
+     */
+    private const val SURFACE_DARK_ELEVATED = 0xFF232734.toInt()
     private const val TEXT_ON_DARK = 0xFFE9E9F2.toInt()
     private const val TEXT_MUTED_ON_DARK = 0xFFA9A9BA.toInt()
 
@@ -142,11 +146,26 @@ object DarkMode : SwitchFeature(
         // 这几条平台钩子在"设置的那一刻"改色，遍历只兜住 XML 里 inflate 出来的静态背景。
         if (Xp.hook("android.view.View", "setBackgroundColor", Int::class.javaPrimitiveType, gate = g, onBefore = { p ->
                 if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hook
-                if (!isNight(p.thisObject as? View)) return@hook
+                val target = p.thisObject as? View
+                if (!isNight(target)) return@hook
+                // 图标行的浅色底板原样保留（宿主绑定数据时也不能刷深）。
+                if (target != null && isIconPlate(target)) return@hook
+                // 纯色背景写入分两层：满屏底 -> surface；卡片/分组 -> elevated。
+                // 这样宿主绑定数据时把卡片刷回白色，也不会再糊成页面底同一块黑。
+                if (target != null && target !is ImageView) {
+                    val c0 = p.args[0] as? Int
+                    if (c0 != null && luminance(c0) <= 0.55f && luminance(c0) > 0f) {
+                        // 已经是深色（宿主自己的深色主题）→ 保持宿主值。
+                        return@hook
+                    }
+                }
                 val c = p.args[0] as? Int ?: return@hook
                 val a = Color.alpha(c)
                 if (a == 0 || luminance(c) <= 0.55f) return@hook
-                p.args[0] = withAlpha(if (luminance(c) > 0.85f) SURFACE_DARK else CARD_DARK, a)
+                // 只有页面级大块/根用 SURFACE_DARK；卡片、药丸条、分组一律 elevated，
+                // 否则宿主把白卡片重新设回来时会又糊成页面底同一块黑。
+                val surface = if (target != null && isPageSurface(target)) SURFACE_DARK else SURFACE_DARK_ELEVATED
+                p.args[0] = withAlpha(surface, a)
             })
         ) n++
         if (Xp.hook("android.view.View", "setBackground", Drawable::class.java, gate = g, onAfter = { p ->
@@ -154,8 +173,9 @@ object DarkMode : SwitchFeature(
                 val v = p.thisObject as? View ?: return@hook
                 if (!isNight(v)) return@hook
                 if (isImageLike(v)) return@hook
+                if (isIconPlate(v)) return@hook
                 inGuard.set(true)
-                runCatching { darken(v) }
+                runCatching { darken(v, rootOf(v)) }
                 inGuard.set(false)
             })
         ) n++
@@ -163,6 +183,7 @@ object DarkMode : SwitchFeature(
                 if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hook
                 if (!isNight(p.thisObject as? View)) return@hook
                 val v = p.thisObject as? View
+                if (v != null && insideIconPlate(v)) return@hook
                 if (v?.getTag(TAG_TOP_BAND) == true) {
                     // 顶栏品牌黄底：宿主重绘时传进来的深色**保持深色**，不再提亮。
                     p.args[0] = Color.argb(Color.alpha(p.args[0] as Int), 0x14, 0x14, 0x14)
@@ -180,6 +201,7 @@ object DarkMode : SwitchFeature(
         if (Xp.hook("android.widget.TextView", "setTextColor", ColorStateList::class.java, gate = g, onBefore = { p ->
                 if (!KdConfig.isOn(g, defaultOn) || inGuard.get() == true) return@hook
                 if (!isNight(p.thisObject as? View)) return@hook
+                (p.thisObject as? View)?.let { if (insideIconPlate(it)) return@hook }
                 if ((p.thisObject as? View)?.getTag(TAG_TOP_BAND) == true) {
                     p.args[0] = ColorStateList.valueOf(0xFF141414.toInt())
                     return@hook
@@ -277,8 +299,9 @@ object DarkMode : SwitchFeature(
             while (stack.isNotEmpty() && budget-- > 0) {
                 val v = stack.removeLast()
                 debugProbe(v)
-                if (darken(v)) changed++
-                if (v is ViewGroup) {
+                if (darken(v, root)) changed++
+                // 图标行整棵子树保持原样：图标是深色线稿，白底黑字不能跟着变深。
+                if (v is ViewGroup && !isIconPlate(v)) {
                     for (i in 0 until v.childCount) stack.add(v.getChildAt(i))
                 }
             }
@@ -288,6 +311,9 @@ object DarkMode : SwitchFeature(
             // 顶部 25% 内的 TextView 统一改成深色。不碰 ImageView / 任何位图。
             if (act.javaClass.name.endsWith(".activity.main.activity.MainActivity")) {
                 fixTopBandText(root)
+            }
+            if (DEBUG && act.javaClass.name.contains("SearchScanCodeResultActivity")) {
+                dumpMenuRow(root)
             }
             act.window?.apply {
                 statusBarColor = SURFACE_DARK
@@ -358,6 +384,43 @@ object DarkMode : SwitchFeature(
                     "drawable=${d?.javaClass?.name} intrinsic=${d?.intrinsicWidth}x${d?.intrinsicHeight} " +
                     "stats=$stats",
             )
+        }
+        if (v is ViewGroup && v.height in 150..500 && v.width >= v.resources.displayMetrics.widthPixels * 0.9f) {
+            var texts = 0
+            var clicks = 0
+            for (i in 0 until v.childCount) {
+                val c = v.getChildAt(i)
+                if (c is TextView && c.text?.toString()?.isNotEmpty() == true) texts++
+                if (c.isClickable) clicks++
+            }
+            KdLog.i(
+                "DarkMode row ${v.javaClass.name} ${v.width}x${v.height}@${loc[1]} " +
+                    "child=$texts texts clicks=$clicks bg=${b?.javaClass?.simpleName} " +
+                    "plate=${isIconPlate(v)} ancDark=${ancestorIsDark(v)}",
+            )
+        }
+    }
+
+    /** 一次性：把 CompleteFunctionMenuView 的运行时状态打出来（背景为何看不见）。 */
+    private fun dumpMenuRow(root: View) {
+        val stack = ArrayDeque<View>()
+        stack.add(root)
+        var budget = 2000
+        while (stack.isNotEmpty() && budget-- > 0) {
+            val v = stack.removeLast()
+            if (v.javaClass.name.endsWith("CompleteFunctionMenuView")) {
+                val c = backgroundColorOf(v.background)
+                val loc = IntArray(2)
+                v.getLocationOnScreen(loc)
+                val fg = v.foreground?.let { backgroundColorOf(it) }
+                KdLog.i(
+                    "DarkMode menuRow ${v.javaClass.name} vis=${v.visibility} a=${v.alpha} " +
+                        "size=${v.width}x${v.height}@${loc[1]} bg=$c fg=$fg " +
+                        "parentBg=${backgroundColorOf((v.parent as? View)?.background)} " +
+                        "rootBg=${backgroundColorOf(v.rootView.background)}",
+                )
+            }
+            if (v is ViewGroup) for (i in 0 until v.childCount) stack.add(v.getChildAt(i))
         }
     }
 
@@ -431,6 +494,145 @@ object DarkMode : SwitchFeature(
         v is ImageView || v is VideoView || v is WebView ||
             v.javaClass.name.contains("SurfaceView")
 
+    /**
+     * 自身不是图片、但子孙里有 ImageView 的容器 —— 首页四个功能图标、整本书详情页
+     * “收藏/离线/扫码搜书/分享”那一排都是这种结构。深度限 2 层，避免深遍历拖慢。
+     */
+    private fun containsImageChild(v: View, depth: Int = 0): Boolean {
+        if (depth > 2) return false
+        val g = v as? ViewGroup ?: return false
+        for (i in 0 until g.childCount) {
+            val c = g.getChildAt(i)
+            if (c is ImageView) return true
+            if (c is ViewGroup && containsImageChild(c, depth + 1)) return true
+        }
+        return false
+    }
+
+    /** 图标行的浅色底板：深色线稿图标在深底上不可见，只能让底板保持浅色。 */
+    private const val ICON_PLATE_LIGHT = 0xFFF3F4F8.toInt()
+
+    /**
+     * 图标行容器：纯色浅底 + 至少 2 个 ImageView 子孙 + 高度不超过屏幕 35%。
+     *
+     * 这类容器**不能**压暗：图标是黑/深灰线稿，深色底上只剩轮廓（2026-12-14 主人截图）。
+     * 按「不碰图标颜色」的约束，唯一解是保留浅色底板；文字也保持原色，所以整棵子树
+     * 都不进入深色遍历。
+     */
+    private fun isIconPlate(v: View): Boolean {
+        if (v !is ViewGroup || v.parent == null) return false
+        val dm = v.resources.displayMetrics
+        if (dm.widthPixels <= 0 || dm.heightPixels <= 0) return false
+        if (v.width < dm.widthPixels * 0.8f) return false
+        if (v.height <= 0 || v.height > dm.heightPixels * 0.20f) return false
+        // 品牌色横条上的图标（首页黄色顶栏）本来就看得见，不要给它盖浅色底板。
+        if (hasColourBandAncestor(v)) return false
+
+        // 只认整本书详情页那一排「收藏/离线/扫码搜书/分享」：4 个标签里至少 3 个。
+        if (!isBookActionRow(v)) return false
+        val c = backgroundColorOf(v.background)
+        if (c != null && Color.alpha(c) > 0) {
+            // 自带浅色底的卡片：保持浅色，图标和文字都不动。
+            return luminance(c) > 0.80f
+        }
+        // 无底色（图标直接画在页面白底上）：只有页面已经被压暗、且这一行确实
+        // 是"图标 + 短标签"的动作行时，才补一块浅色底板。
+        if (!ancestorIsDark(v)) return false
+        return v.height >= dm.density * 55f
+    }
+
+    /** 整本书详情页那一排的标签（含 7.13.0 文案）。 */
+    private val BOOK_ACTION_LABELS = setOf("收藏", "离线", "扫码搜书", "分享")
+
+    private fun isBookActionRow(v: ViewGroup): Boolean {
+        var hit = 0
+        fun scan(g: ViewGroup, depth: Int) {
+            if (depth > 2) return
+            for (i in 0 until g.childCount) {
+                val c = g.getChildAt(i)
+                if (c is TextView && c.text?.toString() in BOOK_ACTION_LABELS) hit++
+                if (c is ViewGroup) scan(c, depth + 1)
+            }
+        }
+        scan(v, 0)
+        return hit >= 3
+    }
+
+    /** 向上 4 层内有没有已经被深色模式压暗的背景。 */
+    private fun ancestorIsDark(v: View): Boolean {
+        // 窗口根由 traverse 统一涂成 SURFACE_DARK，这是最可靠的"深色页"信号。
+        val rootBg = backgroundColorOf(v.rootView.background)
+        if (rootBg != null && Color.alpha(rootBg) > 0 && luminance(rootBg) < 0.25f) return true
+        var cur: View? = v.parent as? View
+        var depth = 0
+        while (cur != null && depth < 4) {
+            val c = backgroundColorOf(cur.background)
+            if (c != null && Color.alpha(c) > 0 && luminance(c) < 0.25f) return true
+            cur = cur.parent as? View
+            depth++
+        }
+        return false
+    }
+
+    /** 3 层内有没有高饱和的浅色背景（首页品牌黄条）——这类横条不补底板。 */
+    private fun hasColourBandAncestor(v: View): Boolean {
+        var cur: View? = v.parent as? View
+        var depth = 0
+        val hsv = FloatArray(3)
+        while (cur != null && depth < 3) {
+            val c = backgroundColorOf(cur.background)
+            if (c != null && Color.alpha(c) > 0) {
+                Color.colorToHSV(c, hsv)
+                if (hsv[1] > 0.45f && hsv[2] > 0.6f) return true
+            }
+            cur = cur.parent as? View
+            depth++
+        }
+        return false
+    }
+
+    /** 图标行内被早轮遍历刷成深色的子背景 → 清成透明，露出浅色底板。 */
+    private fun clearDarkChildBackgrounds(g: ViewGroup) {
+        for (i in 0 until g.childCount) {
+            val c = g.getChildAt(i)
+            val cb = backgroundColorOf(c.background)
+            if (cb != null && Color.alpha(cb) > 0 && luminance(cb) < 0.25f) {
+                c.background = null
+            }
+            if (c is ViewGroup) clearDarkChildBackgrounds(c)
+        }
+    }
+
+    /** 图标行内被提亮的文字恢复成浅色主题的正文色（#141414），白底上才看得见。 */
+    private fun restoreDarkTextInPlate(g: ViewGroup) {
+        for (i in 0 until g.childCount) {
+            val c = g.getChildAt(i)
+            if (c is TextView && c !is EditText) {
+                val cur = runCatching { c.currentTextColor }.getOrDefault(0)
+                if (Color.alpha(cur) > 0 && luminance(cur) > 0.8f) {
+                    c.setTextColor(Color.argb(Color.alpha(cur), 0x14, 0x14, 0x14))
+                }
+            }
+            if (c is ViewGroup) restoreDarkTextInPlate(c)
+        }
+    }
+
+    /** 自己或 4 层内的祖先是不是图标行（文字钩子要给整行放行，否则白底白字）。 */
+    private fun insideIconPlate(v: View): Boolean {
+        var cur: View? = v
+        var depth = 0
+        while (cur != null && depth < 4) {
+            if (isIconPlate(cur)) return true
+            cur = cur.parent as? View
+            depth++
+        }
+        return false
+    }
+
+    /** 纯色 / 渐变底（可以直接换色的那两类 drawable）。 */
+    private fun isPureColorBackground(bg: Drawable?): Boolean =
+        bg is ColorDrawable || bg is GradientDrawable
+
     /** 防重入：钩子里改 View 会再次触发同一条平台钩子。 */
     private val inGuard = ThreadLocal.withInitial { false }
 
@@ -438,12 +640,36 @@ object DarkMode : SwitchFeature(
         "com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView"
 
     /** 返回 true 表示这个 View 真的被改过。 */
-    private fun darken(v: View): Boolean {
+    private fun darken(v: View, root: ViewGroup? = null): Boolean {
         // 图片/视频/网页：内容一律不动（反色会把照片毁掉）。
         // **背景位图也不动**：旧实现会给首页功能图标的底图加 MULTIPLY 滤镜，
         // 把彩色图标压成黑块（2026-12-13 主人截图指出）。图片类 View 一律不碰；
         // 只有"纯色/渐变背景"这类不是图片的底色例外（见下面的 `isImage` 分支）。
         val isImage = isImageLike(v)
+        // 图标容器：只改自己的纯色背景，不改子视图、不加 colorFilter、不碰位图。
+        val iconContainer = !isImage && containsImageChild(v)
+
+        // 图标行：保留浅色底板，整行文字/图标原样（黑色线稿压暗后不可见）。
+        if (!isImage && isIconPlate(v)) {
+            val bg = v.background
+            val c = backgroundColorOf(bg)
+            val a = if (c != null) Color.alpha(c) else 255
+            when (bg) {
+                is ColorDrawable -> v.setBackgroundColor(withAlpha(ICON_PLATE_LIGHT, a))
+                is GradientDrawable -> runCatching {
+                    bg.setColor(withAlpha(ICON_PLATE_LIGHT, a))
+                    v.background = bg
+                }
+                else -> v.setBackgroundColor(ICON_PLATE_LIGHT)
+            }
+            // 早几轮遍历可能已经把行内子 View 的白底压成深色、把文字提亮 ——
+            // 既然这一行保留浅色底板，就把这些"深色残留"还原成透明底 + 深色字。
+            (v as? ViewGroup)?.let { g ->
+                runCatching { clearDarkChildBackgrounds(g) }
+                runCatching { restoreDarkTextInPlate(g) }
+            }
+            return true
+        }
 
         var touched = false
 
@@ -452,7 +678,7 @@ object DarkMode : SwitchFeature(
         val bgColor = backgroundColorOf(bg)
         // 背景是**位图**（搜索页顶部灰白渐变条就是这样：`ImageView` 的 bg 是 BitmapDrawable，
         // src 为空）。按亮度压暗，保留渐变；照片类方差大，不动。
-        if (!isImage && bg is BitmapDrawable && bg.colorFilter == null) {
+        if (!isImage && !iconContainer && bg is BitmapDrawable && bg.colorFilter == null) {
             val (mean, spread) = bitmapStats(bg.bitmap)
             // 快对大量"分栏 tab 条"（同步预习的 数学/语文/物理…）是**纯白/纯灰的 1px 高**位图
             // 平铺成 76dp 条。它们是 `bg` 位图、`spread` 极小，但按 View 高度算却像"整块内容"。
@@ -472,7 +698,7 @@ object DarkMode : SwitchFeature(
         }
         // 非 BitmapDrawable 的浅色底（9-patch 背景、LayerDrawable 拼出的白条等）：
         // 先画成小位图判断"近均匀 + 亮"，再给 View 换成深色纯色底。
-        if (!isImage && bg != null && bg !is BitmapDrawable && bgColor == null) {
+        if (!isImage && !iconContainer && bg != null && bg !is BitmapDrawable && bgColor == null) {
             val bmp = drawableBitmap(bg)
             if (bmp != null) {
                 val (mean, spread) = bitmapStats(bmp)
@@ -485,7 +711,18 @@ object DarkMode : SwitchFeature(
         if (bgColor != null) {
             val a = Color.alpha(bgColor)
             if (a > 0 && luminance(bgColor) > 0.55f) {
-                val target = if (luminance(bgColor) > 0.85f) SURFACE_DARK else CARD_DARK
+                // 对图标容器只处理纯色/渐变底；位图底留给图标自己，避免压黑。
+                val canRecolor = !iconContainer || HostUiPolicy.onlyRecolorContainerBackground(
+                    hasImageChild = true,
+                    backgroundIsPureColor = isPureColorBackground(bg),
+                )
+                if (!canRecolor) return touched
+                val target = if (iconContainer) {
+                    // 含图标的容器：纯色底改成浅色底板，图标/文字保持原色可见。
+                    ICON_PLATE_LIGHT
+                } else {
+                    targetSurface(v, root, bg, bgColor)
+                }
                 when (bg) {
                     is ColorDrawable -> v.setBackgroundColor(withAlpha(target, a))
                     is GradientDrawable -> runCatching {
@@ -494,11 +731,13 @@ object DarkMode : SwitchFeature(
                     }
                     else -> if (!isImage) v.setBackgroundColor(withAlpha(target, a))
                 }
-                if (!isImage || bg is ColorDrawable || bg is GradientDrawable) touched = true
+                if (!isImage) touched = true
             }
         }
         // 图片类到此为止：不改文字 Paint，也不做整屏背景图压暗。
         if (isImage) return touched
+        // 图标容器：背景改完就收手，图标颜色一律不动。
+        if (iconContainer) return touched
 
         // ── 文字 ──
         // 快对自绘的 `CustomTextView`（首页「按住 问问」）用**自己的 Paint** 画字，
@@ -541,6 +780,63 @@ object DarkMode : SwitchFeature(
      */
     internal fun shouldDarkenBitmap(mean: Float, spread: Float, flatStrip: Boolean): Boolean =
         flatStrip || (spread < 0.12f && mean > 0.55f)
+
+    /**
+     * 深色层级：
+     *  * 页面根 / 满屏大块 -> [SURFACE_DARK]；
+     *  * 有圆角或面积不足屏 90% 的卡片/分组 -> [SURFACE_DARK_ELEVATED]。
+     */
+    private fun targetSurface(v: View, root: ViewGroup?, bg: Drawable?, bgColor: Int): Int {
+        // 纯白/近白原本是页面底；中间灰原本是卡片。这一条保留旧语义，
+        // 但把卡片从“同色”改成 elevated，边界才看得见。
+        if (luminance(bgColor) > 0.85f && v !== root) {
+            val rounded = bg is GradientDrawable && runCatching {
+                bg.cornerRadius >= v.resources.displayMetrics.density * 8f
+            }.getOrDefault(false)
+            if (rounded) return SURFACE_DARK_ELEVATED
+        }
+        val dm = v.resources.displayMetrics
+        val areaFraction = if (dm.widthPixels > 0 && dm.heightPixels > 0) {
+            (v.width.toFloat() * v.height) / (dm.widthPixels.toFloat() * dm.heightPixels)
+        } else 0f
+        val rounded = bg is GradientDrawable && runCatching {
+            bg.cornerRadius >= v.resources.displayMetrics.density * 8f
+        }.getOrDefault(false)
+        return HostUiPolicy.targetSurface(
+            isRoot = root == null || v === root,
+            rounded = rounded,
+            areaFraction = areaFraction,
+            surface = SURFACE_DARK,
+            elevated = SURFACE_DARK_ELEVATED,
+        )
+    }
+
+    /** 从任意 View 往上找当前窗口根（钩子里拿不到 `apply()` 的 root 时用）。 */
+    private fun rootOf(v: View): ViewGroup? {
+        var cur: View? = v
+        var last: ViewGroup? = null
+        while (cur != null) {
+            if (cur is ViewGroup) last = cur
+            cur = cur.parent as? View
+        }
+        return last
+    }
+
+    /**
+     * `setBackgroundColor` 钩子里判断"这是不是页面底板"。
+     *
+     * 根窗口 / `android.R.id.content` / 已铺满屏幕的大块算页面级；其余（卡片、
+     * 药丸条、分组）算 elevated。尚未布局的新 View 面积为 0，先按 elevated 处理，
+     * 随后的 0/250/900ms 遍历会按真实尺寸再判一次。
+     */
+    private fun isPageSurface(v: View): Boolean {
+        if (v.parent == null || v === v.rootView) return true
+        if (v.id == android.R.id.content) return true
+        val dm = v.resources.displayMetrics
+        if (dm.widthPixels <= 0 || dm.heightPixels <= 0) return false
+        val area = (v.width.toFloat() * v.height) / (dm.widthPixels.toFloat() * dm.heightPixels)
+        return area >= 0.90f
+    }
 
     /** 自绘文本控件（`mPaint` 字段）在深色底上补光。 */
     private fun paintTextOf(v: View): Boolean {
