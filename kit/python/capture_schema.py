@@ -105,8 +105,9 @@ FEATURE_IDS = (
     'policy_link_open',   # B4 隐私政策走内置 WebView —— `POLICY opened <url>`
     # 2026-12-14：视频讲解解锁（7.13.0 门禁）—— `VEXPLAIN gate|sanitize …`
     'video_explain_unlock',
-    # 2026-12-14：首页 VIP 标签
+    # 2026-12-14：首页 VIP 标签 / 身份验证输入修复
     'rm_vip_tab',
+    'ime_focus_fix',
 )
 
 TS_RE = re.compile(r'^(\d{2}:\d{2}:\d{2}\.\d{3})\s+(.*)$', re.S)
@@ -874,6 +875,10 @@ RULES = (
     # `VIPTAB hidden` —— 首页顶栏 VIP tab 被隐藏。
     ('VIPTAB', 'rm_vip_tab', None, re.compile(r'^VIPTAB hidden\s*$'),
      lambda m: {'event': 'hidden'}),
+    # `IME show (focus preserved)` / `IME hide (focus preserved)` —— H5 键盘 action 不再抢焦点。
+    ('IME', 'ime_focus_fix', None,
+     re.compile(r'^IME (?P<action>show|hide) \(focus preserved\)\s*$'),
+     lambda m: {'action': m.group('action'), 'focusPreserved': True}),
     # `MD3 window themed` / `MD3 native bg neutralised`
     ('MD3', 'md3_skin', None, re.compile(r'^MD3 (.+)$'), _f_event),
     # `SETTINGS entry opened ctx=CommonCacheHybridActivity` — 设置页里那一行被点中，
