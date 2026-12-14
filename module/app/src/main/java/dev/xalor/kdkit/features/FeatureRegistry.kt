@@ -41,6 +41,7 @@ import dev.xalor.kdkit.features.host.VideoExplainUnlock
 import dev.xalor.kdkit.features.host.WatermarkOff
 import dev.xalor.kdkit.features.host.WebPictureWatermark
 import dev.xalor.kdkit.features.host.PushDeadlockGuard
+import dev.xalor.kdkit.features.host.RemoveVipTab
 import dev.xalor.kdkit.features.host.SettingsEntry
 import dev.xalor.kdkit.features.host.SkipOnboarding
 import dev.xalor.kdkit.features.host.SkipSafeUrlCheck
@@ -102,6 +103,7 @@ object FeatureRegistry {
         PopwinGate,
         SkipForceUpdate,
         VipPromo,
+        RemoveVipTab,
         VipUnlock,
         VideoExplainUnlock,
         VipLimitProbe,

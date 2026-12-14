@@ -58,6 +58,7 @@ object SettingsCopy {
         Copy("web_picture_watermark", Group.CONTENT, "大图水印", "图片浏览页给你原图，不带水印文字"),
         Copy("popwin_gate", Group.CONTENT, "服务端弹窗", "按类型拦首页的广告、销售类弹窗"),
         Copy("rm_vip_promo", Group.CONTENT, "会员推广", "底部会员弹窗、开屏后的推销、页面开通入口"),
+        Copy("rm_vip_tab", Group.CONTENT, "VIP 标签", "顶栏 VIP 标签不再出现"),
 
         // 省心开关
         Copy("skip_update", Group.EASE, "强制更新", "不再被「必须升级」挡住"),

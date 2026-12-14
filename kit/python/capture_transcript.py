@@ -349,6 +349,9 @@ def one_line(rec) -> str:
         return (f'- `{ts}` **DARK** `{f.get("activity")}` 压暗 '
                 f'{f.get("recoloured")} 个 View')
 
+    if kind == 'VIPTAB':
+        return f'- `{ts}` **VIPTAB** 首页顶栏 VIP tab 已隐藏'
+
     if kind == 'POLICY':
         return f'- `{ts}` **POLICY** 走内置 WebView 打开 `{str(f.get("url"))[:MAX]}`'
 
