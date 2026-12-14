@@ -226,6 +226,20 @@ run_gate "①d PK 脚本可证伪" --accept " 0 2 " bash -c "
   fi
   python3 '$ROOT/kit/scripts/check_pk_script_mutation.py'
 "
+# ①e 视频讲解第二道 10% 门的注入脚本行为回归（Node vm 沙箱，不需要设备）。
+#
+# 结果页悬浮/内联播放器（`chunk-35f5fb81`）在 `videoTime*0.1` 处自己调 `pause()`，
+# 只钩原生 `mask.d.n(int)` 不够。`VideoExplainUnlock` 为此注入一段 JS，把 `<video>` 的
+# `pause()` 在 10% 处包一层跳过。这段脚本是宿主 H5 里运行的字符串，JVM 单测加载不到、
+# 静态门禁也看不懂 `querySelectorAll` 与 `pause` 的时序，所以像 ①c 的 PK 脚本一样：
+# 从 Kotlin 源里原样提取 raw string，在 vm 里用假 DOM / 假 `<video>` 模拟播放进度与暂停
+# 调用，证明 10% 处跳过暂停、10% 之前与时长未知时不误伤。没有 node 时是"无法验证"（退 2）。
+run_gate "①e 视频讲解第二道门脚本" --accept " 0 2 " bash -c "
+  if ! command -v node >/dev/null 2>&1; then
+    echo '[vexplain-gate2] 没有 node ⇒ 无法验证'; exit 2
+  fi
+  node '$HERE/check_vexplain_gate2.mjs'
+"
 # ①b 是 ① 的**另一半**：模块写的行格式由 `kit/python/capture_schema.py` 声明，六个解析器
 # 都按它切分。Kotlin 侧新增一个前缀而 schema 不认识时，门禁①（JVM）与 ③④⑤（钩子目标）
 # 都不会红 —— 只有一份"读模块源码 + 比对前缀表"的测试能抓到。见
