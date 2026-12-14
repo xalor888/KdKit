@@ -79,8 +79,8 @@ class SettingsCopyTest {
     fun `group counts match the design doc`() {
         // module/UI.md §3 写的 7 / 9 / 9 / 1 / 2 / 22（push_guard、skip_url_check、anti_detect 在省心组） —— 两边一起改才算改完
         assertEquals(7, SettingsCopy.items(Group.ADS).size)
-        assertEquals(9, SettingsCopy.items(Group.CONTENT).size)
-        assertEquals(9, SettingsCopy.items(Group.EASE).size)
+        assertEquals(10, SettingsCopy.items(Group.CONTENT).size)
+        assertEquals(10, SettingsCopy.items(Group.EASE).size)
         assertEquals(1, SettingsCopy.items(Group.PK).size)
         assertEquals(2, SettingsCopy.items(Group.LOOK).size)
         assertEquals(22, SettingsCopy.items(Group.DIAG).size)

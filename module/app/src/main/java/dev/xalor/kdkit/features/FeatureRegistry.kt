@@ -11,6 +11,7 @@ import dev.xalor.kdkit.features.host.AntiDetect
 import dev.xalor.kdkit.features.host.AllowScreenshot
 import dev.xalor.kdkit.features.host.BookDownload
 import dev.xalor.kdkit.features.host.DarkMode
+import dev.xalor.kdkit.features.host.ImeFocusFix
 import dev.xalor.kdkit.features.host.BookHdUnlock
 import dev.xalor.kdkit.features.host.BookZoomUnlock
 import dev.xalor.kdkit.features.host.BlockAdSdk
@@ -41,6 +42,7 @@ import dev.xalor.kdkit.features.host.VideoExplainUnlock
 import dev.xalor.kdkit.features.host.WatermarkOff
 import dev.xalor.kdkit.features.host.WebPictureWatermark
 import dev.xalor.kdkit.features.host.PushDeadlockGuard
+import dev.xalor.kdkit.features.host.RemoveVipTab
 import dev.xalor.kdkit.features.host.SettingsEntry
 import dev.xalor.kdkit.features.host.SkipOnboarding
 import dev.xalor.kdkit.features.host.SkipSafeUrlCheck
@@ -102,6 +104,7 @@ object FeatureRegistry {
         PopwinGate,
         SkipForceUpdate,
         VipPromo,
+        RemoveVipTab,
         VipUnlock,
         VideoExplainUnlock,
         VipLimitProbe,
@@ -111,6 +114,7 @@ object FeatureRegistry {
         H5DebugConsole,
         Md3Skin,
         DarkMode,
+        ImeFocusFix,
         SettingsEntry,
         PushDeadlockGuard,
     )

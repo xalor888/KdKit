@@ -57,11 +57,11 @@ def registry_count():
 
 class DocNumbersMatchCode(unittest.TestCase):
 
-    def test_registry_has_50(self):
+    def test_registry_has_52(self):
         # 数字写在这里是**故意的**：它钉住"这一轮文档是按 50 个功能改的"。
         # 加/删功能时这条会红，提醒你同步 feature_matrix / module_activity 的 docstring。
         # 2026-12-06：7.12.0 适配新增 6 项（截屏/下载/HD/缩放/深色/隐私政策），43 → 49。
-        self.assertEqual(registry_count(), 50,
+        self.assertEqual(registry_count(), 52,
                          'FeatureRegistry.all 的条目数变了 ⇒ 改所有文档里的数')
 
     def test_readme_hook_target_count(self):

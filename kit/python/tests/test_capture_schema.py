@@ -290,6 +290,13 @@ class ParseEveryPrefix(unittest.TestCase):
         # 2026-11-14：会员推广清理 / MD3 皮肤（v1.2 两个新功能）
         ('16:42:16.500 PROMO blocked winVIPBottom',
          'PROMO', 'rm_vip_promo', None, {'event': 'blocked winVIPBottom'}),
+        # 2026-12-14：首页 VIP tab 隐藏 / 身份验证输入焦点修复。
+        ('16:42:16.502 VIPTAB hidden',
+         'VIPTAB', 'rm_vip_tab', None, {'event': 'hidden'}),
+        ('16:42:16.503 IME show (focus preserved)',
+         'IME', 'ime_focus_fix', None, {'action': 'show', 'focusPreserved': True}),
+        ('16:42:16.504 IME hide (focus preserved)',
+         'IME', 'ime_focus_fix', None, {'action': 'hide', 'focusPreserved': True}),
         ('16:42:16.501 MD3 window themed',
          'MD3', 'md3_skin', None, {'event': 'window themed'}),
         ('16:42:16.600 SETTINGS entry opened from CommonCacheHybridActivity',
