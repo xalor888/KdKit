@@ -6,7 +6,7 @@
 
 ## 判据（这一节是"怎么读"，不是结论）
 
-* **有抓取行的功能 38 个**：数它们自己写的前缀行数 —— 这是"确实执行过"的硬证据；
+* **有抓取行的功能 40 个**：数它们自己写的前缀行数 —— 这是"确实执行过"的硬证据；
 * **只写 logcat 的功能 12 个**：结构上不写抓取，本表给 `—`，不代表没工作；
 * **出现份数**：在多少份输入里出现过。只在 1 份里出现 = 那一轮跑过，不能推断"一直在跑"；
 * 计数为 0 的**不等于失效** —— 默认关的功能没触发、或该轮没走到那条业务路径，都是 0。要区分"没开"与"钩子失效"，看 `module_report.py` 的 audit 行。
@@ -31,6 +31,7 @@
 | `dark_mode` | 0 | 0/5 | — | — |
 | `exit_guard` | 0 | 0/5 | — | — |
 | `http_body_probe` | 0 | 0/5 | — | — |
+| `ime_focus_fix` | 0 | 0/5 | — | — |
 | `md3_skin` | 0 | 0/5 | — | — |
 | `native_exit_guard` | 0 | 0/5 | — | — |
 | `net_error_probe` | 0 | 0/5 | — | — |
@@ -43,6 +44,7 @@
 | `rm_adconfig` | 0 | 0/5 | — | — |
 | `rm_splash` | 0 | 0/5 | — | — |
 | `rm_vip_promo` | 0 | 0/5 | — | — |
+| `rm_vip_tab` | 0 | 0/5 | — | — |
 | `robust_probe` | 0 | 0/5 | — | — |
 | `route_log` | 0 | 0/5 | — | — |
 | `settings_entry` | 0 | 0/5 | — | — |
@@ -87,6 +89,7 @@
 | `dark_mode` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `exit_guard` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `http_body_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `ime_focus_fix` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `md3_skin` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `native_exit_guard` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `net_error_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
@@ -99,6 +102,7 @@
 | `rm_adconfig` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `rm_splash` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `rm_vip_promo` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `rm_vip_tab` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `robust_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `route_log` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `settings_entry` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
@@ -137,6 +141,7 @@
 | `FORMULA` | `native_probe` | `NativeProbe` | **未验证** |
 | `H5RET` | `h5_bridge_log` | 见功能源码 | **未验证** |
 | `HDR` | `req_headers` | `ReqHeaders` 三处钩子（静态/每请求/Volley）；volley 侧 2026-10-25 起带 `pid=<业务域>`（`-` = 读不到） | **未验证** |
+| `IME` | `ime_focus_fix` | 见功能源码 | **未验证** |
 | `MD3` | `md3_skin` | 见功能源码 | **未验证** |
 | `NETERR` | `net_error_probe` | 见功能源码 | **未验证** |
 | `NEXIT` | `native_exit_guard` | 见功能源码 | **未验证** |
@@ -160,6 +165,7 @@
 | `VEXPLAIN` | `video_explain_unlock` | 见功能源码 | **未验证** |
 | `VIP` | `vip_unlock` | `module/NEW_TARGETS.md` §3（`bk.a.p` / `VipCurrentStatusWebAction`） | **未验证** |
 | `VIPLIMIT` | `vip_limit_probe` | 见功能源码 | **未验证** |
+| `VIPTAB` | `rm_vip_tab` | 见功能源码 | **未验证** |
 | `WATERMARK` | `watermark_off` | `WatermarkOff`（`cu/l` 构造器，`NEW_TARGETS.md` §2.2） | **未验证** |
 | `WEBREQ` | `web_request_log` | `WebInjector.shouldInterceptRequest` | **未验证** |
 
@@ -246,7 +252,9 @@
 | **`http_body_probe`** | `REQBODY text <类> len=<n> <body>` / `REQBODY bin <类> len=<n>` / `REQBODY json len=<n> <body>` / `REQBODY params <类> n=<n> <k=v …>` / `RESPBODY text status=<n> len=<n> <body>` / `RESPBODY bin status=<n> len=<n>` / `RESPBODY unreadable fields=…` | cap | 请求 400 / 响应 400 |
 | **`vip_limit_probe`** | `VIPLIMIT ask product=<名> used=<n>` / `VIPLIMIT result allowed=<bool> remaining=<n>` | cap | 各 200 |
 | `watermark_off` | `WatermarkOff: …`（构造器 after 钩子，`WATERMARK off applied` 落抓取） | cap+log | 见实现 |
+| `rm_vip_tab` | `VIPTAB hidden`（初始化后按视图类型兜底 GONE；主路径是 `AiVipTabConfig.isEnabled()` 返回 false，宿主自己隐藏） | cap+log | 每个页面 1 条 |
 | `rm_vip_promo` | `PROMO blocked dialog show` / `PROMO blocked winVIPBottom`（`VipPromo: …` 同步进 log）；页面内推广入口由注入 JS 隐藏，不落抓取 | log+cap | 去重 |
+| `ime_focus_fix` | `IME show (focus preserved)` / `IME hide (focus preserved)` | cap+log | 每次 action 1 条 |
 | `md3_skin` | `MD3 window themed`（原生窗口配色）；H5 侧注入样式不落抓取 | log+cap | 每个 Activity 1 条 |
 | `dark_mode` | `DARK <Activity> recoloured=<n>`（原生遍历改了 n 个 View）；H5 侧注入脚本不落抓取 | cap+log | 每个 Activity 每轮 1 条 |
 | **`robust_probe`** | `ROBUST patch <类> #<序号> supported=<true\|false\|?> redirect=<bool>` / `ROBUST stack <类> #<序号> <调用方>`。`redirect=false` ⇒ 该类未被补丁涉及；`supported=true` ⇒ 原方法体没执行。**只观测，不拦截补丁** | cap+log | 单进程 400 条；`supported=true` 另进 logcat |
