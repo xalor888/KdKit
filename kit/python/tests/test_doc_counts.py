@@ -76,9 +76,10 @@ class DocNumbersMatchCode(unittest.TestCase):
         # 2026-12-06：169 → 208 —— 7.12.0 适配新增 39 条（深色模式/书籍/截屏/会员推广等），
         # 2026-12-14：209 → 214 —— 视频讲解解锁 4 条调用（mask.d.n/m + 两个 onAction），
         # 其中 `Xp.hook` 的类/方法字面量 + 两个 onAction 的返回值类型另计 ⇒ 5 个目标；
-        # 签名门禁同轮为 170 条。
-        self.assertEqual(got, 214,
-                         f'README 说 {got} 条钩子目标；常量是 214（下文 slow 测会与实跑对比）')
+        # 2026-12-14：214 → 215 —— AntiDetect 新增 `queryIntentActivities` 1 条目标；
+        # 签名门禁同轮为 171 条。
+        self.assertEqual(got, 215,
+                         f'README 说 {got} 条钩子目标；常量是 215（下文 slow 测会与实跑对比）')
 
     def test_feature_matrix_docstring(self):
         src = open(os.path.join(ROOT, 'kit', 'scripts', 'feature_matrix.py'),
