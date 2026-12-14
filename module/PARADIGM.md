@@ -59,7 +59,7 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
    `blocked ad slot read` 改了写入格式没同步规则，7 行证据静默消失）；
 8. **回调里对功能自己做开关判断时，用 `KdConfig.isOn(id, GatePolicy.defaultFor(id))`**，
    不要写字面量 `true`/`false`（门禁 ⑯ 会报；写错等于把默认关的功能变成默认开）；
-9. 跑 `./scripts/verify.sh` 全量门禁（当前 58 条，条数以 §5 表格为准），
+9. 跑 `./scripts/verify.sh` 全量门禁（当前 59 条，条数以 §5 表格为准），
    不要只跑第 5 步那两个工具。
 
 > 这份步骤本身由 `kit/scripts/check_procedure.py` 校验：提到的每个路径/命令/域目录
@@ -90,7 +90,7 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
 
 ## 5. 门禁（缺一不可）
 
-一条命令跑全部 **58 条**：`./scripts/verify.sh`（离线，不需要设备；⑬ 需要设备，无设备时 SKIP）。
+一条命令跑全部 **59 条**：`./scripts/verify.sh`（离线，不需要设备；⑬ 需要设备，无设备时 SKIP）。
 `--deep` 额外跑 ⑥b（死代码枚举，~65s）。
 
 | # | 门 | 命令 | 失败含义 |
@@ -102,6 +102,7 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
 | ② | assembleDebug | `./gw assembleDebug` | Kotlin/资源错误 |
 | ③ | 功能表/子选项一致 | `python3 scripts/check_feature_parity.py` | 代码 ↔ README ↔ `KdOption` ↔ `ACTIVITY.md`/`VERIFICATION.md` 漂移；幽灵键；死选项 |
 | ④ | 钩子目标 | `../kit/scripts/check_hook_targets.py` | 宿主换版/混淆改名，功能会静默失效。**边界**：`android.*`/`java.*` 的平台类不在解包的 APK 里，只能按前缀放行（`OK(platform)`）⇒ 平台类名打错字 ④ 看不见 |
+| ④c | HostMap 指纹 | `../kit/scripts/hostmap_fingerprint.py --verify-kotlin <tree>` | 只改 `RENAMES` 没重新生成 `FINGERPRINTS` ⇒ 真机 `SKIPPED(fingerprint mismatch)`，而 ④⑤ 仍绿 |
 | ⑤ | 钩子签名 | `../kit/scripts/check_hook_signatures.py` | 形参类型写错（④ 的盲区：名字对、参数错 ⇒ 运行时静默返回 false） |
 | ⑥ | 钩子调用方 | `../kit/scripts/check_hook_callers.py` | 目标是死代码（`BrushMaskView` 那类），钩了必空转 |
 | ⑥b | 死代码枚举 | `../kit/scripts/check_hook_callers.py --dead-ui <pkg>` | **没钩到的**零引用 UI 子类（`BrushMaskView` 那类）—— 只报告 |

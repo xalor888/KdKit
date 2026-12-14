@@ -34,8 +34,8 @@ android {
         applicationId = "io.github.xalor888.kdkit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 61
-        versionName = "1.6.2"
+        versionCode = 63
+        versionName = "1.6.4"
     }
 
     buildFeatures {

@@ -236,13 +236,6 @@ def emit(trees, module_dir):
         body = ', '.join(f'HostSide.{s} to "{fp}"' for s, fp, _n, _c in cells)
         print(f'        "{ident}" to mapOf({body}),')
     print('    )')
-    print()
-    print('    /** 指纹对应的方法签名个数（`--check` 用；运行时只校验哈希）。 */')
-    print('    internal val FINGERPRINT_SIZES: Map<String, Int> = mapOf(')
-    for ident, cells in rows:
-        sizes = ', '.join(f'{n}' for _s, _fp, _n, n in cells)
-        print(f'        "{ident}" to listOf({sizes}).first(),')
-    print('    )')
     return 0
 
 
