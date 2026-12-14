@@ -46,6 +46,26 @@ object Xp {
     /** 当前正在安装哪个功能的钩子（由 [under] 设置），用于台账归属。 */
     private val owner = ThreadLocal<String?>()
 
+    init {
+        // `Xp` 的所有钩子都经 `Bridge`，所以在 object 初始化时接一次就够。
+        Bridge.handleSink = { unhook ->
+            val o = owner.get() ?: "<shared>"
+            HookHandles.add(o, unhook)
+        }
+    }
+
+    /** 当前功能名下的 handle 数（诊断/测试用）。 */
+    internal fun handleCount(ownerId: String): Int = HookHandles.count(ownerId)
+
+    /**
+     * 撤销 [ownerId] 名下已装的全部钩子，并返回撤销条数。
+     *
+     * 单条 `unhook()` 失败不打断其余条：回滚是"尽量恢复"，一条撤不掉不该让剩下九条留着。
+     */
+    fun unhookAll(ownerId: String): Int {
+        return HookHandles.unhookAll(ownerId)
+    }
+
     /** 在 [ownerId] 名下安装钩子；之后每条 [hook] 都记到它账上。 */
     fun <T> under(ownerId: String, block: () -> T): T {
         val prev = owner.get()
@@ -72,7 +92,13 @@ object Xp {
         var last: Throwable? = null
         for (cand in HostMap.candidates(name)) {
             try {
-                return Helpers.findClass(cand, cl)
+                val cls = Helpers.findClass(cand, cl)
+                if (HostMap.verifyFingerprint(name, cls) == false) {
+                    last = IllegalStateException("fingerprint mismatch: $cand")
+                    HookAudit.recordSkipped(owner.get(), "$cand (fingerprint mismatch)")
+                    continue
+                }
+                return cls
             } catch (t: Throwable) {
                 last = t
             }
@@ -93,14 +119,22 @@ object Xp {
     fun clazzOrNull(name: String, cl: ClassLoader? = classLoader): Class<*>? {
         prefetchHostMap()
         val cands = HostMap.candidates(name)
+        var mismatch = false
         for (cand in cands) {
             try {
-                return Helpers.findClass(cand, cl)
+                val cls = Helpers.findClass(cand, cl)
+                if (HostMap.verifyFingerprint(name, cls) == false) {
+                    mismatch = true
+                    HookAudit.recordSkipped(owner.get(), "$cand (fingerprint mismatch)")
+                    KdLog.d("clazzOrNull fingerprint mismatch: $name -> $cand")
+                    continue
+                }
+                return cls
             } catch (_: Throwable) {
                 // 换名候选：继续试下一个
             }
         }
-        HookAudit.recordSkipped(owner.get(), "${cands.joinToString("|")} (class not found)")
+        if (!mismatch) HookAudit.recordSkipped(owner.get(), "${cands.joinToString("|")} (class not found)")
         KdLog.d("clazzOrNull miss: $name (tried $cands)")
         return null
     }
@@ -178,6 +212,7 @@ object Xp {
         gate: String? = null,
         onBefore: ((HookParam) -> Unit)? = null,
         onAfter: ((HookParam) -> Unit)? = null,
+        throwThrough: Boolean = false,
     ): Boolean {
         prefetchHostMap()
         val cb = callback(gate, onBefore, onAfter)
@@ -188,12 +223,19 @@ object Xp {
             val realMethod = HostMap.member(className, methodName)
             val tag = "$cand.$realMethod"
             try {
+                // 先核对指纹：R8 名字回收会让旧短名指向另一个类，类加载本身不会报错。
+                val cls = Helpers.findClass(cand, cl)
+                if (HostMap.verifyFingerprint(className, cls) == false) {
+                    last = IllegalStateException("fingerprint mismatch: $cand")
+                    HookAudit.recordSkipped(owner.get(), "$cand (fingerprint mismatch)")
+                    continue
+                }
                 // `Helpers.findAndHookMethod` 与经典 API 的**返回值语义不同**：
                 // 经典实现找不到方法会抛 `NoSuchMethodError`，而这里的实现是
                 // "匹配到的重载条数"，找不到就返回 0。只看异常会把 0 条当成成功 ——
                 // 台账记 ok、功能报 armed，实际一条都没挂（2026-11-29 真机
                 // `req_headers` 就是这样：`armed (hooks=3)` + `hot features with no hooks`）。
-                val n = Helpers.findAndHookMethod(cand, cl, realMethod, *paramTypes, cb)
+                val n = Helpers.findAndHookMethod(cand, cl, realMethod, *paramTypes, cb, throwThrough = throwThrough)
                 if (n <= 0) throw NoSuchMethodException("$cand.$realMethod: no overload matched")
                 HookAudit.record(owner.get(), tag, true)
                 KdLog.d(
@@ -232,6 +274,12 @@ object Xp {
         for (cand in HostMap.candidates(className)) {
             val tag = "$cand.<init>"
             try {
+                val cls = Helpers.findClass(cand, cl)
+                if (HostMap.verifyFingerprint(className, cls) == false) {
+                    last = IllegalStateException("fingerprint mismatch: $cand")
+                    HookAudit.recordSkipped(owner.get(), "$cand (fingerprint mismatch)")
+                    continue
+                }
                 // 同 [hook]：返回 0 表示没有构造器匹配，不是"成功"。
                 val n = Helpers.findAndHookConstructor(cand, cl, *paramTypes, cb)
                 if (n <= 0) throw NoSuchMethodException("$cand.<init>: no constructor matched")
@@ -277,6 +325,7 @@ object Xp {
         methodName: String,
         cl: ClassLoader? = classLoader,
         gate: String? = null,
+        throwThrough: Boolean = false,
         cb: (HookParam) -> Unit,
     ): Int {
         prefetchHostMap()
@@ -289,12 +338,16 @@ object Xp {
         for (m in c.declaredMethods) {
             if (m.name != realName) continue
             try {
-                Bridge.hookMethod(m, object : MethodHook() {
-                    override fun beforeHookedMethod(param: HookParam) {
-                        if (!gateOpen(gate)) return
-                        cb(param)
-                    }
-                })
+                Bridge.hookMethod(
+                    m,
+                    object : MethodHook() {
+                        override fun beforeHookedMethod(param: HookParam) {
+                            if (!gateOpen(gate)) return
+                            cb(param)
+                        }
+                    },
+                    throwThrough,
+                )
                 n++
             } catch (_: Throwable) {}
         }

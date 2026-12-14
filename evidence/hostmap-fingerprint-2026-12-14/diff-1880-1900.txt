@@ -1,0 +1,39 @@
+  ↷ RENAME(shape-only) bj.a                     -> mg.a
+  ~ CHANGED            bi.a                     -> zf.c
+  ↷ RENAME(shape-only) dh.a                     -> wj.a
+  ⚓ RENAME(anchor)     tm.g                     -> uo.f
+  ~ CHANGED            fh.y                     -> wj.b
+  ↷ RENAME(shape-only) sm.z2                    -> to.p2
+  ↷ RENAME(shape-only) sl.b                     -> zl.b
+  ↷ RENAME(shape-only) ns.f                     -> yu.f
+  ↷ RENAME(shape-only) ns.f$e                   -> yu.f$e
+  ↷ RENAME(shape-only) il.a                     -> nk.a
+  ~ CHANGED            bj.f                     -> mg.g
+  ↷ RENAME(shape-only) yi.a                     -> ip.a
+  ↷ RENAME(shape-only) mv.l                     -> wx.l
+  ↷ RENAME(shape-only) wc.a                     -> bd.a
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView -> com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView -> com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView -> com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog -> com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog -> com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView -> com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction -> com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction -> com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.web.VipLimitViewModel -> com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity -> com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.mine.adapter.MallBannerAdapter -> com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter
+  ~ CHANGED            oi.p0                    -> fh.o
+    RENAME             an.c                     -> zo.c
+  ↷ RENAME(shape-only) rg.f                     -> mf.f
+  ↷ RENAME(shape-only) rg.k                     -> mf.k
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.common.CommonCacheHybridActivity -> com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter$MallBannerViewHolder -> com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView -> com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView
+  ~ CHANGED            fh.x0                    -> qf.i0
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment -> com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter -> com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView -> com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView
+  ↷ RENAME(shape-changed) com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege -> com.kuaiduizuoye.scan.vip.components.question.VipPrivilege
+[fp] old=1880(NEW) new=1900(SEVEN130) CHANGED=5, RENAME=1, RENAME(anchor)=1, RENAME(shape-changed)=18, RENAME(shape-only)=12
+[fp] json -> evidence/hostmap-fingerprint-2026-12-14/diff-1880-1900.json

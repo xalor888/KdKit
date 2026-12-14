@@ -458,7 +458,11 @@ object DarkMode : SwitchFeature(
             // 平铺成 76dp 条。它们是 `bg` 位图、`spread` 极小，但按 View 高度算却像"整块内容"。
             // 判据取位图自身：近均匀 + 亮，就压暗。
             val flatStrip = bg.bitmap.height <= 8 || bg.bitmap.width <= 8
-            if (mean > 0.45f && (spread < 0.45f || flatStrip)) {
+            // 收紧判据（2026-12-14）：旧条件 `spread < 0.45` 会把插画/图标底图也当"近均匀
+            // 亮色"压暗 —— 图标变黑块的根因。只保留两类：
+            //   * `flatStrip`：1px 高/宽的纯色条（宿主大量 tab 条就是这种平铺位图）；
+            //   * `spread < 0.12 && mean > 0.55`：真正接近纯白/纯浅灰的底图。
+            if (shouldDarkenBitmap(mean, spread, flatStrip)) {
                 bg.colorFilter = android.graphics.PorterDuffColorFilter(
                     0xFF34384A.toInt(),
                     android.graphics.PorterDuff.Mode.MULTIPLY,
@@ -526,6 +530,17 @@ object DarkMode : SwitchFeature(
         }
         return touched
     }
+
+    /**
+     * `BitmapDrawable` 背景是否该压暗（纯函数，单测钉子）。
+     *
+     * 旧判据 `mean > 0.45 && (spread < 0.45 || flatStrip)` 会把方差不大的插画/图标底图
+     * 一起压暗 —— 真机上表现为"图标糊成黑块"。收紧后只保留：
+     *  * [flatStrip]：1px 高/宽的纯色平铺条（宿主的 tab 条）；
+     *  * `spread < 0.12 && mean > 0.55`：真正近纯白的底图。
+     */
+    internal fun shouldDarkenBitmap(mean: Float, spread: Float, flatStrip: Boolean): Boolean =
+        flatStrip || (spread < 0.12f && mean > 0.55f)
 
     /** 自绘文本控件（`mPaint` 字段）在深色底上补光。 */
     private fun paintTextOf(v: View): Boolean {

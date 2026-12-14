@@ -1,0 +1,1824 @@
+19:18:11.678 === HookCore start process=com.kuaiduizuoye.scan
+19:18:11.679 === HookCore gates hot=45 on=25 off=20
+19:18:11.679 === HookCore ready in 98ms
+19:18:11.679 === HookCore audit: ready 47/49 features, hooks 103 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+19:18:11.679 === MD3 window themed
+19:18:11.679 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+19:18:11.691 SPLASH blocked InitActivity.x
+19:18:14.545 === MD3 window themed
+19:18:14.661 DARK MainActivity recoloured=22
+19:18:14.712 === MD3 native bg neutralised
+19:18:14.806 DARK MainActivity recoloured=9
+19:18:14.839 === MD3 native bg neutralised
+19:18:15.468 DARK MainActivity recoloured=5
+19:18:16.345 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+19:18:16.556 DARK MainActivity recoloured=5
+19:18:19.287 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+19:18:24.190 === MD3 window themed
+19:18:28.224 DARK MainActivity recoloured=5
+19:18:28.455 DARK MainActivity recoloured=5
+19:18:28.931 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+19:18:30.751 === MD3 window themed
+19:18:30.828 DARK SearchCameraSDKActivity recoloured=3
+19:18:32.439 === MD3 window themed
+19:18:32.940 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+19:18:35.493 ONBOARD giveup where="dialog AlertDialog" tries=6 decorReady=true
+19:18:35.493 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+19:18:36.771 DARK MainActivity recoloured=5
+19:18:37.205 ONBOARD giveup where="activity PermissionActivity" tries=6 decorReady=true
+19:18:38.118 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+19:51:14.057 === HookCore start process=com.kuaiduizuoye.scan
+19:51:14.074 === HookCore gates hot=45 on=25 off=20
+19:51:14.074 === HookCore ready in 102ms
+19:51:14.074 === HookCore audit: ready 47/49 features, hooks 103 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+19:51:14.074 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+19:51:14.074 === MD3 window themed
+19:51:14.148 SPLASH blocked InitActivity.x
+19:51:17.203 DARK InitActivity recoloured=6
+19:51:17.209 === MD3 window themed
+19:51:17.368 DARK MainActivity recoloured=22
+19:51:17.443 === MD3 native bg neutralised
+19:51:17.563 DARK MainActivity recoloured=9
+19:51:17.708 === MD3 native bg neutralised
+19:51:18.128 DARK MainActivity recoloured=5
+19:51:19.032 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+19:51:21.859 === HookCore start process=com.kuaiduizuoye.scan
+19:51:21.861 === HookCore gates hot=45 on=25 off=20
+19:51:21.861 === HookCore ready in 132ms
+19:51:21.861 === HookCore audit: ready 47/49 features, hooks 103 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+19:51:21.861 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+23:27:21.362 === HookCore start process=com.kuaiduizuoye.scan
+23:27:21.373 === HookCore gates hot=45 on=25 off=20
+23:27:21.373 === HookCore ready in 103ms
+23:27:21.373 === HookCore audit: ready 47/49 features, hooks 103 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+23:27:21.373 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+23:27:21.373 === MD3 window themed
+23:27:21.432 SPLASH blocked InitActivity.x
+23:27:23.372 DARK InitActivity recoloured=6
+23:27:24.030 === MD3 window themed
+23:27:24.186 DARK MainActivity recoloured=22
+23:27:24.259 === MD3 native bg neutralised
+23:27:24.343 DARK MainActivity recoloured=9
+23:27:24.414 === MD3 native bg neutralised
+23:27:24.953 DARK MainActivity recoloured=5
+23:27:26.058 DARK MainActivity recoloured=5
+23:27:26.074 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+23:27:28.773 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+23:27:44.617 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+23:28:00.235 === MD3 window themed
+23:28:03.308 === MD3 window themed
+23:28:04.952 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+23:28:08.020 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+23:28:12.736 === MD3 window themed
+23:28:15.863 DARK MainActivity recoloured=5
+23:28:16.768 DARK MainActivity recoloured=5
+23:28:17.476 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+23:28:19.701 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+23:28:20.573 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+23:40:57.875 DARK MainActivity recoloured=5
+23:40:58.773 DARK MainActivity recoloured=5
+23:41:02.577 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:17:32.211 DARK MainActivity recoloured=5
+00:17:35.994 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:18:22.965 DARK MainActivity recoloured=5
+00:18:27.424 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:19:49.393 DARK MainActivity recoloured=5
+00:19:53.204 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:19:54.755 === HookCore start process=com.kuaiduizuoye.scan
+00:19:54.758 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:19:54.758 === HookCore gates hot=46 on=26 off=20
+00:19:54.758 === HookCore ready in 119ms
+00:19:54.758 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:19:54.759 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:19:54.779 === MD3 window themed
+00:19:54.780 blocked ad slot read: di.a.d(501)
+00:19:54.852 SPLASH blocked InitActivity.x
+00:19:55.109 === MD3 window themed
+00:19:55.124 PROMO hid home title VIP tab
+00:19:55.124 PROMO hid home title VIP tab
+00:19:55.144 PROMO hid home title VIP tab
+00:19:55.145 PROMO hid home title VIP tab
+00:19:55.145 PROMO hid home title VIP tab
+00:19:55.393 === PROMO hid membership card view
+00:19:55.407 === MD3 native bg neutralised
+00:19:56.280 === PROMO hid membership card view
+00:19:56.310 === PROMO skipped mine vip card lottie
+00:19:56.608 POPWIN seen type=winGradeUp block=false action=PASS
+00:19:56.677 POPWIN seen type=winGradeSelect block=false action=PASS
+00:19:56.685 POPWIN seen type=winFlow block=false action=PASS
+00:19:56.760 POPWIN seen type=winUp block=false action=PASS
+00:19:56.760 UPDATE suppressed force-update popup
+00:19:59.612 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:19:59.826 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:21:49.049 === HookCore start process=com.kuaiduizuoye.scan
+00:21:49.050 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:21:49.050 === HookCore gates hot=46 on=26 off=20
+00:21:49.050 === HookCore ready in 118ms
+00:21:49.050 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:21:49.050 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:21:49.050 === MD3 window themed
+00:21:49.050 blocked ad slot read: di.a.d(501)
+00:21:49.119 SPLASH blocked InitActivity.x
+00:21:49.224 === MD3 window themed
+00:21:49.237 PROMO hid home title VIP tab
+00:21:49.237 PROMO hid home title VIP tab
+00:21:49.256 PROMO hid home title VIP tab
+00:21:49.257 PROMO hid home title VIP tab
+00:21:49.257 PROMO hid home title VIP tab
+00:21:49.469 === PROMO hid membership card view
+00:21:49.480 === MD3 native bg neutralised
+00:21:49.543 === PROMO hid membership card view
+00:21:49.594 === PROMO skipped mine vip card lottie
+00:21:49.836 POPWIN seen type=winGradeUp block=false action=PASS
+00:21:49.896 POPWIN seen type=winGradeSelect block=false action=PASS
+00:21:49.905 POPWIN seen type=winFlow block=false action=PASS
+00:21:49.971 POPWIN seen type=winUp block=false action=PASS
+00:21:49.971 UPDATE suppressed force-update popup
+00:21:53.784 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:21:53.944 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:22:46.840 === MD3 window themed (dark)
+00:22:46.974 DARK MainActivity recoloured=21
+00:22:47.007 === PROMO hid membership card view
+00:22:47.102 === PROMO hid membership card view
+00:22:47.109 DARK MainActivity recoloured=11
+00:22:47.113 === PROMO skipped mine vip card lottie
+00:22:47.345 POPWIN seen type=winGradeUp block=false action=PASS
+00:22:47.390 POPWIN seen type=winGradeSelect block=false action=PASS
+00:22:47.391 POPWIN seen type=winFlow block=false action=PASS
+00:22:47.444 POPWIN seen type=winUp block=false action=PASS
+00:22:47.444 UPDATE suppressed force-update popup
+00:22:47.746 DARK MainActivity recoloured=5
+00:22:51.574 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:24:41.690 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:24:47.509 === HookCore start process=com.kuaiduizuoye.scan
+00:24:47.513 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:24:47.513 === HookCore gates hot=46 on=26 off=20
+00:24:47.513 === HookCore ready in 117ms
+00:24:47.513 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:24:47.513 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:24:47.513 === MD3 window themed (dark)
+00:24:47.513 blocked ad slot read: di.a.d(501)
+00:24:47.571 SPLASH blocked InitActivity.x
+00:24:47.680 === MD3 window themed (dark)
+00:24:47.692 PROMO hid home title VIP tab
+00:24:47.692 PROMO hid home title VIP tab
+00:24:47.711 PROMO hid home title VIP tab
+00:24:47.713 PROMO hid home title VIP tab
+00:24:47.713 PROMO hid home title VIP tab
+00:24:47.876 DARK MainActivity recoloured=22
+00:24:47.912 === PROMO hid membership card view
+00:24:47.970 DARK MainActivity recoloured=9
+00:24:47.991 === PROMO hid membership card view
+00:24:48.032 === PROMO skipped mine vip card lottie
+00:24:48.312 POPWIN seen type=winGradeUp block=false action=PASS
+00:24:48.370 POPWIN seen type=winGradeSelect block=false action=PASS
+00:24:48.385 POPWIN seen type=winFlow block=false action=PASS
+00:24:48.470 POPWIN seen type=winUp block=false action=PASS
+00:24:48.471 UPDATE suppressed force-update popup
+00:24:48.593 DARK MainActivity recoloured=5
+00:24:52.238 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:24:52.403 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:25:56.021 === HookCore start process=com.kuaiduizuoye.scan
+00:25:56.023 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:25:56.023 === HookCore gates hot=46 on=26 off=20
+00:25:56.023 === HookCore ready in 156ms
+00:25:56.023 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:25:56.023 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:25:56.100 === MD3 window themed (dark)
+00:25:56.103 blocked ad slot read: di.a.d(501)
+00:25:56.193 SPLASH blocked InitActivity.x
+00:25:56.286 === MD3 window themed (dark)
+00:25:56.299 PROMO hid home title VIP tab
+00:25:56.301 PROMO hid home title VIP tab
+00:25:56.320 PROMO hid home title VIP tab
+00:25:56.321 PROMO hid home title VIP tab
+00:25:56.321 PROMO hid home title VIP tab
+00:25:56.536 DARK MainActivity recoloured=22
+00:25:56.563 === PROMO hid membership card view
+00:25:56.633 DARK MainActivity recoloured=9
+00:25:56.658 === PROMO hid membership card view
+00:25:56.704 === PROMO skipped mine vip card lottie
+00:25:56.984 POPWIN seen type=winGradeUp block=false action=PASS
+00:25:57.062 POPWIN seen type=winGradeSelect block=false action=PASS
+00:25:57.066 POPWIN seen type=winFlow block=false action=PASS
+00:25:57.140 POPWIN seen type=winUp block=false action=PASS
+00:25:57.140 UPDATE suppressed force-update popup
+00:25:57.194 DARK MainActivity recoloured=5
+00:26:00.841 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:26:01.022 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:27:16.583 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:27:31.026 === HookCore start process=com.kuaiduizuoye.scan
+00:27:31.027 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:27:31.027 === HookCore gates hot=46 on=26 off=20
+00:27:31.027 === HookCore ready in 117ms
+00:27:31.027 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:27:31.027 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:27:31.027 === MD3 window themed (dark)
+00:27:31.027 blocked ad slot read: di.a.d(501)
+00:27:31.093 SPLASH blocked InitActivity.x
+00:27:31.194 === MD3 window themed (dark)
+00:27:31.208 PROMO hid home title VIP tab
+00:27:31.208 PROMO hid home title VIP tab
+00:27:31.228 PROMO hid home title VIP tab
+00:27:31.229 PROMO hid home title VIP tab
+00:27:31.229 PROMO hid home title VIP tab
+00:27:31.424 DARK MainActivity recoloured=22
+00:27:31.460 === PROMO hid membership card view
+00:27:31.541 DARK MainActivity recoloured=9
+00:27:31.570 === PROMO hid membership card view
+00:27:31.612 === PROMO skipped mine vip card lottie
+00:27:31.911 POPWIN seen type=winGradeUp block=false action=PASS
+00:27:31.971 POPWIN seen type=winGradeSelect block=false action=PASS
+00:27:31.979 POPWIN seen type=winFlow block=false action=PASS
+00:27:32.046 POPWIN seen type=winUp block=false action=PASS
+00:27:32.046 UPDATE suppressed force-update popup
+00:27:32.103 DARK MainActivity recoloured=5
+00:27:35.781 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:27:35.926 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:28:45.904 === HookCore start process=com.kuaiduizuoye.scan
+00:28:45.915 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:28:45.915 === HookCore gates hot=46 on=26 off=20
+00:28:45.915 === HookCore ready in 157ms
+00:28:45.915 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:28:45.915 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:28:46.007 === MD3 window themed (dark)
+00:28:46.008 blocked ad slot read: di.a.d(501)
+00:28:46.106 SPLASH blocked InitActivity.x
+00:28:46.225 === MD3 window themed (dark)
+00:28:46.237 PROMO hid home title VIP tab
+00:28:46.238 PROMO hid home title VIP tab
+00:28:46.258 PROMO hid home title VIP tab
+00:28:46.260 PROMO hid home title VIP tab
+00:28:46.260 PROMO hid home title VIP tab
+00:28:46.436 DARK MainActivity recoloured=22
+00:28:46.467 === PROMO hid membership card view
+00:28:46.524 DARK MainActivity recoloured=9
+00:28:46.567 === PROMO hid membership card view
+00:28:46.667 === PROMO skipped mine vip card lottie
+00:28:46.864 POPWIN seen type=winGradeUp block=false action=PASS
+00:28:46.920 POPWIN seen type=winGradeSelect block=false action=PASS
+00:28:46.928 POPWIN seen type=winFlow block=false action=PASS
+00:28:46.987 POPWIN seen type=winUp block=false action=PASS
+00:28:46.988 UPDATE suppressed force-update popup
+00:28:47.130 DARK MainActivity recoloured=5
+00:28:50.736 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:28:50.957 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:29:49.399 === HookCore start process=com.kuaiduizuoye.scan
+00:29:49.404 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:29:49.404 === HookCore gates hot=46 on=26 off=20
+00:29:49.404 === HookCore ready in 153ms
+00:29:49.404 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:29:49.404 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:29:49.475 === MD3 window themed (dark)
+00:29:49.478 blocked ad slot read: di.a.d(501)
+00:29:49.578 SPLASH blocked InitActivity.x
+00:29:49.668 === MD3 window themed (dark)
+00:29:49.681 PROMO hid home title VIP tab
+00:29:49.681 PROMO hid home title VIP tab
+00:29:49.701 PROMO hid home title VIP tab
+00:29:49.703 PROMO hid home title VIP tab
+00:29:49.703 PROMO hid home title VIP tab
+00:29:49.894 DARK MainActivity recoloured=24
+00:29:49.937 === PROMO hid membership card view
+00:29:49.997 DARK MainActivity recoloured=9
+00:29:50.112 === PROMO hid membership card view
+00:29:50.156 === PROMO skipped mine vip card lottie
+00:29:50.349 POPWIN seen type=winGradeUp block=false action=PASS
+00:29:50.409 POPWIN seen type=winGradeSelect block=false action=PASS
+00:29:50.420 POPWIN seen type=winFlow block=false action=PASS
+00:29:50.503 POPWIN seen type=winUp block=false action=PASS
+00:29:50.504 UPDATE suppressed force-update popup
+00:29:50.576 DARK MainActivity recoloured=5
+00:29:54.218 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:29:54.399 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:31:34.056 === HookCore start process=com.kuaiduizuoye.scan
+00:31:34.065 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:31:34.065 === HookCore gates hot=46 on=26 off=20
+00:31:34.065 === HookCore ready in 145ms
+00:31:34.065 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:31:34.065 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:31:34.125 === MD3 window themed (dark)
+00:31:34.132 blocked ad slot read: di.a.d(501)
+00:31:34.212 SPLASH blocked InitActivity.x
+00:31:34.319 === MD3 window themed (dark)
+00:31:34.333 PROMO hid home title VIP tab
+00:31:34.334 PROMO hid home title VIP tab
+00:31:34.353 PROMO hid home title VIP tab
+00:31:34.354 PROMO hid home title VIP tab
+00:31:34.354 PROMO hid home title VIP tab
+00:31:34.549 DARK MainActivity recoloured=22
+00:31:34.598 === PROMO hid membership card view
+00:31:34.691 DARK MainActivity recoloured=9
+00:31:34.727 === PROMO hid membership card view
+00:31:34.775 === PROMO skipped mine vip card lottie
+00:31:35.009 POPWIN seen type=winGradeUp block=false action=PASS
+00:31:35.064 POPWIN seen type=winGradeSelect block=false action=PASS
+00:31:35.072 POPWIN seen type=winFlow block=false action=PASS
+00:31:35.140 POPWIN seen type=winUp block=false action=PASS
+00:31:35.140 UPDATE suppressed force-update popup
+00:31:35.228 DARK MainActivity recoloured=5
+00:31:38.909 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:31:39.054 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:33:54.091 === HookCore start process=com.kuaiduizuoye.scan
+00:33:54.093 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:33:54.093 === HookCore gates hot=46 on=26 off=20
+00:33:54.093 === HookCore ready in 149ms
+00:33:54.093 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:33:54.093 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:33:54.139 === MD3 window themed (dark)
+00:33:54.143 blocked ad slot read: di.a.d(501)
+00:33:54.238 SPLASH blocked InitActivity.x
+00:33:54.359 === MD3 window themed (dark)
+00:33:54.373 PROMO hid home title VIP tab
+00:33:54.373 PROMO hid home title VIP tab
+00:33:54.393 PROMO hid home title VIP tab
+00:33:54.395 PROMO hid home title VIP tab
+00:33:54.395 PROMO hid home title VIP tab
+00:33:54.606 DARK MainActivity recoloured=22
+00:33:54.643 === PROMO hid membership card view
+00:33:54.699 DARK MainActivity recoloured=9
+00:33:54.777 === PROMO hid membership card view
+00:33:54.820 === PROMO skipped mine vip card lottie
+00:33:55.017 POPWIN seen type=winGradeUp block=false action=PASS
+00:33:55.080 POPWIN seen type=winGradeSelect block=false action=PASS
+00:33:55.088 POPWIN seen type=winFlow block=false action=PASS
+00:33:55.158 POPWIN seen type=winUp block=false action=PASS
+00:33:55.158 UPDATE suppressed force-update popup
+00:33:55.269 DARK MainActivity recoloured=5
+00:33:58.909 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:33:59.103 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:37:00.456 === HookCore start process=com.kuaiduizuoye.scan
+00:37:00.457 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:37:00.457 === HookCore gates hot=46 on=26 off=20
+00:37:00.457 === HookCore ready in 126ms
+00:37:00.457 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:37:00.457 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:37:00.457 === MD3 window themed (dark)
+00:37:00.457 blocked ad slot read: di.a.d(501)
+00:37:00.537 SPLASH blocked InitActivity.x
+00:37:00.622 === MD3 window themed (dark)
+00:37:00.636 PROMO hid home title VIP tab
+00:37:00.636 PROMO hid home title VIP tab
+00:37:00.657 PROMO hid home title VIP tab
+00:37:00.658 PROMO hid home title VIP tab
+00:37:00.659 PROMO hid home title VIP tab
+00:37:00.879 DARK MainActivity recoloured=22
+00:37:00.934 === PROMO hid membership card view
+00:37:01.026 DARK MainActivity recoloured=9
+00:37:01.070 === PROMO hid membership card view
+00:37:01.134 === PROMO skipped mine vip card lottie
+00:37:01.365 POPWIN seen type=winGradeUp block=false action=PASS
+00:37:01.427 POPWIN seen type=winGradeSelect block=false action=PASS
+00:37:01.434 POPWIN seen type=winFlow block=false action=PASS
+00:37:01.501 POPWIN seen type=winUp block=false action=PASS
+00:37:01.501 UPDATE suppressed force-update popup
+00:37:01.531 DARK MainActivity recoloured=5
+00:37:05.254 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:37:05.360 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:38:03.995 === HookCore start process=com.kuaiduizuoye.scan
+00:38:03.996 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:38:03.996 === HookCore gates hot=46 on=26 off=20
+00:38:03.996 === HookCore ready in 155ms
+00:38:03.996 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:38:03.996 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:38:04.053 === MD3 window themed (dark)
+00:38:04.055 blocked ad slot read: di.a.d(501)
+00:38:04.152 SPLASH blocked InitActivity.x
+00:38:04.240 === MD3 window themed (dark)
+00:38:04.252 PROMO hid home title VIP tab
+00:38:04.252 PROMO hid home title VIP tab
+00:38:04.271 PROMO hid home title VIP tab
+00:38:04.273 PROMO hid home title VIP tab
+00:38:04.273 PROMO hid home title VIP tab
+00:38:04.475 DARK MainActivity recoloured=22
+00:38:04.490 DARK MainActivity recoloured=4
+00:38:04.526 === PROMO hid membership card view
+00:38:04.626 DARK MainActivity recoloured=11
+00:38:04.636 DARK MainActivity recoloured=4
+00:38:04.668 === PROMO hid membership card view
+00:38:04.728 === PROMO skipped mine vip card lottie
+00:38:04.961 POPWIN seen type=winGradeUp block=false action=PASS
+00:38:05.016 POPWIN seen type=winGradeSelect block=false action=PASS
+00:38:05.025 POPWIN seen type=winFlow block=false action=PASS
+00:38:05.090 POPWIN seen type=winUp block=false action=PASS
+00:38:05.091 UPDATE suppressed force-update popup
+00:38:05.150 DARK MainActivity recoloured=7
+00:38:05.158 DARK MainActivity recoloured=4
+00:38:06.260 DARK MainActivity recoloured=4
+00:38:06.268 DARK MainActivity recoloured=4
+00:38:08.262 DARK MainActivity recoloured=4
+00:38:08.272 DARK MainActivity recoloured=4
+00:38:08.876 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:38:08.976 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:39:32.975 DARK MainActivity recoloured=4
+00:39:33.210 DARK MainActivity recoloured=4
+00:39:35.347 === HookCore start process=com.kuaiduizuoye.scan
+00:39:35.350 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:39:35.350 === HookCore gates hot=46 on=26 off=20
+00:39:35.350 === HookCore ready in 155ms
+00:39:35.350 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:39:35.350 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:39:35.414 === MD3 window themed (dark)
+00:39:35.417 blocked ad slot read: di.a.d(501)
+00:39:35.514 SPLASH blocked InitActivity.x
+00:39:35.600 === MD3 window themed (dark)
+00:39:35.614 PROMO hid home title VIP tab
+00:39:35.614 PROMO hid home title VIP tab
+00:39:35.634 PROMO hid home title VIP tab
+00:39:35.636 PROMO hid home title VIP tab
+00:39:35.636 PROMO hid home title VIP tab
+00:39:35.817 DARK MainActivity recoloured=22
+00:39:35.828 DARK MainActivity recoloured=18
+00:39:35.852 === PROMO hid membership card view
+00:39:35.914 DARK MainActivity recoloured=25
+00:39:35.922 DARK MainActivity recoloured=27
+00:39:35.952 === PROMO hid membership card view
+00:39:36.059 === PROMO skipped mine vip card lottie
+00:39:36.285 POPWIN seen type=winGradeUp block=false action=PASS
+00:39:36.346 POPWIN seen type=winGradeSelect block=false action=PASS
+00:39:36.355 POPWIN seen type=winFlow block=false action=PASS
+00:39:36.421 POPWIN seen type=winUp block=false action=PASS
+00:39:36.421 UPDATE suppressed force-update popup
+00:39:36.508 DARK MainActivity recoloured=27
+00:39:36.517 DARK MainActivity recoloured=30
+00:39:37.620 DARK MainActivity recoloured=30
+00:39:37.633 DARK MainActivity recoloured=30
+00:39:39.620 DARK MainActivity recoloured=30
+00:39:39.630 DARK MainActivity recoloured=30
+00:39:40.144 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:39:40.333 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:40:30.362 === MD3 window themed
+00:40:30.518 === PROMO hid membership card view
+00:40:30.528 === MD3 native bg neutralised
+00:40:30.596 === PROMO hid membership card view
+00:40:30.601 === PROMO skipped mine vip card lottie
+00:40:30.852 POPWIN seen type=winGradeUp block=false action=PASS
+00:40:30.904 POPWIN seen type=winGradeSelect block=false action=PASS
+00:40:30.904 POPWIN seen type=winFlow block=false action=PASS
+00:40:31.003 POPWIN seen type=winUp block=false action=PASS
+00:40:31.003 UPDATE suppressed force-update popup
+00:40:35.087 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:41:46.368 === MD3 window themed (dark)
+00:41:46.490 DARK MainActivity recoloured=21
+00:41:46.502 DARK MainActivity recoloured=18
+00:41:46.526 === PROMO hid membership card view
+00:41:46.603 === PROMO hid membership card view
+00:41:46.613 === PROMO skipped mine vip card lottie
+00:41:46.629 DARK MainActivity recoloured=27
+00:41:46.641 DARK MainActivity recoloured=30
+00:41:46.826 POPWIN seen type=winGradeUp block=false action=PASS
+00:41:46.874 POPWIN seen type=winGradeSelect block=false action=PASS
+00:41:46.875 POPWIN seen type=winFlow block=false action=PASS
+00:41:46.935 POPWIN seen type=winUp block=false action=PASS
+00:41:46.935 UPDATE suppressed force-update popup
+00:41:47.283 DARK MainActivity recoloured=30
+00:41:47.297 DARK MainActivity recoloured=30
+00:41:48.390 DARK MainActivity recoloured=30
+00:41:48.403 DARK MainActivity recoloured=30
+00:41:50.384 DARK MainActivity recoloured=30
+00:41:50.396 DARK MainActivity recoloured=30
+00:41:51.099 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:44:47.456 DARK MainActivity recoloured=30
+00:44:47.701 DARK MainActivity recoloured=30
+00:44:49.788 === HookCore start process=com.kuaiduizuoye.scan
+00:44:49.789 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:44:49.789 === HookCore gates hot=46 on=26 off=20
+00:44:49.789 === HookCore ready in 125ms
+00:44:49.789 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:44:49.789 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:44:49.805 === MD3 window themed (dark)
+00:44:49.807 blocked ad slot read: di.a.d(501)
+00:44:49.889 SPLASH blocked InitActivity.x
+00:44:50.009 === MD3 window themed (dark)
+00:44:50.024 PROMO hid home title VIP tab
+00:44:50.024 PROMO hid home title VIP tab
+00:44:50.045 PROMO hid home title VIP tab
+00:44:50.047 PROMO hid home title VIP tab
+00:44:50.047 PROMO hid home title VIP tab
+00:44:50.250 DARK MainActivity recoloured=22
+00:44:50.268 DARK MainActivity recoloured=18
+00:44:50.306 === PROMO hid membership card view
+00:44:50.391 DARK MainActivity recoloured=25
+00:44:50.401 DARK MainActivity recoloured=27
+00:44:50.430 === PROMO hid membership card view
+00:44:50.494 === PROMO skipped mine vip card lottie
+00:44:50.708 POPWIN seen type=winGradeUp block=false action=PASS
+00:44:50.767 POPWIN seen type=winGradeSelect block=false action=PASS
+00:44:50.782 POPWIN seen type=winFlow block=false action=PASS
+00:44:50.841 POPWIN seen type=winUp block=false action=PASS
+00:44:50.842 UPDATE suppressed force-update popup
+00:44:50.914 DARK MainActivity recoloured=27
+00:44:50.922 DARK MainActivity recoloured=30
+00:44:52.025 DARK MainActivity recoloured=30
+00:44:52.033 DARK MainActivity recoloured=30
+00:44:54.020 DARK MainActivity recoloured=30
+00:44:54.032 DARK MainActivity recoloured=30
+00:44:54.608 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:44:54.745 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:46:13.058 DARK MainActivity recoloured=30
+00:46:13.293 DARK MainActivity recoloured=30
+00:46:15.297 === HookCore start process=com.kuaiduizuoye.scan
+00:46:15.306 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:46:15.306 === HookCore gates hot=46 on=26 off=20
+00:46:15.306 === HookCore ready in 125ms
+00:46:15.306 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:46:15.306 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:46:15.308 === MD3 window themed (dark)
+00:46:15.312 blocked ad slot read: di.a.d(501)
+00:46:15.372 SPLASH blocked InitActivity.x
+00:46:15.493 === MD3 window themed (dark)
+00:46:15.506 PROMO hid home title VIP tab
+00:46:15.506 PROMO hid home title VIP tab
+00:46:15.528 PROMO hid home title VIP tab
+00:46:15.529 PROMO hid home title VIP tab
+00:46:15.529 PROMO hid home title VIP tab
+00:46:15.760 DARK MainActivity recoloured=22
+00:46:15.775 DARK MainActivity recoloured=18
+00:46:15.810 === PROMO hid membership card view
+00:46:15.835 DARK MainActivity recoloured=21
+00:46:15.911 DARK MainActivity recoloured=29
+00:46:15.953 === PROMO hid membership card view
+00:46:16.001 === PROMO skipped mine vip card lottie
+00:46:16.301 POPWIN seen type=winGradeUp block=false action=PASS
+00:46:16.366 POPWIN seen type=winGradeSelect block=false action=PASS
+00:46:16.375 POPWIN seen type=winFlow block=false action=PASS
+00:46:16.407 DARK MainActivity recoloured=27
+00:46:16.414 DARK MainActivity recoloured=30
+00:46:16.441 POPWIN seen type=winUp block=false action=PASS
+00:46:16.441 UPDATE suppressed force-update popup
+00:46:17.513 DARK MainActivity recoloured=30
+00:46:17.529 DARK MainActivity recoloured=30
+00:46:19.509 DARK MainActivity recoloured=30
+00:46:19.516 DARK MainActivity recoloured=30
+00:46:20.117 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:46:20.218 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:48:33.079 DARK MainActivity recoloured=30
+00:48:33.312 DARK MainActivity recoloured=30
+00:48:35.276 === HookCore start process=com.kuaiduizuoye.scan
+00:48:35.289 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:48:35.290 === HookCore gates hot=46 on=26 off=20
+00:48:35.290 === HookCore ready in 127ms
+00:48:35.290 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:48:35.290 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:48:35.297 === MD3 window themed (dark)
+00:48:35.300 blocked ad slot read: di.a.d(501)
+00:48:35.407 SPLASH blocked InitActivity.x
+00:48:35.556 === MD3 window themed (dark)
+00:48:35.572 PROMO hid home title VIP tab
+00:48:35.572 PROMO hid home title VIP tab
+00:48:35.593 PROMO hid home title VIP tab
+00:48:35.595 PROMO hid home title VIP tab
+00:48:35.595 PROMO hid home title VIP tab
+00:48:35.814 DARK MainActivity recoloured=23
+00:48:35.835 DARK MainActivity recoloured=18
+00:48:35.873 === PROMO hid membership card view
+00:48:35.952 DARK MainActivity recoloured=25
+00:48:35.961 DARK MainActivity recoloured=27
+00:48:35.991 === PROMO hid membership card view
+00:48:36.048 === PROMO skipped mine vip card lottie
+00:48:36.257 POPWIN seen type=winGradeUp block=false action=PASS
+00:48:36.314 POPWIN seen type=winGradeSelect block=false action=PASS
+00:48:36.322 POPWIN seen type=winFlow block=false action=PASS
+00:48:36.388 POPWIN seen type=winUp block=false action=PASS
+00:48:36.388 UPDATE suppressed force-update popup
+00:48:36.469 DARK MainActivity recoloured=27
+00:48:36.476 DARK MainActivity recoloured=30
+00:48:37.575 DARK MainActivity recoloured=30
+00:48:37.590 DARK MainActivity recoloured=30
+00:48:39.573 DARK MainActivity recoloured=30
+00:48:39.584 DARK MainActivity recoloured=30
+00:48:40.144 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:48:40.288 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:57:18.697 === PROMO hid membership card view
+00:57:34.237 DARK MainActivity recoloured=28
+00:57:34.481 DARK MainActivity recoloured=30
+00:57:36.647 === HookCore start process=com.kuaiduizuoye.scan
+00:57:36.653 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:57:36.653 === HookCore gates hot=46 on=26 off=20
+00:57:36.653 === HookCore ready in 130ms
+00:57:36.653 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:57:36.653 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:57:36.680 === MD3 window themed (dark)
+00:57:36.684 blocked ad slot read: di.a.d(501)
+00:57:36.774 SPLASH blocked InitActivity.x
+00:57:36.863 === MD3 window themed (dark)
+00:57:36.877 PROMO hid home title VIP tab
+00:57:36.877 PROMO hid home title VIP tab
+00:57:36.899 PROMO hid home title VIP tab
+00:57:36.901 PROMO hid home title VIP tab
+00:57:36.901 PROMO hid home title VIP tab
+00:57:37.109 DARK MainActivity recoloured=23
+00:57:37.113 DARK MainActivity recoloured=18
+00:57:37.174 === PROMO hid membership card view
+00:57:37.268 DARK MainActivity recoloured=25
+00:57:37.268 DARK MainActivity recoloured=27
+00:57:37.331 === PROMO hid membership card view
+00:57:37.488 === PROMO skipped mine vip card lottie
+00:57:37.740 POPWIN seen type=winGradeUp block=false action=PASS
+00:57:37.775 DARK MainActivity recoloured=27
+00:57:37.778 DARK MainActivity recoloured=30
+00:57:37.829 POPWIN seen type=winGradeSelect block=false action=PASS
+00:57:37.838 POPWIN seen type=winFlow block=false action=PASS
+00:57:37.912 POPWIN seen type=winUp block=false action=PASS
+00:57:37.912 UPDATE suppressed force-update popup
+00:57:38.883 DARK MainActivity recoloured=30
+00:57:38.889 DARK MainActivity recoloured=30
+00:57:40.868 DARK MainActivity recoloured=30
+00:57:40.878 DARK MainActivity recoloured=30
+00:57:41.472 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:57:41.599 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:59:34.883 DARK MainActivity recoloured=30
+00:59:35.122 DARK MainActivity recoloured=30
+00:59:37.261 === HookCore start process=com.kuaiduizuoye.scan
+00:59:37.264 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:59:37.264 === HookCore gates hot=46 on=26 off=20
+00:59:37.264 === HookCore ready in 152ms
+00:59:37.264 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+00:59:37.264 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+00:59:37.350 === MD3 window themed (dark)
+00:59:37.352 blocked ad slot read: di.a.d(501)
+00:59:37.393 SPLASH blocked InitActivity.x
+00:59:37.522 === MD3 window themed (dark)
+00:59:37.535 PROMO hid home title VIP tab
+00:59:37.535 PROMO hid home title VIP tab
+00:59:37.555 PROMO hid home title VIP tab
+00:59:37.556 PROMO hid home title VIP tab
+00:59:37.556 PROMO hid home title VIP tab
+00:59:37.743 DARK MainActivity recoloured=23
+00:59:37.747 DARK MainActivity recoloured=18
+00:59:37.777 === PROMO hid membership card view
+00:59:37.844 DARK MainActivity recoloured=25
+00:59:37.848 DARK MainActivity recoloured=27
+00:59:37.879 === PROMO hid membership card view
+00:59:37.949 === PROMO skipped mine vip card lottie
+00:59:38.251 POPWIN seen type=winGradeUp block=false action=PASS
+00:59:38.315 POPWIN seen type=winGradeSelect block=false action=PASS
+00:59:38.324 POPWIN seen type=winFlow block=false action=PASS
+00:59:38.390 POPWIN seen type=winUp block=false action=PASS
+00:59:38.391 UPDATE suppressed force-update popup
+00:59:38.428 DARK MainActivity recoloured=27
+00:59:38.436 DARK MainActivity recoloured=30
+00:59:39.529 DARK MainActivity recoloured=30
+00:59:39.536 DARK MainActivity recoloured=30
+00:59:41.535 DARK MainActivity recoloured=30
+00:59:41.544 DARK MainActivity recoloured=30
+00:59:42.076 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+00:59:42.245 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:01:06.218 DARK MainActivity recoloured=30
+01:01:06.455 DARK MainActivity recoloured=30
+01:01:08.569 === HookCore start process=com.kuaiduizuoye.scan
+01:01:08.571 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+01:01:08.571 === HookCore gates hot=46 on=26 off=20
+01:01:08.571 === HookCore ready in 155ms
+01:01:08.571 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+01:01:08.571 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+01:01:08.654 === MD3 window themed (dark)
+01:01:08.657 blocked ad slot read: di.a.d(501)
+01:01:08.698 SPLASH blocked InitActivity.x
+01:01:08.850 === MD3 window themed (dark)
+01:01:08.864 PROMO hid home title VIP tab
+01:01:08.864 PROMO hid home title VIP tab
+01:01:08.885 PROMO hid home title VIP tab
+01:01:08.886 PROMO hid home title VIP tab
+01:01:08.886 PROMO hid home title VIP tab
+01:01:09.104 DARK MainActivity recoloured=23
+01:01:09.118 DARK MainActivity recoloured=18
+01:01:09.165 === PROMO hid membership card view
+01:01:09.243 DARK MainActivity recoloured=25
+01:01:09.249 DARK MainActivity recoloured=27
+01:01:09.284 === PROMO hid membership card view
+01:01:09.312 === PROMO skipped mine vip card lottie
+01:01:09.553 POPWIN seen type=winGradeUp block=false action=PASS
+01:01:09.608 POPWIN seen type=winGradeSelect block=false action=PASS
+01:01:09.616 POPWIN seen type=winFlow block=false action=PASS
+01:01:09.675 POPWIN seen type=winUp block=false action=PASS
+01:01:09.675 UPDATE suppressed force-update popup
+01:01:09.762 DARK MainActivity recoloured=27
+01:01:09.765 DARK MainActivity recoloured=30
+01:01:10.871 DARK MainActivity recoloured=30
+01:01:10.876 DARK MainActivity recoloured=30
+01:01:12.868 DARK MainActivity recoloured=30
+01:01:12.875 DARK MainActivity recoloured=30
+01:01:13.463 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:01:13.588 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:02:45.987 === PROMO hid membership card view
+01:04:24.703 DARK MainActivity recoloured=28
+01:04:24.802 === PROMO hid membership card view
+01:04:24.950 DARK MainActivity recoloured=35
+01:04:26.956 === HookCore start process=com.kuaiduizuoye.scan
+01:04:26.959 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+01:04:26.959 === HookCore gates hot=46 on=26 off=20
+01:04:26.959 === HookCore ready in 124ms
+01:04:26.959 === HookCore audit: ready 48/50 features, hooks 176 ok / 0 failed
+01:04:26.959 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+01:04:26.972 === MD3 window themed (dark)
+01:04:26.972 blocked ad slot read: di.a.d(501)
+01:04:27.072 SPLASH blocked InitActivity.x
+01:04:27.198 === MD3 window themed (dark)
+01:04:27.212 PROMO hid home title VIP tab
+01:04:27.212 PROMO hid home title VIP tab
+01:04:27.234 PROMO hid home title VIP tab
+01:04:27.235 PROMO hid home title VIP tab
+01:04:27.235 PROMO hid home title VIP tab
+01:04:27.459 DARK MainActivity recoloured=23
+01:04:27.504 DARK MainActivity recoloured=18
+01:04:27.542 === PROMO hid membership card view
+01:04:27.648 DARK MainActivity recoloured=25
+01:04:27.683 DARK MainActivity recoloured=15
+01:04:27.752 === PROMO hid membership card view
+01:04:27.782 === PROMO skipped mine vip card lottie
+01:04:28.055 POPWIN seen type=winGradeUp block=false action=PASS
+01:04:28.122 DARK MainActivity recoloured=15
+01:04:28.146 DARK MainActivity recoloured=18
+01:04:28.152 POPWIN seen type=winGradeSelect block=false action=PASS
+01:04:28.158 POPWIN seen type=winFlow block=false action=PASS
+01:04:28.226 POPWIN seen type=winUp block=false action=PASS
+01:04:28.226 UPDATE suppressed force-update popup
+01:04:29.241 DARK MainActivity recoloured=18
+01:04:29.287 DARK MainActivity recoloured=18
+01:04:31.256 DARK MainActivity recoloured=18
+01:04:31.305 DARK MainActivity recoloured=18
+01:04:31.894 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:04:32.006 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:04:37.811 === PROMO hid membership card view
+01:16:29.501 DARK MainActivity recoloured=16
+01:16:29.744 DARK MainActivity recoloured=18
+01:16:30.279 === MD3 window themed
+01:16:31.846 === HookCore start process=com.kuaiduizuoye.scan
+01:16:31.847 === HookCore gates hot=45 on=25 off=20
+01:16:31.847 === HookCore ready in 104ms
+01:16:31.847 === HookCore audit: ready 47/49 features, hooks 104 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+01:16:31.847 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+01:16:31.847 === MD3 window themed
+01:16:31.915 SPLASH blocked InitActivity.x
+01:16:36.545 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:16:38.077 === MD3 window themed
+01:16:38.251 === MD3 native bg neutralised
+01:16:38.365 === MD3 native bg neutralised
+01:16:42.816 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:17:09.007 === MD3 window themed (dark)
+01:17:09.154 DARK MainActivity recoloured=22
+01:17:09.274 DARK MainActivity recoloured=11
+01:17:09.911 DARK MainActivity recoloured=5
+01:17:12.860 === HookCore start process=com.kuaiduizuoye.scan
+01:17:12.862 === HookCore gates hot=45 on=25 off=20
+01:17:12.862 === HookCore ready in 100ms
+01:17:12.862 === HookCore audit: ready 47/49 features, hooks 104 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+01:17:12.862 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+01:17:12.862 === MD3 window themed (dark)
+01:17:12.916 SPLASH blocked InitActivity.x
+01:17:14.838 DARK InitActivity recoloured=6
+01:17:17.561 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:17:18.976 === MD3 window themed (dark)
+01:17:19.117 DARK MainActivity recoloured=23
+01:17:19.256 DARK MainActivity recoloured=6
+01:17:19.884 DARK MainActivity recoloured=5
+01:17:23.701 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:18:07.374 === HookCore start process=com.kuaiduizuoye.scan
+01:18:07.390 === HookCore gates hot=45 on=25 off=20
+01:18:07.390 === HookCore ready in 126ms
+01:18:07.390 === HookCore audit: ready 47/49 features, hooks 104 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+01:18:07.390 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+01:18:07.435 === MD3 window themed (dark)
+01:18:07.536 SPLASH blocked InitActivity.x
+01:18:09.437 DARK InitActivity recoloured=6
+01:18:12.147 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:18:13.754 === MD3 window themed (dark)
+01:18:13.762 DARK MainActivity recoloured=4
+01:18:14.035 DARK MainActivity recoloured=25
+01:18:14.671 DARK MainActivity recoloured=5
+01:18:18.475 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:18:57.349 === HookCore start process=com.kuaiduizuoye.scan
+01:18:57.361 === HookCore gates hot=45 on=25 off=20
+01:18:57.361 === HookCore ready in 128ms
+01:18:57.361 === HookCore audit: ready 47/49 features, hooks 104 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+01:18:57.361 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+01:18:57.415 === MD3 window themed (dark)
+01:18:57.522 SPLASH blocked InitActivity.x
+01:18:59.411 DARK InitActivity recoloured=6
+01:19:02.130 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:19:03.648 === MD3 window themed (dark)
+01:19:03.657 DARK MainActivity recoloured=4
+01:19:03.910 DARK MainActivity recoloured=25
+01:19:04.560 DARK MainActivity recoloured=5
+01:19:08.374 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:19:52.781 === HookCore start process=com.kuaiduizuoye.scan
+01:19:52.783 === HookCore gates hot=45 on=25 off=20
+01:19:52.783 === HookCore ready in 132ms
+01:19:52.783 === HookCore audit: ready 47/49 features, hooks 104 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+01:19:52.783 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+01:19:52.800 === MD3 window themed (dark)
+01:19:52.917 SPLASH blocked InitActivity.x
+01:19:54.791 DARK InitActivity recoloured=6
+01:19:57.521 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:19:58.964 === MD3 window themed (dark)
+01:19:59.100 DARK MainActivity recoloured=23
+01:19:59.238 DARK MainActivity recoloured=9
+01:19:59.882 DARK MainActivity recoloured=5
+01:20:03.695 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:20:47.665 === HookCore start process=com.kuaiduizuoye.scan
+01:20:47.669 === HookCore gates hot=45 on=25 off=20
+01:20:47.669 === HookCore ready in 130ms
+01:20:47.674 === HookCore audit: ready 47/49 features, hooks 104 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+01:20:47.677 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+01:20:47.719 === MD3 window themed (dark)
+01:20:47.818 SPLASH blocked InitActivity.x
+01:20:49.709 DARK InitActivity recoloured=6
+01:20:52.436 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:20:54.054 === MD3 window themed (dark)
+01:20:54.187 DARK MainActivity recoloured=23
+01:20:54.329 DARK MainActivity recoloured=6
+01:20:54.964 DARK MainActivity recoloured=5
+01:20:58.796 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:21:49.497 === HookCore start process=com.kuaiduizuoye.scan
+01:21:49.511 === HookCore gates hot=45 on=25 off=20
+01:21:49.511 === HookCore ready in 123ms
+01:21:49.511 === HookCore audit: ready 47/49 features, hooks 104 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+01:21:49.511 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+01:21:49.564 === MD3 window themed (dark)
+01:21:49.645 SPLASH blocked InitActivity.x
+01:21:51.550 DARK InitActivity recoloured=6
+01:21:54.274 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:21:55.879 === MD3 window themed (dark)
+01:21:55.888 DARK MainActivity recoloured=4
+01:21:56.147 DARK MainActivity recoloured=25
+01:21:56.797 DARK MainActivity recoloured=5
+01:22:00.627 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:23:32.040 === HookCore start process=com.kuaiduizuoye.scan
+01:23:32.066 === HookCore gates hot=45 on=25 off=20
+01:23:32.066 === HookCore ready in 135ms
+01:23:32.066 === HookCore audit: ready 47/49 features, hooks 104 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+01:23:32.066 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+01:23:32.091 === MD3 window themed (dark)
+01:23:32.201 SPLASH blocked InitActivity.x
+01:23:34.083 DARK InitActivity recoloured=6
+01:23:36.803 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:23:38.214 === MD3 window themed (dark)
+01:23:38.224 DARK MainActivity recoloured=4
+01:23:38.352 DARK MainActivity recoloured=25
+01:23:38.491 DARK MainActivity recoloured=24
+01:23:38.498 DARK MainActivity recoloured=29
+01:23:39.120 DARK MainActivity recoloured=33
+01:23:39.127 DARK MainActivity recoloured=28
+01:23:40.220 DARK MainActivity recoloured=28
+01:23:40.227 DARK MainActivity recoloured=28
+01:23:42.231 DARK MainActivity recoloured=28
+01:23:42.239 DARK MainActivity recoloured=28
+01:23:42.942 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:24:22.111 DARK MainActivity recoloured=28
+01:24:22.351 DARK MainActivity recoloured=28
+01:24:22.927 === MD3 window themed
+01:24:23.098 === MD3 native bg neutralised
+01:24:23.224 === MD3 native bg neutralised
+01:24:25.948 === HookCore start process=com.kuaiduizuoye.scan
+01:24:25.949 === HookCore gates hot=45 on=25 off=20
+01:24:25.949 === HookCore ready in 101ms
+01:24:25.949 === HookCore audit: ready 47/49 features, hooks 104 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+01:24:25.949 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+01:24:25.949 === MD3 window themed
+01:24:26.011 SPLASH blocked InitActivity.x
+01:24:30.644 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:24:31.980 === MD3 window themed
+01:24:32.170 === MD3 native bg neutralised
+01:24:32.281 === MD3 native bg neutralised
+01:24:36.722 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:54:58.102 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:55:31.946 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:55:34.988 === HookCore start process=com.kuaiduizuoye.scan
+01:55:34.991 === HookCore gates hot=46 on=25 off=21
+01:55:34.991 === HookCore ready in 103ms
+01:55:34.991 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+01:55:34.991 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+01:55:34.991 === MD3 window themed
+01:55:35.045 SPLASH blocked InitActivity.x
+01:55:39.685 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+01:55:41.177 === MD3 window themed
+01:55:41.361 === MD3 native bg neutralised
+01:55:41.485 === MD3 native bg neutralised
+01:55:45.901 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:57:45.040 === MD3 window themed
+01:57:49.874 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+01:58:07.799 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+02:03:25.675 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+02:06:59.900 === HookCore start process=com.kuaiduizuoye.scan
+02:06:59.901 === HookCore gates hot=46 on=26 off=20
+02:06:59.901 === HookCore ready in 98ms
+02:06:59.901 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+02:06:59.901 === MD3 window themed
+02:06:59.901 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+02:06:59.937 SPLASH blocked InitActivity.x
+02:07:04.585 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+02:07:05.840 === MD3 window themed
+02:07:06.025 === MD3 native bg neutralised
+02:07:08.379 === MD3 native bg neutralised
+02:07:10.559 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+02:08:20.040 === HookCore start process=com.kuaiduizuoye.scan
+02:08:20.041 === HookCore gates hot=46 on=26 off=20
+02:08:20.041 === HookCore ready in 100ms
+02:08:20.041 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+02:08:20.041 === MD3 window themed
+02:08:20.041 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+02:08:20.082 SPLASH blocked InitActivity.x
+02:08:24.729 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+02:08:26.088 === MD3 window themed
+02:08:26.277 === MD3 native bg neutralised
+02:08:26.394 === MD3 native bg neutralised
+02:08:30.805 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+02:09:03.797 === HookCore start process=com.kuaiduizuoye.scan
+02:09:03.798 === HookCore gates hot=46 on=26 off=20
+02:09:03.798 === HookCore ready in 100ms
+02:09:03.799 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+02:09:03.799 === MD3 window themed
+02:09:03.799 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+02:09:03.827 SPLASH blocked InitActivity.x
+02:09:08.473 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+02:09:09.895 === MD3 window themed
+02:09:10.076 === MD3 native bg neutralised
+02:09:10.195 === MD3 native bg neutralised
+02:09:14.624 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+02:12:31.096 === HookCore start process=com.kuaiduizuoye.scan
+02:12:31.097 === HookCore gates hot=46 on=26 off=20
+02:12:31.097 === HookCore ready in 99ms
+02:12:31.097 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+02:12:31.098 === MD3 window themed
+02:12:31.098 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+02:12:31.133 SPLASH blocked InitActivity.x
+02:12:35.780 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+02:12:37.069 === MD3 window themed
+02:12:37.254 === MD3 native bg neutralised
+02:12:37.362 === MD3 native bg neutralised
+02:12:41.794 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+02:14:58.869 === HookCore start process=com.kuaiduizuoye.scan
+02:14:58.870 === HookCore gates hot=46 on=26 off=20
+02:14:58.871 === HookCore ready in 100ms
+02:14:58.871 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+02:14:58.871 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+02:14:58.871 === MD3 window themed
+02:14:58.916 SPLASH blocked InitActivity.x
+02:15:03.563 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+02:15:04.865 === MD3 window themed
+02:15:05.052 === MD3 native bg neutralised
+02:15:05.157 === MD3 native bg neutralised
+02:15:09.583 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+02:16:23.847 === HookCore start process=com.kuaiduizuoye.scan
+02:16:23.849 === HookCore gates hot=46 on=26 off=20
+02:16:23.849 === HookCore ready in 104ms
+02:16:23.849 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+02:16:23.849 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+02:16:23.849 === MD3 window themed
+02:16:23.899 SPLASH blocked InitActivity.x
+02:16:28.548 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+02:16:29.920 === MD3 window themed
+02:16:30.115 === MD3 native bg neutralised
+02:16:30.224 === MD3 native bg neutralised
+02:16:34.649 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+02:17:53.754 === MD3 window themed
+02:17:56.393 === HookCore start process=com.kuaiduizuoye.scan
+02:17:56.397 === HookCore gates hot=46 on=25 off=21
+02:17:56.397 === HookCore ready in 100ms
+02:17:56.397 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+02:17:56.397 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+02:17:56.397 === MD3 window themed
+02:17:56.452 SPLASH blocked InitActivity.x
+02:18:01.089 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+02:18:02.369 === MD3 window themed
+02:18:02.556 === MD3 native bg neutralised
+02:18:02.668 === MD3 native bg neutralised
+02:18:07.090 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+02:59:33.342 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+02:59:39.293 === HookCore start process=com.kuaiduizuoye.scan
+02:59:39.294 === HookCore gates hot=46 on=25 off=21
+02:59:39.294 === HookCore ready in 103ms
+02:59:39.294 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+02:59:39.294 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+02:59:39.294 === MD3 window themed
+02:59:39.345 SPLASH blocked InitActivity.x
+02:59:44.007 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+02:59:45.305 === MD3 window themed
+02:59:45.495 === MD3 native bg neutralised
+02:59:45.610 === MD3 native bg neutralised
+02:59:50.027 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+03:01:41.312 === HookCore start process=com.kuaiduizuoye.scan
+03:01:41.313 === HookCore gates hot=46 on=25 off=21
+03:01:41.313 === HookCore ready in 100ms
+03:01:41.313 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+03:01:41.313 === MD3 window themed
+03:01:41.313 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+03:01:41.346 SPLASH blocked InitActivity.x
+03:01:46.000 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+03:01:47.249 === MD3 window themed
+03:01:47.442 === MD3 native bg neutralised
+03:01:47.553 === MD3 native bg neutralised
+03:01:51.968 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+03:02:37.497 === HookCore start process=com.kuaiduizuoye.scan
+03:02:37.498 === HookCore gates hot=46 on=25 off=21
+03:02:37.499 === HookCore ready in 100ms
+03:02:37.499 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+03:02:37.499 === MD3 window themed
+03:02:37.499 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+03:02:37.525 SPLASH blocked InitActivity.x
+03:02:42.177 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+03:02:43.548 === MD3 window themed
+03:02:43.730 === MD3 native bg neutralised
+03:02:43.843 === MD3 native bg neutralised
+03:02:48.266 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+03:03:12.039 === HookCore start process=com.kuaiduizuoye.scan
+03:03:12.047 === HookCore gates hot=46 on=25 off=21
+03:03:12.048 === HookCore ready in 105ms
+03:03:12.048 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+03:03:12.048 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+03:03:12.048 === MD3 window themed
+03:03:12.104 SPLASH blocked InitActivity.x
+03:03:16.752 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+03:03:17.636 === MD3 window themed
+03:03:17.834 === MD3 native bg neutralised
+03:03:17.964 === MD3 native bg neutralised
+03:03:22.355 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+03:47:16.292 === HookCore start process=com.kuaiduizuoye.scan
+03:47:16.293 === HookCore gates hot=46 on=25 off=21
+03:47:16.293 === HookCore ready in 102ms
+03:47:16.293 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+03:47:16.293 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+03:47:16.293 === MD3 window themed
+03:47:16.355 SPLASH blocked InitActivity.x
+03:47:20.993 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+03:47:22.460 === MD3 window themed
+03:47:22.645 === MD3 native bg neutralised
+03:47:22.778 === MD3 native bg neutralised
+03:47:27.182 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+03:49:00.030 === HookCore start process=com.kuaiduizuoye.scan
+03:49:00.031 === HookCore gates hot=46 on=25 off=21
+03:49:00.032 === HookCore ready in 104ms
+03:49:00.032 === HookCore audit: ready 48/50 features, hooks 108 ok / 69 failed -> failed: ad_probe:di.a.d, ad_probe:di.a.f, ad_probe:di.a.h, ad_probe:di.a.j, ad_probe:di.a.k, rm_adconfig:di.a.d, rm_adconfig:di.a.f, rm_adconfig:di.a.h (+61) -> skipped: rm_popup:com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog (class not found), page_request_log:ps.f$e|ns.f$e (class not found), watermark_off:ov.l|mv.l (class not found)
+03:49:00.032 === MD3 window themed
+03:49:00.032 === KdKit host=7.13.0/1900 sdk=37 baseline=false
+03:49:00.082 SPLASH blocked InitActivity.x
+03:49:04.719 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+03:49:07.355 === MD3 window themed
+03:49:07.550 === MD3 native bg neutralised
+03:49:07.664 === MD3 native bg neutralised
+03:49:12.076 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+03:58:36.597 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+03:58:39.462 === HookCore start process=com.kuaiduizuoye.scan
+03:58:39.464 === HookCore gates hot=46 on=25 off=21
+03:58:39.464 === HookCore ready in 122ms
+03:58:39.464 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+03:58:39.464 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+03:58:39.469 === MD3 window themed
+03:58:39.470 blocked ad slot read: di.a.d(501)
+03:58:39.540 SPLASH blocked InitActivity.x
+03:58:39.614 === MD3 window themed
+03:58:39.846 === PROMO hid membership card view
+03:58:39.866 === MD3 native bg neutralised
+03:58:39.949 === PROMO hid membership card view
+03:58:39.982 === PROMO skipped mine vip card lottie
+03:58:40.214 POPWIN seen type=winGradeUp block=false action=PASS
+03:58:40.277 POPWIN seen type=winGradeSelect block=false action=PASS
+03:58:40.285 POPWIN seen type=winFlow block=false action=PASS
+03:58:40.352 POPWIN seen type=winUp block=false action=PASS
+03:58:40.352 UPDATE suppressed force-update popup
+03:58:44.184 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+03:58:44.336 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:01:34.815 === HookCore start process=com.kuaiduizuoye.scan
+04:01:34.818 === HookCore gates hot=46 on=22 off=24
+04:01:34.818 === HookCore ready in 115ms
+04:01:34.818 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+04:01:34.818 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+04:01:34.818 === MD3 window themed
+04:01:34.818 blocked ad slot read: di.a.d(501)
+04:01:34.992 === MD3 window themed
+04:01:35.199 === PROMO hid membership card view
+04:01:35.212 === MD3 native bg neutralised
+04:01:35.286 === PROMO hid membership card view
+04:01:35.321 === PROMO skipped mine vip card lottie
+04:01:35.570 POPWIN seen type=winGradeUp block=false action=PASS
+04:01:35.634 POPWIN seen type=winGradeSelect block=false action=PASS
+04:01:35.641 POPWIN seen type=winFlow block=false action=PASS
+04:01:35.708 POPWIN seen type=winUp block=false action=PASS
+04:01:35.708 UPDATE suppressed force-update popup
+04:01:39.515 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+04:01:39.715 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:02:03.875 === HookCore start process=com.kuaiduizuoye.scan
+04:02:03.876 === HookCore gates hot=46 on=22 off=24
+04:02:03.876 === HookCore ready in 116ms
+04:02:03.876 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+04:02:03.876 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+04:02:03.877 === MD3 window themed
+04:02:04.135 === PROMO hid membership card view
+04:02:04.151 === MD3 native bg neutralised
+04:02:04.209 === PROMO hid membership card view
+04:02:04.254 === PROMO skipped mine vip card lottie
+04:02:04.517 POPWIN seen type=winGradeUp block=false action=PASS
+04:02:04.582 POPWIN seen type=winGradeSelect block=false action=PASS
+04:02:04.590 POPWIN seen type=winFlow block=false action=PASS
+04:02:04.657 POPWIN seen type=winUp block=false action=PASS
+04:02:04.657 UPDATE suppressed force-update popup
+04:02:08.598 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:03:03.515 blocked ad slot read: di.a.d(20)
+04:03:06.636 === MD3 window themed
+04:03:06.981 NAV paisou-c53e02f1-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-result-main/paisou-c53e02f1-hycache.html?scene=k12
+04:03:07.106 NAV paisou-single-f66f9ad9-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-result-main/paisou-single-f66f9ad9-hycache.html?scene=k12
+04:03:08.279 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:03:11.432 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+04:03:54.627 === HookCore start process=com.kuaiduizuoye.scan
+04:03:54.628 === HookCore gates hot=46 on=22 off=24
+04:03:54.629 === HookCore ready in 115ms
+04:03:54.629 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+04:03:54.629 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+04:03:54.629 === MD3 window themed
+04:03:54.880 === PROMO hid membership card view
+04:03:54.894 === MD3 native bg neutralised
+04:03:54.958 === PROMO hid membership card view
+04:03:55.002 === PROMO skipped mine vip card lottie
+04:03:55.254 POPWIN seen type=winGradeUp block=false action=PASS
+04:03:55.317 POPWIN seen type=winGradeSelect block=false action=PASS
+04:03:55.325 POPWIN seen type=winFlow block=false action=PASS
+04:03:55.385 POPWIN seen type=winUp block=false action=PASS
+04:03:55.386 UPDATE suppressed force-update popup
+04:03:59.348 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:04:04.662 === MD3 window themed
+04:04:09.462 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+04:04:37.478 === MD3 window themed
+04:04:40.097 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:04:42.225 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+04:04:52.625 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:05:53.340 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:06:17.603 === MD3 window themed
+04:06:17.603 NAVACT InitActivity
+04:06:17.604 blocked ad slot read: di.a.d(501)
+04:06:22.311 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+04:06:22.573 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:06:56.959 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:07:03.096 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:07:16.239 === PROMO hid membership card view
+04:08:43.396 blocked ad slot read: di.a.d(20)
+04:08:44.034 === PROMO hid membership card view
+04:08:44.035 === PROMO hid membership card view
+04:08:48.100 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:08:48.169 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:09:31.939 blocked ad slot read: di.a.d(20)
+04:09:32.516 === PROMO hid membership card view
+04:09:36.648 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:09:37.421 === PROMO hid membership card view
+04:09:41.990 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:09:50.853 === HookCore start process=com.kuaiduizuoye.scan
+04:09:50.855 === HookCore gates hot=46 on=23 off=23
+04:09:50.855 === HookCore ready in 120ms
+04:09:50.855 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+04:09:50.855 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+04:09:50.856 === MD3 window themed
+04:09:50.858 NAVACT MainActivity
+04:09:50.995 NAV ai-home-page-2ef7e181-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+04:09:51.109 === PROMO hid membership card view
+04:09:51.117 NAV vip-buy.html | https://vip.kuaiduizuoye.com/static/hy/kd-vip/vip-buy.html?ZybScreenFull=1&hideNativeTitleBar=1&hideStatusBar=1&KdzyHide
+04:09:51.130 === MD3 native bg neutralised
+04:09:51.204 === PROMO hid membership card view
+04:09:51.246 === PROMO skipped mine vip card lottie
+04:09:51.482 POPWIN seen type=winGradeUp block=false action=PASS
+04:09:51.542 POPWIN seen type=winGradeSelect block=false action=PASS
+04:09:51.552 POPWIN seen type=winFlow block=false action=PASS
+04:09:51.618 POPWIN seen type=winUp block=false action=PASS
+04:09:51.618 UPDATE suppressed force-update popup
+04:09:53.458 === MD3 window themed
+04:09:53.799 NAV paisou-c53e02f1-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-result-main/paisou-c53e02f1-hycache.html?scene=k12
+04:09:53.905 NAV paisou-single-f66f9ad9-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-result-main/paisou-single-f66f9ad9-hycache.html?scene=k12
+04:09:55.038 NAV ai-calculator-page-27a7d2f5-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+04:09:55.658 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:09:58.238 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+04:11:11.722 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+04:11:50.121 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+04:11:51.313 === MD3 window themed
+04:11:51.314 blocked ad slot read: di.a.d(501)
+04:11:56.019 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+04:11:56.374 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:12:08.388 === MD3 window themed
+04:12:08.389 blocked ad slot read: di.a.d(501)
+04:12:08.418 SPLASH blocked InitActivity.x
+04:12:11.917 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:12:13.098 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+04:12:13.151 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:14:07.303 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:32:11.299 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:45:03.010 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:57:03.335 === HookCore start process=com.kuaiduizuoye.scan
+04:57:03.337 === HookCore gates hot=46 on=23 off=23
+04:57:03.337 === HookCore ready in 119ms
+04:57:03.337 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+04:57:03.337 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+04:57:03.338 === MD3 window themed
+04:57:03.340 blocked ad slot read: di.a.d(501)
+04:57:03.400 SPLASH blocked InitActivity.x
+04:57:03.513 === MD3 window themed
+04:57:03.741 === PROMO hid membership card view
+04:57:03.765 === MD3 native bg neutralised
+04:57:03.842 === PROMO hid membership card view
+04:57:03.877 === PROMO skipped mine vip card lottie
+04:57:04.122 POPWIN seen type=winGradeUp block=false action=PASS
+04:57:04.184 POPWIN seen type=winGradeSelect block=false action=PASS
+04:57:04.186 POPWIN seen type=winFlow block=false action=PASS
+04:57:04.244 POPWIN seen type=winUp block=false action=PASS
+04:57:04.244 UPDATE suppressed force-update popup
+04:57:08.077 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+04:57:08.233 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+04:59:46.755 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:19:18.888 === HookCore start process=com.kuaiduizuoye.scan
+05:19:18.889 === HookCore gates hot=46 on=26 off=20
+05:19:18.889 === HookCore ready in 116ms
+05:19:18.889 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+05:19:18.889 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+05:19:18.899 === MD3 window themed
+05:19:18.901 blocked ad slot read: di.a.d(501)
+05:19:18.971 SPLASH blocked InitActivity.x
+05:19:19.059 === MD3 window themed
+05:19:19.276 === PROMO hid membership card view
+05:19:19.294 === MD3 native bg neutralised
+05:19:19.357 === PROMO hid membership card view
+05:19:19.406 === PROMO skipped mine vip card lottie
+05:19:19.603 POPWIN seen type=winGradeUp block=false action=PASS
+05:19:19.687 POPWIN seen type=winGradeSelect block=false action=PASS
+05:19:19.696 POPWIN seen type=winFlow block=false action=PASS
+05:19:19.755 POPWIN seen type=winUp block=false action=PASS
+05:19:19.755 UPDATE suppressed force-update popup
+05:19:20.651 === PROMO hid membership card view
+05:19:23.240 === PROMO hid membership card view
+05:19:23.617 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+05:19:23.784 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:19:25.379 === PROMO hid membership card view
+05:20:34.167 === PROMO hid membership card view
+05:21:11.974 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:21:29.449 === MD3 window themed
+05:21:31.070 === PROMO hid membership card view
+05:21:31.701 === MD3 window themed
+05:21:31.949 VIP unlock applied
+05:21:31.952 ADBLOCK di.a.j -> false
+05:21:31.953 blocked ad slot read: di.a.d(505)
+05:21:31.963 ADBLOCK di.a.j -> false
+05:21:31.963 ADBLOCK di.a.j -> false
+05:21:33.690 VIP unlock applied
+05:21:33.883 === MD3 window themed
+05:21:34.160 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:21:35.320 ADBLOCK di.a.j -> false
+05:21:35.321 ADBLOCK di.a.j -> false
+05:21:36.427 ONBOARD giveup where="dialog WaitingDialog" tries=6 decorReady=true
+05:21:36.427 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+05:21:36.900 === MD3 window themed
+05:21:36.900 SCREENSHOT allow | scope=book
+05:21:36.907 VIP unlock applied
+05:21:36.908 BOOKHD hd forced
+05:21:36.908 ADBLOCK di.a.j -> false
+05:21:36.909 blocked ad slot read: di.a.d(510)
+05:21:36.911 ADBLOCK di.a.j -> false
+05:21:36.916 BOOKZOOM 5.0 -> 12.0
+05:21:36.921 blocked ad slot read: di.a.d(510)
+05:21:36.921 blocked ad slot read: di.a.d(19)
+05:21:36.921 BOOKHD hd forced
+05:21:36.923 BOOKZOOM 5.0 -> 12.0
+05:21:36.923 BOOKHD hd forced
+05:21:36.924 BOOKZOOM 5.0 -> 12.0
+05:21:36.925 BOOKHD hd forced
+05:21:38.407 ONBOARD giveup where="dialog WaitingDialog" tries=6 decorReady=true
+05:21:38.596 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+05:21:40.023 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+05:21:40.218 BOOKDL start book=book pages=33
+05:21:41.611 ONBOARD giveup where="activity BookCompleteDetailsPictureBrowseActivity" tries=6 decorReady=true
+05:21:44.710 BOOKZOOM 5.0 -> 12.0
+05:21:44.711 BOOKHD hd forced
+05:21:51.569 BOOKDL done 已保存 33/33 → Pictures/KdKit
+05:21:58.035 ADBLOCK di.a.j -> false
+05:21:59.709 ADBLOCK di.a.j -> false
+05:21:59.709 ADBLOCK di.a.j -> false
+05:22:01.716 === MD3 window themed
+05:22:01.716 SCREENSHOT allow | scope=book
+05:22:01.723 VIP unlock applied
+05:22:01.724 ADBLOCK di.a.j -> false
+05:22:01.724 blocked ad slot read: di.a.d(510)
+05:22:01.726 ADBLOCK di.a.j -> false
+05:22:01.731 BOOKZOOM 5.0 -> 12.0
+05:22:02.733 ONBOARD giveup where="activity BookCompleteDetailsPictureBrowseActivity" tries=6 decorReady=true
+05:22:03.553 ONBOARD giveup where="dialog AlertDialog" tries=6 decorReady=true
+05:22:04.420 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+05:22:06.432 ONBOARD giveup where="activity BookCompleteDetailsPictureBrowseActivity" tries=6 decorReady=true
+05:22:09.955 ADBLOCK di.a.j -> false
+05:22:09.956 ADBLOCK di.a.j -> false
+05:22:11.685 === PROMO hid membership card view
+05:22:13.629 === MD3 window themed
+05:22:14.670 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+05:22:15.513 === MD3 window themed
+05:22:16.324 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:22:17.456 === MD3 window themed
+05:22:18.411 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+05:22:19.595 === MD3 window themed
+05:22:20.234 ONBOARD giveup where="activity PicSearchPortraitLoadingV3Activity" tries=6 decorReady=true
+05:22:21.832 === PROMO hid membership card view
+05:22:22.198 ONBOARD giveup where="activity PicManySearchPortraitResultV3Activity" tries=6 decorReady=true
+05:22:24.351 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+05:22:25.005 === MD3 window themed
+05:22:25.463 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:22:26.099 === MD3 window themed
+05:22:28.067 === MD3 window themed
+05:22:29.761 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+05:22:30.830 ONBOARD giveup where="activity PicSearchPortraitLoadingV3Activity" tries=6 decorReady=true
+05:22:32.821 ONBOARD giveup where="activity PicManySearchPortraitResultV3Activity" tries=6 decorReady=true
+05:25:04.191 === HookCore start process=com.kuaiduizuoye.scan
+05:25:04.193 === HookCore gates hot=46 on=26 off=20
+05:25:04.193 === HookCore ready in 117ms
+05:25:04.193 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+05:25:04.193 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+05:25:04.193 === MD3 window themed (dark)
+05:25:04.193 blocked ad slot read: di.a.d(501)
+05:25:04.262 SPLASH blocked InitActivity.x
+05:25:04.382 === MD3 window themed (dark)
+05:25:04.579 DARK MainActivity recoloured=22
+05:25:04.593 DARK MainActivity recoloured=18
+05:25:04.626 === PROMO hid membership card view
+05:25:04.708 DARK MainActivity recoloured=27
+05:25:04.727 DARK MainActivity recoloured=29
+05:25:04.743 === PROMO hid membership card view
+05:25:04.786 === PROMO skipped mine vip card lottie
+05:25:05.052 POPWIN seen type=winGradeUp block=false action=PASS
+05:25:05.113 POPWIN seen type=winGradeSelect block=false action=PASS
+05:25:05.121 POPWIN seen type=winFlow block=false action=PASS
+05:25:05.187 POPWIN seen type=winUp block=false action=PASS
+05:25:05.188 UPDATE suppressed force-update popup
+05:25:05.294 DARK MainActivity recoloured=33
+05:25:05.299 DARK MainActivity recoloured=33
+05:25:05.878 === PROMO hid membership card view
+05:25:06.391 DARK MainActivity recoloured=33
+05:25:06.424 DARK MainActivity recoloured=33
+05:25:08.394 DARK MainActivity recoloured=33
+05:25:08.402 DARK MainActivity recoloured=33
+05:25:08.766 === PROMO hid membership card view
+05:25:08.965 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+05:25:09.105 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:25:12.544 === PROMO hid membership card view
+05:25:17.058 === PROMO hid membership card view
+05:25:17.177 === MD3 window themed (dark)
+05:25:17.211 DARK SearchScanCodeResultActivity recoloured=1
+05:25:17.343 VIP unlock applied
+05:25:17.349 ADBLOCK di.a.j -> false
+05:25:17.349 blocked ad slot read: di.a.d(505)
+05:25:17.357 ADBLOCK di.a.j -> false
+05:25:17.357 ADBLOCK di.a.j -> false
+05:25:17.440 DARK SearchScanCodeResultActivity recoloured=25
+05:25:19.196 DARK SearchScanCodeResultActivity recoloured=4
+05:25:21.912 ONBOARD giveup where="dialog WaitingDialog" tries=6 decorReady=true
+05:25:21.914 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+05:25:26.736 ONBOARD giveup where="dialog AlertDialog" tries=6 decorReady=true
+05:25:50.510 === MD3 window themed
+05:25:50.556 VIP unlock applied
+05:25:50.559 ADBLOCK di.a.j -> false
+05:25:50.565 blocked ad slot read: di.a.d(505)
+05:25:50.577 ADBLOCK di.a.j -> false
+05:25:50.577 ADBLOCK di.a.j -> false
+05:25:50.879 VIP unlock applied
+05:25:50.880 ADBLOCK di.a.j -> false
+05:25:50.880 blocked ad slot read: di.a.d(505)
+05:25:55.247 ONBOARD giveup where="dialog WaitingDialog" tries=6 decorReady=true
+05:25:55.283 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+05:26:07.456 ADBLOCK di.a.j -> false
+05:26:07.456 ADBLOCK di.a.j -> false
+05:26:07.941 === MD3 window themed
+05:26:08.023 === PROMO hid membership card view
+05:26:08.040 === MD3 native bg neutralised
+05:26:08.103 === PROMO hid membership card view
+05:26:08.109 === PROMO skipped mine vip card lottie
+05:26:08.373 POPWIN seen type=winGradeUp block=false action=PASS
+05:26:08.419 POPWIN seen type=winGradeSelect block=false action=PASS
+05:26:08.420 POPWIN seen type=winFlow block=false action=PASS
+05:26:08.473 POPWIN seen type=winUp block=false action=PASS
+05:26:08.473 UPDATE suppressed force-update popup
+05:27:10.133 === HookCore start process=com.kuaiduizuoye.scan
+05:27:10.137 === HookCore gates hot=46 on=26 off=20
+05:27:10.137 === HookCore ready in 118ms
+05:27:10.137 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+05:27:10.137 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+05:27:10.137 === MD3 window themed
+05:27:10.137 blocked ad slot read: di.a.d(501)
+05:27:10.196 SPLASH blocked InitActivity.x
+05:27:10.327 === MD3 window themed
+05:27:10.566 === PROMO hid membership card view
+05:27:10.590 === MD3 native bg neutralised
+05:27:10.650 === PROMO hid membership card view
+05:27:10.694 === PROMO skipped mine vip card lottie
+05:27:10.943 POPWIN seen type=winGradeUp block=false action=PASS
+05:27:11.001 POPWIN seen type=winGradeSelect block=false action=PASS
+05:27:11.009 POPWIN seen type=winFlow block=false action=PASS
+05:27:11.076 POPWIN seen type=winUp block=false action=PASS
+05:27:11.076 UPDATE suppressed force-update popup
+05:27:11.595 === MD3 window themed
+05:27:13.035 === MD3 window themed
+05:27:14.845 === MD3 window themed
+05:27:14.897 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+05:27:15.052 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:27:16.378 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+05:27:17.754 ONBOARD giveup where="activity PicSearchPortraitLoadingV3Activity" tries=6 decorReady=true
+05:27:19.581 ONBOARD giveup where="activity PicManySearchPortraitResultV3Activity" tries=6 decorReady=true
+05:27:40.437 === MD3 window themed
+05:27:42.821 === PROMO hid membership card view
+05:27:43.948 === MD3 window themed
+05:27:44.862 ONBOARD giveup where="activity PicManySearchPortraitResultV3Activity" tries=6 decorReady=true
+05:27:45.207 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+05:27:46.262 === MD3 window themed
+05:27:46.695 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:27:48.660 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+05:27:50.968 === MD3 window themed
+05:27:50.986 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+05:27:55.677 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+05:27:56.472 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+05:27:56.931 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+05:32:34.201 === PROMO hid membership card view
+05:32:38.694 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:43:06.224 === MD3 window themed
+05:43:06.374 VIP unlock applied
+05:43:06.379 ADBLOCK di.a.j -> false
+05:43:06.379 blocked ad slot read: di.a.d(505)
+05:43:06.386 ADBLOCK di.a.j -> false
+05:43:06.386 ADBLOCK di.a.j -> false
+05:43:10.947 ONBOARD giveup where="dialog WaitingDialog" tries=6 decorReady=true
+05:43:10.948 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+05:44:16.470 === MD3 window themed
+05:44:21.177 ONBOARD giveup where="activity ParentAuthActivity" tries=6 decorReady=true
+05:46:55.305 ADBLOCK di.a.j -> false
+05:46:55.309 ADBLOCK di.a.j -> false
+05:47:00.011 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+05:49:44.735 === HookCore start process=com.kuaiduizuoye.scan
+05:49:44.736 === HookCore gates hot=46 on=26 off=20
+05:49:44.736 === HookCore ready in 118ms
+05:49:44.736 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+05:49:44.736 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+05:49:44.736 === MD3 window themed
+05:49:44.992 === PROMO hid membership card view
+05:49:45.020 === MD3 native bg neutralised
+05:49:45.090 === PROMO hid membership card view
+05:49:45.147 === PROMO skipped mine vip card lottie
+05:49:45.381 POPWIN seen type=winGradeUp block=false action=PASS
+05:49:45.442 POPWIN seen type=winGradeSelect block=false action=PASS
+05:49:45.450 POPWIN seen type=winFlow block=false action=PASS
+05:49:45.517 POPWIN seen type=winUp block=false action=PASS
+05:49:45.517 UPDATE suppressed force-update popup
+05:49:49.455 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:49:52.322 === MD3 window themed
+05:49:57.032 ONBOARD giveup where="activity ParentAuthActivity" tries=6 decorReady=true
+05:51:45.429 === MD3 window themed
+05:51:45.432 blocked ad slot read: di.a.d(501)
+05:51:45.462 SPLASH blocked InitActivity.x
+05:51:45.708 === MD3 window themed
+05:51:50.137 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+05:51:50.387 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:51:50.421 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+05:58:41.272 === HookCore start process=com.kuaiduizuoye.scan
+05:58:41.273 === HookCore gates hot=46 on=26 off=20
+05:58:41.274 === HookCore ready in 119ms
+05:58:41.274 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+05:58:41.274 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+05:58:41.274 === MD3 window themed
+05:58:41.538 === PROMO hid membership card view
+05:58:41.558 === MD3 native bg neutralised
+05:58:41.614 === PROMO hid membership card view
+05:58:41.674 === PROMO skipped mine vip card lottie
+05:58:41.935 POPWIN seen type=winGradeUp block=false action=PASS
+05:58:41.991 POPWIN seen type=winGradeSelect block=false action=PASS
+05:58:42.001 POPWIN seen type=winFlow block=false action=PASS
+05:58:42.066 POPWIN seen type=winUp block=false action=PASS
+05:58:42.067 UPDATE suppressed force-update popup
+05:58:45.997 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+05:58:48.853 === MD3 window themed
+05:58:53.564 ONBOARD giveup where="activity ParentAuthActivity" tries=6 decorReady=true
+05:59:18.156 === HookCore start process=com.kuaiduizuoye.scan
+05:59:18.157 === HookCore gates hot=46 on=26 off=20
+05:59:18.157 === HookCore ready in 117ms
+05:59:18.157 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+05:59:18.157 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+05:59:18.157 === MD3 window themed
+05:59:18.424 === PROMO hid membership card view
+05:59:18.440 === MD3 native bg neutralised
+05:59:18.495 === PROMO hid membership card view
+05:59:18.570 === PROMO skipped mine vip card lottie
+05:59:18.818 POPWIN seen type=winGradeUp block=false action=PASS
+05:59:18.877 POPWIN seen type=winGradeSelect block=false action=PASS
+05:59:18.885 POPWIN seen type=winFlow block=false action=PASS
+05:59:18.953 POPWIN seen type=winUp block=false action=PASS
+05:59:18.953 UPDATE suppressed force-update popup
+05:59:22.875 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:00:07.354 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:00:33.207 === MD3 window themed
+06:00:37.943 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+06:00:49.393 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:01:30.006 === HookCore start process=com.kuaiduizuoye.scan
+06:01:30.008 === HookCore gates hot=46 on=26 off=20
+06:01:30.008 === HookCore ready in 117ms
+06:01:30.008 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+06:01:30.008 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:01:30.008 === MD3 window themed
+06:01:30.251 === PROMO hid membership card view
+06:01:30.280 === MD3 native bg neutralised
+06:01:30.337 === PROMO hid membership card view
+06:01:30.390 === PROMO skipped mine vip card lottie
+06:01:30.627 POPWIN seen type=winGradeUp block=false action=PASS
+06:01:30.692 POPWIN seen type=winGradeSelect block=false action=PASS
+06:01:30.701 POPWIN seen type=winFlow block=false action=PASS
+06:01:30.774 POPWIN seen type=winUp block=false action=PASS
+06:01:30.774 UPDATE suppressed force-update popup
+06:01:34.730 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:01:37.592 === MD3 window themed
+06:01:37.593 blocked ad slot read: di.a.d(501)
+06:01:37.611 SPLASH blocked InitActivity.x
+06:01:37.770 === MD3 window themed
+06:01:42.299 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:01:42.456 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:01:42.485 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+06:01:44.301 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:02:01.957 === MD3 window themed
+06:02:06.746 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+06:02:14.597 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:02:31.949 === MD3 window themed
+06:02:31.950 blocked ad slot read: di.a.d(501)
+06:02:31.964 SPLASH blocked InitActivity.x
+06:02:32.007 === MD3 window themed
+06:02:36.655 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:02:36.691 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:02:36.724 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+06:03:35.481 === MD3 window themed
+06:03:35.482 blocked ad slot read: di.a.d(501)
+06:03:35.502 SPLASH blocked InitActivity.x
+06:03:35.542 === MD3 window themed
+06:03:40.189 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:03:40.225 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:03:40.252 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+06:04:56.678 === HookCore start process=com.kuaiduizuoye.scan
+06:04:56.680 === HookCore gates hot=46 on=26 off=20
+06:04:56.680 === HookCore ready in 118ms
+06:04:56.680 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+06:04:56.680 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:04:56.682 === MD3 window themed
+06:04:56.934 === PROMO hid membership card view
+06:04:56.948 === MD3 native bg neutralised
+06:04:57.022 === PROMO hid membership card view
+06:04:57.101 === PROMO skipped mine vip card lottie
+06:04:57.288 POPWIN seen type=winGradeUp block=false action=PASS
+06:04:57.343 POPWIN seen type=winGradeSelect block=false action=PASS
+06:04:57.351 POPWIN seen type=winFlow block=false action=PASS
+06:04:57.410 POPWIN seen type=winUp block=false action=PASS
+06:04:57.411 UPDATE suppressed force-update popup
+06:05:01.405 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:05:09.009 === MD3 window themed
+06:05:09.011 blocked ad slot read: di.a.d(501)
+06:05:09.032 SPLASH blocked InitActivity.x
+06:05:10.075 === MD3 window themed
+06:05:13.717 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:05:14.759 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:05:14.789 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+06:10:31.585 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:11:17.912 === MD3 window themed
+06:11:18.003 === PROMO hid membership card view
+06:11:18.316 === PROMO hid membership card view
+06:11:18.323 === PROMO skipped mine vip card lottie
+06:11:18.555 POPWIN seen type=winGradeUp block=false action=PASS
+06:11:18.597 POPWIN seen type=winGradeSelect block=false action=PASS
+06:11:18.597 POPWIN seen type=winFlow block=false action=PASS
+06:11:18.646 POPWIN seen type=winUp block=false action=PASS
+06:11:18.646 UPDATE suppressed force-update popup
+06:11:20.245 === PROMO hid membership card view
+06:11:22.625 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:12:21.620 === MD3 window themed
+06:12:21.835 VIP unlock applied
+06:12:21.839 ADBLOCK di.a.j -> false
+06:12:21.839 blocked ad slot read: di.a.d(505)
+06:12:21.849 ADBLOCK di.a.j -> false
+06:12:21.851 ADBLOCK di.a.j -> false
+06:12:26.339 ONBOARD giveup where="dialog WaitingDialog" tries=6 decorReady=true
+06:12:26.339 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+06:12:43.480 === PROMO hid membership card view
+06:12:44.645 === MD3 window themed
+06:12:44.891 VIP unlock applied
+06:12:48.051 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:12:49.355 ONBOARD giveup where="dialog WaitingDialog" tries=6 decorReady=true
+06:12:49.357 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+06:13:12.512 === HookCore start process=com.kuaiduizuoye.scan
+06:13:12.514 === HookCore gates hot=46 on=26 off=20
+06:13:12.514 === HookCore ready in 117ms
+06:13:12.514 === HookCore audit: ready 48/50 features, hooks 180 ok / 0 failed
+06:13:12.514 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:13:12.514 === MD3 window themed
+06:13:12.766 === PROMO hid membership card view
+06:13:12.791 === MD3 native bg neutralised
+06:13:12.874 === PROMO hid membership card view
+06:13:12.910 === PROMO skipped mine vip card lottie
+06:13:13.155 POPWIN seen type=winGradeUp block=false action=PASS
+06:13:13.219 POPWIN seen type=winGradeSelect block=false action=PASS
+06:13:13.226 POPWIN seen type=winFlow block=false action=PASS
+06:13:13.293 POPWIN seen type=winUp block=false action=PASS
+06:13:13.293 UPDATE suppressed force-update popup
+06:13:17.233 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:13:24.841 === MD3 window themed
+06:13:24.844 blocked ad slot read: di.a.d(501)
+06:13:24.862 SPLASH blocked InitActivity.x
+06:13:25.040 === MD3 window themed
+06:13:29.554 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:13:29.724 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:13:29.750 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+06:15:46.080 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:20:03.261 === HookCore start process=com.kuaiduizuoye.scan
+06:20:03.267 === HookCore gates hot=46 on=26 off=20
+06:20:03.267 === HookCore ready in 123ms
+06:20:03.267 === HookCore audit: ready 48/50 features, hooks 181 ok / 0 failed
+06:20:03.268 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:20:03.268 === MD3 window themed
+06:20:03.268 blocked ad slot read: di.a.d(501)
+06:20:03.330 SPLASH blocked InitActivity.x
+06:20:03.413 === MD3 window themed
+06:20:03.640 === PROMO hid membership card view
+06:20:03.661 === MD3 native bg neutralised
+06:20:03.725 === PROMO hid membership card view
+06:20:03.767 === PROMO skipped mine vip card lottie
+06:20:06.375 POPWIN seen type=winGradeUp block=false action=PASS
+06:20:06.446 POPWIN seen type=winGradeSelect block=false action=PASS
+06:20:06.446 POPWIN seen type=winFlow block=false action=PASS
+06:20:06.498 POPWIN seen type=winUp block=false action=PASS
+06:20:06.499 UPDATE suppressed force-update popup
+06:20:07.994 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:20:08.134 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:20:36.065 === PROMO hid membership card view
+06:20:37.588 === MD3 window themed
+06:20:37.860 VIP unlock applied
+06:20:38.755 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:20:42.314 ONBOARD giveup where="dialog WaitingDialog" tries=6 decorReady=true
+06:20:42.315 ONBOARD giveup where="activity SearchScanCodeResultActivity" tries=6 decorReady=true
+06:20:49.607 === HookCore start process=com.kuaiduizuoye.scan
+06:20:49.609 === HookCore gates hot=46 on=26 off=20
+06:20:49.609 === HookCore ready in 127ms
+06:20:49.609 === HookCore audit: ready 48/50 features, hooks 181 ok / 0 failed
+06:20:49.609 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:20:49.630 === MD3 window themed
+06:20:49.632 blocked ad slot read: di.a.d(501)
+06:20:49.698 SPLASH blocked InitActivity.x
+06:20:50.630 === MD3 window themed
+06:20:50.844 === PROMO hid membership card view
+06:20:50.863 === MD3 native bg neutralised
+06:20:51.223 === PROMO hid membership card view
+06:20:51.251 === PROMO skipped mine vip card lottie
+06:20:52.031 POPWIN seen type=winGradeUp block=false action=PASS
+06:20:52.109 POPWIN seen type=winGradeSelect block=false action=PASS
+06:20:52.119 POPWIN seen type=winFlow block=false action=PASS
+06:20:52.192 POPWIN seen type=winUp block=false action=PASS
+06:20:52.193 UPDATE suppressed force-update popup
+06:20:54.407 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:20:55.349 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:21:34.577 === HookCore start process=com.kuaiduizuoye.scan
+06:21:34.578 === HookCore gates hot=46 on=26 off=20
+06:21:34.578 === HookCore ready in 124ms
+06:21:34.578 === HookCore audit: ready 48/50 features, hooks 181 ok / 0 failed
+06:21:34.578 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:21:34.591 === MD3 window themed
+06:21:34.593 blocked ad slot read: di.a.d(501)
+06:21:34.663 SPLASH blocked InitActivity.x
+06:21:34.789 === MD3 window themed
+06:21:35.043 === PROMO hid membership card view
+06:21:35.070 === MD3 native bg neutralised
+06:21:35.139 === PROMO hid membership card view
+06:21:35.207 === PROMO skipped mine vip card lottie
+06:21:35.425 POPWIN seen type=winGradeUp block=false action=PASS
+06:21:35.481 POPWIN seen type=winGradeSelect block=false action=PASS
+06:21:35.491 POPWIN seen type=winFlow block=false action=PASS
+06:21:35.547 POPWIN seen type=winUp block=false action=PASS
+06:21:35.547 UPDATE suppressed force-update popup
+06:21:39.347 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:21:39.513 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:22:06.204 === MD3 window themed
+06:22:09.108 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:22:10.983 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+06:23:21.693 === HookCore start process=com.kuaiduizuoye.scan
+06:23:21.697 === HookCore gates hot=46 on=26 off=20
+06:23:21.703 === HookCore ready in 124ms
+06:23:21.703 === HookCore audit: ready 48/50 features, hooks 181 ok / 0 failed
+06:23:21.703 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:23:21.703 === MD3 window themed
+06:23:21.703 blocked ad slot read: di.a.d(501)
+06:23:21.765 SPLASH blocked InitActivity.x
+06:23:21.882 === MD3 window themed
+06:23:22.154 === PROMO hid membership card view
+06:23:22.184 === MD3 native bg neutralised
+06:23:23.321 === PROMO hid membership card view
+06:23:23.360 === PROMO skipped mine vip card lottie
+06:23:24.872 POPWIN seen type=winGradeUp block=false action=PASS
+06:23:25.044 POPWIN seen type=winGradeSelect block=false action=PASS
+06:23:25.052 POPWIN seen type=winFlow block=false action=PASS
+06:23:25.107 POPWIN seen type=winUp block=false action=PASS
+06:23:25.108 UPDATE suppressed force-update popup
+06:23:26.428 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:23:26.605 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:23:49.919 === HookCore start process=com.kuaiduizuoye.scan
+06:23:49.920 === HookCore gates hot=46 on=26 off=20
+06:23:49.920 === HookCore ready in 123ms
+06:23:49.920 === HookCore audit: ready 48/50 features, hooks 181 ok / 0 failed
+06:23:49.920 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:23:49.940 === MD3 window themed
+06:23:49.942 blocked ad slot read: di.a.d(501)
+06:23:50.014 SPLASH blocked InitActivity.x
+06:23:50.124 === MD3 window themed
+06:23:50.350 === PROMO hid membership card view
+06:23:50.365 === MD3 native bg neutralised
+06:23:50.471 === PROMO hid membership card view
+06:23:50.496 === PROMO skipped mine vip card lottie
+06:23:50.894 POPWIN seen type=winGradeUp block=false action=PASS
+06:23:50.972 POPWIN seen type=winGradeSelect block=false action=PASS
+06:23:50.980 POPWIN seen type=winFlow block=false action=PASS
+06:23:51.047 POPWIN seen type=winUp block=false action=PASS
+06:23:51.047 UPDATE suppressed force-update popup
+06:23:54.651 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:23:54.850 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:24:22.452 === HookCore start process=com.kuaiduizuoye.scan
+06:24:22.454 === HookCore gates hot=46 on=26 off=20
+06:24:22.454 === HookCore ready in 158ms
+06:24:22.454 === HookCore audit: ready 48/50 features, hooks 181 ok / 0 failed
+06:24:22.454 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:24:22.530 === MD3 window themed
+06:24:22.534 blocked ad slot read: di.a.d(501)
+06:24:22.577 SPLASH blocked InitActivity.x
+06:24:23.640 === MD3 window themed
+06:24:23.864 === PROMO hid membership card view
+06:24:23.883 === MD3 native bg neutralised
+06:24:23.952 === PROMO hid membership card view
+06:24:24.012 === PROMO skipped mine vip card lottie
+06:24:24.391 POPWIN seen type=winGradeUp block=false action=PASS
+06:24:24.470 POPWIN seen type=winGradeSelect block=false action=PASS
+06:24:24.479 POPWIN seen type=winFlow block=false action=PASS
+06:24:24.554 POPWIN seen type=winUp block=false action=PASS
+06:24:24.557 UPDATE suppressed force-update popup
+06:24:27.396 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:24:28.361 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:25:02.830 === HookCore start process=com.kuaiduizuoye.scan
+06:25:02.831 === HookCore gates hot=46 on=26 off=20
+06:25:02.831 === HookCore ready in 157ms
+06:25:02.831 === HookCore audit: ready 48/50 features, hooks 181 ok / 0 failed
+06:25:02.831 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:25:02.871 === MD3 window themed
+06:25:02.874 blocked ad slot read: di.a.d(501)
+06:25:02.956 SPLASH blocked InitActivity.x
+06:25:03.356 === MD3 window themed
+06:25:03.604 === PROMO hid membership card view
+06:25:03.625 === MD3 native bg neutralised
+06:25:04.330 === PROMO hid membership card view
+06:25:04.364 === PROMO skipped mine vip card lottie
+06:25:04.700 POPWIN seen type=winGradeUp block=false action=PASS
+06:25:04.834 POPWIN seen type=winGradeSelect block=false action=PASS
+06:25:04.843 POPWIN seen type=winFlow block=false action=PASS
+06:25:04.897 POPWIN seen type=winUp block=false action=PASS
+06:25:04.898 UPDATE suppressed force-update popup
+06:25:07.778 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:25:08.085 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:28:09.319 === MD3 window themed
+06:28:09.322 blocked ad slot read: di.a.d(501)
+06:28:09.340 SPLASH blocked InitActivity.x
+06:28:14.029 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:28:14.070 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:30:56.732 === HookCore start process=com.kuaiduizuoye.scan
+06:30:56.737 === HookCore gates hot=46 on=26 off=20
+06:30:56.737 === HookCore ready in 129ms
+06:30:56.737 === HookCore audit: ready 48/50 features, hooks 181 ok / 0 failed
+06:30:56.737 === runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,dark_mode=11/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,log_sink=6/0/0,md3_skin=2/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=1/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=10/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_unlock=4/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+06:30:56.737 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:30:56.749 === MD3 window themed
+06:30:56.750 blocked ad slot read: di.a.d(501)
+06:30:56.837 SPLASH blocked InitActivity.x
+06:30:56.963 === MD3 window themed
+06:30:57.197 === PROMO hid membership card view
+06:30:57.222 === MD3 native bg neutralised
+06:30:57.311 === PROMO hid membership card view
+06:30:57.367 === PROMO skipped mine vip card lottie
+06:30:57.768 POPWIN seen type=winGradeUp block=false action=PASS
+06:30:57.825 POPWIN seen type=winGradeSelect block=false action=PASS
+06:30:57.833 POPWIN seen type=winFlow block=false action=PASS
+06:30:57.908 POPWIN seen type=winUp block=false action=PASS
+06:30:57.908 UPDATE suppressed force-update popup
+06:31:01.521 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:31:01.682 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:32:01.287 === PROMO hid membership card view
+06:32:03.858 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:32:41.027 === MD3 window themed
+06:32:45.742 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+06:33:29.408 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+06:35:27.147 === HookCore start process=com.kuaiduizuoye.scan
+06:35:27.149 === HookCore gates hot=46 on=26 off=20
+06:35:27.149 === HookCore ready in 124ms
+06:35:27.149 === HookCore audit: ready 48/48 features, hooks 181 ok / 0 failed / 0 skipped
+06:35:27.149 === runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,dark_mode=11/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,log_sink=6/0/0,md3_skin=2/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=1/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=10/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_unlock=4/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+06:35:27.149 === KdKit host=7.13.0/1900 sdk=37 baseline=true
+06:35:27.172 === MD3 window themed
+06:35:27.176 blocked ad slot read: di.a.d(501)
+06:35:27.245 SPLASH blocked InitActivity.x
+06:35:27.356 === MD3 window themed
+06:35:27.644 === PROMO hid membership card view
+06:35:27.690 === MD3 native bg neutralised
+06:35:27.775 === PROMO hid membership card view
+06:35:27.825 === PROMO skipped mine vip card lottie
+06:35:28.014 === MD3 window themed
+06:35:28.094 POPWIN seen type=winGradeUp block=false action=PASS
+06:35:28.153 POPWIN seen type=winGradeSelect block=false action=PASS
+06:35:28.161 POPWIN seen type=winFlow block=false action=PASS
+06:35:28.219 POPWIN seen type=winUp block=false action=PASS
+06:35:28.219 UPDATE suppressed force-update popup
+06:35:31.964 ONBOARD giveup where="activity InitActivity" tries=6 decorReady=true
+06:35:32.116 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+06:35:32.731 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true
+06:36:07.369 ONBOARD giveup where="activity CommonCacheHybridActivity" tries=6 decorReady=true

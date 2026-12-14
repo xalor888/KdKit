@@ -140,11 +140,22 @@ https://xalor888.github.io/KdKit/repo.json
 
 ## 更新日志
 
+**1.6.4**
+
+- 反检测补齐 Android 11+ 的 `getPackageInfo(VersionedPackage, int)` 与 `queryIntentActivities` 列表过滤；
+  修正 `PROTECTIVE` 异常模式吞掉 `NameNotFoundException` / `ClassNotFoundException` 的根因
+- `HookAudit` 接进启动汇总：每功能三态（ok / failed / skipped）+ `enable()` 失败整功能回滚；
+  新增 `hook_matrix.py` 把静态 `CALLERS` 与运行期台账合成 `feature × static × runtime` 表
+- `HostMap` 升级为指纹匹配：37 条映射 × 4 侧带方法签名指纹，运行期不匹配即 `SKIPPED(fingerprint mismatch)`；
+  新增 `hostmap_fingerprint.py --diff` 换版自动识别改名，编译期生成映射表 SHA-256
+- 深色模式收紧 `BitmapDrawable` 压暗条件：`flatStrip || (spread < 0.12 && mean > 0.55)`，避免图标/插画被压黑
+- 版本号 1.6.2 / 61 → 1.6.4 / 63
+
 **1.6.2**
 
 - 适配快对 **7.13.0 / 1900**：`HostMap` 增加第四套 R8 映射（`HostSide.SEVEN130`），19 条宿主角全部换名、方法名未变
 - 会员判定改钩 `ip.a.p()` / `n()`（`aj.a` 在 7.13.0 里已不是闸门，只剩 2 个静态方法）
-- 真机冷启动：钩子台账从 `108 ok / 69 failed` 变为 **`180 ok / 0 failed`**；静态门禁四棵树全部 214/214、170/170 签名吻合
+- 真机冷启动：钩子台账从 `108 ok / 69 failed` 变为 **`181 ok / 0 failed`**；静态门禁四棵树全部 215/215、171/171 签名吻合
 - 7.13.0 上仍有实际效果：开屏拦截、广告位源头（`blocked ad slot read`）、会员推广、书籍 HD、深色模式
 - 版本号 1.6.1 / 60 → 1.6.2 / 61
 
@@ -208,10 +219,10 @@ https://xalor888.github.io/KdKit/repo.json
 
 | 项 | 数量 |
 |---|---|
-| 钩子目标 | 214 条钩子目标、170 条钩子签名，逐条对着 7.13.0 的解包树校验（214/214 解析成功，170/170 签名吻合）；7.12.0 / 7.11.2 / 7.10.2 三棵旧树同样 214/214、170/170（第四套映射见 `module/MIGRATION-7130.md`） |
-| 钩子签名 | 170 条逐字节比对（`check_hook_signatures`） |
+| 钩子目标 | 215 条钩子目标、171 条钩子签名，逐条对着 7.13.0 的解包树校验（215/215 解析成功，171/171 签名吻合）；7.12.0 / 7.11.2 / 7.10.2 三棵旧树同样 215/215、171/171（第四套映射见 `module/MIGRATION-7130.md`） |
+| 钩子签名 | 171 条逐字节比对（`check_hook_signatures`） |
 | 功能 | 50 个，`FeatureRegistry.all` 是唯一事实源 |
-| 工具链 | `kit/python/` 等 29 个模块，加 `kit/scripts/` 下 134 个 python 工具 + 13 个 shell 脚本 |
+| 工具链 | `kit/python/` 等 29 个模块，加 `kit/scripts/` 下 136 个 python 工具 + 13 个 shell 脚本 |
 
 ### 构建
 

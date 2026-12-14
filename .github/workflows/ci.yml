@@ -30,6 +30,13 @@ jobs:
         working-directory: module
         run: ./gradlew --no-daemon --stacktrace testDebugUnitTest
 
+      # 两个"报告不撒谎"的纯 Python 测试：三态台账与静态/运行期合并、HostMap 指纹表。
+      - name: Hook audit & HostMap fingerprint tests
+        run: |
+          python3 -m unittest \
+            kit/python/tests/test_hook_matrix.py \
+            kit/python/tests/test_hostmap_fingerprint.py
+
       - name: Assemble debug APK
         working-directory: module
         run: ./gradlew --no-daemon --stacktrace assembleDebug

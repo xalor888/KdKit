@@ -7,7 +7,7 @@
 | feature | 标题 | 分类 | 默认 | 当前 | 记录数 | 静态钩子 | 验证等级 | 真机 | 依据 | 代表证据 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `ad_probe` | 广告位读取观测 | ADS | false | ? | 34 | 5/5 | **强** | 未验证 | R37 以它为主题 + 证据文件 | `module/README.md` |
-| `anti_detect` | 反调试检测绕过 | HOST | true | ? | 0 | 28/28 | **强** | 未验证 | R12 以它为主题 + 证据文件 | `module/README.md`<br>`work/dpsdk/FINDINGS.md` |
+| `anti_detect` | 反调试检测绕过 | HOST | true | ? | 0 | 29/29 | **强** | 未验证 | R12 以它为主题 + 证据文件 | `module/README.md`<br>`work/dpsdk/FINDINGS.md` |
 | `block_ad_sdk` | 广告 SDK 阻断 | ADS | false | ? | 0 | 4/4 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `bridge_guard` | 桥守卫（页面侧敏感 action） | HOST | false | ? | 14 | 2/2 | **强** | 未验证 | R20 以它为主题 + 证据文件 | `module/README.md`<br>`work/dpsdk/bridge_guard_r20.txt` |
 | `exit_guard` | 退出守卫 | HOST | true | ? | 0 | 5/5 | **强** | 未验证 | R12 以它为主题 + 证据文件 | `module/README.md`<br>`work/dpsdk/FINDINGS.md` |
