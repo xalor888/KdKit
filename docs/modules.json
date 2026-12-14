@@ -5,15 +5,15 @@
     "author": "xalor",
     "description": "快对去广告 / 界面 / 稳定性增强：去掉开屏、横幅、页签、弹窗、信息流与会员推销",
     "homepage": "https://github.com/xalor888/KdKit",
-    "version": "1.6.4",
-    "versionCode": 63,
+    "version": "1.6.5",
+    "versionCode": 64,
     "minApi": 26,
     "targetApi": 36,
     "scope": [
       "com.kuaiduizuoye.scan"
     ],
-    "md5": "0c98cf47e0fe119a125187c1a64e6c32",
-    "size": 8513433,
-    "releaseUrl": "https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases/download/63-1.6.4/KdKit-1.6.4.apk"
+    "md5": "4aa0db4b662ae040adc61ac9278b847f",
+    "size": 8513448,
+    "releaseUrl": "https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases/download/64-1.6.5/KdKit-1.6.5.apk"
   }
 ]
