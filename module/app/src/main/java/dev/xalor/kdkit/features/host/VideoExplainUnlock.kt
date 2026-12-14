@@ -42,6 +42,14 @@ import org.json.JSONObject
  * 在 `onAction` 之前把 `hasBuy` 置 1、`freePercent` 置 1，并清空这些链接，
  * 播放器从第一帧起就当"已购"，不依赖 `n()` 的调用时机。
  *
+ * ### 第二道 10% 门（H5 悬浮播放器）
+ *
+ * 全屏原生播放器走上面的 `mask.d.n(int)`；**结果页里的悬浮/内联播放器**则由
+ * H5（`kd-result-main/js/chunk-35f5fb81`）自己判：`videoTime*0.1` 处 `pause()`。
+ * 只钩 `mask.d` 时这条路径仍会在 10% 处停，所以本功能再注入一段 JS，把视频元素的
+ * `pause()` 在 10% 处跳过（按 `duration` 与 `currentTime` 判定），让去掉会员遮罩后
+ * 视频能继续播。开关走 `video_explain_unlock`（默认关）：关着时不注入，原样暂停。
+ *
  * ### 它不做什么
  *
  * * **不伪造服务端票据**：不碰 `encrypt` / `videoPlayKey` / `token`，也不改订单接口；
@@ -66,6 +74,13 @@ object VideoExplainUnlock : SwitchFeature(
     hot = true,
 ) {
     private const val MASK = "com.zybang.sdk.player.ui.component.mask.d"
+
+    /**
+     * 结果页视频讲解容器。`loadUrlVideo(String, boolean)` 是它把视频页交给 WebView 的
+     * **唯一**入口（`hd/VideoExplainLayer.java:272`），类名在 7.10.2 / 7.12.0 / 7.13.0
+     * 三棵树里都稳定，未进 [HostMap] 改名表，故按字面量钩。
+     */
+    private const val VIDEO_LAYER = "com.kuaiduizuoye.scan.hd.VideoExplainLayer"
 
     override val options: List<KdOption> = listOf(
         KdOption(
@@ -129,17 +144,33 @@ object VideoExplainUnlock : SwitchFeature(
             ) n++
         }
 
-        // ④ H5：只针对视频讲解组件/AI 卡的蒙层。页面本身仍然自己拉数据。
+        // ④ 抓 URL：结果页容器把视频页交给 WebView 的唯一入口。只记录不改写，
+        //    便于排查"视频 URL 到底是什么"与后续测试。
+        if (Xp.hook(
+                VIDEO_LAYER, "loadUrlVideo",
+                String::class.java, Boolean::class.javaPrimitiveType,
+                gate = g, onBefore = { p ->
+                    val url = p.args.getOrNull(0) as? String
+                    if (url != null && RateLimit.firstN("vexplain.url", 20)) {
+                        Capture.append("VEXPLAIN loadUrl $url")
+                    }
+                },
+            )
+        ) n++
+
+        // ⑤ H5：第二道 10% 门（悬浮播放器）+ 视频讲解/AI 卡的蒙层。页面本身仍然自己拉数据。
         WebInjector.register(g) {
             if (!KdConfig.isOn(g, defaultOn)) return@register ""
             val video = KdConfig.isOn("video_explain_h5", true)
             val ai = KdConfig.isOn("video_explain_ai_entry", false)
+            var css = ""
             when {
-                video && ai -> VIDEO_CSS + AI_CSS
-                video -> VIDEO_CSS
-                ai -> AI_CSS
-                else -> ""
+                video && ai -> css = VIDEO_CSS + AI_CSS
+                video -> css = VIDEO_CSS
+                ai -> css = AI_CSS
             }
+            // 第二道 10% 门随主开关注入：与遮罩显隐无关，只要解锁开就放行播放。
+            GATE2_JS + css
         }
 
         KdLog.i("VideoExplainUnlock installed ($n hooks)")
@@ -227,6 +258,65 @@ object VideoExplainUnlock : SwitchFeature(
   s.id = '__kdkit_ai_entry_css';
   s.textContent = css;
   (document.head || document.documentElement).appendChild(s);
+})();
+"""
+
+    /**
+     * 第二道 10% 门的 H5 拦截脚本。
+     *
+     * 目标代码（`chunk-35f5fb81` 的悬浮播放器）：
+     *
+     * ```js
+     * if (!e.isVip) {
+     *   var o = e.videoInfo?.vipVideo?.videoTime || 0;
+     *   o <= 0 || a.value.currentTime >= .1 * o && a.value.pause();
+     * }
+     * ```
+     *
+     * 这里把 `<video>` 的 `pause()` 包一层：当 `currentTime >= 0.1 * duration`（10% 处）
+     * 时跳过暂停，让视频继续播；10% 之前仍走原 `pause()`，不改变正常暂停行为。
+     * 优先只包视频讲解容器（`.video-explain-kuaidui` / `.zyb-vip-video-explain-kd`）内的
+     * 视频，找不到容器时兜底包页面上所有 `<video>`（结果页悬浮播放器可能不在容器里）。
+     *
+     * 行为由 `module/scripts/check_vexplain_gate2.mjs` 在 Node 沙箱里模拟播放进度与暂停调用回归。
+     */
+    private const val GATE2_JS = """
+(function () {
+  if (window.__kdkit_vexplain_gate2) return;
+  window.__kdkit_vexplain_gate2 = true;
+  var GATE = 0.1;
+  function wrap(v) {
+    if (!v || v.__kdkit_vexplain_pause_wrapped) return;
+    v.__kdkit_vexplain_pause_wrapped = true;
+    var orig = v.pause;
+    v.pause = function () {
+      try {
+        var d = v.duration;
+        if (d && d > 0 && v.currentTime >= GATE * d) return; // 第二道 10% 门：跳过暂停
+      } catch (e) {}
+      return orig.apply(v, arguments);
+    };
+  }
+  function collect(sel) {
+    var out = [], list = document.querySelectorAll(sel), i;
+    for (i = 0; i < list.length; i++) out.push(list[i]);
+    return out;
+  }
+  function run() {
+    var vids = collect('.video-explain-kuaidui video')
+      .concat(collect('.zyb-vip-video-explain-kd video'));
+    if (!vids.length) vids = collect('video');
+    for (var i = 0; i < vids.length; i++) wrap(vids[i]);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(run);
+    mo.observe(document.documentElement || document, { childList: true, subtree: true });
+  }
 })();
 """
 }
