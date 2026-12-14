@@ -59,7 +59,7 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
    `blocked ad slot read` 改了写入格式没同步规则，7 行证据静默消失）；
 8. **回调里对功能自己做开关判断时，用 `KdConfig.isOn(id, GatePolicy.defaultFor(id))`**，
    不要写字面量 `true`/`false`（门禁 ⑯ 会报；写错等于把默认关的功能变成默认开）；
-9. 跑 `./scripts/verify.sh` 全量门禁（当前 59 条，条数以 §5 表格为准），
+9. 跑 `./scripts/verify.sh` 全量门禁（当前 60 条，条数以 §5 表格为准），
    不要只跑第 5 步那两个工具。
 
 > 这份步骤本身由 `kit/scripts/check_procedure.py` 校验：提到的每个路径/命令/域目录
@@ -90,7 +90,7 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
 
 ## 5. 门禁（缺一不可）
 
-一条命令跑全部 **59 条**：`./scripts/verify.sh`（离线，不需要设备；⑬ 需要设备，无设备时 SKIP）。
+一条命令跑全部 **60 条**：`./scripts/verify.sh`（离线，不需要设备；⑬ 需要设备，无设备时 SKIP）。
 `--deep` 额外跑 ⑥b（死代码枚举，~65s）。
 
 | # | 门 | 命令 | 失败含义 |
@@ -99,6 +99,7 @@ object Foo : SwitchFeature("foo", "标题", "一句话说明", Category.HOST, de
 | ①b | 抓取解析器 | `python3 -m unittest discover -s ../kit/python/tests` | 模块写的前缀与解析器声明漂移 |
 | ①c | PK 脚本行为 | `./scripts/check_pk_script.mjs` | 注入脚本重复排队 ⇒ 上一题答案提交给下一题；或听力题被 `isDisabled` 卡死 ⇒ 自动作答反而答错/不推进（Node vm 沙箱，9 个场景，0 错才算过；没有 node 时退 2 = 无法验证） |
 | ①d | PK 脚本可证伪 | `../kit/scripts/check_pk_script_mutation.py` | ①c 只证明"现在是对的"；这道证明**它抓得住错**：把 `inflight` 去重、听力 `releaseDisabled` 逐个去掉，①c 必须变红。去掉后仍然绿 ⇒ ①c 已失效（沙箱没跑到那条分支 / 断言恒真） |
+| ①e | 视频讲解第二道门脚本 | `./scripts/check_vexplain_gate2.mjs` | 结果页悬浮播放器在 `videoTime*0.1` 处自己 `pause()`，只钩原生 `mask.d` 不够；注入的 JS 必须在 10% 处跳过暂停、10% 之前与时长未知时不误伤（Node vm 沙箱模拟播放进度与暂停调用；没有 node 时退 2 = 无法验证） |
 | ② | assembleDebug | `./gw assembleDebug` | Kotlin/资源错误 |
 | ③ | 功能表/子选项一致 | `python3 scripts/check_feature_parity.py` | 代码 ↔ README ↔ `KdOption` ↔ `ACTIVITY.md`/`VERIFICATION.md` 漂移；幽灵键；死选项 |
 | ④ | 钩子目标 | `../kit/scripts/check_hook_targets.py` | 宿主换版/混淆改名，功能会静默失效。**边界**：`android.*`/`java.*` 的平台类不在解包的 APK 里，只能按前缀放行（`OK(platform)`）⇒ 平台类名打错字 ④ 看不见 |
