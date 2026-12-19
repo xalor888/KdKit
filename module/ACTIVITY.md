@@ -220,6 +220,8 @@
 
 | 功能 (id) | 前缀 / 形态 | 落盘 | 限流 |
 |---|---|---|---|
+| `skip_picsearch_verify` | —（只写 KdLog：`SkipPicSearchVerify: validatedInfo blanked …`） | log | — |
+| `config_receiver` | —（只写 KdLog：`ConfigReceiver: applied N key(s)`） | log | — |
 | `settings_entry` | `SETTINGS entry opened` | cap | 每次打开 1 条 |
 | `rm_adconfig` | `blocked ad slot read:` | log+cap | 前 20 条 |
 | `ad_probe` | `ADSLOT call` / `ADSLOT ret` | cap | 每 key 12 条 |

@@ -20,6 +20,8 @@ internal fun channelHealth(ctx: Context): Health {
     val fw = KdConfigBridge.frameworkLine()
 
     if (!KdConfigBridge.isReady()) {
+        // 先看是不是「内置模式」：模块 dex 被塞进宿主 APK 时没有框架守护进程，
+        // 宿主改从本应用的 ContentProvider 读开关，这条路是活的就不该报红。
         // 服务没绑上：可能是框架没启用模块，也可能只是 binder 还没到。
         return Health(
             false,

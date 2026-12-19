@@ -28,6 +28,13 @@
 
              产物断言见 module/scripts/check_modern_apk.sh（门禁 ㉴）。 -->
 
+        <!-- 免 root 内置模块的配置读取通道：宿主进程用 ContentResolver 读本应用的开关。
+             只暴露本模块自己的布尔/字符串开关，不含用户数据。见 config/KdConfigProvider.kt。 -->
+        <provider
+            android:name="dev.xalor.kdkit.config.KdConfigProvider"
+            android:authorities="io.github.xalor888.kdkit.config"
+            android:exported="true" />
+
         <activity
             android:name="dev.xalor.kdkit.ui.MainActivity"
             android:exported="true"

@@ -172,7 +172,8 @@ def side_for(version):
         return 'NEW'
     if v == 1890:
         return 'SEVEN120'
-    if v == 1900:
+    # 1910（7.13.2）与 1900 逐字节同一份代码，同一侧。
+    if v in (1900, 1910):
         return 'SEVEN130'
     return 'LEGACY'
 

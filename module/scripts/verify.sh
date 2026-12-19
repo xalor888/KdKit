@@ -256,12 +256,12 @@ run_gate "③ 功能表/子选项一致" python3 scripts/check_feature_parity.py
 
 if [ "$SKIP_APK" -eq 0 ]; then
   # 解包树可切换：同一套门禁要能分别对 7.11.2（旧版回归）与 7.12.0（新主基线）跑。
-  # 默认查**主基线**那棵树（`HostVersion.BASELINE_VERSION_CODE = 1900` ⇒ 7.13.0）。
-  # 旧版回归时显式 `KD_APK_TREE=work/apktool_out_7112 ./module/scripts/verify.sh`。
-  # 2026-12-14：主基线升到 7.13.0 后，默认要指向 1900 那棵树；否则 ④⑤⑥⑨ 验的是旧树，
-  # 与"基线"名不副实。`work/apktool_out_7130` 是 apktool 解出的 7.13.0；
-  # 老版本回归仍可显式 `KD_APK_TREE=work/apktool_out_7120`（1890）或 `work/apktool_out`（1860）。
-  APK_TREE="${KD_APK_TREE:-work/apktool_out_7130}"
+  # 默认查**主基线**那棵树（`HostVersion.BASELINE_VERSION_CODE = 1910` ⇒ 7.13.2）。
+  # 2026-12-19：主基线升到 7.13.2 后，默认要指向 1910 那棵树；它和 7.13.0 同一份代码，
+  # 只是 versionCode 不同（`work/reverse7132/REPORT-7132.md`）。旧版回归可显式
+  # `KD_APK_TREE=work/apktool_out_7130`（1900）、`work/apktool_out_7120`（1890）
+  # 或 `work/apktool_out`（1860）。
+  APK_TREE="${KD_APK_TREE:-work/apktool_out_7132}"
   APK_ABS="$ROOT/$APK_TREE"
   case "$APK_TREE" in /*) APK_ABS="$APK_TREE" ;; esac
   if [ -d "$APK_ABS" ]; then

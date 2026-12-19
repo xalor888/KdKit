@@ -100,7 +100,15 @@ object KdConfigBridge {
             null
         }
         if (remote == null) {
-            KdLog.w("[KdKit] 远程配置不可用（${lastError ?: "framework returned null"}），功能将使用默认值")
+            KdLog.w("[KdKit] 远程配置不可用（${lastError ?: "framework returned null"}），等设置应用推送")
+            KdConfigPush.installReader()
+            return
+        }
+        // 内置模式（LSPatch 把模块 dex 塞进宿主 APK）**会返回空表而不是 null**：框架侧没有
+        // 守护进程，键从来没写进去过。这种情况同样落到宿主本地配置，否则开关全部回落到默认值。
+        if (remote.all.isEmpty()) {
+            KdLog.w("[KdKit] 远程配置为空（内置模式？），等设置应用推送")
+            KdConfigPush.installReader()
             return
         }
         installFrom(remote)
@@ -134,6 +142,10 @@ object KdConfigBridge {
         registerServiceListener()
         val w = writer
         if (w == null) {
+            // 内置模式（没有框架守护进程）：仍要挂上本地监听，否则拨开关没人推给宿主。
+            currentApplication()?.let { app ->
+                attachLocalListener(app.getSharedPreferences(GROUP, android.content.Context.MODE_PRIVATE))
+            }
             KdLog.i("[KdKit] publisher: 等待 libxposed 服务绑定")
             return
         }
@@ -208,7 +220,14 @@ object KdConfigBridge {
         if (localListener != null) return
         // SharedPreferences 对监听器只存弱引用，必须用字段强引用持有（2026-11-02 审查 D3）。
         val l = SharedPreferences.OnSharedPreferenceChangeListener { p, _ ->
-            val r = writer ?: return@OnSharedPreferenceChangeListener
+            val r = writer
+            if (r == null) {
+                // 内置模式：没有框架 writer，改走 Intent 推给宿主（去抖 800ms，避免连点连拉宿主）。
+                if (dev.xalor.kdkit.util.RateLimit.every("kdkit_push", 800)) {
+                    currentApplication()?.let { KdConfigPush.push(it) }
+                }
+                return@OnSharedPreferenceChangeListener
+            }
             runCatching { pushAll(p, r) }
                 .onFailure { KdLog.w("[KdKit] publisher: 同步失败（$it）") }
         }
@@ -245,7 +264,9 @@ object KdConfigBridge {
     fun syncNow(): Boolean {
         val r = writer ?: run {
             startPublisher()
-            return false
+            // 内置模式没有框架 writer：用 Intent 把开关推给宿主（见 KdConfigPush）。
+            val ctx = currentApplication()
+            return if (ctx != null) KdConfigPush.push(ctx) else false
         }
         val app = currentApplication() ?: return false
         val local = app.getSharedPreferences(GROUP, android.content.Context.MODE_PRIVATE)
@@ -256,6 +277,7 @@ object KdConfigBridge {
 
     /** 诊断：远程 store 里当前有多少键（未绑定返回 -1）。 */
     fun remoteSize(): Int = runCatching { writer?.all?.size ?: -1 }.getOrDefault(-1)
+
 }
 
 /**
@@ -267,4 +289,21 @@ private fun currentApplication(): android.app.Application? = runCatching {
     Class.forName("android.app.ActivityThread")
         .getMethod("currentApplication")
         .invoke(null) as? android.app.Application
+}.getOrNull()
+
+/**
+ * 宿主进程里的 Context，不依赖 `Application` 是否已经建好。
+ *
+ * `currentApplication()` 在 `onPackageLoaded` 阶段恒为 null；`getSystemContext()` 在
+ * `ActivityThread` 构造完就可用，读 `SharedPreferences` 不需要它代表宿主包名。
+ */
+/** 宿主进程的 Application（可能为 null：`onPackageLoaded` 早于 `Application` 创建）。 */
+internal fun appContext(): android.content.Context? = currentApplication()
+
+internal fun hostContextPublic(): android.content.Context? = hostContext()
+
+private fun hostContext(): android.content.Context? = runCatching {
+    val at = Class.forName("android.app.ActivityThread")
+        .getMethod("currentActivityThread").invoke(null) ?: return@runCatching null
+    at.javaClass.getMethod("getSystemContext").invoke(at) as? android.content.Context
 }.getOrNull()
