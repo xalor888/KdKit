@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdConfigBridge
-import dev.xalor.kdkit.ui.theme.KdTheme
+import dev.xalor.kdkit.ui.theme.KdEngineTheme
 import dev.xalor.kdkit.ui.theme.UiPrefs
 import ui.feice.mochi.effect.overscroll.ProvideMochiOverscroll
 import ui.feice.mochi.theme.MochiDefaults
@@ -57,8 +57,18 @@ class MainActivity : ComponentActivity() {
             val ctx = LocalContext.current
             var mode by remember { mutableStateOf(UiPrefs.theme(ctx)) }
             var glass by remember { mutableStateOf(UiPrefs.glass(ctx)) }
+            var engine by remember { mutableStateOf(UiPrefs.engine(ctx)) }
+            var barStyle by remember { mutableStateOf(UiPrefs.barStyle(ctx)) }
             var oobeDone by remember { mutableStateOf(UiPrefs.oobeDone(ctx)) }
             var about by remember { mutableStateOf(false) }
+            // 三套引擎共用同一份开关状态：切引擎不丢当前值。
+            var kdStates by remember {
+                mutableStateOf(
+                    dev.xalor.kdkit.features.FeatureRegistry.all.associate {
+                        it.id to KdConfig.isOn(it.id, it.defaultOn)
+                    },
+                )
+            }
 
             // 首帧完成后再上报 + 起发布器线程：logcat 里会出现
             //   Fully drawn dev.xalor.kdkit/.ui.MainActivity: +XXXms
@@ -76,7 +86,7 @@ class MainActivity : ComponentActivity() {
                 }, "kdkit-publisher").start()
             }
 
-            KdTheme(themeMode = mode, glass = glass) {
+            KdEngineTheme(engine = engine, themeMode = mode, glass = glass) {
                 // 关于页是设置页之上的一层；系统返回键要回设置页，而不是直接退出整个应用。
                 BackHandler(enabled = about) { about = false }
 
@@ -95,6 +105,28 @@ class MainActivity : ComponentActivity() {
                                     oobeDone = false
                                 },
                             )
+                            engine == UiPrefs.ENGINE_MIUIX -> MiuixSettingsScreen(
+                                mode = mode,
+                                onSetTheme = { next -> UiPrefs.setTheme(ctx, next); mode = next },
+                                engine = engine,
+                                barStyle = barStyle,
+                                onSetEngine = { UiPrefs.setEngine(ctx, it); engine = it },
+                                onSetBar = { UiPrefs.setBarStyle(ctx, it); barStyle = it },
+                                onOpenAbout = { about = true },
+                                states = kdStates,
+                                onSet = { id, on -> kdStates = kdStates + (id to on); KdConfig.setApp(ctx, id, on) },
+                            )
+                            engine == UiPrefs.ENGINE_M3 -> M3SettingsScreen(
+                                mode = mode,
+                                onSetTheme = { next -> UiPrefs.setTheme(ctx, next); mode = next },
+                                engine = engine,
+                                barStyle = barStyle,
+                                onSetEngine = { UiPrefs.setEngine(ctx, it); engine = it },
+                                onSetBar = { UiPrefs.setBarStyle(ctx, it); barStyle = it },
+                                onOpenAbout = { about = true },
+                                states = kdStates,
+                                onSet = { id, on -> kdStates = kdStates + (id to on); KdConfig.setApp(ctx, id, on) },
+                            )
                             else -> SettingsScreen(
                                 mode = mode,
                                 onSetTheme = { next ->
@@ -102,6 +134,10 @@ class MainActivity : ComponentActivity() {
                                     mode = next
                                 },
                                 onOpenAbout = { about = true },
+                                engine = engine,
+                                barStyle = barStyle,
+                                onSetEngine = { UiPrefs.setEngine(ctx, it); engine = it },
+                                onSetBar = { UiPrefs.setBarStyle(ctx, it); barStyle = it },
                             )
                         }
                     }

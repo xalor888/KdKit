@@ -39,6 +39,8 @@ import dev.xalor.kdkit.features.host.VipLimitProbe
 import dev.xalor.kdkit.features.host.VipPromo
 import dev.xalor.kdkit.features.host.VipUnlock
 import dev.xalor.kdkit.features.host.VideoExplainUnlock
+import dev.xalor.kdkit.features.host.SkipPicSearchVerify
+import dev.xalor.kdkit.features.host.ConfigReceiver
 import dev.xalor.kdkit.features.host.WatermarkOff
 import dev.xalor.kdkit.features.host.WebPictureWatermark
 import dev.xalor.kdkit.features.host.PushDeadlockGuard
@@ -107,6 +109,8 @@ object FeatureRegistry {
         RemoveVipTab,
         VipUnlock,
         VideoExplainUnlock,
+        SkipPicSearchVerify,
+        ConfigReceiver,
         VipLimitProbe,
         WatermarkOff,
         WebPictureWatermark,

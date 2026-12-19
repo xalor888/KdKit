@@ -1,0 +1,78 @@
+package dev.xalor.kdkit.config
+
+import android.content.ContentProvider
+import android.content.ContentValues
+import android.database.Cursor
+import android.database.MatrixCursor
+import android.net.Uri
+import android.os.Bundle
+import dev.xalor.kdkit.util.KdLog
+
+/**
+ * 配置读取通道（**免 root 内置模块**用）。
+ *
+ * ### 为什么需要它
+ *
+ * 常规模块（LSPosed / Vector）里，宿主进程用 `XposedInterface.getRemotePreferences()` 读开关，
+ * 这条通道由框架的守护进程提供。**内置模式**（LSPatch 把模块 dex 塞进宿主 APK）下没有那个守护进程，
+ * 远程 store 是空的 —— 实测宿主侧 `remote prefs ready: 0 key(s)`，于是所有开关回落到默认值，
+ * 用户在设置应用里拨的开关对宿主完全无效。
+ *
+ * 设置应用是**独立安装**的另一个 uid，宿主读不到它的 `shared_prefs`；跨 uid 读只有两条合法路子：
+ * 框架的 binder（内置模式下没有）和 `ContentProvider`（本类）。
+ *
+ * ### 契约
+ *
+ * - authority `io.github.xalor888.kdkit.config`，`exported=true`，**不设读权限**：
+ *   它只暴露本模块自己的开关（布尔/字符串），不含任何用户数据；
+ * - `query("config", ["key","type","value"])` 返回全部键值；宿主侧一次读全量再本地缓存；
+ * - 宿主每次读都走缓存，缓存 2 秒过期 —— 与 `KdConfig` 的 TTL 一致，拨开关 1~2 秒生效。
+ */
+class KdConfigProvider : ContentProvider() {
+
+    override fun onCreate(): Boolean = true
+
+    override fun query(
+        uri: Uri,
+        projection: Array<out String>?,
+        selection: String?,
+        selectionArgs: Array<out String>?,
+        sortOrder: String?,
+    ): Cursor {
+        val ctx = context ?: return MatrixCursor(COLUMNS)
+        val prefs = ctx.getSharedPreferences(KdConfig.PREFS_NAME, android.content.Context.MODE_PRIVATE)
+        val c = MatrixCursor(COLUMNS)
+        for ((k, v) in prefs.all) {
+            if (k.startsWith("_")) continue
+            when (v) {
+                is Boolean -> c.addRow(arrayOf<Any?>(k, "bool", if (v) "1" else "0"))
+                is String -> c.addRow(arrayOf<Any?>(k, "str", v))
+                else -> Unit
+            }
+        }
+        return c
+    }
+
+    override fun getType(uri: Uri): String = "vnd.android.cursor.dir/vnd.kdkit.config"
+
+    override fun insert(uri: Uri, values: ContentValues?): Uri? = null
+    override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?): Int = 0
+    override fun update(
+        uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?,
+    ): Int = 0
+
+    /** 版本行，方便宿主侧诊断"这条通道到底是谁在答"。 */
+    override fun call(method: String, arg: String?, extras: Bundle?): Bundle =
+        Bundle().apply {
+            putString("provider", "kdkit-config")
+            putInt("keys", runCatching {
+                context?.getSharedPreferences(KdConfig.PREFS_NAME, android.content.Context.MODE_PRIVATE)
+                    ?.all?.size ?: 0
+            }.getOrDefault(0))
+            KdLog.d("KdConfigProvider.call($method)")
+        }
+
+    private companion object {
+        val COLUMNS = arrayOf("key", "type", "value")
+    }
+}

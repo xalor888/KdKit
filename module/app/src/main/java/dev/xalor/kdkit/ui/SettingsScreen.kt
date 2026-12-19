@@ -1,7 +1,19 @@
 package dev.xalor.kdkit.ui
 
 import android.content.Context
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -12,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import dev.xalor.kdkit.HostVersion
@@ -86,6 +99,10 @@ fun SettingsScreen(
     mode: String,
     onSetTheme: (String) -> Unit,
     onOpenAbout: () -> Unit,
+    engine: String,
+    barStyle: String,
+    onSetEngine: (String) -> Unit,
+    onSetBar: (String) -> Unit,
 ) {
     val ctx = LocalContext.current
     val all = remember { FeatureRegistry.all }
@@ -128,46 +145,83 @@ fun SettingsScreen(
     val enabledCount = states.count { it.value }
     val subtitle = "已启用 $enabledCount / ${all.size} · 快对 ${HostVersion.BASELINE_VERSION_NAME}"
 
-    MochiTabScaffold(
-        items = DockTabs,
-        state = tabState,
-        onSelect = { },
-        background = MochiDefaults.groupedBackground(),
-    ) { index ->
-        if (index == 0) {
-            OverviewPage(
-                all = all,
-                states = states,
-                health = health,
-                moduleVersion = moduleVersion,
-                subtitle = subtitle,
-                mode = mode,
-                query = query,
-                onQuery = { query = it },
-                onSet = ::set,
-                onRecommended = ::recommended,
-                onDefaults = ::defaults,
-                onAllOff = { setAll(false) },
-                onOpenGroup = { g ->
-                    groupIndex = Groups.indexOf(g).coerceAtLeast(0)
-                    tabState.select(1)
-                },
-                onSetTheme = onSetTheme,
-                onOpenAbout = onOpenAbout,
-                onDetails = { detail = it },
-            )
-        } else {
-            OptionsPage(
-                all = all,
-                groupIndex = groupIndex,
-                onGroupIndex = { groupIndex = it },
-                states = states,
-                subtitle = subtitle,
-                onSet = ::set,
-                onSetGroup = { g, on -> SettingsCopy.items(g).forEach { set(it.id, on) } },
-                onDetails = { detail = it },
+    val pageContent: @Composable (Int) -> Unit = { index ->
+        AnimatedContent(
+            targetState = index,
+            transitionSpec = {
+                (fadeIn(tween(180)) + slideInHorizontally(tween(220)) { it / 14 })
+                    .togetherWith(fadeOut(tween(120)) + slideOutHorizontally(tween(220)) { -it / 14 })
+            },
+            label = "kdkit-tab-switch",
+        ) { page ->
+            if (page == 0) {
+                OverviewPage(
+                    all = all,
+                    states = states,
+                    health = health,
+                    moduleVersion = moduleVersion,
+                    subtitle = subtitle,
+                    mode = mode,
+                    query = query,
+                    onQuery = { query = it },
+                    onSet = ::set,
+                    onRecommended = ::recommended,
+                    onDefaults = ::defaults,
+                    onAllOff = { setAll(false) },
+                    onOpenGroup = { g ->
+                        groupIndex = Groups.indexOf(g).coerceAtLeast(0)
+                        tabState.select(1)
+                    },
+                    engine = engine,
+                    barStyle = barStyle,
+                    onSetEngine = onSetEngine,
+                    onSetBar = onSetBar,
+                    onSetTheme = onSetTheme,
+                    onOpenAbout = onOpenAbout,
+                    onDetails = { detail = it },
+                )
+            } else {
+                OptionsPage(
+                    all = all,
+                    groupIndex = groupIndex,
+                    onGroupIndex = { groupIndex = it },
+                    states = states,
+                    subtitle = subtitle,
+                    onSet = ::set,
+                    onSetGroup = { g, on -> SettingsCopy.items(g).forEach { set(it.id, on) } },
+                    onDetails = { detail = it },
+                )
+            }
+        }
+    }
+
+    when (barStyle) {
+        // 贴底整条：内容铺满，底部自绘一条不悬浮的导航条。
+        UiPrefs.BAR_DOCKED -> Column(Modifier.fillMaxSize().background(MochiDefaults.groupedBackground())) {
+            Box(Modifier.weight(1f)) { pageContent(tabState.selectedIndex) }
+            KdDockedTabBar(
+                tabs = listOf("概览" to "home", "选项" to "options"),
+                selectedIndex = tabState.selectedIndex,
+                onSelect = { tabState.select(it) },
             )
         }
+        // 顶部标签：底栏整个不要，切换放到标题栏下方。
+        UiPrefs.BAR_TABS -> Column(Modifier.fillMaxSize().background(MochiDefaults.groupedBackground())) {
+            Box(Modifier.statusBarsPadding()) {
+            MochiChipGroup(wrap = false, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
+                MochiChip(label = "概览", selected = tabState.selectedIndex == 0, onClick = { tabState.select(0) })
+                MochiChip(label = "选项", selected = tabState.selectedIndex == 1, onClick = { tabState.select(1) })
+            }
+            }
+            Box(Modifier.weight(1f)) { pageContent(tabState.selectedIndex) }
+        }
+        // 默认：悬浮玻璃胶囊（Mochi 自带）。
+        else -> MochiTabScaffold(
+            items = DockTabs,
+            state = tabState,
+            onSelect = { },
+            background = MochiDefaults.groupedBackground(),
+        ) { index -> pageContent(index) }
     }
 
     detail?.let { f ->
@@ -223,6 +277,10 @@ private fun OverviewPage(
     onDefaults: () -> Unit,
     onAllOff: () -> Unit,
     onOpenGroup: (Group) -> Unit,
+    engine: String,
+    barStyle: String,
+    onSetEngine: (String) -> Unit,
+    onSetBar: (String) -> Unit,
     onSetTheme: (String) -> Unit,
     onOpenAbout: () -> Unit,
     onDetails: (BaseFeature) -> Unit,
@@ -326,6 +384,24 @@ private fun OverviewPage(
             }
 
             mochiListSection("overview-look", header = "外观与关于") {
+                row(key = "engine") {
+                    MochiListPickerRow(
+                        title = "界面引擎",
+                        options = UiPrefs.ENGINE_LABELS.toImmutableList(),
+                        selectedIndex = UiPrefs.ENGINE_KEYS.indexOf(engine).coerceAtLeast(0),
+                        onSelect = { onSetEngine(UiPrefs.ENGINE_KEYS[it]) },
+                        leading = { KdTileIcon("palette", GroupLookColor) },
+                    )
+                }
+                row(key = "bar") {
+                    MochiListPickerRow(
+                        title = "底栏形态",
+                        options = UiPrefs.BAR_LABELS.toImmutableList(),
+                        selectedIndex = UiPrefs.BAR_KEYS.indexOf(barStyle).coerceAtLeast(0),
+                        onSelect = { onSetBar(UiPrefs.BAR_KEYS[it]) },
+                        leading = { KdTileIcon("options", GroupLookColor) },
+                    )
+                }
                 row(key = "theme") {
                     MochiListPickerRow(
                         title = "外观模式",

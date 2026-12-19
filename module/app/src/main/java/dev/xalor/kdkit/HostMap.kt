@@ -90,6 +90,15 @@ object HostMap {
      * 所以这一侧只映射类名，[MEMBERS] 不需要加条目。
      */
     const val VERSION_CODE_7130 = 1900L
+    /**
+     * 7.13.2 / 1910 —— 与 7.13.0/1900 **同一份代码**（2026-12-19 逐字节 diff：60,413 个 smali
+     * 文件、97 个 assets、5,176 个 res、34 个 .so 全等，只有 versionName / versionCode /
+     * 签名块变了，见 `work/reverse7132/REPORT-7132.md`）。
+     *
+     * 所以它复用 [HostSide.SEVEN130] 那张表，**没有新列**；这里只登记版本号，免得 1910
+     * 落进 `code > 0` 的"未知侧"分支去试 7.10.2 的基线短名（那 14 条全错）。
+     */
+    const val VERSION_CODE_7132 = 1910L
 
     /**
      * 宿主处于**哪一套混淆映射**。四侧各自独立，不能把"未知"当成任何一侧。
@@ -97,7 +106,7 @@ object HostMap {
      * * [LEGACY] —— 7.10.2/1860 及更早（表里的"基线字面量"侧）；
      * * [NEW]    —— 6.21.11/1865、7.11.0/1870、7.11.2/1880（共用一套映射）；
      * * [SEVEN120] —— 7.12.0/1890（整体重排，见 `module/MIGRATION-7120.md`）；
-     * * [SEVEN130] —— 7.13.0/1900（第四套映射，短名整体平移，见 `module/MIGRATION-7130.md`）。
+     * * [SEVEN130] —— 7.13.0/1900、7.13.2/1910（第四套映射，短名整体平移，见 `module/MIGRATION-7130.md`）。
      */
     enum class HostSide { LEGACY, NEW, SEVEN120, SEVEN130 }
 
@@ -311,7 +320,7 @@ object HostMap {
         when (code) {
             VERSION_CODE_1865, VERSION_CODE_7110, VERSION_CODE_7112 -> return HostSide.NEW
             VERSION_CODE_7120 -> return HostSide.SEVEN120
-            VERSION_CODE_7130 -> return HostSide.SEVEN130
+            VERSION_CODE_7130, VERSION_CODE_7132 -> return HostSide.SEVEN130
         }
         if (code > 0) return HostSide.LEGACY
         // 版本行还没读到：用类名指纹。从新到旧判，最后按基线。

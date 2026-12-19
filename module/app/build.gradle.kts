@@ -34,8 +34,8 @@ android {
         applicationId = "io.github.xalor888.kdkit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 64
-        versionName = "1.6.5"
+        versionCode = 65
+        versionName = "1.7.0"
     }
 
     buildFeatures {
@@ -138,6 +138,15 @@ dependencies {
     // 它**不依赖 material3**，主题、字体、控件配色全部自己提供。
     // 液态玻璃本身由它传递依赖的 Kyant `backdrop` 渲染（MochiGlass），不需要我们直接引入。
     implementation("io.github.feice11:mochi-compose:0.3.0")
+
+    // Miuix：MIUIX / HyperOS 那套控件（Card + SmallTitle + SwitchPreference + FloatingNavigationBar）。
+    // 只用于「界面引擎 = MIUIX」这一档；默认引擎仍是 Mochi，两条路互不影响。
+    implementation("top.yukonga.miuix.kmp:miuix-ui:0.9.3")
+    implementation("top.yukonga.miuix.kmp:miuix-preference:0.9.3")
+
+    // Material 3：给「界面引擎 = Material 3」那一档用（纯 Compose，不引第三方皮肤）。
+    implementation("androidx.compose.material3:material3:1.4.0")
+    implementation("androidx.compose.material:material-icons-extended:1.7.8")
 
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.core:core-ktx:1.13.1")
