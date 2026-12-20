@@ -198,7 +198,7 @@ fun SettingsScreen(
     when (barStyle) {
         // 贴底整条：内容铺满，底部自绘一条不悬浮的导航条。
         UiPrefs.BAR_DOCKED -> Column(Modifier.fillMaxSize().background(MochiDefaults.groupedBackground())) {
-            Box(Modifier.weight(1f)) { pageContent(tabState.selectedIndex) }
+            Box(Modifier.weight(1f).horizontalTabSwipe(tabState)) { pageContent(tabState.selectedIndex) }
             KdDockedTabBar(
                 tabs = listOf("概览" to "home", "选项" to "options"),
                 selectedIndex = tabState.selectedIndex,
@@ -213,7 +213,7 @@ fun SettingsScreen(
                 MochiChip(label = "选项", selected = tabState.selectedIndex == 1, onClick = { tabState.select(1) })
             }
             }
-            Box(Modifier.weight(1f)) { pageContent(tabState.selectedIndex) }
+            Box(Modifier.weight(1f).horizontalTabSwipe(tabState)) { pageContent(tabState.selectedIndex) }
         }
         // 默认：悬浮玻璃胶囊（Mochi 自带）。
         else -> MochiTabScaffold(

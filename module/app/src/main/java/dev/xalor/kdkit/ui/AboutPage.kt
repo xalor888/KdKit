@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import dev.xalor.kdkit.HostVersion
 import kotlinx.coroutines.Dispatchers
@@ -31,7 +32,11 @@ private sealed interface UpdateUi {
  * 其余状态点一下也只是重查。`selfVer` 只读一次包信息，不随重查变化。
  */
 @Composable
-fun AboutPage(onBack: () -> Unit, onReplayOobe: () -> Unit = {}) {
+fun AboutPage(
+    modifier: Modifier = Modifier,
+    onBack: () -> Unit,
+    onReplayOobe: () -> Unit = {},
+) {
     val ctx = LocalContext.current
     val selfVer = remember {
         runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "?" }
@@ -51,6 +56,7 @@ fun AboutPage(onBack: () -> Unit, onReplayOobe: () -> Unit = {}) {
     }
 
     MochiLazyLargeTitleScaffold(
+        modifier = modifier,
         title = "关于",
         subtitle = "版本 $selfVer · MIT · 作者 xalor",
         navigationIcon = { MochiBackButton(onClick = onBack) },

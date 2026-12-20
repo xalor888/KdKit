@@ -106,7 +106,7 @@ fun M3SettingsScreen(
             }
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
+        Box(Modifier.fillMaxSize().padding(padding).twoPageSwipe(page) { page = it }) {
             when (page) {
                 0 -> M3Overview(listState, mode, onSetTheme, engine, barStyle, onSetEngine, onSetBar, onOpenAbout) { page = 1 }
                 else -> M3Options(listState, states, onSet)

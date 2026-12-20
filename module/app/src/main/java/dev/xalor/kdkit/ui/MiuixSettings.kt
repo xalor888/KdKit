@@ -81,7 +81,7 @@ fun MiuixSettingsScreen(
             }
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
+        Box(Modifier.fillMaxSize().padding(padding).twoPageSwipe(page) { page = it }) {
             when (page) {
                 0 -> MiuixOverview(listState, mode, onSetTheme, engine, barStyle, onSetEngine, onSetBar, onOpenAbout) { page = 1 }
                 else -> MiuixOptions(listState, states, onSet)

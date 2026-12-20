@@ -5,7 +5,6 @@ import android.os.Process
 import android.os.SystemClock
 import android.util.Log
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -87,8 +86,9 @@ class MainActivity : ComponentActivity() {
             }
 
             KdEngineTheme(engine = engine, themeMode = mode, glass = glass) {
-                // 关于页是设置页之上的一层；系统返回键要回设置页，而不是直接退出整个应用。
-                BackHandler(enabled = about) { about = false }
+                // 关于页的返回**不在这里拦**：交给 AboutPage 的 predictiveBackLayer
+                // （PredictiveBackHandler）。两者同时启用的话普通 BackHandler 会
+                // 抢先消费手势，页面就不会跟手 —— 实测过。
 
                 // 全局越界回弹（Cresto）：Mochi 的标题骨架自己也会建一份，这里保证自定义滚动容器也有
                 ProvideMochiOverscroll {
@@ -98,6 +98,7 @@ class MainActivity : ComponentActivity() {
                         when {
                             !oobeDone -> OobeFlow(onDone = { oobeDone = true })
                             about -> AboutPage(
+                                modifier = Modifier.predictiveBackLayer(enabled = true) { about = false },
                                 onBack = { about = false },
                                 onReplayOobe = {
                                     UiPrefs.resetOobe(ctx)
