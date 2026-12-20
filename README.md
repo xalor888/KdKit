@@ -143,6 +143,15 @@ https://xalor888.github.io/KdKit/repo.json
 
 ## 更新日志
 
+**1.7.2**
+
+- Zygisk 路径加**探针检测**：装不上 hook 时干净跳过，不再把宿主带崩
+  （之前 LSPlant 半初始化会让 ART 一调用就 SIGSEGV，连 zygote 都带崩过）
+- 修正根因记录：不是 SELinux 的 execmod，是 shadowhook 在 libart 周围
+  分配不到分支岛（`Alloc island for exit failed`）
+- 文案：两处「开关」废话后缀去掉，两处第二人称改成第三人称陈述
+- 版本号 1.7.1 / 66 → 1.7.2 / 67
+
 **1.7.1**
 
 - **预测性返回**：从屏幕边缘往回拖时页面跟手缩放/位移，松手才真正返回；
