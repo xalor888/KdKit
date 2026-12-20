@@ -93,6 +93,36 @@ extern "C" void kdkit_set_module_dir(const char *dir) {
     __android_log_print(ANDROID_LOG_INFO, kTag, "module dir = %s", gModDir.c_str());
 }
 
+// 预检：先在 libart 里随便挑一个"一定会被 LSPlant hook"的函数试装一次。
+//
+// 为什么必须先探针：LSPlant 的 `Init()` 内部会依次 hook ART 的十几个函数，
+// 中途某个装不上时它会留下**半挂状态**（已装上的 hook 还在，但 trampoline 不完整），
+// 之后 ART 一调用就 SIGSEGV。实测宿主直接 signal 11，连 zygote 都带崩。
+// 所以先确认 shadowhook 在这个进程里能不能改代码页，不能就压根不调 Init。
+extern "C" jboolean kdkit_probe_hook(void) {
+    if (!sh_hook) return JNI_FALSE;
+    // `art::ArtMethod::PrettyMethod(ArtMethod*, bool)` 一定存在（mini symtab 里查得到），
+    // 而且 LSPlant 自己也要 hook 它 —— 拿它当探针最贴近真实场景。
+    void *probe = kdkit_art_symbol_resolver(
+        "_ZN3art9ArtMethod12PrettyMethodEPS0_b",
+        strlen("_ZN3art9ArtMethod12PrettyMethodEPS0_b"), false);
+    if (!probe) {
+        __android_log_print(ANDROID_LOG_WARN, kTag, "probe: symbol not found");
+        return JNI_FALSE;
+    }
+    void *orig = nullptr;
+    void *stub = sh_hook(probe, probe, &orig);
+    if (!stub) {
+        __android_log_print(ANDROID_LOG_WARN, kTag, "probe: hook failed (%s) -> 放弃 LSPlant",
+                            sh_errmsg ? sh_errmsg(sh_errno()) : "?");
+        return JNI_FALSE;
+    }
+    // 装上了就立刻拆掉，让 LSPlant 自己去装。
+    if (sh_unhook) sh_unhook(stub);
+    __android_log_print(ANDROID_LOG_INFO, kTag, "probe: hook OK");
+    return JNI_TRUE;
+}
+
 extern "C" jboolean kdkit_lsplant_init(JNIEnv *env) {
     if (gInited) return JNI_TRUE;
     if (gModDir.empty()) {
@@ -130,6 +160,12 @@ extern "C" jboolean kdkit_lsplant_init(JNIEnv *env) {
             __android_log_print(ANDROID_LOG_ERROR, kTag, "lsplant symbols missing");
             return JNI_FALSE;
         }
+    }
+    // 先探针。装不上就不调 Init —— 半挂的 LSPlant 会把宿主搞崩。
+    if (!kdkit_probe_hook()) {
+        __android_log_print(ANDROID_LOG_ERROR, kTag,
+                            "这个进程不允许改代码页，跳过 LSPlant（Zygisk 路径不可用）");
+        return JNI_FALSE;
     }
     lsplant::InitInfo info{
         .inline_hooker = [](void *target, void *hooker) { return shadowhookInlineHook(target, hooker); },

@@ -1,10 +1,26 @@
 # KdKit Zygisk 模块
 
-## 现状：**不可用**（Android 16）
+## 现状：**检测到不支持就干净跳过**（Android 16）
 
-loader、dex 加载、ART 符号解析、shadowhook 初始化全部打通，唯一卡点是
-Android 16 的 SELinux 禁止 app 域对文件映射的代码页做写操作 —— LSPlant 的
-inline hook 必须写目标函数头，所以装不上。
+loader、dex 加载、ART 符号解析、shadowhook 初始化全部打通，最后一步
+shadowhook 装不上 —— 真正的原因是 **`Alloc island for exit failed`**：
+arm64 的 inline hook 需要在目标函数 ±128MB 内找一块空地放分支岛，
+libart 周围没有这样的空洞。
+
+之前以为是 SELinux 的 `execmod` 拒绝，`setenforce 0` 之后照样失败才定位到这里。
+
+**关键设计**：`kdkit_lsplant_init()` 里先做一次**探针 hook**。探针失败就
+根本不调 `LSPlant::Init()` —— 因为 Init 内部会 hook 十几个 ART 函数，
+中途失败会留下半挂状态，之后 ART 一调用就 SIGSEGV（实测把宿主和 zygote
+一起带崩过）。现在探针拦住之后，宿主正常启动：
+
+```
+W KdKitZygisk: probe: hook failed (Alloc island for exit failed) -> 放弃 LSPlant
+E KdKitZygisk: 这个进程不允许改代码页，跳过 LSPlant（Zygisk 路径不可用）
+I KdKit       : HookCore gates: hot=50 effective-on=38 effective-off=12
+```
+
+也就是说 **Zygisk 路径不可用时，KdKit 主体照常工作**（这时由 Vector 提供 hook 能力）。
 
 模块目录里留了 `disable` 标记；正常使用请走 **Vector 2.2（root）** 或
 **LSPatch 内嵌（免 root）** 两条路。
