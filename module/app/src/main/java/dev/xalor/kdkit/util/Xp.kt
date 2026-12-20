@@ -306,6 +306,18 @@ object Xp {
             HookAudit.record(owner.get(), "$className.$methodName", false)
             return 0
         }
+        // 构造器不在 declaredMethods 里 —— 2026-12-20 踩过：`hookAll(X, "<init>")`
+        // 永远返回 0，日志只显示"装了 0 个"，看起来像类找不到，其实是遍历范围不对。
+        // 注意要在 `HostMap.member()` 之前判断：那个翻译表里没有 `<init>`，
+        // 会把名字原样返回，但下面的 declaredMethods 遍历照样找不到构造器。
+        if (methodName == "<init>" || methodName == "<clinit>") {
+            var ctorCount = 0
+            for (ctor in c.declaredConstructors) {
+                try { Bridge.hookMethod(ctor, cb); ctorCount++ } catch (_: Throwable) {}
+            }
+            HookAudit.record(owner.get(), "${c.name}.$methodName", ctorCount > 0)
+            return ctorCount
+        }
         // 方法名也可能随版本平移（`oo.f` 整类）。不翻译会钩到**同名但语义不同**的重载 ——
         // 2026-12-06 在 1890 上实测：`vm.g.z` 直接失败，而 `vm.g.m` 变成了
         // `m(String,RC4,Z)`（解密主路径），日志却显示"已装好"。
@@ -333,21 +345,27 @@ object Xp {
             HookAudit.record(owner.get(), "$className.$methodName", false)
             return 0
         }
+        val cbObj = object : MethodHook() {
+            override fun beforeHookedMethod(param: HookParam) {
+                if (!gateOpen(gate)) return
+                cb(param)
+            }
+        }
+        // 构造器同样不在 declaredMethods 里（见 hookAll 里的说明）。
+        if (methodName == "<init>" || methodName == "<clinit>") {
+            var ctorCount = 0
+            for (ctor in c.declaredConstructors) {
+                try { Bridge.hookMethod(ctor, cbObj, throwThrough); ctorCount++ } catch (_: Throwable) {}
+            }
+            HookAudit.record(owner.get(), "${c.name}.$methodName", ctorCount > 0)
+            return ctorCount
+        }
         val realName = HostMap.member(className, methodName)
         var n = 0
         for (m in c.declaredMethods) {
             if (m.name != realName) continue
             try {
-                Bridge.hookMethod(
-                    m,
-                    object : MethodHook() {
-                        override fun beforeHookedMethod(param: HookParam) {
-                            if (!gateOpen(gate)) return
-                            cb(param)
-                        }
-                    },
-                    throwThrough,
-                )
+                Bridge.hookMethod(m, cbObj, throwThrough)
                 n++
             } catch (_: Throwable) {}
         }

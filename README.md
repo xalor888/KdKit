@@ -5,12 +5,12 @@
 它做三件事：把广告清干净、把会员推销藏起来、把几个天天卡人的提示跳过。
 设置界面用 Mochi-Compose 搭，玻璃材质由它内部调用的 Kyant Backdrop 渲染。
 
-[![Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.xalor888.kdkit?sort=semver)](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases)
+[![Release](https://img.shields.io/github/v/release/xalor888/KdKit?sort=semver)](https://github.com/xalor888/KdKit/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)](#兼容性)
 
 > 这个仓库是源码。**下载和更新都在官方模块仓库**：
-> [Xposed-Modules-Repo/io.github.xalor888.kdkit](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases)，
+> [xalor888/KdKit](https://github.com/xalor888/KdKit/releases)，
 > 也可以在 LSPosed / Vector 的模块列表里直接搜 `KdKit`。
 
 | 概览 | 选项 |
@@ -68,16 +68,7 @@
 - Android 8.0 及以上
 - 快对已安装（版本见下面的兼容表）
 
-### 方式一：官方模块仓库（推荐，审核已通过）
-
-官方仓库 `Xposed-Modules-Repo/io.github.xalor888.kdkit` 已上线，提交单 `#2841`
-已被机器人标记 `approved`，LSPosed 官方索引也已收录：
-
-<https://modules.lsposed.org/module/io.github.xalor888.kdkit>
-
-在管理器的模块列表里搜 `KdKit` 就能找到，装的就是官方仓库的最新 release。
-
-### 方式二：自建仓库（现在就能用，不用等审核）
+### 方式一：自建仓库（推荐）
 
 在 LSPosed / Vector 的「模块仓库」里添加：
 
@@ -85,11 +76,21 @@
 https://xalor888.github.io/KdKit/repo.json
 ```
 
-添加后就能在框架里看到版本和更新，和官方列表的用法一样。
+添加后就能在框架里看到版本和更新。这条索引由本仓库的 CI 直接发布，
+不经过 `Xposed-Modules-Repo`，发版节奏自己控制。
+
+### 方式二：官方索引（同步有延迟）
+
+LSPosed 官方索引也收录了：
+
+<https://modules.lsposed.org/module/io.github.xalor888.kdkit>
+
+但那边由第三方机器人转发，新版本可能要等几小时到一天。**不要以它为准**，
+模块内的「检查更新」查的是 `xalor888/KdKit` 自己的 Releases。
 
 ### 方式三：手动装 APK
 
-1. 到 [Releases](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases) 下载 `KdKit-*.apk` 安装；
+1. 到 [Releases](https://github.com/xalor888/KdKit/releases) 下载 `KdKit-*.apk` 安装；
 2. 打开 LSPosed / Vector，在模块列表里**启用 KdKit**；
 3. 作用域勾选 **快对**（`com.kuaiduizuoye.scan`）；
 4. 强制停止快对，再重新打开。
@@ -142,6 +143,22 @@ https://xalor888.github.io/KdKit/repo.json
 （比如页面结构被改得太过），所以默认配置只做去广告和清理推销，激进项都放在诊断组里默认关闭。
 
 ## 更新日志
+
+**1.8.0**
+
+- **修拖动进度条变「重新播放」**：原来只钩了 `mask.d.m()`（挂蒙层），漏了
+  `mask.d.h()`（完成态，会把画面切到「重新播放」）。拖到后段时播放器走 `h()`，
+  于是变纯黑。现在补钩 `h()`，拖到 01:42 仍正常播放
+- 拖动时宿主会用 `MultipleVideoBean.setHasBuy(0)` 把购买状态改回去，钩住这个
+  setter 强制写 1，无论谁重置都改不回来
+- 新增**视频讲解下载**（第 55 个功能）：钩 `getUrl()` 与 `mask.d` 构造器拿到完整
+  URL 并记进抓取文件。**如实说明**：这条流需要宿主 `zyb.okhttp3` 的签名拦截器，
+  模块侧直接拉会被 CDN 判 `AccessDenied`，所以只记录、不假装下载成功
+- 修 `Xp.hookAll` 的真实缺口：构造器不在 `declaredMethods` 里，
+  `hookAll(X, "<init>")` 永远返回 0
+- **仓库不再依赖 `Xposed-Modules-Repo`**：「检查更新」查 `xalor888/KdKit`，
+  删掉了 CI 里指向官方仓库的 `KD_RELEASE_BASE` 变量，索引 `releaseUrl` 也改回自己的
+- 版本号 1.7.2 / 67 → 1.8.0 / 68
 
 **1.7.2**
 
@@ -251,7 +268,7 @@ https://xalor888.github.io/KdKit/repo.json
 - 迁移到现代 libxposed 模块（`META-INF/xposed/*`），配置改走框架的远程 prefs
 - 设置页换成 MIUIX 原生组件：概览 / 选项两页 + 悬浮胶囊底栏
 
-更早的版本见 [Releases](https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases)。
+更早的版本见 [Releases](https://github.com/xalor888/KdKit/releases)。
 
 ## 给开发者
 
