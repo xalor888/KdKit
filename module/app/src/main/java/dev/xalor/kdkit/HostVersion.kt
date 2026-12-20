@@ -25,7 +25,6 @@ object HostVersion {
 
     /** 已知适配基线；与设备实测不一致时只警告，不阻止运行（便于灰度新版本）。
      *
-<<<<<<< Updated upstream
      * 2026-12-19：主基线由 7.13.0/1900 升到 **7.13.2/1910**。两者是同一份代码
      * （60,413 个 smali 文件逐字节相同，只有版本号与签名块变了），映射表没有动；
      * 只是 1910 这个版本号此前不在任何一侧的名单里，`HostMap.detect()` 会把它当
@@ -34,14 +33,6 @@ object HostVersion {
      */
     const val BASELINE_VERSION_NAME = "7.13.2"
     const val BASELINE_VERSION_CODE = 1910L
-=======
-     * 2026-12-13：主基线由 7.12.0/1890 升到 **7.13.0/1900**（R8 再次整体重排，第四侧）。
-     * 1890 及以下仍完整支持：`HostMap` 四侧都保留，每一侧只用自己的名字、不拿基线兜底。
-     * 逐条证据见 `module/MIGRATION-7130.md`。
-     */
-    const val BASELINE_VERSION_NAME = "7.13.0"
-    const val BASELINE_VERSION_CODE = 1900L
->>>>>>> Stashed changes
 
     /**
      * 与主基线**逐条同形**的旧宿主。
@@ -58,13 +49,9 @@ object HostVersion {
      * 因此它的平移量随"新插桩方法数"变化，不是资源 ID 的变化。
      */
     private val COMPATIBLE_VERSIONS = setOf(
-<<<<<<< Updated upstream
         // 上一代主基线：7.13.0 / 1900（与 7.13.2 逐字节同一份代码）。
         "7.13.0/1900",
         // 上一代主基线：7.12.0 / 1890（第三套 R8 映射；`HostMap` 的 `v7120` 列）。
-=======
-        // 上一代主基线：7.12.0 / 1890（第三套 R8 映射，见 MIGRATION-7120.md）。
->>>>>>> Stashed changes
         "7.12.0/1890",
         // 上一代主基线：7.11.2 / 1880（与 7.11.0、1865 同一套 R8 映射）。
         // 2026-12-14 主基线升到 7.13.0/1900，1890 及以下仍完整支持（HostMap 四侧都在）。
