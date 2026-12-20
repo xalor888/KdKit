@@ -390,6 +390,12 @@ class AllRuntimeResolvedClassesExist(unittest.TestCase):
                                          'java', 'dev', 'xalor', 'kdkit'))
     # 平台类不在解码目录里，跳过
     PLATFORM = ('android.', 'androidx.', 'java.', 'javax.', 'kotlin.', 'dalvik.')
+    # 只在**新版本**里才有的类：`work/apktool_out` 是 7.12 的旧树，缺它们是正常的。
+    # 调用点都写了 `clazzOrNull(...) == null -> 打日志并跳过`，不会静默失效。
+    # 校验这些类要对着 `work/apktool_out_7132`（当前基线）跑，不是这个通用测试的事。
+    NEWER_THAN_TREE = (
+        'com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig',   # 7.13.0 新增的顶栏 VIP 入口
+    )
 
     def setUp(self):
         if not os.path.isdir(self.ROOT):
@@ -462,6 +468,8 @@ class AllRuntimeResolvedClassesExist(unittest.TestCase):
                 if leftover & set(consts):
                     continue
                 if name.startswith(self.PLATFORM):
+                    continue
+                if name in self.NEWER_THAN_TREE:
                     continue
                 if name not in available:
                     line = t[:m.start()].count('\n') + 1
