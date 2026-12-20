@@ -54,7 +54,7 @@ object SettingsCopy {
         // 内容与会员
         Copy("vip_unlock", Group.CONTENT, "会员标识", "客户端显示为会员；服务端仍按真实状态鉴权"),
         Copy("video_explain_unlock", Group.CONTENT, "视频讲解", "非会员也能看完整视频；不伪造服务端票据"),
-        Copy("video_explain_download", Group.CONTENT, "视频讲解下载", "记下讲解视频地址，存进相册 KdKit"),
+        Copy("video_explain_download", Group.CONTENT, "视频讲解下载", "看完自动存进相册 Movies/KdKit"),
         Copy("skip_picsearch_verify", Group.CONTENT, "拍题家长验证", "拍题结果页不再加载家长/老师身份验证"),
         Copy("config_receiver", Group.EASE, "接收设置推送", "内置模式下从设置应用接收开关状态"),
         Copy("watermark_off", Group.CONTENT, "去水印", "App 自带的「去除水印」选项默认打开"),

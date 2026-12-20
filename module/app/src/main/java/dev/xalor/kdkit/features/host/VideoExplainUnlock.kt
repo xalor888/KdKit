@@ -129,6 +129,33 @@ object VideoExplainUnlock : SwitchFeature(
             )
         ) n++
 
+        // ①c 恢复「看广告换完整讲解」这条被客户端停用的路径。
+        //
+        // 逆向结论（`work/reverse7132/REPORT-7132.md:422`）：
+        //   `cp.a.isAbTestRewardAdEnable()` → `n30.a.b(Ln30/b;)Z`，后者是
+        //   `const/4 p0, 0x0` + `return p0` —— **恒 false**。
+        //   这个 false 让 `mask.d` 里那个"看广告解锁 1 小时"的按钮永远不出现。
+        //
+        // 发奖链路本身还在：`mask.d.e()` → `n30.b.requestVideoAd(...)` →
+        // `mask.d$a` 往解锁表写一条 1 小时有效记录 → `DownloadComponent.Y(true)` 置 hasBuy。
+        // 客户端只是把开关关了，不是服务端下线。
+        //
+        // 钩成 true 之后按钮会出来；**用户仍然要真的看完广告**才发奖 ——
+        // 我们不伪造发奖，只是把被客户端藏起来的入口放回去。
+        // 参数是接口 `n30.b`。不传类型的话 `Xp.hook` 匹配不到任何重载
+        // （实测报 `NoSuchMethodException: n30.a.b: no overload matched`）。
+        val rewardIface = Xp.clazzOrNull("n30.b")
+        if (rewardIface != null && Xp.hook(
+                "n30.a", "b", rewardIface,
+                gate = g, onBefore = { p ->
+                    if (Xp.returnsBoolean(p)) {
+                        p.result = true
+                        note("reward ad gate -> true")
+                    }
+                },
+            )
+        ) n++
+
         // ② 盖蒙层：直接跳过原实现（void）。
         if (Xp.hook(MASK, "m", gate = g, onBefore = {
                 it.result = null

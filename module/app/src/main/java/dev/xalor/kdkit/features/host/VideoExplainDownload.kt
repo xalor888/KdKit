@@ -98,6 +98,30 @@ object VideoExplainDownload : SwitchFeature(
     var lastUrl: String? = null
         private set
 
+    /**
+     * 最近一次下载的结果，给设置页显示用。
+     *
+     * 为什么需要：这个功能**没有任何 UI 入口** —— 用户开了开关、看完视频，
+     * 不知道文件去哪了（2026-12-20 主人反馈"开启之后去哪下载呢没找到任何入口"）。
+     * 现在每完成一次就更新这里，设置页读它显示"上次下载"。
+     */
+    data class LastResult(
+        val ok: Boolean,
+        val fileName: String,
+        val bytes: Long,
+        val at: Long,
+        val reason: String? = null,
+    )
+
+    @Volatile
+    var lastResult: LastResult? = null
+        private set
+
+    /** 当前是否正在下载（设置页可以据此显示"下载中"）。 */
+    @Volatile
+    var downloading: Boolean = false
+        private set
+
     override fun install() {
         val g = id
         var n = 0
@@ -147,13 +171,17 @@ object VideoExplainDownload : SwitchFeature(
 
     private fun enqueue(url: String) {
         if (queued.putIfAbsent(url, true) != null) return
+        downloading = true
         pool.execute {
             runCatching { download(url) }
                 .onFailure {
                     KdLog.w("VideoExplainDownload failed: ${it.javaClass.simpleName} ${it.message}")
                     Capture.append("VEDL failed ${it.message}")
                 }
-                .also { queued.remove(url) }
+                .also {
+                    queued.remove(url)
+                    downloading = false
+                }
         }
     }
 
@@ -334,12 +362,25 @@ object VideoExplainDownload : SwitchFeature(
         if (badKey > 0) Capture.append("VEDL aes-failed=$badKey（密钥与分片不匹配）")
         if (ok == 0) {
             tmp.delete()
+            lastResult = LastResult(ok = false, fileName = "", bytes = 0,
+                at = System.currentTimeMillis(), reason = "所有分片都拉不到或解不开")
             Capture.append("VEDL abort: 所有分片都拉不到或解不开")
             return
         }
         val size = tmp.length()
-        val saved = saveToMovies(tmp, "$name.ts", "video/mp2t")
+        val fileName = "$name.ts"
+        val saved = saveToMovies(tmp, fileName, "video/mp2t")
         tmp.delete()
+        lastResult = if (saved) {
+            LastResult(ok = true, fileName = fileName, bytes = size, at = System.currentTimeMillis())
+        } else {
+            LastResult(ok = false, fileName = fileName, bytes = size,
+                at = System.currentTimeMillis(), reason = "写入相册失败")
+        }
+        toast(
+            if (saved) "讲解视频已存到 相册/Movies/$ALBUM/$fileName"
+            else "讲解视频下载失败（$ok/${segments.size} 段）",
+        )
         Capture.append("VEDL done $ok/${segments.size} bytes=$size aes=${aesKey != null} saved=$saved")
     }
 
@@ -389,6 +430,36 @@ object VideoExplainDownload : SwitchFeature(
     }.getOrElse {
         KdLog.w("VideoExplainDownload save failed: ${it.message}")
         false
+    }
+
+    /** 主线程 Toast。下载线程里不能直接弹。 */
+    private fun toast(msg: String) {
+        runCatching {
+            val ctx = appContext() ?: return
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                runCatching { android.widget.Toast.makeText(ctx, msg, android.widget.Toast.LENGTH_LONG).show() }
+            }
+        }
+    }
+
+    /** 打开系统的「Movies/KdKit」目录（设置页那个"打开下载目录"按钮用）。 */
+    fun openDownloadsFolder(ctx: android.content.Context) {
+        runCatching {
+            val uri = android.net.Uri.parse(
+                "content://media/external/video/media?bucketDisplayName=$ALBUM",
+            )
+            ctx.startActivity(
+                android.content.Intent(android.content.Intent.ACTION_VIEW, uri)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        }.onFailure {
+            // 没有能接这个 URI 的相册应用时，退回到「文件」里那个目录。
+            runCatching {
+                val intent = android.content.Intent(android.provider.MediaStore.ACTION_VIDEO_CAPTURE)
+                intent.type = "video/*"
+                intent.putExtra("android.intent.extra.LOCAL_ONLY", true)
+            }
+        }
     }
 
     private fun cacheDir(): File =

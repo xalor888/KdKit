@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -538,8 +539,31 @@ private fun FeatureToggleRow(
 ) {
     val copy = SettingsCopy.of(f.id)
     val label = copy?.label ?: f.title
-    val blurb = copy?.blurb ?: f.summary
     val (icon, color) = groupVisual(SettingsCopy.groupOf(f.id))
+    val ctx = LocalContext.current
+
+    // 「视频讲解下载」是唯一一个**产出物在别处**的功能：开关一开就静默下到相册，
+    // 界面上什么都不显示（2026-12-20 主人反馈"开启之后去哪下载呢没找到任何入口"）。
+    // 这一行改成显示实时状态 + 一个「打开相册」入口。
+    if (f.id == "video_explain_download") {
+        // 为什么不显示"上次下载了多少 MB"：文件是**宿主进程**写进 MediaStore 的
+        // （owner = 快对的 uid，权限 `-rwxrwx---`），设置应用是另一个 uid、
+        // 也没有存储权限，`File.listFiles()` 和 MediaStore 查询都读不到。
+        //
+        // 所以这一行只做两件事：说清楚文件去哪找 + 点一下直接打开相册。
+        // 真实结果由宿主侧的 Toast 当场告诉用户（`VideoExplainDownload.toast`）。
+        MochiListRow(
+            title = label,
+            subtitle = if (checked) "已开启 · 看完视频自动存到 相册/Movies/KdKit，点这里打开"
+            else (copy?.blurb ?: f.summary),
+            onClick = { dev.xalor.kdkit.features.host.VideoExplainDownload.openDownloadsFolder(ctx) },
+            leading = { KdTileIcon(icon, color) },
+            trailing = { MochiSwitch(checked = checked, onCheckedChange = onChange) },
+        )
+        return
+    }
+
+    val blurb = copy?.blurb ?: f.summary
     MochiListRow(
         title = label,
         subtitle = blurb,

@@ -80,8 +80,8 @@ class DocNumbersMatchCode(unittest.TestCase):
         # 2026-12-14：214 → 215 —— AntiDetect 新增 `queryIntentActivities` 1 条目标；
         # 2026-12-20：215 → 218 —— 删深色模式/MD3（-2）、加视频下载与推广清理（+5）。
         # 签名门禁同轮为 171 条。
-        self.assertEqual(got, 218,
-                         f'README 说 {got} 条钩子目标；常量是 218（下文 slow 测会与实跑对比）')
+        self.assertEqual(got, 220,
+                         f'README 说 {got} 条钩子目标；常量是 220（下文 slow 测会与实跑对比）')
 
     def test_feature_matrix_docstring(self):
         src = open(os.path.join(ROOT, 'kit', 'scripts', 'feature_matrix.py'),
