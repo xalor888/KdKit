@@ -94,6 +94,18 @@ def index_classes(root):
 DESC_CACHE = {}
 
 
+# 只在 7.13+ 才存在的 `类#方法`。扫旧树（`work/apktool_out` = 7.12）时缺它们是**正常**的，
+# 不是钩子写错了。校验这些必须对着 `work/apktool_out_7132`。
+#
+# 为什么按"类#方法"而不是按"类"：`n30.a` 这个名字在 7.12 里是**另一个类**
+# （只有 `a(AutoCloseable, Throwable)` 一个方法，是 try-with-resources 的收尾工具），
+# 7.13 才变成奖励广告门 `b(Ln30/b;)Z`。同名不同用途，按类名放行会掩盖真错误。
+NEWER_THAN_TREE = {
+    'n30.a#b',                                            # 7.13.0 的奖励广告门
+    'com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig#<init>',   # 7.13.0 的顶栏 VIP 入口
+}
+
+
 def descriptors(path):
     if path in DESC_CACHE:
         return DESC_CACHE[path]
@@ -506,9 +518,19 @@ def main(argv):
     for r in rows:
         path = idx.get(r['checked'])
         if path is None:
-            status = 'OK(platform)' if re.match(r'^(android|java|javax)\.', r['class']) else 'MISSING-CLASS'
+            if re.match(r'^(android|java|javax)\.', r['class']):
+                status = 'OK(platform)'
+            elif f"{r['checked']}#{r['checked_method']}" in NEWER_THAN_TREE:
+                # 只在**新版本**里才有的类。当前扫的可能是旧树（`work/apktool_out`
+                # 是 7.12），缺它是预期的；调用点写了 `clazzOrNull(...) == null -> 跳过`。
+                status = 'OK(newer-than-tree)'
+            else:
+                status = 'MISSING-CLASS'
         elif r['checked_method'] not in descriptors(path):
-            status = 'MISSING-METHOD'
+            if f"{r['checked']}#{r['checked_method']}" in NEWER_THAN_TREE:
+                status = 'OK(newer-than-tree)'
+            else:
+                status = 'MISSING-METHOD'
         elif r['checked_method'] == '<init>':
             # Xp.hookCtor 已正确走 findAndHookConstructor ⇒ 这里可以真正比对参数
             if r['sig'] is None:
