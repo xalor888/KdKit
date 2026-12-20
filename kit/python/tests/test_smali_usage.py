@@ -395,6 +395,7 @@ class AllRuntimeResolvedClassesExist(unittest.TestCase):
     # 校验这些类要对着 `work/apktool_out_7132`（当前基线）跑，不是这个通用测试的事。
     NEWER_THAN_TREE = (
         'com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig',   # 7.13.0 新增的顶栏 VIP 入口
+        'n30.b',    # 7.13.0 的奖励广告接口（`n30.a.b(Ln30/b;)Z` 的形参类型）
     )
 
     def setUp(self):
