@@ -120,6 +120,20 @@ from this network (see `settings.gradle.kts`).
   Injection hooks the *concrete* `WebViewClient` subclass captured from `setWebViewClient`,
   because the host's client overrides `onPageFinished` without calling super.
 
+## 界面引擎
+
+设置页有三套引擎，随时切，切完立刻重建：
+
+| 引擎 | 长什么样 | 实现 |
+|---|---|---|
+| **Mochi**（默认） | iOS 26 分组列表 + 液态玻璃悬浮底栏 | `ui/SettingsScreen.kt` |
+| **MIUIX** | HyperOS 那套 `Card` + `SmallTitle` + `SwitchPreference` | `ui/MiuixSettings.kt` |
+| **Material 3** | 原生 `TopAppBar` + `ListItem` + `NavigationBar` | `ui/M3Settings.kt` |
+
+底栏另有三档，与引擎任意组合：**悬浮胶囊** / **贴底整条** / **顶部标签**。
+主题入口在 `ui/theme/KdEngineTheme.kt`，三套引擎各包一层自己的 Theme，
+`CompositionLocal` 不混用。选择存在 `UiPrefs`（本应用私有），不污染发给宿主的配置。
+
 ## Feature set
 
 共 **54 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
