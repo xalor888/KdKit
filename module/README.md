@@ -136,10 +136,7 @@ from this network (see `settings.gradle.kts`).
 
 ## Feature set
 
-<<<<<<< Updated upstream
 共 **54 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
-=======
->>>>>>> Stashed changes
 `热` 列 = 钩子常驻、开关在调用点判定 ⇒ **改完即时生效，不必重启快对**；空白表示冷开关（需重启宿主）。
 `选项` 列 = 该功能在设置页展开后可见的子选项（由代码里的 `KdOption` 声明，门禁校验）。
 `默认` 列就是 `BaseFeature.defaultOn`，设置页首次打开时的状态。
@@ -253,10 +250,7 @@ from this network (see `settings.gradle.kts`).
 
 一轮底座重构 + 热开关 + 三个新功能，详见 [`OPTIMIZATION.md`](OPTIMIZATION.md)。最该知道的三件事：
 
-<<<<<<< Updated upstream
 1. **改开关不用再重启快对**：50/54 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
-=======
->>>>>>> Stashed changes
    剩下 4 个冷开关都因为"装钩子本身不可逆或必须早于宿主初始化"：`native_exit_guard`
    （seccomp 过滤器不可撤销）、`settings_entry`（要赶在设置页首次渲染前注入入口行）、
    `push_guard`（推送 SDK 一启动就建线程，晚装就错过）、`robust_probe`（热修在进程早期接管方法）。
@@ -345,10 +339,7 @@ python3 kit/scripts/acceptance.py --adb emulator-5558     # 其中一项就是�
 ## 每个功能"能拿什么证据说话"：`VERIFICATION.md`
 
 [`VERIFICATION.md`](VERIFICATION.md) 是**自动生成**的验证矩阵（来源：功能注册表 + 当前模块日志/抓取 + 轮次日志），
-<<<<<<< Updated upstream
 54 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
-=======
->>>>>>> Stashed changes
 
 等级只表示"我们现在能用什么证据说话"：`强` = 有专门轮次 + 轮次证据；`中` = 有可计数记录；
 `弱` = 只能说"已安装/已启用"。
@@ -423,10 +414,7 @@ $ python3 kit/scripts/module_report.py --adb emulator-5558 --out work/module_rep
 | 图标 | 自绘（`ui/KdIcons.kt`，24 网格 / 2px 圆头），不用图标库：线性图标在 17dp 色块里会糊 |
 | 材质 | 玻璃开关决定 `mochiGlassMaterials()` 或纯色 `MochiMaterials()`，布局与控件不变 |
 
-<<<<<<< Updated upstream
 54 个功能仍然全部可达；`SettingsCopy` 的 55 条文案与 `SettingsCopyTest` 一一对应。子选项通过行详情里的
-=======
->>>>>>> Stashed changes
 `OptionsSection` 可编辑（布尔 switch / 字符串输入）。反检测 `anti_detect` 归「省心」并默认开启。
 
 截图见 `docs/screenshots/`：`after-overview-light.png`、`after-overview-bottom.png`、
@@ -471,10 +459,7 @@ prints nothing the install state is broken, so `adb install -r` the APK and re-r
 |---|---|---|
 | 单元测试 | **173/173** | `./gw --offline testDebugUnitTest` |
 | 编译（含 Compose 设置页） | **通过** | `./gw --offline assembleDebug` |
-<<<<<<< Updated upstream
 | 功能表 / 子选项 schema / README 列 | **一致（54 项）** | `python3 scripts/check_feature_parity.py` |
-=======
->>>>>>> Stashed changes
 | 钩子目标（类+方法） | **36/36** | `python3 ../kit/scripts/check_hook_targets.py` |
 | 钩子签名（形参类型） | **24/24 吻合，0 无法判定** | `python3 ../kit/scripts/check_hook_signatures.py` |
 

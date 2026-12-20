@@ -28,7 +28,7 @@ Two numbers per feature, deliberately kept apart:
   * **presence** — in how many of the input files it appears (a feature that only shows up in
     one old file is not "continuously working").
 
-Features that never write a capture line (13 of 52 — ad removers, anti-detect, seccomp guard,
+Features that never write a capture line (13 of 54 — ad removers, anti-detect, seccomp guard,
 PK assist, page-JS injection) are reported in their own table with `—`, and the script says so
 explicitly instead of printing a misleading 0.
 """

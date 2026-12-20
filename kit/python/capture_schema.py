@@ -105,6 +105,7 @@ FEATURE_IDS = (
     # 2026-12-20：视频讲解下载 —— `VEDL url|segments|done …`
     'video_explain_download',
     # 内置模式配置通道 / 拍题家长验证：只写 logcat，无抓取前缀，但要有 id
+    'promo_clean',
     'config_receiver',
     'skip_picsearch_verify',
     # 2026-12-14：首页 VIP 标签 / 身份验证输入修复
@@ -252,6 +253,21 @@ def _f_event(m):
     需要更细的结构时再改，别现在猜。
     """
     return {'event': m.group(1).strip()}
+
+
+def _f_promo(m):
+    """`PROMO <what>` —— 推广清理。
+
+    大多数是纯事件名（`blocked dialog show`、`hid player vip mask`），放 `event`。
+    `promo_clean` 会额外带一个 `list=`（命中的清理清单名），单独提出来，
+    方便统计"哪个清单真的在起作用"。
+    """
+    body = m.group(1).strip()
+    fields = {'event': body}
+    hit = re.search(r'(?<![A-Za-z])list=(\S+)', body)
+    if hit:
+        fields['list'] = hit.group(1)
+    return fields
 
 
 def _f_rc4text(m):
@@ -903,7 +919,7 @@ RULES = (
     # ── watermark (2026-10-25 新增功能 watermark_off) ─────────────────────────
     ('WATERMARK', 'watermark_off', 'off', re.compile(r'^WATERMARK (off .*)$'), _f_watermark),
     # `PROMO blocked dialog show` / `PROMO blocked winVIPBottom` / `PROMO hid membership card view`
-    ('PROMO', 'rm_vip_promo', None, re.compile(r'^PROMO (.+)$'), _f_event),
+    ('PROMO', 'rm_vip_promo', None, re.compile(r'^PROMO (.+)$'), _f_promo),
     # `VIPTAB hidden` —— 首页顶栏 VIP tab 被隐藏。
     ('VIPTAB', 'rm_vip_tab', None, re.compile(r'^VIPTAB hidden\s*$'),
      lambda m: {'event': 'hidden'}),

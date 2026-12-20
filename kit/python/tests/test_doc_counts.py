@@ -57,11 +57,12 @@ def registry_count():
 
 class DocNumbersMatchCode(unittest.TestCase):
 
-    def test_registry_has_52(self):
-        # 数字写在这里是**故意的**：它钉住"这一轮文档是按 50 个功能改的"。
+    def test_registry_has_54(self):
+        # 数字写在这里是**故意的**：它钉住"这一轮文档是按 54 个功能改的"。
         # 加/删功能时这条会红，提醒你同步 feature_matrix / module_activity 的 docstring。
-        # 2026-12-06：7.12.0 适配新增 6 项（截屏/下载/HD/缩放/深色/隐私政策），43 → 49。
-        self.assertEqual(registry_count(), 52,
+        # 2026-12-06：7.12.0 适配新增 6 项，43 → 49。
+        # 2026-12-20：删深色模式与 MD3 皮肤（-2）、加视频下载与推广清理（+2），52 → 54。
+        self.assertEqual(registry_count(), 54,
                          'FeatureRegistry.all 的条目数变了 ⇒ 改所有文档里的数')
 
     def test_readme_hook_target_count(self):
@@ -77,9 +78,10 @@ class DocNumbersMatchCode(unittest.TestCase):
         # 2026-12-14：209 → 214 —— 视频讲解解锁 4 条调用（mask.d.n/m + 两个 onAction），
         # 其中 `Xp.hook` 的类/方法字面量 + 两个 onAction 的返回值类型另计 ⇒ 5 个目标；
         # 2026-12-14：214 → 215 —— AntiDetect 新增 `queryIntentActivities` 1 条目标；
+        # 2026-12-20：215 → 218 —— 删深色模式/MD3（-2）、加视频下载与推广清理（+5）。
         # 签名门禁同轮为 171 条。
-        self.assertEqual(got, 215,
-                         f'README 说 {got} 条钩子目标；常量是 215（下文 slow 测会与实跑对比）')
+        self.assertEqual(got, 218,
+                         f'README 说 {got} 条钩子目标；常量是 218（下文 slow 测会与实跑对比）')
 
     def test_feature_matrix_docstring(self):
         src = open(os.path.join(ROOT, 'kit', 'scripts', 'feature_matrix.py'),
