@@ -165,6 +165,12 @@ class SuperSlotClassification(unittest.TestCase):
             # 当初故意不钩 `android.app.Activity` 基类（会 ANR），改成钩这两个具体实现。
             'com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onCreate',
             'com.kuaiduizuoye.scan.activity.init.InitActivity.onCreate',
+            # 2026-12-20：三个蒙层视图覆写 `mask.a.setAdBtnShow(Z)V` ——
+            # 用来强制显示「看广告换完整讲解」按钮（`VideoExplainUnlock`）。
+            # 接口方法真实存在，是正常槽位覆写。
+            'com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.setAdBtnShow',
+            'com.zybang.sdk.player.ui.component.mask.MaskSVipNormalView.setAdBtnShow',
+            'com.zybang.sdk.player.ui.component.mask.MaskSVipWebViewYinLiuView.setAdBtnShow',
         }
         got = {f'{r["class"]}.{r["method"]}' for r in slots}
         self.assertEqual(got, allowed,

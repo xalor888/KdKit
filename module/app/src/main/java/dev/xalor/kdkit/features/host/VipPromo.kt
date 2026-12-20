@@ -343,12 +343,28 @@ object VipPromo : SwitchFeature(
         //
         // 唯一可靠的办法是遍历。之前失败是因为"懒加载"：`onCreate` 后 10 秒
         // 那两条 `TextView` 还没创建。所以改挂**滚动**—— 用户滚到哪就扫到哪。
+        //
+        // 2026-12-20（免 root 实测，Android 16 / API 36）修正目标：
+        // 原来钩 `android.widget.ScrollView.onScrollChanged` 在 API 36 上**必失败** ——
+        // 这个方法已从 `ScrollView` 移除（`javap` API 36 的 `android.jar` 里只剩
+        // `onOverScrolled`），hook 台账因此常驻一条
+        // `failed: rm_vip_promo:android.widget.ScrollView.onScrollChanged`。
+        // 而宿主的滚动容器本来就不是 `ScrollView`：7.13.2 带的是
+        // `androidx.core.widget.NestedScrollView`（它自己 override 了 `onScrollChanged`，
+        // 见 `smali/androidx/core/widget/NestedScrollView.smali:7290`），
+        // `RecyclerView` 则不 override 它。
+        //
+        // 改钩 `android.view.View.onScrollChanged`：这是所有 API 级别都存在的声明处，
+        // 且**只被真正 override 它的子类回调**（NestedScrollView / HorizontalScrollView 等），
+        // 所以一次覆盖全部滚动容器，不再逐个赌类名。
+        // 遍历整棵树有代价（每次滚动最多 2000 个节点），加 120ms 去抖。
         if (Xp.hook(
-                "android.widget.ScrollView", "onScrollChanged",
+                "android.view.View", "onScrollChanged",
                 Int::class.javaPrimitiveType, Int::class.javaPrimitiveType,
                 Int::class.javaPrimitiveType, Int::class.javaPrimitiveType,
                 gate = g, onAfter = { p ->
                     val v = p.thisObject as? android.view.View ?: return@hook
+                    if (!dev.xalor.kdkit.util.RateLimit.every("vip_promo.scroll", 120)) return@hook
                     runCatching { hideVipTextNodes(v.rootView) }
                 },
             )
