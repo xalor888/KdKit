@@ -91,6 +91,37 @@ object DarkMode : SwitchFeature(
         ),
     )
 
+    /**
+     * **不碰的页面**。
+     *
+     * 2026-12-20 主人反馈「深色模式把视频做得一坨屎、按钮都看不到」，根因就是这里：
+     * 旧实现只按 View 逐个判（图片/图标行），**没有页面级豁免**。而视频播放器、
+     * 支付页、相册这些界面的可读性完全依赖宿主自己的配色（进度条、控制按钮、
+     * 半透明蒙层、品牌色），被逐个改写后按钮就"消失"了。
+     *
+     * 判据用 `Activity` 类名的**后缀匹配**（R8 会把包名改掉，但类名主体稳定）。
+     * 命中的页面：一次遍历都不做，`statusBarColor` 也不改。
+     */
+    private val SKIP_ACTIVITIES = listOf(
+        // 视频播放器：进度条/播放按钮/蒙层全靠宿主配色
+        ".video.pages.player.VideoPlayerActivity",
+        // 相册选择（Matisse）：缩略图网格 + 底部操作条
+        "com.zhihu.matisse.ui.MatisseActivity",
+        // 支付/收银台：金额、按钮、协议勾选必须原样
+        ".activity.vip.",
+        ".pay.",
+        ".cashier",
+        // 拍照/扫一扫：取景框上有大量半透明控件
+        ".scan.",
+        ".camera.",
+    )
+
+    /** 这个 Activity 是否整个跳过深色处理。 */
+    private fun skipActivity(act: Activity?): Boolean {
+        val name = act?.javaClass?.name ?: return true
+        return SKIP_ACTIVITIES.any { name.contains(it) }
+    }
+
     // lazy：`object` 初始化会在 JVM 单测里跑，`Looper.getMainLooper()` 在桩实现里直接抛。
     private val main: Handler by lazy { Handler(Looper.getMainLooper()) }
 
@@ -289,6 +320,9 @@ object DarkMode : SwitchFeature(
         if (!KdConfig.isOn(id, defaultOn)) return
         // 定时器是预排的：prefs 在 2 秒 TTL 内可能已经变了，入口必须再判一次。
         if (!isNight(act)) return
+        // 视频/支付/相册这类页面整页豁免 —— 它们的可读性依赖宿主配色，
+        // 逐 View 改写会让按钮和控件"消失"（2026-12-20 主人反馈）。
+        if (skipActivity(act)) return
         val root = act.window?.decorView as? ViewGroup ?: return
         var budget = MAX_NODES
         var changed = 0
@@ -476,7 +510,32 @@ object DarkMode : SwitchFeature(
      * **拿不到时返回 false（不改）** —— "在浅色里什么都不做"是安全侧；反过来
      * 的代价是整机被染黑（2026-12-13 主人要求：跟随系统，浅色时一个字都不许改）。
      */
-    private fun isNight(v: View?): Boolean = isNight(v?.context)
+    /**
+     * 框架级 hook 的闸门：夜间 **且** 这个 View 不属于豁免页面。
+     *
+     * 三条平台钩子（`View.setBackgroundColor` / `View.setBackground` /
+     * `TextView.setTextColor`）挂在 Android 框架类上，对 App 里**每个** View 都生效，
+     * 不知道当前是哪个页面。所以在闸门里反查 View 所属 Activity：
+     * 视频播放器/支付页里的 View 一律放行，让宿主自己的配色说话。
+     *
+     * 反查代价：沿 `context` 链找 `Activity`，命中即停；找不到（Application context、
+     * 已 detach 的 View）就按"非豁免"处理，保持旧行为。
+     */
+    private fun isNight(v: View?): Boolean {
+        if (v != null && skipActivity(activityOf(v))) return false
+        return isNight(v?.context)
+    }
+
+    /** 沿 ContextWrapper 链找 Activity。 */
+    private fun activityOf(v: View): Activity? {
+        var c: Context? = runCatching { v.context }.getOrNull()
+        var guard = 0
+        while (c != null && guard++ < 8) {
+            if (c is Activity) return c
+            c = (c as? android.content.ContextWrapper)?.baseContext
+        }
+        return null
+    }
 
     private fun isNight(ctx: Context?): Boolean {
         val cfg = runCatching { (ctx ?: appContext())?.resources?.configuration }.getOrNull()

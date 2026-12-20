@@ -46,7 +46,7 @@ import ui.feice.mochi.theme.MochiTheme
 private enum class Step(val title: String, val caption: String) {
     Welcome("KdKit", "快对 的去广告 / 界面 / 稳定性增强模块"),
     Check("环境检查", "先确认模块在框架里已经生效"),
-    Notice("使用说明", "这四条决定了你能用它做什么、做不到什么"),
+    Notice("使用说明", "四条约定，先说清楚边界"),
     Done("准备就绪", "全部开关就在下一页，随时可以改回来"),
 }
 
@@ -161,7 +161,8 @@ fun OobeFlow(onDone: () -> Unit) {
                                     leading = { KdTileIcon("shield", GroupEaseColor) },
                                 )
                                 MochiListRow(
-                                    title = "会员 / 付费内容解锁不在范围内",
+                                    title = "会员标识与讲解视频只改客户端判定",
+                                    subtitle = "服务端仍按真实会员状态鉴权，付费内容不伪造票据",
                                     leading = { KdTileIcon("info", GroupDiagColor) },
                                 )
                                 MochiListRow(

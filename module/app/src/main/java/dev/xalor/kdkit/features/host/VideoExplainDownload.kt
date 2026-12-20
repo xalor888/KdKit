@@ -3,10 +3,11 @@ package dev.xalor.kdkit.features.host
 import android.content.ContentValues
 import android.os.Environment
 import android.provider.MediaStore
-import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
 import dev.xalor.kdkit.util.Capture
+import dev.xalor.kdkit.util.HlsAes
+import dev.xalor.kdkit.util.HlsCipher
 import dev.xalor.kdkit.util.KdLog
 import dev.xalor.kdkit.util.RateLimit
 import dev.xalor.kdkit.util.Xp
@@ -15,7 +16,6 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * 视频讲解下载（默认关闭，热开关）。
@@ -25,38 +25,34 @@ import java.util.concurrent.atomic.AtomicBoolean
  * `video_explain_unlock` 只解决"能不能看完"，不解决"能不能存下来"。这里把播放器
  * 实际拉的那条流抓出来，按 HLS 规则下完所有分片、按顺序拼成一个文件存进相册。
  *
- * ### 视频流长什么样（2026-12-20 抓包实测）
+ * ### 这条流是**加密**的（2026-12-20 更正）
+ *
+ * 上一轮的结论是错的。当时看到响应体是 `pJWmjKkzwiva/fWN9K1cASNg+...` 而不是
+ * `#EXTM3U`，就判成"CDN 的 AccessDenied、需要宿主 `zyb.okhttp3` 拦截器补签名头"，
+ * 于是功能停在"只记 URL"。实际上：
+ *
+ *  * 那段 base64 是 **RC4 密文**，解出来就是标准 m3u8（见 [HlsCipher]）；
+ *  * 密钥**由 URL 自身决定**（`md5(name)+md5(reverse(name))` 的 `[16,48)`），
+ *    宿主 `k30/b.m()` 与 `k30/b.o()` 就是这么算的 —— 纯函数，不需要任何请求头；
+ *  * 所以**不需要借宿主的手**，模块自己就能取列表、解列表、下分片。
+ *
+ * 真正的 `AccessDenied` 是另一件事：CDN 对**过期**的签名 URL 会返回
+ * `{"code":"AccessDenied"}`（HTTP 450）。那种情况解不出来，本功能如实记
+ * `VEDL decrypt-failed` 并把 body 头部留在抓取文件里，不假装成功。
+ *
+ * ### 视频流长什么样
  *
  * ```
- * https://charge-vip.cdnjtzy.com//hls_<32hex>.m3u8?c=<URL 编码的源站地址>
+ * https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_<32hex>.m3u8?p=<签名>
  * ```
  *
- * 是标准 HLS：主播放列表里可能再套一层子播放列表（不同码率），叶子列表里是
- * 一串 `xxx.ts` 分片。所以要做三步：取列表 → 若有子列表再取一层 → 逐个分片。
- *
- * ### 怎么拿到 URL
- *
- * 不靠猜。播放器把视频参数交给 `MultipleVideoBean`，`getUrl()` 返回的就是流地址。
- * 钩 `MultipleVideoBean.getUrl()` 把它记下来（只读，不改写 —— 改了播放器就拉不到流）。
- * 同一支视频会被调用很多次，用 `RateLimit` 去重。
- *
- * ### 已知限制：这条流需要宿主鉴权
- *
- * 实测（2026-12-20）：直接请求 `apivip.zuoyebang.com` 拿到的不是 m3u8，而是
- * `pJWmjKkzwiva/<base64 串>` —— 子列表路径是**加密的签名串**，要靠宿主
- * `zyb.okhttp3` 那套拦截器补签名头才能解开。模块进程里没有那套拦截器。
- *
- * 所以这个功能当前做的是：**把完整 URL 记进抓取文件**（`VEDL url …`），
- * 并在拉不到时把原因写清楚（`VEDL not-a-playlist …`），
- * 不会"看起来下载成功、其实存了个空文件"。
- *
- * 真正能自动下载的路只有一条：调宿主自己的 `DownloadComponent.M()`，
- * 由它带着鉴权去下 —— 那需要拿到组件实例，留待后续。
+ * 标准 HLS：主播放列表里可能再套一层子播放列表（不同码率），叶子列表里是一串
+ * `xxx.ts` 分片。所以三步：取列表 → 若有子列表再取一层（同样要解密）→ 逐个分片。
  *
  * ### 存哪
  *
- * 能下到分片时，走 MediaStore 存进 `Movies/KdKit`（API 29+ 免权限），
- * 按 `.ts` 存原始流（兼容性最好，主流播放器都能放）。
+ * 走 MediaStore 存进 `Movies/KdKit`（API 29+ 免权限），按 `.ts` 存原始流
+ * （兼容性最好，主流播放器都能放）。
  */
 object VideoExplainDownload : SwitchFeature(
     id = "video_explain_download",
@@ -72,11 +68,29 @@ object VideoExplainDownload : SwitchFeature(
     private const val MASK = "com.zybang.sdk.player.ui.component.mask.d"
     private const val ALBUM = "KdKit"
 
+    /** 子列表最多再钻一层：这家的流是「主 → 码率列表 → 分片」，再深就不是 HLS 了。 */
+    private const val MAX_DEPTH = 2
+
+    /**
+     * 轮询补全的参数。
+     *
+     * 这条流是**边转码边增长**的播放列表（没有 `ENDLIST`、`MEDIA-SEQUENCE` 从 0 起），
+     * 第一次只给五六个分片。只下那批 = 只存到前 50 秒。
+     *
+     * 正片约 2:48 ⇒ 约 14 个分片，每轮多 1 个、每 [POLL_MS] 一轮，
+     * [MAX_POLLS] 给到 40 轮（≈ 4 分钟）足够；[MAX_TOTAL_MS] 再兜一道，
+     * 避免签名失效后在这里空转把线程占死。
+     */
+    private const val POLL_MS = 6_000L
+    private const val MAX_POLLS = 40
+    private const val STALL_ROUNDS = 4
+    private const val MAX_TOTAL_MS = 5 * 60_000L
+
     /** 已经排进队列的 URL，避免同一支视频被重复下载。 */
     private val queued = ConcurrentHashMap<String, Boolean>()
 
-    // 懒加载：`Handler(Looper.getMainLooper())` 在 JVM 单测里会拿到 null 并抛异常，
-    // 而 `FeatureRegistry` 是 object，静态初始化一炸，所有引用它的单测全红。
+    // 懒加载：`Executors` 本身不碰 Looper，但保持与其它功能一致的写法，
+    // 让"这个 object 被 JVM 单测引用时不做重活"这条约束继续成立。
     private val pool by lazy { Executors.newFixedThreadPool(4) }
 
     /** 最近一次拿到的流地址，「关于」页/排障时能看到。 */
@@ -97,7 +111,6 @@ object VideoExplainDownload : SwitchFeature(
 
         // ② `mask.d` 的构造器：参数里直接带 bean，而且这个类在 hook 时机一定可见
         //    （`video_explain_unlock` 已经成功钩了它的 n()/m()）。
-        //    比钩 DownloadComponent 稳 —— 后者在 hook 时机还没被加载。
         val ctorHooked = runCatching {
             Xp.hookAllBefore(MASK, "<init>", gate = g) { p ->
                 // (Context, MultipleVideoBean, b, DownloadComponent)
@@ -115,14 +128,21 @@ object VideoExplainDownload : SwitchFeature(
         KdLog.i("VideoExplainDownload installed ($n hooks)")
     }
 
-    /** 记录并排队。同一个 URL 只排一次。 */
+    /**
+     * 记录并排队。同一个 URL 只排一次。
+     *
+     * **不能在调用线程里写文件**：这个函数由 `mask.d` 构造器触发，而构造器跑在
+     * 主线程。`Capture.append` 是同步文件 I/O，之前直接在这里调，宿主启动时
+     * 直接 ANR（`Input dispatching timed out`）。现在整段丢给后台池。
+     */
     private fun take(url: String?) {
         if (url == null || !url.startsWith("http")) return
         lastUrl = url
-        if (RateLimit.firstN("vedl.url.$url", 1)) {
-            Capture.append("VEDL url ${url.take(160)}")
-            enqueue(url)
+        if (!RateLimit.firstN("vedl.url.$url", 1)) return
+        pool.execute {
+            runCatching { Capture.append("VEDL url ${url.take(160)}") }
         }
+        enqueue(url)
     }
 
     private fun enqueue(url: String) {
@@ -137,58 +157,190 @@ object VideoExplainDownload : SwitchFeature(
         }
     }
 
-    /**
-     * 尝试下载。
-     *
-     * **这条流需要 App 的鉴权头**：直接请求 `apivip.zuoyebang.com` 会被判
-     * `AccessDenied`（子列表路径甚至是 base64 编码的签名串）。模块进程里拿不到
-     * 宿主那套签名拦截器，所以纯 HTTP 拉流走不通。
-     *
-     * 当前实现：把 URL 完整记进抓取文件，并尝试一次；拿不到就把原因写清楚，
-     * 不做"看起来成功其实存了个空文件"那种事。
-     */
+    /** 取列表 → 解密 → 递归到叶子 → 轮询补全 → 下分片（含 AES-128）→ 拼好存相册。 */
     private fun download(masterUrl: String) {
         Capture.append("VEDL start ${masterUrl.take(200)}")
-        val text = fetch(masterUrl)
-        if (text == null) {
-            // fetch() 里已经记了具体原因（http 码 / 非 m3u8 内容）。
-            Capture.append("VEDL abort: playlist 需要 App 鉴权，模块侧拉不到")
-            KdLog.w("VideoExplainDownload: 需要宿主鉴权，已记录 URL 供手动处理")
+        val leaf = runCatching { collectSegments(masterUrl, 0) }
+            .onFailure { Capture.append("VEDL playlist-error ${it.javaClass.simpleName} ${it.message}") }
+            .getOrNull()
+        if (leaf == null || leaf.segments.isEmpty()) {
+            Capture.append("VEDL abort: 没有拿到任何分片")
             return
         }
-        val segments = text.lineSequence()
-            .map { it.trim() }
-            .filter { it.isNotEmpty() && !it.startsWith("#") && (it.endsWith(".ts") || it.endsWith(".m4s")) }
-            .map { resolve(masterUrl, it) }
-            .toList()
-        if (segments.isEmpty()) {
-            Capture.append("VEDL abort: 无分片（可能是子列表，需要鉴权）")
-            return
+
+        // 去重必须按**去掉查询串的路径**：分片 URL 带 `q-signature`，每轮回访都会重签，
+        // 用整条 URL 当 key 会把同一批分片算成"又多了几个"。
+        // 2026-12-20 实测过这个坑：5 个分片被存成 10 个，成片 2.8 MB 却仍是 50 秒。
+        //
+        // 至于要不要回访：实测这条流的叶子列表**带** `#EXT-X-ENDLIST`（5 个分片 / 50 s），
+        // 一次取全，所以正常路径是 0 轮回访。回访逻辑只兜住"边转码边增长"的另一种形态
+        // （没有 ENDLIST、分片逐轮变多），条件见下面的 while。
+        val segments = LinkedHashMap<String, String>()
+        for (u in leaf.segments) segments.putIfAbsent(segKey(u), u)
+        val firstCount = segments.size
+        val deadline = System.currentTimeMillis() + MAX_TOTAL_MS
+        var stall = 0
+        var polls = 0
+        // 第一份列表就带 `#EXT-X-ENDLIST` ⇒ 它已经是完整列表，不必再回访。
+        // 实测这条流的叶子列表**带** ENDLIST（5 个分片 / 50 s），所以正常路径是 0 轮轮询；
+        // 轮询只是兜住"边转码边增长"的另一种形态。
+        while (!leaf.complete &&
+            polls < MAX_POLLS && stall < STALL_ROUNDS && System.currentTimeMillis() < deadline
+        ) {
+            polls++
+            Thread.sleep(POLL_MS)
+            val again = runCatching { fetchPlaylist(leaf.playlistUrl) }.getOrNull()
+            if (again == null) {
+                // 签名过期或网络抖动：不算"没有新增"，但也不无限重试。
+                stall++
+                continue
+            }
+            val fresh = again.lineSequence().map { it.trim() }
+                .filterNot { it.startsWith("#") }
+                .filter { isSegment(it) }
+                .map { resolve(leaf.playlistUrl, it) }
+                .toList()
+            val before = segments.size
+            for (u in fresh) segments.putIfAbsent(segKey(u), u)
+            if (segments.size == before) stall++ else stall = 0
+            if (again.contains("#EXT-X-ENDLIST")) {
+                Capture.append("VEDL endlist after polls=$polls")
+                break
+            }
         }
-        Capture.append("VEDL segments=${segments.size}")
-        saveSegments(segments)
+        Capture.append("VEDL segments=${segments.size} (first=$firstCount polls=$polls)")
+
+        // 分片可能是 AES-128 加密的（#EXT-X-KEY）。密钥 URI 就写在播放列表里，
+        // 同一条 CDN 域、不需要额外鉴权头。取不到就照原样存 —— 但会把原因写清楚，
+        // 不会"存了个打不开的文件还说成功"。
+        val key = leaf.keyUri?.let { uri ->
+            val bytes = fetchBytes(uri)
+            if (bytes == null || bytes.size != 16) {
+                Capture.append("VEDL key-failed uri=${uri.take(120)} size=${bytes?.size ?: -1}")
+                null
+            } else {
+                Capture.append("VEDL key-ok")
+                bytes
+            }
+        }
+        saveSegments(segments.values.toList(), key)
     }
 
-    private fun saveSegments(segments: List<String>) {
+    /** 一层播放列表展开的结果：分片 URL、这一层声明的 AES 密钥 URI、以及这一层自己的地址。 */
+    private class Leaf(
+        val segments: List<String>,
+        val keyUri: String?,
+        val playlistUrl: String,
+        val complete: Boolean,
+    )
+
+    /**
+     * 把一条播放列表（可能是主列表、码率列表或叶子列表）展开成分片 URL。
+     *
+     * @param depth 已经钻了几层子列表；到 [MAX_DEPTH] 就不再往下。
+     */
+    private fun collectSegments(playlistUrl: String, depth: Int): Leaf? {
+        val text = fetchPlaylist(playlistUrl) ?: return null
+        val lines = text.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
+        val keyUri = HlsAes.keyUri(text)
+
+        val segments = lines
+            .filterNot { it.startsWith("#") }
+            .filter { isSegment(it) }
+            .map { resolve(playlistUrl, it) }
+            .toList()
+        if (segments.isNotEmpty()) return Leaf(segments, keyUri, playlistUrl, text.contains("#EXT-X-ENDLIST"))
+
+        // 没有分片 ⇒ 这是一层子列表（码率列表）。HLS 里子列表就是「非 # 行且不是分片」的那些。
+        if (depth + 1 > MAX_DEPTH) {
+            Capture.append("VEDL abort: 子列表层数超过 $MAX_DEPTH")
+            return null
+        }
+        val children = lines
+            .filterNot { it.startsWith("#") }
+            .filterNot { isSegment(it) }
+            .map { resolve(playlistUrl, it) }
+            .distinct()
+            .toList()
+        if (children.isEmpty()) {
+            Capture.append("VEDL abort: 播放列表里既没有分片也没有子列表")
+            return null
+        }
+        Capture.append("VEDL sublists=${children.size} depth=${depth + 1}")
+        // 只下第一路码率：多码率全下等于把同一支视频存三遍，没有意义。
+        return collectSegments(children.first(), depth + 1)
+    }
+
+    /** `.ts` / `.m4s` / 带查询串的分片都算。 */
+    private fun isSegment(line: String): Boolean {
+        val path = line.substringBefore('?')
+        return path.endsWith(".ts") || path.endsWith(".m4s") || path.endsWith(".mp4")
+    }
+
+    /**
+     * 取一份播放列表并解成明文。
+     *
+     * 失败时把**真实原因**写进抓取文件：HTTP 码、或解密失败时 body 的开头。
+     * 上一轮就是这里把「密文」误记成「AccessDenied」的，所以这里必须区分开。
+     */
+    private fun fetchPlaylist(url: String): String? = runCatching {
+        val c = open(url)
+        try {
+            val code = c.responseCode
+            val body = c.inputStream.use { it.readBytes() }
+            if (code !in 200..299) {
+                Capture.append("VEDL http $code ${url.take(100)}")
+                return null
+            }
+            val plain = HlsCipher.decrypt(url, body)
+            if (plain == null) {
+                // 解不出来：要么是过期签名（真 AccessDenied），要么换了加密方式。
+                val head = runCatching { String(body, Charsets.UTF_8) }.getOrNull()?.take(80) ?: "<binary>"
+                Capture.append("VEDL decrypt-failed bytes=${body.size} head=$head")
+                return null
+            }
+            // 只留骨架：分片 URL 里那条 `q-signature` 又长又会过期，全记进抓取文件只会挤掉别的观测。
+            val n = plain.lineSequence().count { it.trim().isNotEmpty() && !it.startsWith("#") }
+            val end = if (plain.contains("#EXT-X-ENDLIST")) "ENDLIST" else "LIVE"
+            Capture.append("VEDL playlist segments=$n $end aes=${HlsAes.keyUri(plain) != null}")
+            plain
+        } finally {
+            c.disconnect()
+        }
+    }.getOrNull()
+
+    /** 分片的稳定身份：去掉 `?q-signature=...` 这类会重签的查询串。 */
+    private fun segKey(url: String): String = url.substringBefore('?')
+
+    private fun saveSegments(segments: List<String>, aesKey: ByteArray?) {
         val name = "kdkit_${System.currentTimeMillis()}"
         val tmp = File(cacheDir(), "$name.ts").also { it.parentFile?.mkdirs() }
         var ok = 0
+        var badKey = 0
         tmp.outputStream().buffered().use { out ->
             for ((i, seg) in segments.withIndex()) {
-                val bytes = fetchBytes(seg) ?: continue
+                val raw = fetchBytes(seg) ?: continue
+                val bytes = if (aesKey == null) raw else HlsAes.decrypt(aesKey, raw)
+                if (bytes == null) {
+                    // 密钥对不上：AES 填充会失败。记一次，别把密文写进成品。
+                    badKey++
+                    continue
+                }
                 out.write(bytes)
                 ok++
                 if (i % 10 == 0) Capture.append("VEDL progress $ok/${segments.size}")
             }
         }
+        if (badKey > 0) Capture.append("VEDL aes-failed=$badKey（密钥与分片不匹配）")
         if (ok == 0) {
             tmp.delete()
-            Capture.append("VEDL abort: 所有分片都拉不到")
+            Capture.append("VEDL abort: 所有分片都拉不到或解不开")
             return
         }
+        val size = tmp.length()
         val saved = saveToMovies(tmp, "$name.ts", "video/mp2t")
         tmp.delete()
-        Capture.append("VEDL done $ok/${segments.size} saved=$saved")
+        Capture.append("VEDL done $ok/${segments.size} bytes=$size aes=${aesKey != null} saved=$saved")
     }
 
     /** 相对路径 → 绝对 URL。HLS 里常见 `../` 与绝对路径两种写法。 */
@@ -196,30 +348,13 @@ object VideoExplainDownload : SwitchFeature(
         URL(URL(base), ref).toString()
     }.getOrDefault(ref)
 
-    private fun fetch(url: String): String? = runCatching {
-        val c = open(url)
-        try {
-            val code = c.responseCode
-            if (code !in 200..299) {
-                Capture.append("VEDL http $code ${url.take(100)}")
-                return null
-            }
-            val body = c.inputStream.bufferedReader().use { it.readText() }
-            // CDN 有时用 200 返回 {"code":"AccessDenied"}，按内容再挡一道。
-            if (!body.trimStart().startsWith("#EXTM3U")) {
-                Capture.append("VEDL not-a-playlist: ${body.take(80)}")
-                return null
-            }
-            body
-        } finally {
-            c.disconnect()
-        }
-    }.getOrNull()
-
     private fun fetchBytes(url: String): ByteArray? = runCatching {
         val c = open(url)
         try {
-            if (c.responseCode !in 200..299) return null
+            if (c.responseCode !in 200..299) {
+                Capture.append("VEDL seg http ${c.responseCode} ${url.take(100)}")
+                return null
+            }
             c.inputStream.use { it.readBytes() }
         } finally {
             c.disconnect()
