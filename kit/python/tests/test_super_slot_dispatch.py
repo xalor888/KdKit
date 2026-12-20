@@ -153,15 +153,18 @@ class SuperSlotClassification(unittest.TestCase):
             'kl.a.getBody',
             'com.homework.lib_techain_push.receiver.BaiduTechainPushReceiver.onReceive',
             # 2026-12-06：7.12.0 适配新增的四条真实槽位覆写，每条都写清覆写的是哪个祖先槽位：
-            #   * CustomTextView.onDraw 覆写 View.onDraw —— 宿主自绘文本控件（深色模式改 Paint）；
             #   * MaskVipNormalView.showUpdateUIData 覆写播放器蒙层基类 mask.a 的同名方法；
             #   * tg.f.onClick 覆写 DialogInterface$OnClickListener.onClick（隐私政策链接）；
             #   * BookCompleteDetailsPictureBrowseActivity.onCreate 覆写 Activity.onCreate。
             # 它们都是"钩覆写会生效"的正常目标，不是判定层放宽。
-            'com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView.onDraw',
             'com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData',
             'tg.f.onClick',
             'com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity.onCreate',
+            # 2026-12-20：`config_receiver` 钩的两个 `onCreate` —— 它们覆写
+            # `android.app.Activity.onCreate`，父类槽位真实存在，是正常目标。
+            # 当初故意不钩 `android.app.Activity` 基类（会 ANR），改成钩这两个具体实现。
+            'com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onCreate',
+            'com.kuaiduizuoye.scan.activity.init.InitActivity.onCreate',
         }
         got = {f'{r["class"]}.{r["method"]}' for r in slots}
         self.assertEqual(got, allowed,
