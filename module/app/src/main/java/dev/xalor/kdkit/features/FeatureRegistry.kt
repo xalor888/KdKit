@@ -38,6 +38,7 @@ import dev.xalor.kdkit.features.host.SkipForceUpdate
 import dev.xalor.kdkit.features.host.VipLimitProbe
 import dev.xalor.kdkit.features.host.VipPromo
 import dev.xalor.kdkit.features.host.VipUnlock
+import dev.xalor.kdkit.features.host.VideoExplainDownload
 import dev.xalor.kdkit.features.host.VideoExplainUnlock
 import dev.xalor.kdkit.features.host.SkipPicSearchVerify
 import dev.xalor.kdkit.features.host.ConfigReceiver
@@ -109,6 +110,7 @@ object FeatureRegistry {
         RemoveVipTab,
         VipUnlock,
         VideoExplainUnlock,
+        VideoExplainDownload,
         SkipPicSearchVerify,
         ConfigReceiver,
         VipLimitProbe,

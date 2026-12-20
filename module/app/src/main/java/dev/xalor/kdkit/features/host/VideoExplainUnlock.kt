@@ -82,6 +82,9 @@ object VideoExplainUnlock : SwitchFeature(
      */
     private const val VIDEO_LAYER = "com.kuaiduizuoye.scan.hd.VideoExplainLayer"
 
+    /** 播放器参数 bean。`setHasBuy` 是宿主重置购买状态的唯一入口。 */
+    private const val BEAN = "com.zybang.sdk.player.ui.model.MultipleVideoBean"
+
     override val options: List<KdOption> = listOf(
         KdOption(
             key = "video_explain_h5",
@@ -110,12 +113,39 @@ object VideoExplainUnlock : SwitchFeature(
             })
         ) n++
 
+        // ①b 拖动进度条会把 hasBuy 改回去。
+        //
+        // `mask.d.o(I)V` 的实现只有一行：`MultipleVideoBean.setHasBuy(p1)`。
+        // 用户往回/往前拖进度条时宿主会重新下发 `hasBuy`，把我们在 ③ 里改的值覆盖掉，
+        // 于是播放器又变成"未购"，画面停在会员蒙层上、只剩「重新播放」——
+        // 这就是实测里"拖到后面看不了"的原因。
+        // 直接钩 setter 强制写 1：无论谁来重置都改不回来。
+        if (Xp.hook(
+                BEAN, "setHasBuy", Int::class.javaPrimitiveType,
+                gate = g, onBefore = {
+                    it.args[0] = 1
+                    note("bean setHasBuy forced 1")
+                },
+            )
+        ) n++
+
         // ② 盖蒙层：直接跳过原实现（void）。
         if (Xp.hook(MASK, "m", gate = g, onBefore = {
                 it.result = null
                 note("mask m()")
             })
         ) n++
+
+        // ②b 完成态：`h()` 是"播放结束/被拦"的统一入口 —— 它会把蒙层挂上，
+        //     同时调 `DownloadComponent.R(true)` 切到「重新播放」那一屏。
+        //     只钩 m() 不够：拖动进度条到后段时，播放器会直接走 h()，
+        //     画面就变成纯黑的「重新播放」（实测 2026-12-20，用户反馈的那张图）。
+        val hOk = Xp.hook(MASK, "h", gate = g, onBefore = {
+            it.result = null
+            note("mask h() skipped")
+        })
+        Capture.append("VEXPLAIN hook h() = $hOk")
+        if (hOk) n++
 
         // ③ 播放器参数：在 onAction 之前改写 JSON（两个入口）。
         val returnCb = Xp.clazzOrNull("com.baidu.homework.common.ui.widget.HybridWebView\$ReturnCallback")

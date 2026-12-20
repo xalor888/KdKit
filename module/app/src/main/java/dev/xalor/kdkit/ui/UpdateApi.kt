@@ -3,17 +3,17 @@ package dev.xalor.kdkit.ui
 /**
  * 极简的 GitHub 版本查询（「关于」页与单测共用）。
  *
- * **查的是官方仓库**，不是个人仓库：正式版只发到 `Xposed-Modules-Repo`，
- * 个人仓库停在 1.4.3。2026-11-29 之前这里指向个人仓库，于是装 1.5.4 也永远
- * 提示"已是最新"。
+ * **查自己的仓库**（`xalor888/KdKit`），不依赖 `Xposed-Modules-Repo`。
+ * 2026-12-20 之前这里指向官方组织，一旦那边同步延迟或停止更新，
+ * 模块就会永远提示"已是最新"—— 发布节奏应该由自己控制。
  *
- * tag 有两种形态：官方仓库的 `17-1.5.4`（`<versionCode>-<versionName>`）与
- * 历史的 `v1.4.3`。旧实现只 `removePrefix("v")`，遇到 `17-1.5.4` 会解析成
- * `17` 与 `1.5.4` 比 —— 17 永远更大，于是又永远提示"有新版本 17-1.5.4"。
+ * tag 形态是 `<versionCode>-<versionName>`（如 `67-1.7.2`），也兼容历史的 `v1.4.3`。
+ * 旧实现只 `removePrefix("v")`，遇到 `67-1.7.2` 会解析成 `67` 与 `1.7.2` 比 ——
+ * 67 永远更大，于是又永远提示"有新版本"。
  */
 internal object UpdateApi {
-    private const val OWNER = "Xposed-Modules-Repo"
-    private const val NAME = "io.github.xalor888.kdkit"
+    private const val OWNER = "xalor888"
+    private const val NAME = "KdKit"
     private const val API = "https://api.github.com/repos/$OWNER/$NAME/releases/latest"
     private const val REPO = "https://github.com/$OWNER/$NAME"
     val repoUrl: String get() = REPO

@@ -132,9 +132,10 @@ jobs:
             CODE="${BASH_REMATCH[1]}"
             VER="${BASH_REMATCH[2]}"
           fi
-          # 索引里的 releaseUrl 指向哪个仓库的 release。默认个人仓库；
-          # 发到 LSPosed 官方仓库后把仓库变量 KD_RELEASE_BASE 设成
-          # https://github.com/Xposed-Modules-Repo/io.github.xalor888.kdkit/releases/download
+          # 索引里的 releaseUrl 默认指向**本仓库**的 release（xalor888/KdKit）。
+          # 只有明确要改指向时，才把仓库变量 KD_RELEASE_BASE 设成别的前缀；
+          # 2026-12-20 起不再默认指向 Xposed-Modules-Repo —— 那边由第三方机器人
+          # 转发、同步会延迟，模块内「检查更新」也会因此误报"已是最新"。
           ARGS=(--tag "$TAG")
           if [ -n "${KD_RELEASE_BASE:-}" ]; then
             ARGS+=(--release-base "$KD_RELEASE_BASE")
