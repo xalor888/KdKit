@@ -28,19 +28,94 @@ object ZygiskEntry {
     @JvmStatic
     fun attach(processName: String) {
         Log.i(TAG, "attach process=$processName")
-        // 用反射拿 ActivityThread（它是 @hide）：拿 system context 再查自己包名的
-        // ApplicationInfo.nativeLibraryDir，就是 `/data/app/.../lib/arm64`。
+        // 拿**我们自己 APK** 的 nativeLibraryDir（`/data/app/.../io.github.xalor888.kdkit-xxx/lib/arm64`）。
+        //
+        // 2026-12-20 实测：`getSystemContext().packageManager.getApplicationInfo(...)` 返回 null
+        // —— system context 的 PackageManager 有包可见性限制，查不到别的包。
+        // 改成三级回退：
+        //   ① 从 `/proc/self/maps` 找已加载的 kdkit .so 所在目录（最可靠，进程自己读过）
+        //   ② 扫 `/data/app/*/io.github.xalor888.kdkit*/lib/arm64`（root 阶段能读）
+        //   ③ 反射 getApplicationInfo（保留，某些 ROM 上能work）
         val libDir: String? = runCatching {
-            val at = Class.forName("android.app.ActivityThread")
-                .getMethod("currentActivityThread").invoke(null) ?: return@runCatching null
-            val ctx = at.javaClass.getMethod("getSystemContext").invoke(at) as? android.content.Context
-                ?: return@runCatching null
-            ctx.packageManager.getApplicationInfo("io.github.xalor888.kdkit", 0).nativeLibraryDir
+            // ① maps 里找
+            runCatching {
+                java.io.File("/proc/self/maps").readLines()
+                    .firstOrNull { it.contains("io.github.xalor888.kdkit") && it.contains("/lib/") }
+                    ?.substringAfterLast(' ')
+                    ?.substringBeforeLast('/')
+                    ?.takeIf { java.io.File(it).isDirectory }
+            }.getOrNull()
+            // ② 扫 /data/app —— 结构是 `/data/app/~~<hash>==/io.github.xalor888.kdkit-<hash>==/lib/arm64`，
+            //    所以要下钻两层（第一层是 `~~xxx==` 这种安装会话目录）。
+                ?: runCatching {
+                    java.io.File("/data/app").listFiles()?.asSequence()
+                        ?.flatMap { l1 -> l1.listFiles()?.asSequence() ?: emptySequence() }
+                        ?.filter { it.name.startsWith("io.github.xalor888.kdkit") }
+                        ?.map { java.io.File(it, "lib/arm64") }
+                        ?.firstOrNull { it.isDirectory }
+                        ?.absolutePath
+                }.getOrNull()
+            // ③ 反射
+                ?: runCatching {
+                    val at = Class.forName("android.app.ActivityThread")
+                        .getMethod("currentActivityThread").invoke(null) ?: return@runCatching null
+                    val ctx = at.javaClass.getMethod("getSystemContext").invoke(at)
+                        as? android.content.Context ?: return@runCatching null
+                    ctx.packageManager.getApplicationInfo("io.github.xalor888.kdkit", 0).nativeLibraryDir
+                }.getOrNull()
         }.getOrNull()
         Log.i(TAG, "module nativeLibraryDir=$libDir")
+        // **无条件**初始化：native 侧在 postAppSpecialize 里已经自己算好了
+        // `kdkit_libs` 目录（`lib dir = /data/user/0/<pkg>/kdkit_libs`），
+        // 依赖库也从 APK 解压到那里了。Kotlin 这边算不出 libDir 不影响初始化 ——
+        // 之前 `if (libDir != null)` 把它挡住了（实测 libDir=null 导致 LSPlant 从没初始化）。
         if (libDir != null) nativeSetLibDir(libDir)
-        val ok = runCatching { nativeInitHook() }.getOrDefault(false)
+        Log.i(TAG, "calling nativeInitHook...")
+        val ok = runCatching { nativeInitHook() }
+            .onFailure {
+                Log.e(TAG, "nativeInitHook threw: ${it.javaClass.name}: ${it.message}", it)
+            }
+            .getOrDefault(false)
         Log.i(TAG, "LSPlant init = $ok")
+        if (ok) {
+            // 把 LSPlant 包成 libxposed 的 XposedInterface，赋给 Hooks.iface ——
+            // 这一步之后**所有 54 个功能**都能在 Zygisk 路径上工作，
+            // 不需要改任何一个 feature（它们只依赖 `Bridge.hookMethod`）。
+            // **用反射赋值**：`ZygiskEntry` 和 `Hooks` / `ZygiskXposed` 分在不同的 dex 里，
+            // 直接写 `Hooks.iface = ZygiskXposed` 会让 R8 把 `XposedInterface` 的
+            // 类型引用编进 ZygiskEntry 所在 dex 的常量池，而那个 dex 里没有这个类
+            // ⇒ 运行时 `Failed resolution of: Lio/github/libxposed/api/XposedInterface;`
+            //（实测）。反射走的是字符串，不产生跨 dex 的类型引用。
+            runCatching {
+                // **显式传自己的 ClassLoader**：默认 `Class.forName(name)` 用调用者的
+                // loader，而 `ZygiskEntry`（classes.dex）和 `ZygiskXposed`（classes3.dex）
+                // 虽然在同一个 InMemoryDexClassLoader 里，但跨 dex 的类解析在
+                // 某些 ART 实现上会先查父 loader ⇒ `NoClassDefFoundError`。
+                val cl = ZygiskEntry::class.java.classLoader
+                val hooksCls = Class.forName("dev.xalor.kdkit.hook.Hooks", true, cl)
+                val ifaceField = hooksCls.getDeclaredField("iface").apply { isAccessible = true }
+                val impl = Class.forName("dev.xalor.kdkit.zygisk.ZygiskXposed", true, cl)
+                val instance = impl.getField("INSTANCE").get(null)
+                ifaceField.set(null, instance)
+                Log.i(TAG, "Hooks.iface = ZygiskXposed（54 个功能走 LSPlant）")
+            }.onFailure {
+                Log.e(TAG, "挂 Hooks.iface 失败: ${it.javaClass.simpleName}: ${it.message}")
+                // 诊断：看看 loader 里到底有哪些类
+                runCatching {
+                    val cl = ZygiskEntry::class.java.classLoader
+                    Log.i(TAG, "loader = ${cl?.javaClass?.name}")
+                    for (probe in listOf(
+                        "dev.xalor.kdkit.hook.Hooks",
+                        "dev.xalor.kdkit.zygisk.ZygiskXposed",
+                        "io.github.libxposed.api.XposedInterface",
+                        "dev.xalor.kdkit.features.FeatureRegistry",
+                    )) {
+                        val ok = runCatching { Class.forName(probe, false, cl); true }.getOrDefault(false)
+                        Log.i(TAG, "  probe $probe -> $ok")
+                    }
+                }
+            }
+        }
     }
 
     /** 告诉 native 侧依赖库在哪个目录。 */
@@ -54,4 +129,8 @@ object ZygiskEntry {
     /** 钩一个方法；返回原方法（备份），失败返回 null。 */
     @JvmStatic
     external fun nativeHook(target: Any, hooker: Any, callback: Any): Any?
+
+    /** 撤销一个钩子：把 `entry_point_` 写回备份。 */
+    @JvmStatic
+    external fun nativeUnhook(target: Any, backup: Any?)
 }

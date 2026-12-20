@@ -5,13 +5,14 @@
 # 不需要任何系统级注入，装完即可用（但签名与原版不同，见 docs/DEPLOY.md「已知限制」）。
 #
 # 用法：
-#   module/scripts/pack_lspatch.sh [-s LEVEL] [-o DIR] [-m MODULE_APK] [HOST_APK]
+#   module/scripts/pack_lspatch.sh [-s LEVEL] [-o DIR] [-m MODULE_APK] [-d] [HOST_APK]
 #
 #   -s LEVEL    签名绕过级别，默认 2（pm + openat）。3 会 instrument 原生代码读 APK，
 #               快对自身校验代码可能因此检出，除非 2 不够否则别用。
 #   -o DIR      输出目录，默认 <repo>/work/noroot
 #   -m PATH     指定模块 APK（默认自动找最新的 app-release.apk）
 #   -j PATH     指定 lspatch jar（默认 $LSPATCH_JAR 或 work/vendor/lspatch-jm.jar）
+#   -d          产物设为 debuggable（免 root 下用 run-as 读宿主私有目录排障；代价是能被调试）
 #   HOST_APK    指定快对原版（默认自动找 work/apk_7132/ 下最新的 7.13.2）
 #
 # 环境变量：
@@ -31,6 +32,7 @@ OUT="$REPO_DIR/work/noroot"
 LEVEL=2
 MODULE_APK=""
 HOST_APK=""
+DEBUGGABLE=""
 
 say() { printf '%s\n' "$*"; }
 die() { printf '错误：%s\n' "$*" >&2; exit 1; }
@@ -41,6 +43,7 @@ while [ $# -gt 0 ]; do
     -o|--out)         OUT="${2:?-o 需要一个目录}"; shift 2 ;;
     -m|--module)      MODULE_APK="${2:?-m 需要一个 APK}"; shift 2 ;;
     -j|--jar)         JAR="${2:?-j 需要一个 jar}"; shift 2 ;;
+    -d|--debuggable)  DEBUGGABLE="-d"; shift ;;
     -h|--help)        awk 'NR>1 { if ($0 !~ /^#/) exit; sub(/^# ?/, ""); print }' "${BASH_SOURCE[0]}"; exit 0 ;;
     -*)               die "未知参数：$1（-h 看用法）" ;;
     *)                HOST_APK="$1"; shift ;;
@@ -99,12 +102,13 @@ say "host     : $HOST_APK ($(du -h "$HOST_APK" | cut -f1))"
 say "module   : $MODULE_APK ($(du -h "$MODULE_APK" | cut -f1))"
 say "out      : $OUT"
 say "sigbypass: level $LEVEL"
+[ -n "$DEBUGGABLE" ] && say "debuggable: 是（可用 run-as 读宿主私有目录，代价是能被调试）"
 say ""
 
-# -f 覆盖已有产物；-l 签名绕过级别；-m 内嵌模块；-o 输出目录
+# -f 覆盖已有产物；-l 签名绕过级别；-m 内嵌模块；-o 输出目录；-d 可选 debuggable
 # LSPatch 会把 ManifestTagVisitor 的每个节点都打到 stdout（几百行），只保留有信息量的行。
 set +e
-"$JAVA_BIN" -jar "$JAR" -f -l "$LEVEL" -m "$MODULE_APK" -o "$OUT" "$HOST_APK" 2>&1 \
+"$JAVA_BIN" -jar "$JAR" -f -l "$LEVEL" -m "$MODULE_APK" -o "$OUT" ${DEBUGGABLE:+"$DEBUGGABLE"} "$HOST_APK" 2>&1 \
   | grep -vE '^(WARNING|Processing|Parsing|Register|Adding|Writing|Done\.)' \
   | grep -vE 'ManifestTagVisitor|^\s*$' || true
 PIPE_RC=${PIPESTATUS[0]}

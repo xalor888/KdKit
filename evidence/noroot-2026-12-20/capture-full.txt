@@ -1,0 +1,125 @@
+18:46:17.548 PAGEREQ from=CoreHttpRequestAction url=apivip.kuaiduizuoye.com/vipriskcontrol/vip/risk params=keys=45:accu,addr,appId,appid,area,brand,… method=1
+18:46:17.674 PAGEREQ from=CoreHttpRequestAction url=apivip.kuaiduizuoye.com/vipsearch/search/vipinfo params=keys=5:appId,city,hybrid,serviceId,tid method=1
+18:46:17.776 PAGEREQ from=CoreHttpRequestAction url=apivip.kuaiduizuoye.com/vipsearch/video/tips params=keys=7:_request_t_,appId,cuid,grade,hybrid,os,… method=0
+18:46:17.903 VEDL url https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_20131aeb6e49ae8ed936f74bf7f7bd04.m3u8?p=ymNgbuzMGtLEwCAByo2CcRE52Xteg-IHW_gdQKxQtcfejYUmOuO8QC-3W-MtFT-EVPwR
+18:46:17.904 VEDL start https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_20131aeb6e49ae8ed936f74bf7f7bd04.m3u8?p=ymNgbuzMGtLEwCAByo2CcRE52Xteg-IHW_gdQKxQtcfejYUmOuO8QC-3W-MtFT-EVPwRWsuJUoi2paDhSUn-1BRnYHrDM7IpcK-24QWE_SOm
+18:46:18.062 VEDL playlist segments=5 ENDLIST aes=true
+18:46:18.062 VEDL segments=5 (first=5 polls=0)
+18:46:18.109 VEDL key-ok
+18:46:18.346 VEDL progress 1/5
+18:46:18.718 VEDL done 5/5 bytes=1449104 aes=true saved=true
+18:46:19.711 PAGEREQ from=CoreHttpRequestAction url=apivip.kuaiduizuoye.com/vipsearch/video/bubble params=keys=6:appId,appid,cuid,hybrid,os,vc method=0
+18:46:22.976 ONBOARD giveup where="activity VideoPlayerActivity" tries=6 decorReady=true
+18:47:27.999 === HookCore start process=com.kuaiduizuoye.scan
+18:47:28.000 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+18:47:28.000 VEXPLAIN hook h() = true
+18:47:28.000 VEDL ctor hooks=1
+18:47:28.000 === HookCore gates hot=50 on=20 off=30
+18:47:28.000 === HookCore ready in 60ms
+18:47:28.000 === HookCore audit: ready 52/52 features, hooks 194 ok / 0 failed / 0 skipped
+18:47:28.000 === runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=2/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=13/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+18:47:28.000 APPSIGN I/zybnetwork: enableNetworkQualityEstimator: true
+18:47:28.000 APPSIGN I/zybnetwork: cronetEngine is used.
+18:47:28.000 APPSIGN I/zybnetwork: onEffectiveConnectionTypeChanged: 5
+18:47:28.000 === KdKit host=7.13.2/1910 sdk=36 baseline=true
+18:47:28.000 NAVACT InitActivity
+18:47:28.000 blocked ad slot read: di.a.d(501)
+18:47:28.065 SPLASH blocked InitActivity.x
+18:47:28.278 VIPTAB hidden
+18:47:28.786 === PROMO hid membership card view
+18:47:28.801 PAGEREQ from=CoreHttpRequestAction url=/kdchat/api/chatrecommendconf params=keys=3:deliveryMode,extType,from method=1
+18:47:28.939 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:47:28.939 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:47:28.939 === PROMO hid membership card view
+18:47:29.107 PAGEREQ from=CoreHttpRequestAction url=/kdchat/api/guide params=keys=1:needUserInfo method=1
+18:47:29.108 PAGEREQ from=CoreHttpRequestAction url=/kdcore/map/locationtree params=keys=1:getUserLoc method=1
+18:47:29.108 PAGEREQ from=CoreHttpRequestAction url=/init/init/fesearchtree params=keys=1:fromType method=1
+18:47:29.110 PAGEREQ from=CoreHttpRequestAction url=/kdapi/exam/searchconfigv2 params=0 method=1
+18:47:29.133 PAGEREQ from=CoreHttpRequestAction url=/kdchat/record/notifyspaminfo params=keys=2:from,scene method=1
+18:47:29.133 PAGEREQ from=CoreHttpRequestAction url=/kdgrowth/affection/homepageinfo params=0 method=1
+18:47:29.565 POPWIN seen type=winFlow block=false action=PASS
+18:47:29.692 POPWIN seen type=winVIPBottom block=true action=BLOCK
+18:47:31.941 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:47:31.942 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:47:33.037 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+18:47:34.943 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:47:34.944 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:47:37.944 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:47:37.945 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:47:40.946 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:47:40.946 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:47:46.012 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+18:47:53.908 ONBOARD giveup where="activity MatisseActivity" tries=6 decorReady=true
+18:47:56.783 ADBLOCK di.a.j -> false
+18:47:56.783 ADBLOCK di.a.j -> false
+18:47:56.783 blocked ad slot read: di.a.d(24)
+18:47:56.831 PAGEREQ from=CoreHttpRequestAction url=/kdapi/user/vipintentv2 params=0 method=1
+18:48:00.999 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+18:48:01.000 ONBOARD giveup where="activity PicManySearchPortraitResultV3Activity" tries=6 decorReady=true
+18:48:26.388 PAGEREQ from=CoreHttpRequestAction url=apivip.kuaiduizuoye.com/vipriskcontrol/vip/risk params=keys=45:accu,addr,appId,appid,area,brand,… method=1
+18:48:26.567 PAGEREQ from=CoreHttpRequestAction url=apivip.kuaiduizuoye.com/vipsearch/search/vipinfo params=keys=5:appId,city,hybrid,serviceId,tid method=1
+18:48:26.693 PAGEREQ from=CoreHttpRequestAction url=apivip.kuaiduizuoye.com/vipsearch/video/tips params=keys=7:_request_t_,appId,cuid,grade,hybrid,os,… method=0
+18:48:26.846 VEXPLAIN sanitize hasBuy=1 freePercent=1
+18:48:26.968 VEDL start https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_20131aeb6e49ae8ed936f74bf7f7bd04.m3u8?p=ymNgbuzMGtLEwCAByo2CcRE52Xteg-IHW_gdQKxQtcfejYUmOuO8QC-3W-MtFT-EVPwRWsuJUoi2paDhSUn-1BRnYHrDM7IpcK6y7wCD_iek
+18:48:26.972 VEDL url https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_20131aeb6e49ae8ed936f74bf7f7bd04.m3u8?p=ymNgbuzMGtLEwCAByo2CcRE52Xteg-IHW_gdQKxQtcfejYUmOuO8QC-3W-MtFT-EVPwR
+18:48:26.975 === PROMO hid "开通VIP百万视频免费看"
+18:48:27.311 VEDL playlist segments=5 ENDLIST aes=true
+18:48:27.312 VEDL segments=5 (first=5 polls=0)
+18:48:27.355 VEDL key-ok
+18:48:27.563 VEDL progress 1/5
+18:48:27.949 VEXPLAIN gate n(int)
+18:48:28.142 VEDL done 5/5 bytes=1449104 aes=true saved=true
+18:48:28.943 VEXPLAIN gate n(int)
+18:48:29.094 VEXPLAIN gate n(int)
+18:48:30.103 VEXPLAIN gate n(int)
+18:48:31.081 VEXPLAIN gate n(int)
+18:48:31.115 VEXPLAIN gate n(int)
+18:48:31.897 ONBOARD giveup where="activity VideoPlayerActivity" tries=6 decorReady=true
+18:50:19.172 PAGEREQ from=CoreHttpRequestAction url=apivip.kuaiduizuoye.com/vipsearch/search/vipinfo params=keys=5:appId,city,hybrid,serviceId,tid method=1
+18:50:25.195 === HookCore start process=com.kuaiduizuoye.scan
+18:50:25.208 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+18:50:25.208 VEXPLAIN hook h() = true
+18:50:25.208 VEDL ctor hooks=1
+18:50:25.208 === HookCore gates hot=50 on=20 off=30
+18:50:25.208 === HookCore ready in 50ms
+18:50:25.208 === HookCore audit: ready 52/52 features, hooks 194 ok / 0 failed / 0 skipped
+18:50:25.208 === runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=2/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=13/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+18:50:25.208 APPSIGN I/zybnetwork: enableNetworkQualityEstimator: true
+18:50:25.208 APPSIGN I/zybnetwork: cronetEngine is used.
+18:50:25.208 APPSIGN I/zybnetwork: onEffectiveConnectionTypeChanged: 5
+18:50:25.208 === KdKit host=7.13.2/1910 sdk=36 baseline=true
+18:50:25.208 NAVACT InitActivity
+18:50:25.208 blocked ad slot read: di.a.d(501)
+18:50:25.208 SPLASH blocked InitActivity.x
+18:50:25.408 VIPTAB hidden
+18:50:25.948 === PROMO hid membership card view
+18:50:25.961 PAGEREQ from=CoreHttpRequestAction url=/kdchat/api/chatrecommendconf params=keys=3:deliveryMode,extType,from method=1
+18:50:26.089 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:50:26.089 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:50:26.090 === PROMO hid membership card view
+18:50:26.169 PAGEREQ from=CoreHttpRequestAction url=/kdchat/api/guide params=keys=1:needUserInfo method=1
+18:50:26.188 PAGEREQ from=CoreHttpRequestAction url=/kdgrowth/affection/homepageinfo params=0 method=1
+18:50:26.189 PAGEREQ from=CoreHttpRequestAction url=/kdchat/record/notifyspaminfo params=keys=2:from,scene method=1
+18:50:26.189 PAGEREQ from=CoreHttpRequestAction url=/kdcore/map/locationtree params=keys=1:getUserLoc method=1
+18:50:26.266 PAGEREQ from=CoreHttpRequestAction url=/init/init/fesearchtree params=keys=1:fromType method=1
+18:50:26.273 PAGEREQ from=CoreHttpRequestAction url=/kdapi/exam/searchconfigv2 params=0 method=1
+18:50:26.704 POPWIN seen type=winFlow block=false action=PASS
+18:50:26.809 POPWIN seen type=winVIPBottom block=true action=BLOCK
+18:50:29.090 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:50:29.090 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:50:30.197 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+18:50:32.091 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:50:32.091 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:50:35.092 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:50:35.093 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:50:38.095 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:50:38.096 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:50:41.097 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:50:41.098 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:50:44.098 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:50:44.099 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:50:47.101 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:50:47.101 === PROMO hid "新用户特惠 ¥1.9开通会员"
+18:50:50.457 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:50:50.457 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+18:50:54.734 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true

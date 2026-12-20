@@ -55,6 +55,13 @@ from hook_vocab import read_text, repo_path
 # 键是 "类.方法"（精确）或 "类.*"（整类）。**每一条都要写清为什么**，
 # 不许为了让门禁变绿而往里塞名字。
 KNOWN_DEAD = {
+    # 生命周期回调：由 **Android 框架**调，APK 里当然找不到调用方。
+    # `InitActivity` 是 `singleTask`，进程活着时第二次配置推送走 `onNewIntent`，
+    # 只钩 `onCreate` 会静默丢弃（免 root 子代理 2026-12-20 实测）。
+    'com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onNewIntent':
+        '生命周期回调，由框架调用（config_receiver 的配置推送入口）',
+    'com.kuaiduizuoye.scan.activity.init.InitActivity.onNewIntent':
+        '生命周期回调，由框架调用（config_receiver 的配置推送入口）',
     'com.byazt.nd.BrushMaskView.*': '加固壳残留 View，全 APK 0 引用（去水印误报）',
     # 加固壳 com.byazt.* 里的残留 View，全 APK 0 引用（2026-10-25 侦察确认）。
     # 它是"去水印"线索的误报来源：钩它不会有任何效果。

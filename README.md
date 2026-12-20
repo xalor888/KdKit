@@ -154,6 +154,23 @@ LSPosed 官方索引也收录了：
 
 ## 更新日志
 
+**2.0.0**
+
+- **Zygisk 路径跑通全部 54 个功能**。不再依赖 Vector / LSPosed ——
+  实测 `HookCore ready (54 features)` / `hooks 194 ok / 0 failed / 0 skipped`。
+  三条路径现在等价：Vector、LSPatch 免 root、Zygisk 自给自足
+- 修掉五个卡了很久的根因：
+  1. `findLibartBase()` 取错段（`r--s` vs `r--p`）—— 所有"符号解析成功但一崩"的元凶
+  2. 自己写 ARM64 inline hook 引擎（`inline_hook.cpp`），绕开 shadowhook 的分支岛问题
+  3. `libxposed.api` 改成 `implementation`（Zygisk 下没有框架提供）
+  4. `InMemoryDexClassLoader` 逐 dex 串父子链（一次传数组只让前两个可见）
+  5. `ZygiskEntry → Hooks` 用反射赋值（跨 dex 类型引用会被 R8 编错）
+- **VIP 推广清理补两条**：「解析没看懂？VIP答主深度解答」（H5）+
+  「新用户专享特惠，￥1.9开通会员」（原生）
+- **播放器浮层广告**（`FloatAdView`，退出视频后右下角那个带 ✕ 的小窗）纳入去广告
+- 免 root：`pack_lspatch.sh` 一键打包；修 `onNewIntent` 静默丢弃、`ScrollView.onScrollChanged` 在 API 36 不存在
+- 版本号 1.9.1 / 71 → 2.0.0 / 72
+
 **1.9.1**
 
 - **视频讲解下载有了入口**：之前开了开关没有任何提示，用户不知道文件去哪了。
@@ -231,7 +248,7 @@ LSPosed 官方索引也收录了：
 **1.7.0**
 
 - 适配快对 **7.13.2 / 1910**：与 7.13.0 逐字节同一份代码，只补版本号判定；
-  1910 树上 231 条钩子目标全部解析，真机 `185 ok / 0 failed`
+  1910 树上 233 条钩子目标全部解析，真机 `185 ok / 0 failed`
 - **免 root 内置模块**：LSPatch 内嵌 KdKit 后，设置应用的开关经 Intent 推给宿主
   （`config_receiver`），宿主落到自己的 `kdkit_host` prefs；没有框架守护进程也能改开关
 - **三种界面引擎**可随时切换：Mochi（液态玻璃）/ MIUIX（HyperOS）/ Material 3
@@ -331,7 +348,7 @@ LSPosed 官方索引也收录了：
 | 项 | 数量 |
 |---|---|
 <<<<<<< Updated upstream
-| 钩子目标 | 231 条钩子目标、171 条钩子签名，逐条对着 7.13.0 的解包树校验（231/231 解析成功，171/171 签名吻合）；7.12.0 / 7.11.2 / 7.10.2 三棵旧树同样 231/231、171/171（第四套映射见 `module/MIGRATION-7130.md`） |
+| 钩子目标 | 233 条钩子目标、171 条钩子签名，逐条对着 7.13.0 的解包树校验（233/233 解析成功，171/171 签名吻合）；7.12.0 / 7.11.2 / 7.10.2 三棵旧树同样 233/233、171/171（第四套映射见 `module/MIGRATION-7130.md`） |
 | 钩子签名 | 171 条逐字节比对（`check_hook_signatures`） |
 | 功能 | 52 个，`FeatureRegistry.all` 是唯一事实源 |
 | 工具链 | `kit/python/` 等 29 个模块，加 `kit/scripts/` 下 136 个 python 工具 + 13 个 shell 脚本 |

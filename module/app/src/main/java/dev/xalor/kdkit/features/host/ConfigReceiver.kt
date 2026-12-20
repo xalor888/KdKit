@@ -47,20 +47,52 @@ object ConfigReceiver : SwitchFeature(
         if (Xp.hook("com.kuaiduizuoye.scan.activity.main.activity.MainActivity", "onCreate",
                 android.os.Bundle::class.java, gate = id, onAfter = { p -> handle(p.thisObject as? Activity) })
         ) n++
+
+        // `onNewIntent` 必须单独钩 —— 只钩 `onCreate` 会在**最常见的那条路径**上丢配置。
+        //
+        // 2026-12-20 免 root 实测（5556 / Android 16 / LSPatch 1.2）：`InitActivity` 在清单里是
+        // `launchMode="singleTask"`，所以宿主进程活着时再推一次配置，AMS 走的是
+        // `onNewIntent` 而**不会**再调 `onCreate` ⇒ 推送被静默丢弃。
+        // 复现：连推两次 `kdkit_config`（`rm_splash` false → true），
+        // 修复前只有第一次生效，`kdkit_host.xml` 里 `rm_splash` 停在 `false`，
+        // 日志里只有 1 条 `ConfigReceiver: applied 1 key(s)`。
+        //
+        // 注意不能用 `act.intent` 取新 Intent：`Activity.onNewIntent` 的**默认实现是空方法**，
+        // 不会替你调 `setIntent()`，所以 `onAfter` 里 `act.intent` 仍是**旧的**那个。
+        // 新 Intent 只在参数里 ⇒ 直接从 `p.args[0]` 取。
+        if (Xp.hook("com.kuaiduizuoye.scan.activity.init.InitActivity", "onNewIntent",
+                android.content.Intent::class.java, gate = id,
+                onAfter = { p ->
+                    handle(p.thisObject as? Activity, p.args.getOrNull(0) as? android.content.Intent)
+                })
+        ) n++
+        if (Xp.hook("com.kuaiduizuoye.scan.activity.main.activity.MainActivity", "onNewIntent",
+                android.content.Intent::class.java, gate = id,
+                onAfter = { p ->
+                    handle(p.thisObject as? Activity, p.args.getOrNull(0) as? android.content.Intent)
+                })
+        ) n++
         KdLog.i("ConfigReceiver installed ($n hooks)")
     }
 
-    private fun handle(a: Activity?) {
+    /**
+     * @param a     宿主 Activity
+     * @param fresh 非空时用它代替 `act.intent` —— `onNewIntent` 路径上 `act.intent` 还是旧的
+     *              （见 [install] 里的说明）。
+     */
+    private fun handle(a: Activity?, fresh: android.content.Intent? = null) {
         val act = a ?: return
         if (dev.xalor.kdkit.util.RateLimit.firstN("config_receiver.enter", 5)) {
             KdLog.i("ConfigReceiver: activity ${act.javaClass.name} intent=${act.intent}")
         }
-        val intent = runCatching { act.intent }.getOrNull() ?: return
+        val intent = fresh ?: runCatching { act.intent }.getOrNull() ?: return
         val json = runCatching { intent.getStringExtra(KdConfigPush.EXTRA) }.getOrNull()
             ?: runCatching { intent.extras?.getString(KdConfigPush.EXTRA) }.getOrNull()
             ?: return
         val n = KdConfigPush.applyJson(act, json)
         runCatching { intent.removeExtra(KdConfigPush.EXTRA) }
+        // 把新 Intent 交还给宿主，后续 `getIntent()` 拿到的是不带 `kdkit_config` 的那份。
+        if (fresh != null) runCatching { act.setIntent(fresh) }
         KdConfig.invalidate()
         KdLog.i("ConfigReceiver: applied $n key(s) from settings app")
     }

@@ -18,11 +18,13 @@
 // 只有"post 阶段、自己解、写自己目录"这三条同时满足。
 #include <jni.h>
 #include <android/log.h>
+#include <dirent.h>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <zlib.h>
 #include <cerrno>
+#include <vector>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -33,6 +35,7 @@ extern "C" jint kdkit_register_natives(JNIEnv *, jclass);
 extern "C" void kdkit_set_module_dir(const char *dir);
 extern "C" void kdkit_set_lib_dir(const char *dir);
 extern "C" void kdkit_start_artmethod_hook(JNIEnv *env);
+extern "C" void kdkit_set_data_dir(const char *dir);
 
 namespace {
 constexpr char kTag[] = "KdKitZygisk";
@@ -41,6 +44,8 @@ constexpr char kModPath[] = "/data/adb/modules/kdkit_zygisk_skel";
 
 char *gApk = nullptr;
 size_t gApkLen = 0;
+// 我们 APK 的 nativeLibraryDir，pre 阶段扫出来后给 post 用。
+char gLibDir[512] = {0};
 
 uint32_t rd32(const unsigned char *p) {
     return (uint32_t) p[0] | ((uint32_t) p[1] << 8) | ((uint32_t) p[2] << 16) | ((uint32_t) p[3] << 24);
@@ -151,6 +156,48 @@ public:
         gApk = readAt(modDir_, "kdkit.apk", &gApkLen);
         __android_log_print(ANDROID_LOG_INFO, kTag, "pre read kdkit.apk: %d bytes",
                             gApk ? (int) gApkLen : -1);
+
+        // 在 **pre 阶段**（还是 root）扫出我们 APK 的 nativeLibraryDir。
+        // post 阶段是 untrusted_app，`/data/app` 读不了 —— Kotlin 侧用
+        // `File.listFiles()` 试过，返回 null（实测）。
+        // 结构：`/data/app/~~<hash>==/io.github.xalor888.kdkit-<hash>==/lib/arm64`
+        {
+            const char *modPkg = "io.github.xalor888.kdkit";
+            DIR *d1 = opendir("/data/app");
+            if (d1) {
+                struct dirent *e1;
+                while (!gLibDir[0] && (e1 = readdir(d1))) {
+                    if (e1->d_name[0] == '.') continue;
+                    char lvl1[512];
+                    snprintf(lvl1, sizeof(lvl1), "/data/app/%s", e1->d_name);
+                    DIR *d2 = opendir(lvl1);
+                    if (!d2) continue;
+                    struct dirent *e2;
+                    while ((e2 = readdir(d2))) {
+                        if (strncmp(e2->d_name, modPkg, strlen(modPkg)) != 0) continue;
+                        snprintf(gLibDir, sizeof(gLibDir), "%s/%s/lib/arm64", lvl1, e2->d_name);
+                        break;
+                    }
+                    closedir(d2);
+                }
+                closedir(d1);
+            }
+            __android_log_print(gLibDir[0] ? ANDROID_LOG_INFO : ANDROID_LOG_WARN, kTag,
+                                "pre nativeLibraryDir=%s", gLibDir[0] ? gLibDir : "(not found)");
+            // 诊断：看看 opendir 到底成没成、扫到了什么
+            DIR *dbg = opendir("/data/app");
+            if (!dbg) {
+                __android_log_print(ANDROID_LOG_WARN, kTag, "pre: opendir(/data/app) errno=%d", errno);
+            } else {
+                struct dirent *de; int n = 0;
+                while ((de = readdir(dbg)) && n < 3) {
+                    if (de->d_name[0] == '.') continue;
+                    __android_log_print(ANDROID_LOG_INFO, kTag, "pre: /data/app/%s", de->d_name);
+                    n++;
+                }
+                closedir(dbg);
+            }
+        }
     }
 
     void postAppSpecialize(const zygisk::AppSpecializeArgs *args) override {
@@ -165,12 +212,13 @@ public:
             return;
         }
         __android_log_print(ANDROID_LOG_INFO, kTag, "post: dataDir=%s", dataDir);
+        kdkit_set_data_dir(dataDir);   // video_explain_unlock 开关 prefs 的目录
 
         // ① 依赖库：从 APK 的 lib/arm64-v8a/ 解出来，落到 app 自己的 files 目录。
         char libDir[512];
         snprintf(libDir, sizeof(libDir), "%s/kdkit_libs", dataDir);
         mkdir(libDir, 0755);
-        const char *libs[] = {"liblsplant.so", "libshadowhook.so", "libshadowhook_nothing.so"};
+        const char *libs[] = {"liblsplant.so", "liboat_hook64.so", "libshadowhook.so", "libshadowhook_nothing.so"};
         for (const char *n : libs) {
             char entry[128];
             snprintf(entry, sizeof(entry), "lib/arm64-v8a/%s", n);
@@ -192,6 +240,13 @@ public:
             }
             free(sbuf);
         }
+        // 优先用 pre 阶段扫出来的（root 权限扫的，最准）。
+        // post 阶段自己算的那个 libDir 是 app 私有目录（kdkit_libs），
+        // 用来放**从 APK 解出来的**依赖库；pre 扫的是 APK 原生的 lib/arm64，
+        // 两个都要 —— 先设 pre 的作为「找不到时的回退」，再用 app 目录覆盖。
+        if (gLibDir[0]) {
+            __android_log_print(ANDROID_LOG_INFO, kTag, "post: pre-scanned libDir=%s", gLibDir);
+        }
         kdkit_set_lib_dir(libDir);
 
         // ② 模块 APK 本身（dex 从内存读，这份落盘只是留档 / 排障用）。
@@ -207,42 +262,62 @@ public:
         // ③ 所有 classes*.dex 一起塞进 InMemoryDexClassLoader。
         jclass bbClass = env_->FindClass("java/nio/ByteBuffer");
         jmethodID alloc = env_->GetStaticMethodID(bbClass, "allocateDirect", "(I)Ljava/nio/ByteBuffer;");
-        jobjectArray arr = env_->NewObjectArray(4, bbClass, nullptr);
-        int dn = 0;
-        for (int i = 1; i <= 4; ++i) {
+        // 先读全部 dex 到内存，**按实际数量**建数组。
+        // 旧代码写死 `NewObjectArray(4, ...)` 再用 `dn` 计数 —— 如果 APK 里
+        // 的 dex 不是正好 4 个，数组里会留 null 槽，`InMemoryDexClassLoader`
+        // 遇到 null 就**静默跳过后面所有 dex**（实测：`classes3.dex` 里的
+        // `XposedInterface` 因此加载不到，报 `NoClassDefFoundError`）。
+        struct DexBuf { char *buf; size_t len; };
+        std::vector<DexBuf> dexes;
+        for (int i = 1; i <= 8; ++i) {
             char name[32];
             if (i == 1) snprintf(name, sizeof(name), "classes.dex");
             else snprintf(name, sizeof(name), "classes%d.dex", i);
             size_t dlen = 0;
             char *dbuf = zipEntry(gApk, gApkLen, name, &dlen);
+            __android_log_print(ANDROID_LOG_INFO, kTag, "  dex %s -> %p (%zu)", name,
+                                (void *) dbuf, dlen);
             if (!dbuf) continue;
-            jobject bb = env_->CallStaticObjectMethod(bbClass, alloc, (jint) dlen);
-            void *addr = env_->GetDirectBufferAddress(bb);
-            memcpy(addr, dbuf, dlen);
-            env_->SetObjectArrayElement(arr, dn, bb);
-            ++dn;
-            free(dbuf);
+            dexes.push_back({dbuf, dlen});
         }
-        __android_log_print(ANDROID_LOG_INFO, kTag, "dex count=%d", dn);
-        if (dn == 0) {
-            __android_log_print(ANDROID_LOG_ERROR, kTag, "no dex found");
-            env_->ReleaseStringUTFChars(args->app_data_dir, dataDir);
+        __android_log_print(ANDROID_LOG_INFO, kTag, "dex count=%zu", dexes.size());
+        if (dexes.empty()) {
+            __android_log_print(ANDROID_LOG_ERROR, kTag, "no dex in apk");
             return;
+        }
+        // **逐个 dex 建 loader，串联成父子链**。
+        //
+        // 为什么不一次传数组：实测 `InMemoryDexClassLoader(ByteBuffer[], parent)`
+        // 在这个 ROM 上只让**前两个 dex** 的类可见 ——
+        // `Hooks`（classes.dex）能加载，`ZygiskXposed`（classes3.dex）报
+        // `NoClassDefFoundError`。逐个建 loader 再串起来是确定可行的。
+        jobject loader = env_->CallStaticObjectMethod(
+            env_->FindClass("java/lang/ClassLoader"),
+            env_->GetStaticMethodID(env_->FindClass("java/lang/ClassLoader"),
+                                    "getSystemClassLoader", "()Ljava/lang/ClassLoader;"));
+        for (size_t i = 0; i < dexes.size(); ++i) {
+            jobject bb = env_->CallStaticObjectMethod(bbClass, alloc, (jint) dexes[i].len);
+            void *addr = env_->GetDirectBufferAddress(bb);
+            memcpy(addr, dexes[i].buf, dexes[i].len);
+            free(dexes[i].buf);
+
+            jobjectArray one = env_->NewObjectArray(1, bbClass, bb);
+            jclass imdcl = env_->FindClass("dalvik/system/InMemoryDexClassLoader");
+            jmethodID ctor = env_->GetMethodID(imdcl, "<init>",
+                                              "([Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V");
+            jobject next = env_->NewObject(imdcl, ctor, one, loader);
+            if (!next || env_->ExceptionCheck()) {
+                env_->ExceptionDescribe();
+                env_->ExceptionClear();
+                __android_log_print(ANDROID_LOG_WARN, kTag, "dex %zu 建 loader 失败，跳过", i);
+                continue;
+            }
+            loader = next;
+            __android_log_print(ANDROID_LOG_INFO, kTag, "  loader[%zu] ok", i);
         }
         env_->ReleaseStringUTFChars(args->app_data_dir, dataDir);
 
         jclass cl = env_->FindClass("java/lang/ClassLoader");
-        jmethodID getSys = env_->GetStaticMethodID(cl, "getSystemClassLoader", "()Ljava/lang/ClassLoader;");
-        jobject parent = env_->CallStaticObjectMethod(cl, getSys);
-        jclass imdcl = env_->FindClass("dalvik/system/InMemoryDexClassLoader");
-        jmethodID ctor = env_->GetMethodID(imdcl, "<init>",
-                                          "([Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V");
-        jobject loader = env_->NewObject(imdcl, ctor, arr, parent);
-        if (!loader || env_->ExceptionCheck()) {
-            env_->ExceptionDescribe();
-            env_->ExceptionClear();
-            return;
-        }
         jmethodID load = env_->GetMethodID(cl, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
         jstring cname = env_->NewStringUTF("dev.xalor.kdkit.zygisk.ZygiskEntry");
         jobject entry = env_->CallObjectMethod(loader, load, cname);

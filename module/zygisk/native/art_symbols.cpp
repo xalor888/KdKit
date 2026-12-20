@@ -35,8 +35,18 @@ uintptr_t findLibartBase() {
     uintptr_t base = 0;
     while (fgets(line, sizeof(line), f)) {
         if (!strstr(line, "libart.so")) continue;
-        unsigned long start = 0, off = 0;
-        if (sscanf(line, "%lx-%*lx %*s %lx", &start, &off) == 2 && off == 0) {
+        unsigned long start = 0, end = 0, off = 0;
+        char perms[8] = {0};
+        if (sscanf(line, "%lx-%lx %7s %lx", &start, &end, perms, &off) != 4) continue;
+        // **只认 `r--p` + `off == 0`**。
+        //
+        // 实测这个 ROM 上 libart 有**两个** `off == 0` 的段：
+        //   `70fd600000-70fe24b000 r--s 00000000`  ← APEX 的 dm-verity 共享映射，**不可执行**
+        //   `7184000000-718418a000 r--p 00000000`  ← 真正的 PT_LOAD 基址
+        // 取错第一个 ⇒ `base + st_value` 落在只读数据段 ⇒ 一调用就
+        // `SEGV_ACCERR`（实测崩在 `art::Runtime::SetRuntimeDebugState`，
+        // fault addr 正好等于算出来的符号地址）。
+        if (off == 0 && perms[0] == 'r' && perms[3] == 'p') {
             base = start;
             break;
         }

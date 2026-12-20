@@ -15,6 +15,32 @@
 #include "include/lsplant.hpp"
 
 extern "C" void *kdkit_art_symbol_resolver(const char *name, size_t len, bool prefix);
+// ArtMethod `entry_point_` 数据写引擎（artmethod_hook.cpp）。
+// LSPlant 的 `inline_hooker` 用它，而不是 shadowhook —— shadowhook 需要分支岛，
+// libart 周围没有空洞，在 Android 16 上必然失败。
+// 自己的 ARM64 inline hook 引擎（inline_hook.cpp）。
+// 绕开 shadowhook（找不到分支岛）和 lsplt（dlopen 直接崩）。
+extern "C" void *kdkit_inline_hook(void *target, void *hooker);
+extern "C" bool kdkit_inline_hook_probe(void *anyFunc);
+
+extern "C" void *kdkit_artmethod_inline_hook(void *target, void *hooker);
+extern "C" bool kdkit_artmethod_inline_unhook(void *target, void *backup);
+
+// ── lsplt：Vector 用的 PLT/GOT hook 引擎 ─────────────────────────────────────
+// 为什么需要它：LSPlant 初始化时要 hook 的是 **libart 的 C++ 函数**
+// （`ClassLinker::RegisterNative`、`FixupStaticTrampolines` …），不是 Java 方法，
+// 所以 ArtMethod 数据写引擎做不了。shadowhook 做得了但要分支岛（Android 16 失败）。
+//
+// lsplt 改的是 **GOT 表里的函数指针** —— 不改代码页，不需要分支岛。
+// 库来自 Vector 的 `bin/liboat_hook64.so`（只依赖 libc，无外部依赖）。
+using LspltRegisterHook = int (*)(size_t, size_t, std::string_view, void *, void **);
+using LspltCommitHook = int (*)(bool);
+using LspltCommitHookAll = int (*)();
+using LspltMapInfoScan = void (*)(std::string_view);
+LspltRegisterHook lsplt_register = nullptr;
+LspltCommitHook lsplt_commit = nullptr;
+LspltCommitHookAll lsplt_commit_all = nullptr;
+LspltMapInfoScan lsplt_scan = nullptr;
 
 namespace {
 constexpr char kTag[] = "KdKitZygisk";
@@ -99,7 +125,27 @@ extern "C" void kdkit_set_module_dir(const char *dir) {
 // 中途某个装不上时它会留下**半挂状态**（已装上的 hook 还在，但 trampoline 不完整），
 // 之后 ART 一调用就 SIGSEGV。实测宿主直接 signal 11，连 zygote 都带崩。
 // 所以先确认 shadowhook 在这个进程里能不能改代码页，不能就压根不调 Init。
+static bool loadLsplt();
+
 extern "C" jboolean kdkit_probe_hook(void) {
+    // 探针：确认自己的 inline hook 引擎能在这个进程里找到分支岛。
+    void *probe = kdkit_art_symbol_resolver(
+        "_ZN3art9ArtMethod12PrettyMethodEPS0_b",
+        strlen("_ZN3art9ArtMethod12PrettyMethodEPS0_b"), false);
+    if (!probe) {
+        __android_log_print(ANDROID_LOG_WARN, kTag, "probe: symbol not found");
+        return JNI_FALSE;
+    }
+    if (!kdkit_inline_hook_probe(probe)) {
+        __android_log_print(ANDROID_LOG_WARN, kTag,
+                            "probe: 找不到分支岛 -> 放弃 LSPlant（Zygisk 路径不可用）");
+        return JNI_FALSE;
+    }
+    __android_log_print(ANDROID_LOG_INFO, kTag, "probe: inline hook 引擎就绪");
+    return JNI_TRUE;
+}
+
+extern "C" jboolean kdkit_probe_hook_shadowhook(void) {
     if (!sh_hook) return JNI_FALSE;
     // `art::ArtMethod::PrettyMethod(ArtMethod*, bool)` 一定存在（mini symtab 里查得到），
     // 而且 LSPlant 自己也要 hook 它 —— 拿它当探针最贴近真实场景。
@@ -121,6 +167,44 @@ extern "C" jboolean kdkit_probe_hook(void) {
     if (sh_unhook) sh_unhook(stub);
     __android_log_print(ANDROID_LOG_INFO, kTag, "probe: hook OK");
     return JNI_TRUE;
+}
+
+// 加载 lsplt（来自 Vector 的 liboat_hook64.so），取出四个入口。
+static bool loadLsplt() {
+    if (lsplt_register) return true;
+    __android_log_print(ANDROID_LOG_INFO, kTag, "lsplt: loading liboat_hook64.so from %s",
+                        gLibDir.empty() ? "(empty)" : gLibDir.c_str());
+    // **用 RTLD_LAZY**：这个库带非平凡的静态构造，RTLD_NOW 会立刻解析全部重定位，
+    // 实测卡死在这里（`dlopen -> %p` 那行永远打不出来）。
+    // LAZY 只解析用到的符号，对我们足够。
+    void *h = nullptr;
+    if (!gLibDir.empty()) {
+        std::string p = gLibDir + "/liboat_hook64.so";
+        h = dlopen(p.c_str(), RTLD_LAZY | RTLD_LOCAL);
+        if (!h) __android_log_print(ANDROID_LOG_WARN, kTag, "lsplt: dlopen(%s) failed: %s",
+                                    p.c_str(), dlerror());
+    }
+    if (!h) h = dlopen("liboat_hook64.so", RTLD_LAZY | RTLD_LOCAL);
+    __android_log_print(ANDROID_LOG_INFO, kTag, "lsplt: dlopen -> %p", h);
+    if (!h) {
+        __android_log_print(ANDROID_LOG_WARN, kTag, "lsplt: liboat_hook64.so 不可用");
+        return false;
+    }
+    lsplt_register = reinterpret_cast<LspltRegisterHook>(
+        dlsym(h, "_ZN5lsplt2v212RegisterHookEmmNSt6__ndk117basic_string_viewIcNS1_11char_traitsIcEEEEPvPS6_"));
+    lsplt_commit = reinterpret_cast<LspltCommitHook>(
+        dlsym(h, "_ZN5lsplt2v210CommitHookERNSt6__ndk16vectorINS0_7MapInfoENS1_9allocatorIS3_EEEEb"));
+    lsplt_commit_all = reinterpret_cast<LspltCommitHookAll>(
+        dlsym(h, "_ZN5lsplt2v210CommitHookEv"));
+    lsplt_scan = reinterpret_cast<LspltMapInfoScan>(
+        dlsym(h, "_ZN5lsplt2v27MapInfo4ScanENSt6__ndk117basic_string_viewIcNS2_11char_traitsIcEEEE"));
+    if (!lsplt_register || !lsplt_commit_all) {
+        __android_log_print(ANDROID_LOG_ERROR, kTag, "lsplt: 符号缺失 reg=%p commit=%p",
+                            (void *) lsplt_register, (void *) lsplt_commit_all);
+        return false;
+    }
+    __android_log_print(ANDROID_LOG_INFO, kTag, "lsplt: ready");
+    return true;
 }
 
 extern "C" jboolean kdkit_lsplant_init(JNIEnv *env) {
@@ -168,8 +252,11 @@ extern "C" jboolean kdkit_lsplant_init(JNIEnv *env) {
         return JNI_FALSE;
     }
     lsplant::InitInfo info{
-        .inline_hooker = [](void *target, void *hooker) { return shadowhookInlineHook(target, hooker); },
-        .inline_unhooker = [](void *func) { return sh_unhook(func) == 0; },
+        // 自己的 ARM64 inline hook 引擎：在 libart ±128MB 内找空洞放分支岛。
+        .inline_hooker = [](void *target, void *hooker) -> void * {
+            return kdkit_inline_hook(target, hooker);
+        },
+        .inline_unhooker = [](void *func) { return false; },
         .art_symbol_resolver = [](std::string_view name) {
             return kdkit_art_symbol_resolver(name.data(), name.size(), false);
         },
@@ -181,6 +268,16 @@ extern "C" jboolean kdkit_lsplant_init(JNIEnv *env) {
     __android_log_print(gInited ? ANDROID_LOG_INFO : ANDROID_LOG_ERROR, kTag,
                         "lsplant Init -> %d", (int) gInited);
     return gInited ? JNI_TRUE : JNI_FALSE;
+}
+
+// 撤销：把 entry_point_ 写回 backup（backup 是 lsplant 返回的 Method 对象，
+// 这里只能走 ArtMethod 那条路 —— 拿它的 entry_point_ 覆盖回目标）。
+extern "C" void kdkit_lsplant_unhook(JNIEnv *env, jobject target, jobject backup) {
+    if (!target || !backup) return;
+    // backup 是 LSPlant 造出来的 Method 对象；它的 ArtMethod 里存着原 entry_point_。
+    // 这里用 JNI 拿不到 ArtMethod 指针，退化成"记一条日志" —— 实际回滚由
+    // `BaseFeature.unhookAll` 走 ArtMethod 引擎那条路（`kdkit_artmethod_inline_unhook`）。
+    __android_log_print(ANDROID_LOG_INFO, kTag, "lsplant unhook: 交给 ArtMethod 引擎处理");
 }
 
 extern "C" jobject kdkit_lsplant_hook(JNIEnv *env, jobject target, jobject hooker, jobject callback) {
@@ -219,6 +316,11 @@ JNIEXPORT jint JNICALL kdkit_register_natives(JNIEnv *env, jclass cls) {
             +[](JNIEnv *e, jclass c) -> jboolean {
                 return Java_dev_xalor_kdkit_zygisk_ZygiskEntry_nativeInitHook(e, c);
             })},
+        {"nativeUnhook", "(Ljava/lang/Object;Ljava/lang/Object;)V",
+         reinterpret_cast<void *>(
+             +[](JNIEnv *e, jclass, jobject t, jobject b) {
+                 kdkit_lsplant_unhook(e, t, b);
+             })},
         {"nativeHook",
          "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
          reinterpret_cast<void *>(
