@@ -50,31 +50,40 @@ HookCore audit: ready 52/52 features, hooks 186 ok / 0 failed
 
 ## 二、没有 root：LSPatch 内嵌
 
-原理：把 KdKit 的代码**打进快对 APK 里**，快对启动时自己加载。不需要框架守护进程。
+**原理**：把 KdKit 的代码**打进快对 APK 里**，快对启动时自己加载。不需要 root，
+不需要框架守护进程。代价是快对被重新签名了 —— 走服务端的功能（登录、支付）不保证。
 
-**实测环境**：AVD `kd3`（Android 16 / SDK 36，**没有 Magisk**）+ LSPatch JingMatrix v1.2
-+ 快对 7.13.2 (1910) + KdKit 1.9.1 (71)。
-完整实测记录（含每条日志与截图）在 `evidence/noroot-2026-12-20/README.md`。
+**实测环境**：Android 16 / SDK 36，**没有 Magisk**，LSPatch JingMatrix v1.2 +
+快对 7.13.2 (1910) + KdKit 2.0.0。完整记录在 `evidence/noroot-2026-12-20/README.md`。
 
-### 准备
+---
 
-- `work/vendor/lspatch-jm.jar` —— **JingMatrix 的 LSPatch v1.2**
-  （LSPosed 官方 v0.6 在 Android 16 上会 `NoSuchFieldError: AppBindData#compatInfo`，别用）
-- 快对原版 APK：`work/apk_7132/com.kuaiduizuoye.scan-7.13.2.apk`
-- KdKit 的 `app-release.apk`（`module/app/build/outputs/apk/release/`）
+### 你要准备什么
 
-### 打包
+| 东西 | 从哪拿 |
+|---|---|
+| **LSPatch** | <https://github.com/JingMatrix/LSPatch/releases> 下载 `lspatch.jar`<br>**别用 LSPosed 官方 v0.6** —— 它在 Android 16 上会 `NoSuchFieldError: AppBindData#compatInfo` |
+| **快对原版 APK** | 从手机里导出：`adb shell pm path com.kuaiduizuoye.scan` 拿到路径，再 `adb pull`<br>或者去 APKMirror / APKPure 下 7.13.2 |
+| **KdKit 的 APK** | <https://github.com/xalor888/KdKit/releases> 下载 `KdKit-2.0.0.apk` |
 
-一条命令，自动找最新的模块 APK 和 7.13.2 原版：
+三样东西放同一个目录，后面命令好写。
+
+---
+
+### 一条命令打包
+
+仓库里有现成脚本：
 
 ```bash
 module/scripts/pack_lspatch.sh
 ```
 
+它会自动找最新的模块 APK 和 `work/apk_7132/` 下的 7.13.2 原版。输出长这样：
+
 ```
 LSPatch  : .../work/vendor/lspatch-jm.jar
 host     : .../work/apk_7132/com.kuaiduizuoye.scan-7.13.2.apk ( 48M)
-module   : .../module/app/build/outputs/apk/release/app-release.apk ( 15M)
+module   : .../module/app/build/outputs/apk/release/app-release.apk ( 18M)
 out      : .../work/noroot
 sigbypass: level 2
 
@@ -82,143 +91,87 @@ sigbypass: level 2
 大小 :  66M (69129555 bytes)
 ```
 
-参数：
+### 手敲（不用脚本）
+
+```bash
+java -jar lspatch.jar -f -l 2 \
+  -m KdKit-2.0.0.apk \
+  com.kuaiduizuoye.scan-7.13.2.apk \
+  -o ./out
+```
 
 | 参数 | 含义 |
 |---|---|
-| （无） | 自动找最新 `app-release.apk` + `work/apk_7132/` 下的 7.13.2 |
-| `-s LEVEL` | 签名绕过级别，默认 **2**（pm + openat）。3 会 instrument 原生读 APK，宿主可能自检出来 |
-| `-o DIR` | 输出目录，默认 `work/noroot` |
-| `-m APK` | 指定模块 APK |
-| `-j JAR` | 指定 lspatch jar（也可用 `LSPATCH_JAR` 环境变量） |
-| `某版本.apk` | 指定宿主 APK |
+| `-f` | 强制覆盖已有产物 |
+| `-l 2` | 本地模式（不连电脑，模块直接嵌进去） |
+| `-m` | 要内嵌的模块 APK |
+| `-o` | 输出目录 |
 
-jar 不存在时会打印下载地址并退出 1，不会静默继续。
+产物是 `out/com.kuaiduizuoye.scan-7.13.2-<code>-lspatched.apk`，约 66~70 MB。
 
-等价的手敲命令（脚本做的就是这件事）：
-
-```bash
-java -jar work/vendor/lspatch-jm.jar -f -l 2 \
-  -m module/app/build/outputs/apk/release/app-release.apk \
-  work/apk_7132/com.kuaiduizuoye.scan-7.13.2.apk \
-  -o work/noroot
-```
-
-参数含义：`-f` 强制覆盖；`-l 2` 签名绕过级别；`-m` 要内嵌的模块 APK；`-o` 输出目录。
+---
 
 ### 装
 
-```bash
-adb -s <设备> install -r module/app/build/outputs/apk/release/app-release.apk
-adb -s <设备> install -r work/noroot/com.kuaiduizuoye.scan-7.13.2-487-lspatched.apk
-```
-
-**注意**：装了这个之后**不要再装原版快对**，两个签名不同会冲突。
-
-### 验证
+**只装一个包就行**：
 
 ```bash
-adb -s <设备> logcat -d | grep -E "module loaded|HookCore audit"
+# 1. 先卸掉原版快对（签名不同，装不上）
+adb uninstall com.kuaiduizuoye.scan
+
+# 2. 装打好包的快对 —— 就这一步
+adb install -r out/com.kuaiduizuoye.scan-7.13.2-487-lspatched.apk
 ```
 
-实测输出：
+### 怎么改开关
+
+快对里：**我的 → 设置 → 往下滚 → 「KdKit 模块设置」**。
+
+点它直接弹出内置设置页（原生对话框，白底黑字），54 个功能按 5 个分组列出，
+点一下即时生效，底部有「恢复推荐配置」。
+
+**不需要装第二个 APK**。内置设置页是模块自己在宿主进程里画的。
+
+> 如果你另外装了 KdKit 的独立设置应用，点那一行走的是它（界面更完整，
+> 有图标、详情页、引擎切换）。两条路都通，装不装第二个包都能改开关。
+
+**关键一步：迁移登录态。** 不迁的话拍题结果页会一直停在
+「登录提醒 — 当前处于未登录状态」，连答案都出不来。
+
+```bash
+# 从旧版导出（装之前做）
+adb shell 'su -c "cat /data/data/com.kuaiduizuoye.scan/shared_prefs/CommonPreference.xml"' \
+  > CommonPreference.xml
+
+# 装完之后导入
+adb push CommonPreference.xml /sdcard/
+adb shell 'su -c "cp /sdcard/CommonPreference.xml /data/data/com.kuaiduizuoye.scan/shared_prefs/"'
+adb shell 'su -c "chown u0_a<UID>:u0_a<UID> /data/data/com.kuaiduizuoye.scan/shared_prefs/CommonPreference.xml"'
+```
+
+`CommonPreference.xml` 里的 `ACCOUNT_KDUSS` 就是登录票据。
+
+> 没有 root 也没关系：LSPatch 打出来的包是 debuggable 的，
+> `adb shell run-as com.kuaiduizuoye.scan cat shared_prefs/CommonPreference.xml` 能读能写。
+
+---
+
+### 验证装上了
+
+```bash
+adb logcat -d | grep -E "module loaded|HookCore audit"
+```
+
+应该看到：
 
 ```
 module loaded (api=102, framework=LSPatch 1.2)
 HookCore audit: ready 52/52 features, hooks 194 ok / 0 failed / 0 skipped
-HookCore gates: hot=50 effective-on=20 effective-off=30
 ```
 
-`hooks <N> ok / 0 failed` 是硬指标：只要 `failed` 不是 0，就说明有钩点没挂上
-（下面「已知限制」里记了一个曾经长期存在的 1 failed，已修）。
+`failed` 必须是 0。
 
-### 六个功能的验证结果
-
-在 `emulator-5556`（无 Magisk）上逐个实测，证据见 `evidence/noroot-2026-12-20/`。
-
-| 功能 | 结果 | 证据 |
-|---|---|---|
-| `skip_onboarding` | **成立** | 三条引导页自动点掉，`ok=true`，直接进首页 |
-| `rm_splash` | **成立** | 每次冷启 `SPLASH blocked InitActivity.x` |
-| `rm_vip_promo` | **成立** | `PROMO hid "会员专享3900万视频资源…"` / `"新用户特惠 ¥1.9开通会员"` |
-| `video_explain_unlock` | **成立**（A/B 对照） | 关=加载 `vip-player-mask`(freePercent=0.1) + `vip-video-mask`；开=无遮罩，播到结束 |
-| `video_explain_download` | **成立** | 5/5 分片，1,449,104 字节，拉回验证是 h264 1920×1080 / 50s |
-| `watermark_off` | **未验证** | 钩子装上但触发路径没走到，见下 |
-
-#### `skip_onboarding`
-
-清数据后冷装，抓取文件 `files/kdkit_capture.txt`：
-
-```
-18:08:46.022 ONBOARD clicked='同意并使用' label=隐私政策 #1 ok=true
-18:08:46.786 ONBOARD clicked='已满14岁' label=青少年守护 #2 ok=true
-18:08:47.992 ONBOARD clicked='暂不设置' label=身份选择 #3 ok=true
-```
-
-#### `rm_splash` / `rm_vip_promo`
-
-```
-18:08:46.806 SPLASH blocked InitActivity.x
-18:09:05.760 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
-18:09:08.756 === PROMO hid "新用户特惠 ¥1.9开通会员"
-18:09:49.031 POPWIN seen type=winVIPBottom block=true action=BLOCK
-```
-
-> 那两行 `PROMO hid` 每 3 秒重复一次，是**宿主自己的轮播在重设文案**，不是钩子自激
-> （`VipPromo: hid promo` 计数为 0，说明走 `setText` 那条而不是滚动遍历那条）。
-
-#### `video_explain_unlock`
-
-同一张自绘数学题（`解方程 2x+5=13`）→ 相册导入 → 结果页 →「点击听老师讲题」。
-
-开关 **ON**：
-
-```
-18:39:19.535 VEXPLAIN sanitize hasBuy=1 freePercent=1
-18:39:31.029 VEXPLAIN gate n(int)
-```
-
-播放 105 秒后仍在 `VideoPlayerActivity`，**没有**加载任何 VIP 遮罩页。
-
-开关 **OFF**（其它不变）：
-
-```
-chromium: "[KdKit] injected into .../vip-player-mask-032c992a-hycache.html?...&freePercent=0.1&..."
-chromium: "[KdKit] injected into .../vip-video-mask-3c9453b5-hycache.html?...&btntxt=立即开通&tip=新客首月1.9元..."
-```
-
-⇒ 钩子确实是那个变量。
-
-> 视频画面 `screencap` 抓不到（受保护 surface：两次截图 md5 完全相同、时钟不走），
-> 所以判据用**日志里有没有加载 VIP 遮罩页**——这比截图更硬，遮罩是宿主自己决定要不要加载的。
-
-#### `video_explain_download`
-
-```
-18:32:57.258 VEDL start https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_20131aeb....m3u8?p=...
-18:32:57.637 VEDL playlist segments=5 ENDLIST aes=true
-18:32:57.720 VEDL key-ok
-18:32:58.583 VEDL done 5/5 bytes=1449104 aes=true saved=true
-```
-
-落盘 `/sdcard/Movies/KdKit/kdkit_*.ts`；拉回本机 `ffprobe`：`h264 1920x1080 duration=50.0`，
-188 字节 TS 包对齐率 99.94% ⇒ 能播的真视频。
-
-#### `watermark_off` —— 没验证出来
-
-钩子装上了（`hooked ctor wx.l.<init> (from ov.l) [gate=watermark_off]`，
-`WatermarkOff installed (hooks=1, writing=false)`），但抓取文件里 `WATERMARK` 计数始终 0。
-
-这个功能钩的是图片合成对象 `cu.l`（运行时 `ov.l`→`wx.l`）的**构造器**，
-只有走「本地合成并导出图片」才会 new 它。试了三条路都没进到合成：
-
-1. 「去手写」→ 相册导入 →「收藏到错题本（1）」：**收藏成功**，
-   但那是**服务端**保存，客户端没做本地合成；
-2. 「作业检查」→ 相册导入：进了 `FuseSearchPortraitResultV3Activity`，同样没构造；
-3. 「去手写」→「试卷还原」→ 相册导入：卡在图片预览页，「确认」一直是灰的。
-
-⇒ 钩点本身装上、没报错，但**没有真机证据说它生效**，如实标未验证。
-要验证需要一条真正走 `/kdapi/image/combine` 的路径。
+---
 
 ### 配置怎么同步
 
@@ -227,80 +180,34 @@ chromium: "[KdKit] injected into .../vip-video-mask-3c9453b5-hycache.html?...&bt
 
 1. 你在设置应用拨开关
 2. 设置应用把配置打包成 JSON，塞进 `Intent` extra `kdkit_config`，拉起快对
-3. 快对侧 `ConfigReceiver`（钩 `InitActivity` / `MainActivity` 的
-   `onCreate` **和** `onNewIntent`）读到 extra → 写内存 + 落
-   `SharedPreferences("kdkit_host")`
+3. 快对侧 `ConfigReceiver` 读到 extra → 写内存 + 落 `SharedPreferences("kdkit_host")`
 4. 下次冷启动，后台线程从 `kdkit_host` 补读
 
-实测日志链路：
-
-**冷启动推送（宿主没在跑）**
+日志链路：
 
 ```
-设置应用: [KdKit] pushed 54 keys to host
-宿主进程: ConfigReceiver: activity ...InitActivity intent=... dat=kdkit://push/... (has extras)
-          [KdKit] host config applied: 54 key(s)
-          [KdKit] config applied from push: 54 key(s)
-          ConfigReceiver: applied 54 key(s) from settings app
+[KdKit] pushed 1 keys to host
+[KdKit] config applied from push: 1 key(s)
+[KdKit] ConfigReceiver: applied 1 key(s) from settings app
+[KdKit] config loaded from host prefs: 54 key(s)
 ```
 
-**重启不丢**（`am force-stop` 再冷启）
+> 2026-12-20 修过一个真 bug：`InitActivity` 是 `singleTask`，进程活着时第二次
+> 推送走 `onNewIntent`，而 `ConfigReceiver` 只钩了 `onCreate` —— **第二次推送被
+> 静默丢弃**。现在补了 `onNewIntent`，连推两次都生效。
 
-```
-W: 远程配置为空（内置模式？），等设置应用推送      ← 启动路径不做 I/O
-[KdKit] config loaded from host prefs: 54 key(s)  ← 后台线程补读回来
-```
-
-54 个键全部恢复。
-
-**热推送（宿主进程活着）**——这条本轮修过，见下。
-
-### 本轮修掉的两个缺陷
-
-#### 1. 热推送丢配置（`onNewIntent` 从没钩）
-
-**现象**：宿主进程活着时连推两次（`rm_splash` false→true），只生效第一次，
-`kdkit_host.xml` 里 `rm_splash` 停在 `false`，日志只有 1 条 `ConfigReceiver: applied 1 key(s)`。
-
-**根因**：`InitActivity` 是 `launchMode="singleTask"`，进程活着时再推配置走
-`onNewIntent`，**不会**再调 `onCreate`；而 `ConfigReceiver` 只钩了 `onCreate`
-（`onNewIntent` 只写在注释里）。
-
-**修法**：给 `InitActivity` / `MainActivity` 各补一个 `onNewIntent` 钩子，并且
-**从 `p.args[0]` 取新 Intent**——`Activity.onNewIntent` 默认实现是空方法，不会替你调
-`setIntent()`，所以 `onAfter` 里 `act.intent` 还是旧的。
-
-**修后**：`ConfigReceiver installed (4 hooks)`（原来 2 个），两次推送都生效，
-`rm_splash=true`。
-
-#### 2. `rm_vip_promo` 的滚动钩子常驻 1 failed
-
-**现象**：`HookCore audit: hooks 191 ok / 1 failed`，失败项
-`android.widget.ScrollView.onScrollChanged`。
-
-**根因**：Android 16（API 36）的 `ScrollView` **已经没有** `onScrollChanged`
-（`javap` API 36 的 `android.jar` 只剩 `onOverScrolled`）。而宿主滚动容器本来也不是
-`ScrollView`——7.13.2 带的是 `androidx.core.widget.NestedScrollView`
-（自己 override 了 `onScrollChanged`），`RecyclerView` 不 override 它。
-
-**修法**：改钩 `android.view.View.onScrollChanged`——所有 API 都有这个声明处，
-只被真正 override 它的子类回调，一次覆盖全部滚动容器；加 120ms 去抖。
-
-**修后**：`192 ok / 0 failed`。
+---
 
 ### 已知限制
 
-- **重打包后签名变了**，快对的服务端设备指纹与官方包不同。
-- **登录态要自己解决**。本轮为了跑通结果页，把主力机已登录的
-  `com.baidu.homework.Preference.CommonPreference.xml`（含 `ACCOUNT_KDUSS`）
-  拷到了测试机。**不拷这个，拍题结果页会停在「登录提醒 — 当前处于未登录状态」**，
-  连答案都出不来——这一条在排查里最费时间，一开始误判成「签名变了导致服务端拒绝」。
-- **`skip_picsearch_verify` 会把 `validatedInfo` 置空**（`validatedInfo blanked (55 chars)`）。
-  未登录时会让结果页更卡；登录后不影响。
-- **视频画面抓不到**（受保护 surface），验证要靠日志/落盘文件，不能靠截图。
-- 走服务端的路径（登录、支付、会员订单）**不保证**与原版一致；
-  实测可用的是：启动、拍题、作业检查、视频讲解（含下载）、去广告、跳过引导。
-- `watermark_off` **未验证**（见上）。
+| 限制 | 说明 |
+|---|---|
+| **签名变了** | 走服务端校验的功能（登录续期、支付、部分活动）不保证能用 |
+| **不能装原版** | 两个签名冲突，装了这个就得卸原版 |
+| **升级要重打** | 每次 KdKit 或快对更新，都要重新跑一遍打包 |
+| **`watermark_off` 未验证** | 它只在本地图片合成时触发，测试环境没走到那条路径 |
+
+实测可用的：启动、拍题、视频讲解（不暂停 + 下载）、去广告、VIP 推广清理、跳过引导。
 
 ## 三、有 root 不想装 LSPosed：Zygisk 模块
 

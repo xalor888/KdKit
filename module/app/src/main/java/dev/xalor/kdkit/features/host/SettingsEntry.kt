@@ -95,6 +95,19 @@ object SettingsEntry : SwitchFeature(
             Capture.append("SETTINGS entry clicked without a Context")
             return
         }
+        // **先查模块包在不在**。
+        //
+        // 实测（LSPatch 内嵌、只装了快对一个包）：`setClassName` 到不存在的包，
+        // `startActivity` **不抛异常**，`Intent` 被静默忽略 —— 用户看到的是
+        // "点了没反应"，而不是回退到内置设置页。
+        // Android 11+ 的包可见性让这种情况更常见。
+        if (!isModuleInstalled(ctx)) {
+            KdLog.i("SettingsEntry: 模块包未安装，直接走内置设置页")
+            Capture.append("SETTINGS module pkg absent, using in-app dialog")
+            InAppSettings.showFrom(ctx)
+            return
+        }
+
         val intent = Intent()
             .setClassName(KdConfig.MODULE_PKG, MODULE_ACTIVITY)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -108,8 +121,30 @@ object SettingsEntry : SwitchFeature(
             KdLog.w("SettingsEntry: startActivity failed: $t")
             Capture.append("SETTINGS launch failed ${t.javaClass.simpleName}: " +
                 (t.message ?: "").take(120))
+
+            // **回退到内置设置页**。
+            //
+            // LSPatch 内嵌模式下模块在快对进程里，但「设置界面」原本是另一个 APK。
+            // 用户为了改一个开关要装两个包 —— 不合理。
+            // 这里在宿主进程里直接弹一个 Dialog 跑 Compose，不需要第二个包。
+            //
+            // 独立 APK 装了的话走不到这里（startActivity 成功），体验更好。
+            if (InAppSettings.showFrom(ctx)) {
+                Capture.append("SETTINGS fell back to in-app dialog")
+            }
         }
     }
+
+    /**
+     * 模块包是否装着。
+     *
+     * 用 `PackageManager.getPackageInfo` 而不是 try-catch `startActivity` ——
+     * 后者对不存在的包**不抛异常**（实测），靠它判断会永远走错分支。
+     */
+    private fun isModuleInstalled(ctx: Context): Boolean = runCatching {
+        ctx.packageManager.getPackageInfo(KdConfig.MODULE_PKG, 0)
+        true
+    }.getOrDefault(false)
 
     /** `(WebView, String)` → args[1] 是字符串；`(WebView, WebResourceRequest)` → 反射 `getUrl()`。 */
     @Volatile
