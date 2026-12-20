@@ -21,7 +21,7 @@
 | `rm_adconfig` | 广告配置拦截 | ADS | true | ? | 0 | 5/5 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `rm_feed_ad` | 信息流广告 | ADS | true | ? | 0 | 2/2 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `rm_main_banner` | 主页横幅广告 | ADS | true | ? | 0 | 4/4 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
-| `rm_popup` | 弹窗广告 | ADS | true | ? | 0 | 1/1 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
+| `rm_popup` | 弹窗广告 | ADS | true | ? | 0 | 2/2 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `rm_splash` | 开屏广告 | ADS | true | ? | 0 | 4/4 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `rm_tab_ad` | Tab 广告 | ADS | true | ? | 0 | 4/4 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `sign_observer` | 签名 / 密钥观测 | MISC | false | ? | 10268 | 8/8 | **强** | 未验证 | R7 以它为主题 + 证据文件 | `work/dpsdk/token_offline_r6.txt` |
@@ -46,7 +46,7 @@
 | `promo_clean` | 推广清理清单 | ADS | true | ? | 0 | 1/1 | **中** | 未验证 | 在"R423 的广告组实验"里被覆盖（非单独验证） | `work/DISABLED_FEATURES.md` |
 | `push_guard` | 百度推送死锁防护 | HOST | true | ? | 0 | 1/1 | **弱** | 未验证 | 钩子目标 1/1 在 APK 中解析成功（含形参签名），但尚无真机/实验证据 | - |
 | `rc4_probe` | 解密观测 | HOST | true | ? | 1271 | 4/4 | **中** | 未验证 | 可计数记录（本轮 1271 条） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
-| `rm_vip_promo` | 会员推广清理 | HOST | true | ? | 0 | 11/11 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
+| `rm_vip_promo` | 会员推广清理 | HOST | true | ? | 0 | 18/18 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `rm_vip_tab` | 首页 VIP 标签 | HOST | true | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `robust_probe` | 热修复补丁面观测 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `route_log` | 路由观测 | HOST | true | ? | 0 | 3/3 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
@@ -55,7 +55,7 @@
 | `skip_update` | 跳过强制更新 | HOST | false | ? | 0 | 3/3 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `skip_url_check` | 跳过网址安全检测 | HOST | true | ? | 0 | 2/2 | **弱** | 未验证 | 钩子目标 2/2 在 APK 中解析成功（含形参签名），但尚无真机/实验证据 | - |
 | `video_explain_download` | 视频讲解下载 | VIDEO | false | ? | 0 | 1/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
-| `video_explain_unlock` | 视频讲解解锁 | VIDEO | false | ? | 0 | 8/8 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
+| `video_explain_unlock` | 视频讲解解锁 | VIDEO | false | ? | 0 | 11/11 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `vip_limit_probe` | 重练额度检查观测 | HOST | false | ? | 0 | 1/1 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `vip_unlock` | 会员状态解锁（客户端） | HOST | false | ? | 0 | 3/3 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |
 | `watermark_off` | 去水印（客户端开关） | HOST | false | ? | 0 | 2/2 | **中** | 未验证 | 前缀已声明、本批样本 0 条（样本可能早于该功能，见 ACTIVITY.md §四） | `kit/python/tests/fixtures/all_prefixes.txt`<br>`module/UI.md`<br>`work/dpsdk/FINDINGS.md` |

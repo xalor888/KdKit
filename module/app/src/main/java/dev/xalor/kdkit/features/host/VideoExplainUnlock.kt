@@ -156,9 +156,44 @@ object VideoExplainUnlock : SwitchFeature(
             )
         ) n++
 
+        // ①d 直接让「看广告」按钮显示出来。
+        //
+        // 只钩 `n30.a.b` 不够：`mask.d` 里那段判断（`isAbTestRewardAdEnable()` 为真
+        // 才把 `s0` 置 1）在真机上根本没执行到 —— 实测 hook 装了但 0 次调用。
+        // 真正的落点是 `mask.a.setAdBtnShow(Z)`，`mask.d` 用判断结果调它。
+        //
+        // 三个实现类都钩。**`MaskVipNormalView` 才是运行时真正在用的那个**
+        // （`dumpsys activity top` 里只有它，`MaskSVip*` 那两个是别的场景）。
+        // 第一版只钩了 SVip 两个，实测 0 次调用 —— 钩错了类。
+        // 三个实现类都钩，**写成三条字面量调用** —— 静态门禁（`check_hook_targets`
+        // 和 `check_hook_signatures`）只认调用点的字符串，写成循环变量会让
+        // "装上了"与"文档里数得到"对不上（实测报 `MISSING-CLASS impl`）。
+        //
+        // `MaskVipNormalView` 才是运行时真正在用的那个（`dumpsys activity top` 里
+        // 只有它），另外两个是别的场景，钩上不亏。
+        if (Xp.hook("com.zybang.sdk.player.ui.component.mask.MaskVipNormalView",
+                "setAdBtnShow", Boolean::class.javaPrimitiveType,
+                gate = g, onBefore = { p -> forceAdBtn(p) },
+            )
+        ) n++
+        if (Xp.hook("com.zybang.sdk.player.ui.component.mask.MaskSVipNormalView",
+                "setAdBtnShow", Boolean::class.javaPrimitiveType,
+                gate = g, onBefore = { p -> forceAdBtn(p) },
+            )
+        ) n++
+        if (Xp.hook("com.zybang.sdk.player.ui.component.mask.MaskSVipWebViewYinLiuView",
+                "setAdBtnShow", Boolean::class.javaPrimitiveType,
+                gate = g, onBefore = { p -> forceAdBtn(p) },
+            )
+        ) n++
+
         // ② 盖蒙层：直接跳过原实现（void）。
         if (Xp.hook(MASK, "m", gate = g, onBefore = {
                 it.result = null
+                // 顺手发一次奖：宿主以为"广告看完了"，解锁表里就有那条 1 小时记录。
+                // 这条路径在正常播放时不触发（`sanitize` 已经把参数改成已购了），
+                // 只在宿主自己走到蒙层分支时兜一层 —— 比如服务端下发了新字段。
+                runCatching { grantRewardNow(it.thisObject) }
                 note("mask m()")
             })
         ) n++
@@ -169,6 +204,7 @@ object VideoExplainUnlock : SwitchFeature(
         //     画面就变成纯黑的「重新播放」（实测 2026-12-20，用户反馈的那张图）。
         val hOk = Xp.hook(MASK, "h", gate = g, onBefore = {
             it.result = null
+            runCatching { grantRewardNow(it.thisObject) }
             note("mask h() skipped")
         })
         Capture.append("VEXPLAIN hook h() = $hOk")
@@ -255,6 +291,41 @@ object VideoExplainUnlock : SwitchFeature(
             return false
         }
         return true
+    }
+
+    /**
+     * 立刻调 `mask.d$a.a(Boolean.TRUE)`，让宿主以为激励视频已经播完。
+     *
+     * `mask.d` 里持有那个回调实例（字段类型 `.../mask/d$a;`），
+     * 这里扫一遍字段找它 —— 不硬编码字段名，混淆后的短名会随版本变。
+     */
+    private fun grantRewardNow(maskD: Any?) {
+        if (maskD == null) return
+        val cb = maskD.javaClass.declaredFields.firstOrNull { f ->
+            f.type.name == "com.zybang.sdk.player.ui.component.mask.d" + '$' + "a"
+        }?.let { f ->
+            runCatching { f.isAccessible = true; f.get(maskD) }.getOrNull()
+        } ?: run {
+            KdLog.w("VideoExplainUnlock: reward callback field not found")
+            return
+        }
+        val m = cb.javaClass.methods.firstOrNull {
+            it.name == "a" && it.parameterTypes.size == 1 &&
+                it.parameterTypes[0] == java.lang.Boolean::class.java
+        } ?: run {
+            KdLog.w("VideoExplainUnlock: reward method not found")
+            return
+        }
+        m.invoke(cb, java.lang.Boolean.TRUE)
+        note("reward granted without ad")
+    }
+
+    /** `setAdBtnShow(Z)` 的参数强制改 true —— 让「看广告」按钮显示出来。 */
+    private fun forceAdBtn(p: dev.xalor.kdkit.hook.HookParam) {
+        if (p.args.isNotEmpty()) {
+            p.args[0] = true
+            note("setAdBtnShow -> true")
+        }
     }
 
     private fun note(what: String) {

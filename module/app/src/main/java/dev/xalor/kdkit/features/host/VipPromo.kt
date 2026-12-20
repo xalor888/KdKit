@@ -257,6 +257,133 @@ object VipPromo : SwitchFeature(
             )
         ) n++
 
+        // 11) 拍题结果页底部的 VIP 卡片（「解析没看懂？VIP答主深度解答」+
+        //     「新用户专享特惠，￥1.9开通会员」）。
+        //
+        // 这两条是服务端下发的原生卡片，类名全混淆、容器是普通 `View`，
+        // 唯一稳定的判据是文案。结果页是 `PicManySearchPortraitResultV3Activity`，
+        // 内容异步加载，所以在 onCreate 之后隔几档扫 —— 一次扫不到很正常。
+        // 结果页的卡片是**懒加载**的：`onCreate` 之后 10 秒再扫也扫不到，
+        // 因为那些 `TextView` 要等用户滚到那个位置才创建（实测 10 次 sweep
+        // 全部 root=true 但一次都没见到文案）。
+        //
+        // 所以不靠"定时扫"，改成**在文案写进 TextView 的那一刻**判 —— 钩
+        // `TextView.setText(CharSequence)`，命中就直接 GONE。
+        // 这是整个 App 最热的方法之一，所以判据要短：先看长度、再看关键词。
+        if (Xp.hook(
+                "android.widget.TextView", "setText", CharSequence::class.java,
+                gate = g, onAfter = { p ->
+                    val v = p.thisObject as? android.widget.TextView ?: return@hook
+                    val raw = (p.args.getOrNull(0) as? CharSequence)?.toString() ?: return@hook
+                    if (raw.length !in 6..60) return@hook
+                    val strong = STRONG_PROMO.any { raw.contains(it) }
+                    val weak = !strong && WEAK_PROMO.any { raw.contains(it) }
+                    if (!strong && !weak) return@hook
+                    v.visibility = android.view.View.GONE
+                    if (strong) {
+                        val parent = v.parent as? android.view.ViewGroup
+                        if (parent != null && parent.childCount <= 2) {
+                            parent.visibility = android.view.View.GONE
+                        }
+                    }
+                    KdLog.i("VipPromo: hid on setText \"${raw.take(24)}\"")
+                    Capture.mark("PROMO hid \"${raw.take(24)}\"")
+                },
+            )
+        ) n++
+
+        // `setText(int)` 与 `setText(CharSequence, BufferType)` 两条重载也要钩 ——
+        // 有些卡片走的是资源 ID（`setText(R.string.xxx)`），只钩 CharSequence 会漏。
+        if (Xp.hook(
+                "android.widget.TextView", "setText", Int::class.javaPrimitiveType,
+                gate = g, onAfter = { p ->
+                    val v = p.thisObject as? android.widget.TextView ?: return@hook
+                    val id = p.args.getOrNull(0) as? Int ?: return@hook
+                    val raw = runCatching { v.context.getString(id) }.getOrNull() ?: return@hook
+                    hideIfPromo(v, raw)
+                },
+            )
+        ) n++
+        if (Xp.hook(
+                "android.widget.TextView", "setText",
+                CharSequence::class.java, android.widget.TextView.BufferType::class.java,
+                gate = g, onAfter = { p ->
+                    val v = p.thisObject as? android.widget.TextView ?: return@hook
+                    val raw = (p.args.getOrNull(0) as? CharSequence)?.toString() ?: return@hook
+                    hideIfPromo(v, raw)
+                },
+            )
+        ) n++
+
+        // 上面三条 `setText` 钩住了"写文案的那一刻"，但真机上卡片**还是会显示** ——
+        // 宿主在写完之后又把 `visibility` 设回 VISIBLE（列表复用时很常见）。
+        // 所以再钩一层 `setVisibility`：只要这个 View 的文案命中推广判据，
+        // 就不允许它变成可见。
+        if (Xp.hook(
+                "android.view.View", "setVisibility", Int::class.javaPrimitiveType,
+                gate = g, onBefore = { p ->
+                    val v = p.thisObject as? android.widget.TextView ?: return@hook
+                    val want = p.args.getOrNull(0) as? Int ?: return@hook
+                    if (want != android.view.View.VISIBLE) return@hook
+                    val raw = v.text?.toString()?.replace("\u00a0", " ")?.trim() ?: return@hook
+                    if (raw.length !in 6..60) return@hook
+                    if (STRONG_PROMO.any { raw.contains(it) } || WEAK_PROMO.any { raw.contains(it) }) {
+                        p.args[0] = android.view.View.GONE
+                        KdLog.i("VipPromo: blocked setVisibility(VISIBLE) on \"${raw.take(20)}\"")
+                    }
+                },
+            )
+        ) n++
+
+        // 兜底：**遍历视图树**。
+        //
+        // 前面三条 `setText` + 一条 `setVisibility` 都拦不到那两条卡片 ——
+        // 它们是 XML inflate 时直接带 `android:text` 的（`res/layout` 里搜不到，
+        // 说明布局是服务端下发的模板），既不调 `setText` 也不重新设可见性。
+        //
+        // 唯一可靠的办法是遍历。之前失败是因为"懒加载"：`onCreate` 后 10 秒
+        // 那两条 `TextView` 还没创建。所以改挂**滚动**—— 用户滚到哪就扫到哪。
+        if (Xp.hook(
+                "android.widget.ScrollView", "onScrollChanged",
+                Int::class.javaPrimitiveType, Int::class.javaPrimitiveType,
+                Int::class.javaPrimitiveType, Int::class.javaPrimitiveType,
+                gate = g, onAfter = { p ->
+                    val v = p.thisObject as? android.view.View ?: return@hook
+                    runCatching { hideVipTextNodes(v.rootView) }
+                },
+            )
+        ) n++
+        // RecyclerView 的滚动走 `onScrolled`（它不继承 ScrollView）。
+        if (Xp.hook(
+                "androidx.recyclerview.widget.RecyclerView", "onScrolled",
+                Int::class.javaPrimitiveType, Int::class.javaPrimitiveType,
+                gate = g, onAfter = { p ->
+                    val v = p.thisObject as? android.view.View ?: return@hook
+                    runCatching { hideVipTextNodes(v.rootView) }
+                },
+            )
+        ) n++
+
+        // 兜底：WebView 加载完成时扫一遍整棵树。
+        //
+        // 「新用户专享特惠，￥1.9开通会员」这条是**原生 TextView**（在 WebView 外面），
+        // 但既不走 `setText` 也不重设可见性 —— XML inflate 时带的字面量。
+        // 它和结果页的 WebView 同时出现，所以挂在 `onPageFinished` 上时机最准。
+        if (Xp.hook(
+                "android.webkit.WebViewClient", "onPageFinished",
+                android.webkit.WebView::class.java, String::class.java,
+                gate = g, onAfter = { p ->
+                    val wv = p.args.getOrNull(0) as? android.view.View ?: return@hook
+                    val h = android.os.Handler(android.os.Looper.getMainLooper())
+                    for (d in longArrayOf(0L, 400L, 1_200L, 3_000L)) {
+                        h.postDelayed({
+                            runCatching { hideVipTextNodes(wv.rootView) }
+                        }, d)
+                    }
+                },
+            )
+        ) n++
+
         KdLog.i("VipPromo installed ($n hooks + h5 provider)")
     }
 
@@ -286,7 +413,11 @@ object VipPromo : SwitchFeature(
   // 2026-12-20 补：视频播放页左下角那条「开通VIP畅享千万视频」。
   // 它是 H5 画的（uiautomator 里在 WebView 下），文案走的是"畅享 N 万视频"这套说法，
   // 老正则只认"开通会员/立即开通"，所以一直没被扫到。
-  var RE = /(解锁|换装|开通会员|会员专享|限时特惠|限时优惠|首月|续费|升级会员|立即开通|畅享.*视频|千万视频|万视频免费看|开通VIP)/;
+  // 2026-12-20 补：拍题结果页底部那两条
+  //   「解析没看懂？VIP答主深度解答」/「新用户专享特惠，￥1.9开通会员」
+  // 它们也是 H5 画的（`uiautomator` 里整个结果页是一个 WebView，
+  // 所以原生 `setText`/`setVisibility`/视图树遍历全抓不到）。
+  var RE = /(解锁|换装|开通会员|会员专享|限时特惠|限时优惠|首月|续费|升级会员|立即开通|畅享.*视频|千万视频|万视频免费看|开通VIP|答主|深度解答|新用户专享)/;
   function sweep(){
     var vh = window.innerHeight, vw = window.innerWidth, hits = 0;
     var nodes = document.querySelectorAll('[class]');
@@ -379,6 +510,37 @@ object VipPromo : SwitchFeature(
      *  * 只 GONE 文本本身和它的**直接父容器**（如果父容器只有这一个子节点），
      *    避免把整个播放器蒙层一起藏了。
      */
+    /**
+     * 按**文案**隐藏 VIP 推广节点。
+     *
+     * 为什么按文案而不是按类名：这些卡片是服务端下发的，宿主用普通 `View` +
+     * `TextView` 拼出来，类名全是混淆后的短名或干脆没有（`uiautomator dump` 里
+     * 只能看到 `View` / `TextView`）。文案反而是稳定的。
+     *
+     * 判据分两类：
+     *  * **强匹配**：整条文案就是一句推广（「解析没看懂？VIP答主深度解答」）——
+     *    命中就把自己和父容器一起 GONE。
+     *  * **弱匹配**：文案里含推广话术但不全是（「新用户专享特惠，￥1.9开通会员」）——
+     *    只 GONE 自己，避免误伤整块内容。
+     */
+    /** 文案命中推广判据就 GONE（`setText` 三条重载共用）。 */
+    private fun hideIfPromo(v: android.widget.TextView, raw0: String) {
+        val raw = raw0.replace("\u00a0", " ").trim()
+        if (raw.length !in 6..60) return
+        val strong = STRONG_PROMO.any { raw.contains(it) }
+        val weak = !strong && WEAK_PROMO.any { raw.contains(it) }
+        if (!strong && !weak) return
+        v.visibility = android.view.View.GONE
+        if (strong) {
+            val parent = v.parent as? android.view.ViewGroup
+            if (parent != null && parent.childCount <= 2) {
+                parent.visibility = android.view.View.GONE
+            }
+        }
+        KdLog.i("VipPromo: hid on setText \"${raw.take(24)}\"")
+        Capture.mark("PROMO hid \"${raw.take(24)}\"")
+    }
+
     private fun hideVipTextNodes(root: android.view.View) {
         val stack = ArrayDeque<android.view.View>()
         stack.add(root)
@@ -390,16 +552,58 @@ object VipPromo : SwitchFeature(
             }
             if (v !is android.widget.TextView) continue
             if (v.visibility != android.view.View.VISIBLE) continue
-            val t = v.text?.toString()?.replace("\u00a0", " ") ?: continue
-            if (!t.startsWith("开通VIP")) continue
-            if (!t.contains("视频")) continue
-            v.visibility = android.view.View.GONE
-            val parent = v.parent as? android.view.ViewGroup
-            if (parent != null && parent.childCount == 1) {
-                parent.visibility = android.view.View.GONE
+            val raw = v.text?.toString()?.replace("\u00a0", " ")?.trim() ?: continue
+            if (raw.isEmpty() || raw.length > 60) continue
+
+            val strong = STRONG_PROMO.any { raw.contains(it) }
+            val weak = !strong && WEAK_PROMO.any { raw.contains(it) }
+            if (raw.contains("答主") || raw.contains("新用户专享")) {
+                KdLog.i("VipPromo: seen \"${raw.take(24)}\" strong=$strong weak=$weak")
             }
-            KdLog.i("VipPromo: hid player vip bar \"${t.take(20)}\"")
-            Capture.mark("PROMO hid player vip bar")
+            if (!strong && !weak) continue
+
+            v.visibility = android.view.View.GONE
+            // 强匹配：如果父容器只有这一个可见子节点，说明整块就是这张卡片，一起收掉。
+            if (strong) {
+                val parent = v.parent as? android.view.ViewGroup
+                if (parent != null && parent.childCount <= 2) {
+                    parent.visibility = android.view.View.GONE
+                }
+            }
+            KdLog.i("VipPromo: hid promo \"${raw.take(24)}\"")
+            Capture.mark("PROMO hid \"${raw.take(24)}\"")
         }
     }
+
+    /**
+     * 强匹配：整条就是推广语。命中连同父容器一起收。
+     *
+     * 2026-12-20 主人截图指出这两条：
+     *  * 「解析没看懂？VIP答主深度解答」—— 拍题结果页底部卡片
+     *  * 「开通VIP畅享千万视频」—— 播放器左下角（更早一轮加的）
+     */
+    private val STRONG_PROMO = listOf(
+        "解析没看懂",
+        "VIP答主",
+        "答主深度解答",
+        "开通VIP畅享",
+        "畅享千万视频",
+        "万视频免费看",
+        "百万视频免费看",
+        "无限畅享百万图书",
+    )
+
+    /** 弱匹配：推广话术混在句子里。只 GONE 文本自己。 */
+    private val WEAK_PROMO = listOf(
+        "新用户专享",
+        "开通会员",
+        "会员专享",
+        "限时特惠",
+        "限时优惠",
+        "首月",
+        "续费",
+        "升级会员",
+        "立即开通",
+        "免费看解题视频",
+    )
 }

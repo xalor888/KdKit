@@ -258,6 +258,23 @@ object RemovePopupAd : SwitchFeature(
                 )
             ) n++
         }
+        // 播放器浮层广告（`FloatAdView`）：视频暂停/结束时从右下角浮出来的小图，
+        // 右上角带 ✕ —— 用户反馈「这玩意很烦」（2026-12-20）。
+        //
+        // 它有一个私有入口 `showFloatAdView()`，展示逻辑全在里面。
+        // 钩它不做事，比拦构造器干净（构造器改不了返回值）。
+        if (Xp.hook(
+                "com.zybang.sdk.player.ui.component.FloatAdView", "showFloatAdView",
+                gate = g, onBefore = { p ->
+                    if (Xp.returnsVoid(p)) {
+                        p.result = null
+                        KdLog.i("RemovePopupAd: blocked FloatAdView.showFloatAdView")
+                        Capture.mark("AD blocked player float ad")
+                    }
+                },
+            )
+        ) n++
+
         KdLog.i("RemovePopupAd installed ($n hooks)")
     }
 }
