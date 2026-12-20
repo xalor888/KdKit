@@ -548,6 +548,23 @@ def main(argv):
             w(f'* 最近一次参数改写：`hasBuy={last.get("hasBuy")}` '
               f'`freePercent={last.get("freePercent")}`\n')
 
+    # 7e-2 视频讲解下载 —— 记录的是"下到多少、有没有解密、存没存进相册"。
+    # 只证明模块侧动作，不证明服务端授权；时长受服务端 ENDLIST 限制。
+    vedls = of('VEDL')
+    if vedls:
+        w('## 7e-2. 视频讲解下载的痕迹\n')
+        forms = Counter(str(r.variant) for r in vedls)
+        w(f'* `video_explain_download`：{len(vedls)} 条链路记录'
+          f'（{", ".join(f"{k}×{v}" for k, v in forms.items())}）\n')
+        done = [r for r in vedls if r.variant == 'done']
+        if done:
+            last = done[-1]
+            w(f'* 最近一次落盘：`bytes={last.get("bytes")}` '
+              f'`aes={last.get("aes")}` `saved={last.get("saved")}`\n')
+        aborts = [r for r in vedls if r.variant == 'abort']
+        if aborts:
+            w(f'* 放弃 {len(aborts)} 次（原因见抓取文件里的 `VEDL abort`）\n')
+
     # 7f 身份验证输入与首页 VIP 标签 —— 两条都是"点一下就能看见"的行为，
     # 报告只证明动作已发生：VIPTAB = 顶栏已隐藏；IME = 键盘已弹/收且焦点未被抢。
     viptabs = of('VIPTAB')

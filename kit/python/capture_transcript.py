@@ -365,6 +365,15 @@ def one_line(rec) -> str:
                     f'`freePercent={f.get("freePercent")}` _(播放器参数已改为已购)_')
         return f'- `{ts}` **VEXPLAIN {var}** `{what[:MAX]}` _(本地门禁已放行)_'
 
+    if kind == 'VEDL':
+        what = str(f.get('what'))
+        if var == 'done':
+            return (f'- `{ts}` **VEDL done** `bytes={f.get("bytes")}` '
+                    f'`aes={f.get("aes")}` `saved={f.get("saved")}` _(已存进相册)_')
+        if var == 'abort':
+            return f'- `{ts}` **VEDL 放弃** `{what[:MAX]}`'
+        return f'- `{ts}` **VEDL {var}** `{what[:MAX]}` _(下载链路)_'
+
     if kind == 'MARK':
         return f'\n### `{ts}` 会话标记: {f.get("text")}\n'
 

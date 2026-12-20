@@ -6,8 +6,8 @@
 
 ## 判据（这一节是"怎么读"，不是结论）
 
-* **有抓取行的功能 40 个**：数它们自己写的前缀行数 —— 这是"确实执行过"的硬证据；
-* **只写 logcat 的功能 12 个**：结构上不写抓取，本表给 `—`，不代表没工作；
+* **有抓取行的功能 39 个**：数它们自己写的前缀行数 —— 这是"确实执行过"的硬证据；
+* **只写 logcat 的功能 15 个**：结构上不写抓取，本表给 `—`，不代表没工作；
 * **出现份数**：在多少份输入里出现过。只在 1 份里出现 = 那一轮跑过，不能推断"一直在跑"；
 * 计数为 0 的**不等于失效** —— 默认关的功能没触发、或该轮没走到那条业务路径，都是 0。要区分"没开"与"钩子失效"，看 `module_report.py` 的 audit 行。
 
@@ -48,6 +48,7 @@
 | `settings_entry` | 0 | 0/5 | — | — |
 | `skip_onboarding` | 0 | 0/5 | — | — |
 | `skip_update` | 0 | 0/5 | — | — |
+| `video_explain_download` | 0 | 0/5 | — | — |
 | `video_explain_unlock` | 0 | 0/5 | — | — |
 | `vip_limit_probe` | 0 | 0/5 | — | — |
 | `vip_unlock` | 0 | 0/5 | — | — |
@@ -56,7 +57,7 @@
 
 ## 二、只写 logcat 的功能（本表结构上无法计数）
 
-这 12 个功能改变行为或只走 `KdLog`，**不写抓取文件**。它们的"是否在工作"只能由模块日志的安装行 + 行为差异判断，不能由本表判断：
+这 15 个功能改变行为或只走 `KdLog`，**不写抓取文件**。它们的"是否在工作"只能由模块日志的安装行 + 行为差异判断，不能由本表判断：
 
 | feature | 为什么没有抓取行 |
 |---|---|
@@ -72,6 +73,9 @@
 | `web_picture_watermark` | 行为改变类，不落盘 |
 | `push_guard` | 百度推送死锁防护：只 `KdLog`（安装行 + 每次搬运 1 条） |
 | `skip_url_check` | 跳过网址安全检测：只 `KdLog`（判定为关闭时限流 1 条） |
+| `promo_clean` | 行为改变类，不落盘 |
+| `config_receiver` | 行为改变类，不落盘 |
+| `skip_picsearch_verify` | 行为改变类，不落盘 |
 
 ## 三、需要解释的三类读数
 
@@ -104,6 +108,7 @@
 | `settings_entry` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `skip_onboarding` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `skip_update` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
+| `video_explain_download` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `video_explain_unlock` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `vip_limit_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `vip_unlock` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
@@ -156,6 +161,7 @@
 | `SIGN_RESULT` | `sign_observer` | `SignObserver` | **未验证** |
 | `SPLASH` | `rm_splash` | 见功能源码 | **未验证** |
 | `UPDATE` | `skip_update` | `module/NEW_TARGETS.md` §2（`ei.y.L`） | **未验证** |
+| `VEDL` | `video_explain_download` | 见功能源码 | **未验证** |
 | `VEXPLAIN` | `video_explain_unlock` | 见功能源码 | **未验证** |
 | `VIP` | `vip_unlock` | `module/NEW_TARGETS.md` §3（`bk.a.p` / `VipCurrentStatusWebAction`） | **未验证** |
 | `VIPLIMIT` | `vip_limit_probe` | 见功能源码 | **未验证** |
