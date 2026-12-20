@@ -20,6 +20,7 @@
 | `req_headers` | 宿主请求头观测 | HOST | false | ? | 0 | 3/3 | **强** | 未验证 | R172 以它为主题 + 证据文件 | `kit/ONBOARDING.md` |
 | `rm_adconfig` | 广告配置拦截 | ADS | true | ? | 0 | 5/5 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `rm_feed_ad` | 信息流广告 | ADS | true | ? | 0 | 2/2 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
+| `promo_clean` | 推广清理清单 | ADS | true | ? | 0 | 1/1 | **强** | 未验证 | 7.13.0 新增首页顶栏 VIP（`AiVipTabConfig.isEnabled`）+ 清单 `promo_clean_list` | `work/7130_evidence/verify.md` |
 | `rm_main_banner` | 主页横幅广告 | ADS | true | ? | 0 | 4/4 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `rm_popup` | 弹窗广告 | ADS | true | ? | 0 | 1/1 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |
 | `rm_splash` | 开屏广告 | ADS | true | ? | 0 | 4/4 | **强** | 未验证 | R31 以它为主题 + 证据文件 | `work/TRIAGE.md`<br>`work/dpsdk/ad_ablation_r31.txt`<br>`work/dpsdk/ad_baseline_on.txt` |

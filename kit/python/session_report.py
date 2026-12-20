@@ -504,9 +504,8 @@ def main(argv):
     bookdl = of('BOOKDL')
     bookhd = of('BOOKHD')
     bookzoom = of('BOOKZOOM')
-    darks = of('DARK')
     policies = of('POLICY')
-    if splash or shots or bookdl or bookhd or bookzoom or darks or policies:
+    if splash or shots or bookdl or bookhd or bookzoom or policies:
         w('## 7d. 7.12.0 适配能力的痕迹\n')
         if splash:
             w(f'* `rm_splash`：开屏广告拦下 {len(splash)} 次'
@@ -528,10 +527,6 @@ def main(argv):
             r0 = bookzoom[-1]
             w(f'* `book_zoom_unlock`：缩放上限 {r0.get("before")} → {r0.get("after")} '
               f'（{len(bookzoom)} 次）\n')
-        if darks:
-            pages = Counter(str(r.get('activity')) for r in darks)
-            total_views = sum(int(r.get('recoloured') or 0) for r in darks)
-              f'（{", ".join(f"{k}×{v}" for k, v in pages.most_common(6))}）\n')
         if policies:
             w(f'* `policy_link_open`：{len(policies)} 个隐私/协议链接改走内置 WebView'
               f'（最近：`{str(policies[-1].get("url"))[:80]}`）\n')

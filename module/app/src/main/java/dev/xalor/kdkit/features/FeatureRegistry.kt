@@ -7,6 +7,7 @@ import dev.xalor.kdkit.features.ads.RemoveMainBannerAd
 import dev.xalor.kdkit.features.ads.RemovePopupAd
 import dev.xalor.kdkit.features.ads.RemoveSplashAd
 import dev.xalor.kdkit.features.ads.RemoveTabAd
+import dev.xalor.kdkit.features.ads.PromoClean
 import dev.xalor.kdkit.features.host.AntiDetect
 import dev.xalor.kdkit.features.host.AllowScreenshot
 import dev.xalor.kdkit.features.host.BookDownload
@@ -70,6 +71,7 @@ object FeatureRegistry {
         RemoveMainBannerAd,
         RemovePopupAd,
         RemoveFeedAd,
+        PromoClean,
         BlockAdSdk,
         // PK
         PkAssist,

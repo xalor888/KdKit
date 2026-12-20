@@ -122,7 +122,10 @@ object SignObserver : SwitchFeature(
         // 7.12.0 里旧的 `m(String)String` **已不存在**（它只是 `p(String,false)` 的公开别名）。
         // 1890 上同名的 `m` 变成了 `m(String,RC4,Z)` —— 那是解密主路径，语义完全不同，
         // 挂上去会把"prim"日志和真实链路混在一起。所以按版本侧显式跳过，而不是留一条假映射。
-        if (HostMap.side() != HostMap.HostSide.SEVEN120) prims += "m"
+        // 7.13.0 同理：`uo.f` 的 `m` 也是解密主路径（`m(String,RC4,Z)`），不是公开别名。
+        if (HostMap.side() != HostMap.HostSide.SEVEN120 &&
+            HostMap.side() != HostMap.HostSide.SEVEN130
+        ) prims += "m"
         for (m in prims) {
             n += hook("vm.g", m) { p ->
                 if (pairsBudget("prim")) record("H5 $m in", fmt(p.args.firstOrNull()))

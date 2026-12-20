@@ -81,6 +81,7 @@ object HostMap {
     const val VERSION_CODE_7112 = 1880L
     /** 7.12.0 / 1890 —— 第三套 R8 映射（2026-12-06 实测：14 条宿主角里 13 条整体重排）。 */
     const val VERSION_CODE_7120 = 1890L
+<<<<<<< Updated upstream
     /**
      * 7.13.0 / 1900 —— **第四套** R8 映射（2026-12-14 实测）。
      *
@@ -99,14 +100,23 @@ object HostMap {
      * 落进 `code > 0` 的"未知侧"分支去试 7.10.2 的基线短名（那 14 条全错）。
      */
     const val VERSION_CODE_7132 = 1910L
+=======
+    /** 7.13.0 / 1900 —— 第四套 R8 映射（2026-12-13 实测：14 条宿主角全部重排）。 */
+    const val VERSION_CODE_7130 = 1900L
+>>>>>>> Stashed changes
 
     /**
      * 宿主处于**哪一套混淆映射**。四侧各自独立，不能把"未知"当成任何一侧。
      *
      * * [LEGACY] —— 7.10.2/1860 及更早（表里的"基线字面量"侧）；
      * * [NEW]    —— 6.21.11/1865、7.11.0/1870、7.11.2/1880（共用一套映射）；
+<<<<<<< Updated upstream
      * * [SEVEN120] —— 7.12.0/1890（整体重排，见 `module/MIGRATION-7120.md`）；
      * * [SEVEN130] —— 7.13.0/1900、7.13.2/1910（第四套映射，短名整体平移，见 `module/MIGRATION-7130.md`）。
+=======
+ * * [SEVEN120] —— 7.12.0/1890（整体重排，见 `module/MIGRATION-7120.md`）；
+ * * [SEVEN130] —— 7.13.0/1900（再次整体重排，见 `module/MIGRATION-7130.md`）。
+>>>>>>> Stashed changes
      */
     enum class HostSide { LEGACY, NEW, SEVEN120, SEVEN130 }
 
@@ -114,7 +124,11 @@ object HostMap {
      * 一个"逻辑目标"在各宿主里的混淆名。
      *
      * 文本格式被 `kit/scripts/hook_vocab.py::HOSTMAP_RE` 解析 —— 加条目照抄这一行的形状。
+<<<<<<< Updated upstream
      * [v7120] / [v7130] 为 null 表示这一侧仍与基线同名（该版本里没重排），而不是"不知道"。
+=======
+     * [v7120]/[v7130] 为 null 表示这一侧仍与基线同名（那一版没重排），而不是"不知道"。
+>>>>>>> Stashed changes
      */
     data class Rename(
         val id: String,
@@ -139,7 +153,7 @@ object HostMap {
         val v7130: String? = null,
     )
 
-    // 表本体。顺序无关；id 唯一。**每加一行都要能在两棵树上验证**（ADS.md 的流程）。
+    // 表本体。顺序无关；id 唯一。**每加一行都要能在四棵树上验证**（ADS.md 的流程）。
     private val RENAMES = listOf(
         Rename("ads.splash", "dj.a", "bj.a", "gg.a", "mg.a"),
         Rename("ads.slot", "di.a", "bi.a", "tf.c", "zf.c"),
@@ -165,25 +179,39 @@ object HostMap {
         // 扫描/合成页的会话对象：`WatermarkOff` 钩其 14 形参构造器置 `r`/`q` 字段。
         Rename("host.scanPage", "ov.l", "mv.l", "ox.l", "wx.l"),
         // 三方广告 SDK 四个 `init*` 的公共形参接口（`getSdk` 回调）。
+<<<<<<< Updated upstream
+=======
+        //
+        // 7.13.0 里按签名形态会同时命中 `bd.a` 与 `TTAdSdk$InitCallback`（两个都是
+        // `fail(ILjava/lang/String;)V` + `success()V` 的抽象接口）。旁证取**调用边**：
+        // 只有 `bd.a` 被 `InitAdSdkUtils` / `AdSdkInitHelper` 等宿主广告初始化器当形参用，
+        // `TTAdSdk$InitCallback` 只被穿山甲 SDK 自己引用。所以这里选 `bd.a`。
+>>>>>>> Stashed changes
         Rename("fastad.initArg", "yc.a", "wc.a", "vc.a", "bd.a"),
         // ── 纯搬包（类名不变、包路径整体搬；7.12.0 侧见 MIGRATION-7120.md） ──────────
         Rename("ads.mainBanner", "com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView",
             "com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView",
+            "com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView",
             "com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView"),
         Rename("ads.feed.container", "com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView",
             "com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView",
+            "com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView",
             "com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView"),
         Rename("ads.feed.image", "com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView",
             "com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView",
+            "com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView",
             "com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView"),
         Rename("ads.popup.dialog", "com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog",
             "com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog",
+            "com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog",
             "com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog"),
         Rename("vip.payDialog", "com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog",
             "com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog",
+            "com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog",
             "com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog"),
         Rename("vip.membershipCard", "com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView",
             "com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView",
+            "com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView",
             "com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView"),
         // 首页顶栏 VIP tab：7.12.0 起从 `activity.main.*` 搬到 `main.pages / viptab.api`。
         Rename("vip.tabConfig",
@@ -196,30 +224,43 @@ object HostMap {
             "com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView"),
         Rename("vip.statusAction", "com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction",
             "com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction",
+            "com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction",
             "com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction"),
         Rename("pay.fetchInfos", "com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction",
             "com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction",
+            "com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction",
             "com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction"),
         Rename("vip.limitModel", "com.kuaiduizuoye.scan.web.VipLimitViewModel",
             "com.kuaiduizuoye.scan.web.VipLimitViewModel",
+            "com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel",
             "com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel"),
         // 整本书图片浏览页（B1 允许截屏的钩子目标）：7.12.0 搬进 `bookdetail.pages.picture`。
         Rename("host.bookPicturePage",
             "com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity",
             "com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity",
+            "com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity",
             "com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity"),
         // 「我的」页商城横幅（VIP/开通推广位）：`AdConfig.mineMallBanners` 的唯一渲染器。
         // 7.12.0 从 `activity.mine.adapter` 搬到 `mine.pages.mine.adapter`（类名不变）。
         Rename("mine.mallBanner",
             "com.kuaiduizuoye.scan.activity.mine.adapter.MallBannerAdapter",
             "com.kuaiduizuoye.scan.activity.mine.adapter.MallBannerAdapter",
+            "com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter",
             "com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter"),
         // 书籍 HD 特权判定（`o.c()` = 有 HD 特权；`o.f(String)` = 今天还弹不弹购买窗）。
         // 7.10.2/1860 = `qi.p0`，6.21.11~7.11.2 = `oi.p0`，7.12.0 = `zg.o`；
         // 三个文件逐行同构（唯一差异：1890 多一个 `h(SaleClarity)` 写入方），见 MIGRATION-7120.md。
+<<<<<<< Updated upstream
         Rename("book.hdPrivilege", "qi.p0", "oi.p0", "zg.o", "fh.o"),
         // 书籍图片浏览的缩放上限常量：`b:F = 5.0f`（`<clinit>` 里 `const/high16 0x40a00000`）。
         // 7.10.2/1860 = `cn.c`，6.21.11~7.11.2 = `an.c`，7.12.0 = `to.c`（三份逐行一致）。
+=======
+        // 7.13.0 = `fh.o`（逐行同构，9/9 方法）。
+        Rename("book.hdPrivilege", "qi.p0", "oi.p0", "zg.o", "fh.o"),
+        // 书籍图片浏览的缩放上限常量：`b:F = 5.0f`（`<clinit>` 里 `const/high16 0x40a00000`）。
+        // 7.10.2/1860 = `cn.c`，6.21.11~7.11.2 = `an.c`，7.12.0 = `to.c`（三份逐行一致）。
+        // 7.13.0 = `zo.c`（`<clinit>` 同为 `0x40a00000`）。
+>>>>>>> Stashed changes
         Rename("book.zoomConst", "cn.c", "an.c", "to.c", "zo.c"),
         // 隐私政策摘要里的链接点击处理（`ClickableSpan.onClick`）：
         // 7.10.2/1860 = `tg.f`，6.21.11~7.11.2 = `rg.f`，7.12.0 = `ff.f`
@@ -232,17 +273,20 @@ object HostMap {
         Rename("hybrid.cachePage",
             "com.kuaiduizuoye.scan.activity.common.CommonCacheHybridActivity",
             "com.kuaiduizuoye.scan.activity.common.CommonCacheHybridActivity",
+            "com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity",
             "com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity"),
         // 「我的」页 RecyclerView 的商城横幅 ViewHolder（`AdConfig.mineMallBanners` 的承载者）。
         Rename("mine.mallBannerVh",
             "com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter\$MallBannerViewHolder",
             "com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter\$MallBannerViewHolder",
+            "com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter\$MallBannerViewHolder",
             "com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter\$MallBannerViewHolder"),
         // 书籍图片浏览的 `TouchImageView`（`zoomMax` 字段就在它上面）：
         // 7.10.2~7.11.2 = `activity.scan.widget`，7.12.0 = `bookdetail.pages.picture.zoom`。
         Rename("book.touchImage",
             "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
             "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
+            "com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView",
             "com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView"),
         // 「运营浮窗」广告的数据源：`g()` = 首页 MAIN_FLOATING_DATA，`h()` = 「我的」页
         // MINE_FLOATING_DATA。两个方法在 1860/7112/7120 三棵树里**行号完全一致**
@@ -260,6 +304,7 @@ object HostMap {
         Rename("mine.aiFragment",
             "com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment",
             "com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment",
+            "com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment",
             "com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment"),
         // 答案页的页图列表适配器：`f(List<String> urls, String bookId)` 是**唯一**把
         // 这一本的页图 URL 列表交给 UI 的地方（`BookDownload` 从这里取数）。
@@ -269,28 +314,32 @@ object HostMap {
         Rename("book.answerAdapter",
             "com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter",
             "com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter",
+            "com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter",
             "com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter"),
         // 首页「按住 问问」的自绘文本控件。7.10.2~7.11.2 = `activity.main.widget.homeai`，
         // 7.12.0 = `home.pages.aihome.component`；`mPaint` 字段与方法体逐行一致。
         Rename("home.customTextView",
             "com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView",
             "com.kuaiduizuoye.scan.activity.main.widget.homeai.CustomTextView",
+            "com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView",
             "com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView"),
         // 视频页「开通VIP，百万视频免费看」特权弹窗：7.10.2~7.11.2 = `activity.vip.vipquestion`，
         // 7.12.0 = `vip.components.question`；`initDialog(Activity,String×5)` 在 `:719` 三棵树同号。
         Rename("vip.questionPrivilege",
             "com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege",
             "com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege",
+            "com.kuaiduizuoye.scan.vip.components.question.VipPrivilege",
             "com.kuaiduizuoye.scan.vip.components.question.VipPrivilege"),
     )
 
-    /** 基线名 / 1865 名 / id 三种写法都能查到同一条。 */
+    /** 任意一侧的名字 / id 都能查到同一条。 */
     private val BY_KEY: Map<String, Rename> = buildMap {
         for (r in RENAMES) {
             put(r.id, r)
             put(r.baseline, r)
             put(r.v1865, r)
             r.v7120?.let { put(it, r) }
+            r.v7130?.let { put(it, r) }
         }
     }
 
@@ -298,7 +347,11 @@ object HostMap {
     private const val FINGERPRINT_NEW = "tm.g"
     /** 只在 7.12.0/1890 侧存在的类名（`oo.f` 是 RC4 类的新名）。 */
     private const val FINGERPRINT_7120 = "oo.f"
+<<<<<<< Updated upstream
     /** 只在 7.13.0/1900 侧存在的类名（RC4 类在 1900 叫 `uo.f`，1890 里没有）。 */
+=======
+    /** 只在 7.13.0/1900 侧存在的类名（`uo.f` 是 RC4 类的新名，`mg.a` 是开屏控制器的新名）。 */
+>>>>>>> Stashed changes
     private const val FINGERPRINT_7130 = "uo.f"
 
     @Volatile
@@ -320,10 +373,17 @@ object HostMap {
         when (code) {
             VERSION_CODE_1865, VERSION_CODE_7110, VERSION_CODE_7112 -> return HostSide.NEW
             VERSION_CODE_7120 -> return HostSide.SEVEN120
+<<<<<<< Updated upstream
             VERSION_CODE_7130, VERSION_CODE_7132 -> return HostSide.SEVEN130
         }
         if (code > 0) return HostSide.LEGACY
         // 版本行还没读到：用类名指纹。从新到旧判，最后按基线。
+=======
+            VERSION_CODE_7130 -> return HostSide.SEVEN130
+        }
+        if (code > 0) return HostSide.LEGACY
+        // 版本行还没读到：用类名指纹。按"从新到旧"判，最后按基线。
+>>>>>>> Stashed changes
         if (fingerprint(FINGERPRINT_7130)) return HostSide.SEVEN130
         if (fingerprint(FINGERPRINT_7120)) return HostSide.SEVEN120
         if (fingerprint(FINGERPRINT_NEW)) return HostSide.NEW
@@ -473,18 +533,20 @@ object HostMap {
         MemberRename("vm.g#u", "u", "u", "r"),
         MemberRename("vm.g#y", "y", "y", "u"),
         MemberRename("vm.g#z", "z", "z", "v"),
-        MemberRename("com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog#P", "P", "P", "Q"),
+        MemberRename("com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog#P", "P", "P", "Q", "Q"),
         // 注意顺序：P 的 7120 名就是基线 Q，所以基线 Q 这一行必须排在它**后面**，
         // 让 `类#Q` 这个键最终指向 Q 自己的映射（Q→R）。
-        MemberRename("com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog#Q", "Q", "Q", "R"),
-        MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#o2", "o2", "o2", "K1"),
-        MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#v2", "v2", "v2", "R1"),
-        MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#q2", "q2", "q2", "M1"),
+        MemberRename("com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog#Q", "Q", "Q", "R", "R"),
+        MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#o2", "o2", "o2", "K1", "K1"),
+        MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#v2", "v2", "v2", "R1", "R1"),
+        MemberRename("com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity#q2", "q2", "q2", "M1", "M1"),
         // 整本书图片浏览页的 `FLAG_SECURE` 设置点：`i4()V`（1860/1865/1870/1880）→ `E3()V`（1890）。
-        MemberRename("com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity#i4", "i4", "i4", "E3"),
+        // 7.13.0 仍是 `E3()V`（同号同体）。
+        MemberRename("com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity#i4", "i4", "i4", "E3", "E3"),
         // 会员卡 Lottie 的**应用点**：`(View,View,TemplateItems,String,ConfMyCard,LottieAnimationView,i)V`。
         // 1860/1865/1870/1880 叫 `Z0`，1890 叫 `b1`（描述符逐条相同，`:516` 同号）。
-        MemberRename("com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment#Z0", "Z0", "Z0", "b1"),
+        // 7.13.0 仍是 `b1`（同签名）。
+        MemberRename("com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment#Z0", "Z0", "Z0", "b1", "b1"),
     )
 
     private val MEMBER_BY_KEY: Map<String, MemberRename> = buildMap {
@@ -528,9 +590,14 @@ object HostMap {
             // 1890：**只用自己的名字**。1890 里 `di.a`/`fh.a`/`aj.a` 等基线短名仍存在，
             // 但指向的是别的类 —— 拿基线名兜底会"钩到错的方法"，比 MISSING 更难发现。
             HostSide.SEVEN120 -> listOf(r.v7120 ?: r.baseline)
+<<<<<<< Updated upstream
             // 1900：同上，且**不拿 1890 名兜底** —— 1900 里 `gg.a`/`tf.c`/`cp.a` 这些 1890 名
             // 仍存在但已是别的类（只剩 2~5 个方法），兜底就是钩错。没填 7130 列的条目
             // （纯搬包那几条）说明 1890 的包路径在 1900 原样保留，可以直接用。
+=======
+            // 1900 同理，而且连 1890 的名字也可能被回收成别的类（`gg.a` 在 1900 里
+            // 是旧的 1860 名字，`oo.f` 已不存在）。绝不回退到旧侧。
+>>>>>>> Stashed changes
             HostSide.SEVEN130 -> listOf(r.v7130 ?: r.v7120 ?: r.baseline)
         }
     }

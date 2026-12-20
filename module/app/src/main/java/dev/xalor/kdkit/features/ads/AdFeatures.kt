@@ -30,6 +30,10 @@ object RemoveSplashAd : SwitchFeature(
     hot = true,
 ) {
     override fun install() {
+        if (!CleanupList.allows("ad.splash")) {
+            KdLog.i("RemoveSplashAd skipped (not in promo_clean_list)")
+            return
+        }
         val g = id
         var n = 0
         if (Xp.hook("dj.a", "j", android.app.Activity::class.java, gate = g, onBefore = { it.result = null })) n++
@@ -82,6 +86,10 @@ object RemoveAdSlotConfig : SwitchFeature(
     private const val ADLIST = "$MODEL.InitAdConfig\$ListItem\$AdlistItem"
 
     override fun install() {
+        if (!CleanupList.allows("ad.slot")) {
+            KdLog.i("RemoveAdSlotConfig skipped (not in promo_clean_list)")
+            return
+        }
         val g = id
         var n = 0
         for (m in listOf("d", "f", "h")) {
@@ -125,6 +133,10 @@ object RemoveTabAd : SwitchFeature(
     hot = true,
 ) {
     override fun install() {
+        if (!CleanupList.allows("ad.tab")) {
+            KdLog.i("RemoveTabAd skipped (not in promo_clean_list)")
+            return
+        }
         val g = id
         var n = 0
         if (Xp.hook(
@@ -154,6 +166,10 @@ object RemoveMainBannerAd : SwitchFeature(
     hot = true,
 ) {
     override fun install() {
+        if (!CleanupList.allows("ad.banner")) {
+            KdLog.i("RemoveMainBannerAd skipped (not in promo_clean_list)")
+            return
+        }
         val g = id
         var n = 0
         val fragment = Xp.clazzOrNull("androidx.fragment.app.Fragment")
@@ -189,6 +205,10 @@ object RemoveFeedAd : SwitchFeature(
     private const val SELL = "$PKG.activity.advertisement.sell.widget"
 
     override fun install() {
+        if (!CleanupList.allows("ad.feed")) {
+            KdLog.i("RemoveFeedAd skipped (not in promo_clean_list)")
+            return
+        }
         val g = id
         var n = 0
         val list = java.util.List::class.java
@@ -207,6 +227,10 @@ object RemovePopupAd : SwitchFeature(
     hot = true,
 ) {
     override fun install() {
+        if (!CleanupList.allows("ad.popup")) {
+            KdLog.i("RemovePopupAd skipped (not in promo_clean_list)")
+            return
+        }
         val g = id
         var n = 0
         // 类名写字面量：静态门禁按字面量解析（用 `dialog.name` 会让这条钩子失去校验）。
