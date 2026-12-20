@@ -117,6 +117,12 @@ object VipPromo : SwitchFeature(
         //    `div.ng-container--spark`（CDP 实测），原先只扫 `<button>/<a>` 的规则碰不到它。
         //  * [HIDE_PROMO_JS] 仍是可选（`rm_vip_promo_h5`，默认关）—— 那是按按钮文案
         //    隐藏，范围一算错就会把承载内容的容器一起藏掉（2026-11-14 拍题答疑页整页空白）。
+        // 视频页左下角那条「开通VIP畅享千万视频」跟随**主开关**（`rm_vip_promo`）。
+        // 它挂在播放器自己的 WebView 里，和结果页是两个页面，所以要单独注册一条；
+        // 但开关跟主开关同进同退，不要求用户再额外打开 `rm_vip_promo_h5`。
+        WebInjector.register("rm_vip_promo") {
+            if (KdConfig.isOn("rm_vip_promo", defaultOn)) HIDE_PROMO_CONTAINER_JS else ""
+        }
         WebInjector.register("rm_vip_promo_h5") {
             val main = KdConfig.isOn("rm_vip_promo", defaultOn)
             when {
@@ -222,6 +228,24 @@ object VipPromo : SwitchFeature(
             )
         ) n++
 
+        // 10) 播放器里那条「开通VIP畅享千万视频」（左下角常驻小条）。
+        //
+        // 它不是布局里写死的：`res/layout` 里只有「开通VIP百万视频免费看」，
+        // 而真机截图上显示的是「千万视频」—— 文案由服务端下发后动态 setText 上去。
+        // 无障碍树里也拿不到它（`uiautomator dump` 里搜不到），所以只能按**视图树**找：
+        // 在播放器 attach 之后遍历一遍，命中文案前缀就 GONE。
+        //
+        // 挂在 `MaskVipNormalView.showUpdateUIData` 之后做 —— 那个时机蒙层刚建好，
+        // 整棵播放器视图树已经在 WindowManager 里了。
+        if (Xp.hook(
+                "com.zybang.sdk.player.ui.component.mask.MaskVipNormalView", "showUpdateUIData",
+                gate = g, onAfter = { p ->
+                    val root = (p.thisObject as? android.view.View)?.rootView ?: return@hook
+                    runCatching { hideVipTextNodes(root) }
+                },
+            )
+        ) n++
+
         KdLog.i("VipPromo installed ($n hooks + h5 provider)")
     }
 
@@ -248,7 +272,10 @@ object VipPromo : SwitchFeature(
   var STRONG = /(spark|promo|advert|unlock|vipcard|vipbanner)/i;
   // 弱类名：`guide` / `banner` 这类太通用，必须量到真实尺寸并卡面积。
   var WEAK = /(guide|banner|vip)/i;
-  var RE = /(解锁|换装|开通会员|会员专享|限时特惠|限时优惠|首月|续费|升级会员|立即开通)/;
+  // 2026-12-20 补：视频播放页左下角那条「开通VIP畅享千万视频」。
+  // 它是 H5 画的（uiautomator 里在 WebView 下），文案走的是"畅享 N 万视频"这套说法，
+  // 老正则只认"开通会员/立即开通"，所以一直没被扫到。
+  var RE = /(解锁|换装|开通会员|会员专享|限时特惠|限时优惠|首月|续费|升级会员|立即开通|畅享.*视频|千万视频|万视频免费看|开通VIP)/;
   function sweep(){
     var vh = window.innerHeight, vw = window.innerWidth, hits = 0;
     var nodes = document.querySelectorAll('[class]');
@@ -332,4 +359,36 @@ object VipPromo : SwitchFeature(
   } catch (e) {}
 })();
 """
+
+    /**
+     * 把视图树里「开通VIP…视频」这类文案所在的 TextView 及其可直接隐藏的容器 GONE 掉。
+     *
+     * 判据：
+     *  * 文本以 `开通VIP` 开头，且含 `视频`（避开书籍页的「无限畅享百万图书」）；
+     *  * 只 GONE 文本本身和它的**直接父容器**（如果父容器只有这一个子节点），
+     *    避免把整个播放器蒙层一起藏了。
+     */
+    private fun hideVipTextNodes(root: android.view.View) {
+        val stack = ArrayDeque<android.view.View>()
+        stack.add(root)
+        var guard = 0
+        while (stack.isNotEmpty() && guard++ < 2000) {
+            val v = stack.removeLast()
+            if (v is android.view.ViewGroup) {
+                for (i in 0 until v.childCount) stack.add(v.getChildAt(i))
+            }
+            if (v !is android.widget.TextView) continue
+            if (v.visibility != android.view.View.VISIBLE) continue
+            val t = v.text?.toString()?.replace("\u00a0", " ") ?: continue
+            if (!t.startsWith("开通VIP")) continue
+            if (!t.contains("视频")) continue
+            v.visibility = android.view.View.GONE
+            val parent = v.parent as? android.view.ViewGroup
+            if (parent != null && parent.childCount == 1) {
+                parent.visibility = android.view.View.GONE
+            }
+            KdLog.i("VipPromo: hid player vip bar \"${t.take(20)}\"")
+            Capture.mark("PROMO hid player vip bar")
+        }
+    }
 }

@@ -915,15 +915,23 @@ object AntiDetect : SwitchFeature(
      */
     private fun scheduleSelfCheck() {
         runCatching {
-            val h = android.os.Handler(android.os.Looper.getMainLooper())
-            // 两次：t+6s（`Class.forName` 过滤还**没**装，作为基线）与 t+25s（装完之后）。
-            // 两行差异就是"延时装上的 forName 过滤真的改变了结果"的证据。
-            h.postDelayed({
-                runCatching { selfCheck("t+6s") }.onFailure { warn("selfcheck.run", it) }
-            }, 6_000)
-            h.postDelayed({
-                runCatching { selfCheck("t+25s") }.onFailure { warn("selfcheck.run2", it) }
-            }, 25_000)
+            // **必须跑在后台线程**：`selfCheck` 里有 `Runtime.exec("su").waitFor()`，
+            // 它会 fork 一个子进程并阻塞等待。之前用 Handler 投到主线程，`su` 弹授权框
+            // 或迟迟不返回时，主线程直接卡死 —— ANR trace 里能看到
+            // `UNIXProcess.waitFor ← AntiDetect.selfCheck ← Handler.dispatchMessage`。
+            // 自检只是观测，没有任何"必须在主线程"的理由。
+            Thread({
+                try {
+                    // 两次：t+6s（`Class.forName` 过滤还**没**装，作为基线）与 t+25s（装完之后）。
+                    // 两行差异就是"延时装上的 forName 过滤真的改变了结果"的证据。
+                    Thread.sleep(6_000)
+                    runCatching { selfCheck("t+6s") }.onFailure { warn("selfcheck.run", it) }
+                    Thread.sleep(19_000)
+                    runCatching { selfCheck("t+25s") }.onFailure { warn("selfcheck.run2", it) }
+                } catch (_: InterruptedException) {
+                    // 进程要退出，放弃剩余自检
+                }
+            }, "kdkit-selfcheck").apply { isDaemon = true }.start()
         }.onFailure { warn("selfcheck.post", it) }
     }
 

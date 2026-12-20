@@ -32,6 +32,7 @@
 extern "C" jint kdkit_register_natives(JNIEnv *, jclass);
 extern "C" void kdkit_set_module_dir(const char *dir);
 extern "C" void kdkit_set_lib_dir(const char *dir);
+extern "C" void kdkit_start_artmethod_hook(JNIEnv *env);
 
 namespace {
 constexpr char kTag[] = "KdKitZygisk";
@@ -265,7 +266,15 @@ public:
             env_->ExceptionClear();
         }
         __android_log_print(ANDROID_LOG_INFO, kTag, "attach done");
-        api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
+
+        // ArtMethod entry_point_ hook：不碰代码页，绕开 shadowhook 的 ±128MB 分支岛。
+        // 起后台线程等目标类加载完再装（这个阶段 app 的类还没加载）。
+        kdkit_start_artmethod_hook(env_);
+
+        // 注意：这里**不**设 DLCLOSE_MODULE_LIBRARY。
+        // 桩函数 kdkit_stub_ret_false 就在本模块 .so 的 .text 里，dlclose 之后
+        // entry_point_ 会指向已卸载的内存 —— 一调用就 SIGSEGV。留着（几 MB 而已）。
+        __android_log_print(ANDROID_LOG_INFO, kTag, "keep module lib loaded (stub lives here)");
     }
 
 private:

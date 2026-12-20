@@ -425,7 +425,8 @@ private fun OverviewPage(
 
         mochiListSection(
             "overview-footer",
-            footer = "KdKit · 适配快对 7.12.0 / 7.11.2 / 6.21.11 · 仅在本机修改客户端行为",
+            // 版本号从 HostVersion 取，别手写 —— 之前这里停在 7.12.0，改基线时忘了同步。
+            footer = "KdKit · 适配快对 ${HostVersion.BASELINE_VERSION_NAME} · 仅在本机修改客户端行为",
         ) { }
     }
 }
