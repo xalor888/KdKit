@@ -287,9 +287,13 @@ class ParseEveryPrefix(unittest.TestCase):
         ('16:42:16.213 PCTRLW unavailable reason=no_write_permission',
          'PCTRLW', 'parent_ctrl_write', 'unavailable', {'reason': 'no_write_permission'}),
     
-        # 2026-11-14：会员推广清理 / MD3 皮肤（v1.2 两个新功能）
+        # 2026-11-14：会员推广清理（v1.2）
         ('16:42:16.500 PROMO blocked winVIPBottom',
          'PROMO', 'rm_vip_promo', None, {'event': 'blocked winVIPBottom'}),
+        # 2026-12-20：推广清理清单（promo_clean）会额外带 list=
+        ('16:42:16.501 PROMO clean list=home_banner',
+         'PROMO', 'rm_vip_promo', None,
+         {'event': 'clean list=home_banner', 'list': 'home_banner'}),
         # 2026-12-14：首页 VIP tab 隐藏 / 身份验证输入焦点修复。
         ('16:42:16.502 VIPTAB hidden',
          'VIPTAB', 'rm_vip_tab', None, {'event': 'hidden'}),
