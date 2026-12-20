@@ -66,7 +66,6 @@ val GroupAdsColor = Color(0xFFE5484D)
 val GroupContentColor = Color(0xFFF5A524)
 val GroupEaseColor = Color(0xFF30A46C)
 val GroupPkColor = Color(0xFF3E63DD)
-val GroupLookColor = Color(0xFF8E4EC6)
 val GroupDiagColor = Color(0xFF6B7280)
 
 /** 分组 → (图标名, 色块色)。概览、选项、详情共用这一份，改一处全变。 */
@@ -75,7 +74,6 @@ fun groupVisual(group: Group): Pair<String, Color> = when (group) {
     Group.CONTENT -> "star" to GroupContentColor
     Group.EASE -> "zap" to GroupEaseColor
     Group.PK -> "bulb" to GroupPkColor
-    Group.LOOK -> "palette" to GroupLookColor
     Group.DIAG -> "bug" to GroupDiagColor
 }
 

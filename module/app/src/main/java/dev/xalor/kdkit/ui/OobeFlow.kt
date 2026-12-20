@@ -172,7 +172,7 @@ fun OobeFlow(onDone: () -> Unit) {
                                 )
                                 MochiListRow(
                                     title = "出问题请带 logcat 到 GitHub Issues",
-                                    leading = { KdTileIcon("github", GroupLookColor) },
+                                    leading = { KdTileIcon("github", GroupDiagColor) },
                                 )
                             }
                             Spacer(Modifier.height(16.dp))

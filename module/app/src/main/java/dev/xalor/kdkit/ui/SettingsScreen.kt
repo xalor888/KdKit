@@ -390,7 +390,7 @@ private fun OverviewPage(
                         options = UiPrefs.ENGINE_LABELS.toImmutableList(),
                         selectedIndex = UiPrefs.ENGINE_KEYS.indexOf(engine).coerceAtLeast(0),
                         onSelect = { onSetEngine(UiPrefs.ENGINE_KEYS[it]) },
-                        leading = { KdTileIcon("palette", GroupLookColor) },
+                        leading = { KdTileIcon("palette", GroupDiagColor) },
                     )
                 }
                 row(key = "bar") {
@@ -399,7 +399,7 @@ private fun OverviewPage(
                         options = UiPrefs.BAR_LABELS.toImmutableList(),
                         selectedIndex = UiPrefs.BAR_KEYS.indexOf(barStyle).coerceAtLeast(0),
                         onSelect = { onSetBar(UiPrefs.BAR_KEYS[it]) },
-                        leading = { KdTileIcon("options", GroupLookColor) },
+                        leading = { KdTileIcon("options", GroupDiagColor) },
                     )
                 }
                 row(key = "theme") {
@@ -408,7 +408,7 @@ private fun OverviewPage(
                         options = ThemeLabels.toImmutableList(),
                         selectedIndex = ThemeKeys.indexOf(mode).coerceAtLeast(0),
                         onSelect = { onSetTheme(ThemeKeys[it]) },
-                        leading = { KdTileIcon("palette", GroupLookColor) },
+                        leading = { KdTileIcon("palette", GroupDiagColor) },
                     )
                 }
                 row(key = "about") {
