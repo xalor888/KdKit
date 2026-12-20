@@ -10,7 +10,6 @@ import dev.xalor.kdkit.features.ads.RemoveTabAd
 import dev.xalor.kdkit.features.host.AntiDetect
 import dev.xalor.kdkit.features.host.AllowScreenshot
 import dev.xalor.kdkit.features.host.BookDownload
-import dev.xalor.kdkit.features.host.DarkMode
 import dev.xalor.kdkit.features.host.ImeFocusFix
 import dev.xalor.kdkit.features.host.BookHdUnlock
 import dev.xalor.kdkit.features.host.BookZoomUnlock
@@ -54,7 +53,6 @@ import dev.xalor.kdkit.features.misc.LogSink
 import dev.xalor.kdkit.features.misc.NativeProbe
 import dev.xalor.kdkit.features.misc.SignObserver
 import dev.xalor.kdkit.features.pk.PkAssist
-import dev.xalor.kdkit.features.web.Md3Skin
 
 /**
  * Every feature the module knows about, in UI order.
@@ -118,8 +116,6 @@ object FeatureRegistry {
         WebPictureWatermark,
         RobustProbe,
         H5DebugConsole,
-        Md3Skin,
-        DarkMode,
         ImeFocusFix,
         SettingsEntry,
         PushDeadlockGuard,

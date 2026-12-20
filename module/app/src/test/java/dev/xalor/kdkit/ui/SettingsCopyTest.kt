@@ -82,7 +82,6 @@ class SettingsCopyTest {
         assertEquals(12, SettingsCopy.items(Group.CONTENT).size)
         assertEquals(11, SettingsCopy.items(Group.EASE).size)
         assertEquals(1, SettingsCopy.items(Group.PK).size)
-        assertEquals(2, SettingsCopy.items(Group.LOOK).size)
         assertEquals(22, SettingsCopy.items(Group.DIAG).size)
     }
 }

@@ -99,7 +99,7 @@ fun AboutPage(
                     subtitle = "重新走一遍首次启动的四步说明",
                     onClick = onReplayOobe,
                     chevron = true,
-                    leading = { KdTileIcon("sparkles", GroupLookColor) },
+                    leading = { KdTileIcon("sparkles", GroupDiagColor) },
                 )
             }
         }

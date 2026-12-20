@@ -31,7 +31,6 @@ enum class Group(
     CONTENT("content", "内容与会员", "会员标识、水印、服务端弹窗", true, true),
     EASE("ease", "省心开关", "强制更新、首次引导、退出守卫、网址检测", true, true),
     PK("pk", "答题助手", "口算 / 诗词 / 成语 / 单词 / 听力 PK 自动作答", true, true),
-    LOOK("look", "界面外观", "Material 3 简约皮肤（H5 与窗口配色）", true, true),
     DIAG("diag", "诊断与抓取", "观测数据写到文件，排障时才需要", false, false),
 }
 
@@ -85,8 +84,6 @@ object SettingsCopy {
         Copy("pk_assist", Group.PK, "PK 自动作答", "口算、诗词、成语、单词、听力 PK 自动作答"),
 
         // 界面外观
-        Copy("dark_mode", Group.LOOK, "全 App 深色", "原生页面与网页一起换成深色配色"),
-        Copy("md3_skin", Group.LOOK, "MD3 皮肤", "中性配色、统一圆角、去重阴影"),
 
         // 诊断与抓取
         Copy("ad_probe", Group.DIAG, "广告位观测", "记录广告位读取，不拦截"),

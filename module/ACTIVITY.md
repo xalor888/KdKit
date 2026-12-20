@@ -28,11 +28,9 @@
 | `book_hd_unlock` | 0 | 0/5 | — | — |
 | `book_zoom_unlock` | 0 | 0/5 | — | — |
 | `bridge_action_log` | 0 | 0/5 | — | — |
-| `dark_mode` | 0 | 0/5 | — | — |
 | `exit_guard` | 0 | 0/5 | — | — |
 | `http_body_probe` | 0 | 0/5 | — | — |
 | `ime_focus_fix` | 0 | 0/5 | — | — |
-| `md3_skin` | 0 | 0/5 | — | — |
 | `native_exit_guard` | 0 | 0/5 | — | — |
 | `net_error_probe` | 0 | 0/5 | — | — |
 | `page_request_log` | 0 | 0/5 | — | — |
@@ -86,11 +84,9 @@
 | `book_hd_unlock` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `book_zoom_unlock` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `bridge_action_log` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
-| `dark_mode` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `exit_guard` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `http_body_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `ime_focus_fix` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
-| `md3_skin` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `native_exit_guard` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `net_error_probe` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
 | `page_request_log` | 默认关 / 本轮没走到 / 钩子失效 —— 三者不可由本表区分，要看 `module_report.py` 的 `HookCore ready` 与 `hooks N ok / M failed` |
@@ -135,14 +131,12 @@
 | `BOOKHD` | `book_hd_unlock` | 见功能源码 | **未验证** |
 | `BOOKZOOM` | `book_zoom_unlock` | 见功能源码 | **未验证** |
 | `BRIDGE` | `bridge_action_log` | `module/NEW_TARGETS.md` §4（`FeDownloadMediaAction` / `GetUserInfoWebAction`） | **未验证** |
-| `DARK` | `dark_mode` | 见功能源码 | **未验证** |
 | `EXITCALL` | `exit_guard` | `ExitGuard.hookAll` — `module/README.md` 功能表 | **未验证** |
 | `EXITSTACK` | `exit_guard` | 同上（同一处两行） | **未验证** |
 | `FORMULA` | `native_probe` | `NativeProbe` | **未验证** |
 | `H5RET` | `h5_bridge_log` | 见功能源码 | **未验证** |
 | `HDR` | `req_headers` | `ReqHeaders` 三处钩子（静态/每请求/Volley）；volley 侧 2026-10-25 起带 `pid=<业务域>`（`-` = 读不到） | **未验证** |
 | `IME` | `ime_focus_fix` | 见功能源码 | **未验证** |
-| `MD3` | `md3_skin` | 见功能源码 | **未验证** |
 | `NETERR` | `net_error_probe` | 见功能源码 | **未验证** |
 | `NEXIT` | `native_exit_guard` | 见功能源码 | **未验证** |
 | `ONBOARD` | `skip_onboarding` | `SkipOnboarding.click` | **未验证** |
@@ -258,8 +252,6 @@
 | `rm_vip_tab` | `VIPTAB hidden`（初始化后按视图类型兜底 GONE；主路径是 `AiVipTabConfig.isEnabled()` 返回 false，宿主自己隐藏） | cap+log | 每个页面 1 条 |
 | `rm_vip_promo` | `PROMO blocked dialog show` / `PROMO blocked winVIPBottom`（`VipPromo: …` 同步进 log）；页面内推广入口由注入 JS 隐藏，不落抓取 | log+cap | 去重 |
 | `ime_focus_fix` | `IME show (focus preserved)` / `IME hide (focus preserved)` | cap+log | 每次 action 1 条 |
-| `md3_skin` | `MD3 window themed`（原生窗口配色）；H5 侧注入样式不落抓取 | log+cap | 每个 Activity 1 条 |
-| `dark_mode` | `DARK <Activity> recoloured=<n>`（原生遍历改了 n 个 View）；H5 侧注入脚本不落抓取 | cap+log | 每个 Activity 每轮 1 条 |
 | **`robust_probe`** | `ROBUST patch <类> #<序号> supported=<true\|false\|?> redirect=<bool>` / `ROBUST stack <类> #<序号> <调用方>`。`redirect=false` ⇒ 该类未被补丁涉及；`supported=true` ⇒ 原方法体没执行。**只观测，不拦截补丁** | cap+log | 单进程 400 条；`supported=true` 另进 logcat |
 | **`popwin_gate`** | `POPWIN seen type=<类型> block=<bool> action=<PASS\|OBSERVE\|BLOCK>` | cap+log | 每类型 60 条 |
 | 基础设施 | `=== KdKit host=<版本>/<code> baseline=<bool>` / `=== HookCore start process=…` / `=== HookCore audit: ready n/m features, hooks N ok / M failed -> skipped: …` | cap | 启动各 1 行 |

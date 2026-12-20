@@ -136,7 +136,7 @@ from this network (see `settings.gradle.kts`).
 
 ## Feature set
 
-共 **55 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
+共 **53 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
 `热` 列 = 钩子常驻、开关在调用点判定 ⇒ **改完即时生效，不必重启快对**；空白表示冷开关（需重启宿主）。
 `选项` 列 = 该功能在设置页展开后可见的子选项（由代码里的 `KdOption` 声明，门禁校验）。
 `默认` 列就是 `BaseFeature.defaultOn`，设置页首次打开时的状态。
@@ -192,9 +192,7 @@ from this network (see `settings.gradle.kts`).
 | `video_explain_unlock` | 视频讲解解锁 | 视频 | 关 | 让原生播放器把非会员讲解当"已购"：`mask.d.n(int)` 恒 false、`mask.d.m()` 短路，并在 `platformRTCVideo`/`platformVerticalVideo` 的 JSON 里置 `hasBuy=1`/`freePercent=1` 并清空蒙层链接；**不伪造服务端票据** | 是 | `video_explain_h5` `video_explain_ai_entry` |
 | `skip_picsearch_verify` | 拍题结果免家长验证 | 宿主 | 关 | 让拍题结果页把 `validatedInfo` 当空白（钩 `bottomsheet.a$a.b()` 返回空串），不加载家长/老师身份验证 WebView | 是 | — |
 | `config_receiver` | 接收设置应用推送 | 宿主 | 开 | 内置模式（免 root）下，设置应用把开关塞进 Intent 拉起宿主，钩 `Activity.onCreate`/`onNewIntent` 落盘并移除该 extra | 是 | — |
-| `md3_skin` | Material 3 简约皮肤 | 宿主 | 开 | H5 注入中性配色/16 圆角/去重阴影/统一字体（`WebInjector` provider 不占钩子）；原生只改窗口级颜色（`Activity.onCreate` 后设状态栏、导航栏、窗口底色） | 是 | `md3_native_window` `md3_native_bg` `md3_h5` `md3_theme` `md3_glass` `md3_level` `md3_primary` |
 | `ime_focus_fix` | 验证输入 | 宿主 | 开 | H5 身份验证页弹键盘时不再 `decorView.requestFocus()` 抢走输入框焦点；恢复 input 文本选择并在点击后主动 focus（不改值、不提交） | 是 | — |
-| `dark_mode` | 全 App 深色 | 宿主 | 关 | 原生侧 `Activity.onCreate`/`onResume` 后遍历 `decorView`，只把**亮色背景**（亮度 > 0.55）换成深色、深色文字换成浅色，跳过图片/视频/WebView；H5 侧注入按背景亮度逐块换色的脚本（不用 `filter: invert()`） | 是 | `dark_h5` |
 | `watermark_off` | 去水印（客户端开关） | 宿主 | 关 | 代用户打开 App 自带的「去除水印」（钩 `cu/l` 构造器置字段 `r`，`ext` 里带 `"2"`）；服务端计次/鉴权不变 | 是 | `watermark_off_writing` `watermark_off_entity` |
 | `settings_entry` | 设置页 KdKit 入口 | 宿主 | 开 | 在快对「设置」页注入一行「KdKit 模块设置」（`zyb://app-vue/page/newSetUp` 是 Vue H5 页，`WebInjector` provider 注入 DOM）；点击走 `kdkit://open-settings`，由 `com.zuoyebang.common.web.WebViewClient.shouldOverrideUrlLoading` 消费并启动模块设置页 | 否 | — |
 | `push_guard` | 百度推送死锁防护 | 宿主 | 开 | 拦住百度推送 `onReceive` 与主线程互锁，返回时不再卡死；冷开关，需重启宿主 |  | — |
@@ -251,7 +249,7 @@ from this network (see `settings.gradle.kts`).
 
 一轮底座重构 + 热开关 + 三个新功能，详见 [`OPTIMIZATION.md`](OPTIMIZATION.md)。最该知道的三件事：
 
-1. **改开关不用再重启快对**：51/55 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
+1. **改开关不用再重启快对**：49/53 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
    剩下 4 个冷开关都因为"装钩子本身不可逆或必须早于宿主初始化"：`native_exit_guard`
    （seccomp 过滤器不可撤销）、`settings_entry`（要赶在设置页首次渲染前注入入口行）、
    `push_guard`（推送 SDK 一启动就建线程，晚装就错过）、`robust_probe`（热修在进程早期接管方法）。
@@ -340,7 +338,7 @@ python3 kit/scripts/acceptance.py --adb emulator-5558     # 其中一项就是�
 ## 每个功能"能拿什么证据说话"：`VERIFICATION.md`
 
 [`VERIFICATION.md`](VERIFICATION.md) 是**自动生成**的验证矩阵（来源：功能注册表 + 当前模块日志/抓取 + 轮次日志），
-55 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
+53 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
 
 等级只表示"我们现在能用什么证据说话"：`强` = 有专门轮次 + 轮次证据；`中` = 有可计数记录；
 `弱` = 只能说"已安装/已启用"。
@@ -415,7 +413,7 @@ $ python3 kit/scripts/module_report.py --adb emulator-5558 --out work/module_rep
 | 图标 | 自绘（`ui/KdIcons.kt`，24 网格 / 2px 圆头），不用图标库：线性图标在 17dp 色块里会糊 |
 | 材质 | 玻璃开关决定 `mochiGlassMaterials()` 或纯色 `MochiMaterials()`，布局与控件不变 |
 
-55 个功能仍然全部可达；`SettingsCopy` 的 55 条文案与 `SettingsCopyTest` 一一对应。子选项通过行详情里的
+53 个功能仍然全部可达；`SettingsCopy` 的 55 条文案与 `SettingsCopyTest` 一一对应。子选项通过行详情里的
 `OptionsSection` 可编辑（布尔 switch / 字符串输入）。反检测 `anti_detect` 归「省心」并默认开启。
 
 截图见 `docs/screenshots/`：`after-overview-light.png`、`after-overview-bottom.png`、
@@ -460,7 +458,7 @@ prints nothing the install state is broken, so `adb install -r` the APK and re-r
 |---|---|---|
 | 单元测试 | **173/173** | `./gw --offline testDebugUnitTest` |
 | 编译（含 Compose 设置页） | **通过** | `./gw --offline assembleDebug` |
-| 功能表 / 子选项 schema / README 列 | **一致（55 项）** | `python3 scripts/check_feature_parity.py` |
+| 功能表 / 子选项 schema / README 列 | **一致（53 项）** | `python3 scripts/check_feature_parity.py` |
 | 钩子目标（类+方法） | **36/36** | `python3 ../kit/scripts/check_hook_targets.py` |
 | 钩子签名（形参类型） | **24/24 吻合，0 无法判定** | `python3 ../kit/scripts/check_hook_signatures.py` |
 

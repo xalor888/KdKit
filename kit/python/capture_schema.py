@@ -86,9 +86,7 @@ FEATURE_IDS = (
     'page_request_log',
     'parent_ctrl_probe',
     'parent_ctrl_write',
-    # 2026-11-14：会员推广清理与 MD3 皮肤（v1.2）
     'rm_vip_promo',
-    'md3_skin',
     # 2026-11-14：设置页 KdKit 入口（settings_entry）
     'settings_entry',
     # 2026-11-29：百度推送 ABBA 死锁防护（只写 KdLog，无抓取前缀）
@@ -101,10 +99,14 @@ FEATURE_IDS = (
     'book_download',      # B2 整本下载                —— `BOOKDL start|done …`
     'book_hd_unlock',     # B2 书籍 HD 解锁            —— `BOOKHD hd|buyDialog forced`
     'book_zoom_unlock',   # B2 书籍缩放解锁            —— `BOOKZOOM <before> -> <max>`
-    'dark_mode',          # B6 全 App 深色            —— `DARK <Activity> recoloured=N`
     'policy_link_open',   # B4 隐私政策走内置 WebView —— `POLICY opened <url>`
     # 2026-12-14：视频讲解解锁（7.13.0 门禁）—— `VEXPLAIN gate|sanitize …`
     'video_explain_unlock',
+    # 2026-12-20：视频讲解下载 —— `VEDL url|segments|done …`
+    'video_explain_download',
+    # 内置模式配置通道 / 拍题家长验证：只写 logcat，无抓取前缀，但要有 id
+    'config_receiver',
+    'skip_picsearch_verify',
     # 2026-12-14：首页 VIP 标签 / 身份验证输入修复
     'rm_vip_tab',
     'ime_focus_fix',
@@ -243,7 +245,7 @@ def _f_navact(m):
 
 
 def _f_event(m):
-    """`PROMO <what>` / `MD3 <what>` —— 只有"发生了什么"这一层，没有结构化子字段。
+    """`PROMO <what>` —— 只有"发生了什么"这一层，没有结构化子字段。
 
     为什么不硬拆字段：这两个功能写的是**事件名**（`blocked dialog show`、
     `native bg neutralised`），拆成 key=value 只会把人造结构塞进一个本来扁平的记录。
@@ -600,6 +602,36 @@ def _f_vexplain(m):
     return fields
 
 
+def _f_vedl(m):
+    """视频讲解下载（`VEDL …`）。
+
+    这个功能写出的形态比较多（都是排查链路用的），字段按"等号键值"统一抓：
+      `VEDL ctor hooks=1` / `VEDL segments=5 (first=5 polls=0)` /
+      `VEDL sublists=1 depth=1` / `VEDL key-failed uri=… size=-1` /
+      `VEDL decrypt-failed bytes=… head=…` / `VEDL done 5/5 bytes=… aes=true saved=true`
+
+    `what` 保留整行（排查时直接看原文），`variant` 取第一个词。
+    """
+    body = m.group('what').strip()
+    fields = {'what': body, 'variant': body.split(' ', 1)[0]}
+    for key in ('segments', 'bytes', 'hooks', 'polls', 'sublists', 'depth', 'size',
+                'first', 'count'):
+        found = re.search(rf'(?<![A-Za-z]){key}=(-?[0-9]+)', body)
+        if found:
+            fields[key] = int(found.group(1))
+    uri = re.search(r'(?<![A-Za-z])uri=(\S+)', body)
+    if uri:
+        fields['uri'] = uri.group(1)
+    head = re.search(r'(?<![A-Za-z])head=(\S+)', body)
+    if head:
+        fields['head'] = head.group(1)
+    if 'aes=true' in body:
+        fields['aes'] = True
+    if 'saved=true' in body:
+        fields['saved'] = True
+    return fields
+
+
 def _f_popwin(m):
     """`POPWIN seen type=winAd block=true action=BLOCK` — 服务端弹窗分派观测。
 
@@ -879,11 +911,9 @@ RULES = (
     ('IME', 'ime_focus_fix', None,
      re.compile(r'^IME (?P<action>show|hide) \(focus preserved\)\s*$'),
      lambda m: {'action': m.group('action'), 'focusPreserved': True}),
-    # `MD3 window themed` / `MD3 native bg neutralised`
-    ('MD3', 'md3_skin', None, re.compile(r'^MD3 (.+)$'), _f_event),
     # `SETTINGS entry opened ctx=CommonCacheHybridActivity` — 设置页里那一行被点中，
     # 模块设置页已经起来。后面若被宿主拦（包可见性 / OEM），写 `SETTINGS launch failed ...`，
-    # 两种都是 `SETTINGS <一句话>`，事件名一层就够（与 PROMO / MD3 同形）。
+    # 两种都是 `SETTINGS <一句话>`，事件名一层就够（与 PROMO 同形）。
     ('SETTINGS', 'settings_entry', None, re.compile(r'^SETTINGS (.+)$'), _f_event),
     # ── 服务端弹窗总闸门（2026-10-25 第 21 轮 popwin_gate）─────────────────────
     # 分派点是 `ei.y.H(String type, ListItem)`，8 个类型全部来自服务端 `/kdapi/conf/popwindow`。
@@ -953,15 +983,15 @@ RULES = (
     # 书籍缩放解锁（book_zoom_unlock）：`BOOKZOOM 5.0 -> 20.0`
     ('BOOKZOOM', 'book_zoom_unlock', None,
      re.compile(r'^BOOKZOOM (?P<before>[0-9.]+) -> (?P<after>[0-9.]+)\s*$'), _f_bookzoom),
-    # 全 App 深色（dark_mode）：`DARK MainActivity recoloured=37`
-    ('DARK', 'dark_mode', None,
-     re.compile(r'^DARK (?P<activity>[\w.$]+) recoloured=(?P<recoloured>\d+)\s*$'), _f_dark),
     # 隐私政策链接（policy_link_open）：`POLICY opened <url>`
     ('POLICY', 'policy_link_open', None,
      re.compile(r'^POLICY opened (?P<url>.+?)\s*$'), _f_policy),
     # 视频讲解解锁（video_explain_unlock）：`VEXPLAIN gate n(int)` / `VEXPLAIN sanitize hasBuy=1 …`
     ('VEXPLAIN', 'video_explain_unlock', None,
      re.compile(r'^VEXPLAIN (?P<what>.+?)\s*$'), _f_vexplain),
+    # 视频讲解下载（video_explain_download）：`VEDL url …` / `VEDL done 5/5 …`
+    ('VEDL', 'video_explain_download', None,
+     re.compile(r'^VEDL (?P<what>.+?)\s*$'), _f_vedl),
     # ── session marker (Capture.mark) ─────────────────────────────────────────
     ('MARK', None, None, re.compile(r'^=== (.+)$'), _f_mark),
 )

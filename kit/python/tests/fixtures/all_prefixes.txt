@@ -90,7 +90,6 @@ REQBODY json len=88 {"a":1}
 16:42:16.500 PROMO blocked winVIPBottom
 16:42:16.502 VIPTAB hidden
 16:42:16.503 IME show (focus preserved)
-16:42:16.501 MD3 window themed
 16:42:16.500 SETTINGS entry opened from CommonCacheHybridActivity
 16:42:17.000 SPLASH blocked InitActivity.x
 16:42:17.001 SCREENSHOT allow | scope=book
@@ -99,8 +98,10 @@ REQBODY json len=88 {"a":1}
 16:42:17.004 BOOKHD hd forced
 16:42:17.005 BOOKHD buyDialog forced
 16:42:17.006 BOOKZOOM 5.0 -> 20.0
-16:42:17.007 DARK MainActivity recoloured=37
 16:42:17.008 POLICY opened https://www.kuaiduizuoye.com/privacy
 16:42:17.009 VEXPLAIN gate n(int)
 16:42:17.010 VEXPLAIN mask m()
 16:42:17.011 VEXPLAIN sanitize hasBuy=1 freePercent=1
+16:42:17.012 VEDL url https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_20131aeb.m3u8
+16:42:17.013 VEDL segments=5
+16:42:17.014 VEDL done 5/5 bytes=1449104 aes=true saved=true

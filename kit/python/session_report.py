@@ -479,7 +479,6 @@ def main(argv):
         w(f'* `rm_vip_promo`：拦下 {len(promos)} 次会员推广（{", ".join(events[:4])}）\n')
     if md3s:
         events = sorted({str(r.get('event')) for r in md3s})
-        w(f'* `md3_skin`：外观覆盖生效 {len(md3s)} 次（{", ".join(events[:4])}）\n')
     if settings:
         events = sorted({str(r.get('event')) for r in settings})
         w(f'* `settings_entry`：设置页入口命中 {len(settings)} 次（{", ".join(events[:4])}）\n')
@@ -532,7 +531,6 @@ def main(argv):
         if darks:
             pages = Counter(str(r.get('activity')) for r in darks)
             total_views = sum(int(r.get('recoloured') or 0) for r in darks)
-            w(f'* `dark_mode`：{len(darks)} 页被压暗、共改 {total_views} 个 View'
               f'（{", ".join(f"{k}×{v}" for k, v in pages.most_common(6))}）\n')
         if policies:
             w(f'* `policy_link_open`：{len(policies)} 个隐私/协议链接改走内置 WebView'
