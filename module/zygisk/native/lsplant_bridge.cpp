@@ -44,11 +44,29 @@ using LsHook = jobject (*)(JNIEnv *, jobject, jobject, jobject);
 LsInit ls_init = nullptr;
 LsHook ls_hook = nullptr;
 
+// 依赖库放在 app 自己的私有目录里（由 preAppSpecialize 以 root 权限拷进去）。
+//
+// 为什么不直接从 /data/adb/modules/... dlopen：specialization 之后进程是 untrusted_app，
+// SELinux 不允许它读 /data/adb —— 实测报 `library not found`（而不是 permission denied，
+// 因为 linker 把拒绝统一报成 not found）。pre 阶段还是 root，先把 .so 拷到
+// `<app_data_dir>/kdkit_libs/`，post 再从那里 dlopen。
+// 依赖库在**已安装 APK 的 nativeLibraryDirectories** 里（build.gradle 把
+// liblsplant.so / libshadowhook.so 放进 jniLibs，装好后由系统解压到
+// `/data/app/.../lib/arm64/`）。这是宿主自己就能读的位置 ——
+// `/data/adb/modules/...` 会被 SELinux 拒（untrusted_app 读不了 adb 目录），
+// 往 app 数据目录拷也不行（preAppSpecialize 仍在 zygote 域，写不进 app_data_file）。
+std::string gLibDir;
+
 void *openFrom(const char *name) {
-    std::string p = gModDir + "/" + name;
-    void *h = dlopen(p.c_str(), RTLD_NOW | RTLD_LOCAL);
+    if (!gLibDir.empty()) {
+        std::string p = gLibDir + "/" + name;
+        if (void *h = dlopen(p.c_str(), RTLD_NOW | RTLD_LOCAL)) return h;
+        __android_log_print(ANDROID_LOG_WARN, kTag, "dlopen %s failed: %s", p.c_str(), dlerror());
+    }
+    // 退化路径：按库名让 linker 在进程的 library search path 里找（通常就是上面那个目录）。
+    void *h = dlopen(name, RTLD_NOW | RTLD_LOCAL);
     if (!h) {
-        __android_log_print(ANDROID_LOG_ERROR, kTag, "dlopen %s failed: %s", p.c_str(), dlerror());
+        __android_log_print(ANDROID_LOG_ERROR, kTag, "dlopen %s failed: %s", name, dlerror());
     }
     return h;
 }
@@ -64,6 +82,11 @@ void *shadowhookInlineHook(void *target, void *hooker) {
     return orig;
 }
 } // namespace
+
+extern "C" void kdkit_set_lib_dir(const char *dir) {
+    gLibDir = dir ? dir : "";
+    __android_log_print(ANDROID_LOG_INFO, kTag, "lib dir = %s", gLibDir.c_str());
+}
 
 extern "C" void kdkit_set_module_dir(const char *dir) {
     gModDir = dir ? dir : "";
@@ -130,6 +153,16 @@ extern "C" jobject kdkit_lsplant_hook(JNIEnv *env, jobject target, jobject hooke
     return backup ? env->NewLocalRef(backup) : nullptr;
 }
 
+extern "C" JNIEXPORT void JNICALL
+Java_dev_xalor_kdkit_zygisk_ZygiskEntry_nativeSetLibDir(JNIEnv *env, jclass, jstring dir) {
+    if (!dir) return;
+    const char *s = env->GetStringUTFChars(dir, nullptr);
+    if (s) {
+        kdkit_set_lib_dir(s);
+        env->ReleaseStringUTFChars(dir, s);
+    }
+}
+
 extern "C" {
 JNIEXPORT jboolean JNICALL
 Java_dev_xalor_kdkit_zygisk_ZygiskEntry_nativeInitHook(JNIEnv *env, jclass) {
@@ -142,6 +175,10 @@ Java_dev_xalor_kdkit_zygisk_ZygiskEntry_nativeHook(JNIEnv *env, jclass, jobject 
 }
 JNIEXPORT jint JNICALL kdkit_register_natives(JNIEnv *env, jclass cls) {
     static const JNINativeMethod methods[] = {
+        {"nativeSetLibDir", "(Ljava/lang/String;)V", reinterpret_cast<void *>(
+            +[](JNIEnv *e, jclass c, jstring d) -> void {
+                Java_dev_xalor_kdkit_zygisk_ZygiskEntry_nativeSetLibDir(e, c, d);
+            })},
         {"nativeInitHook", "()Z", reinterpret_cast<void *>(
             +[](JNIEnv *e, jclass c) -> jboolean {
                 return Java_dev_xalor_kdkit_zygisk_ZygiskEntry_nativeInitHook(e, c);
@@ -153,6 +190,6 @@ JNIEXPORT jint JNICALL kdkit_register_natives(JNIEnv *env, jclass cls) {
                  return Java_dev_xalor_kdkit_zygisk_ZygiskEntry_nativeHook(e, nullptr, t, h, cb);
              })},
     };
-    return env->RegisterNatives(cls, methods, 2);
+    return env->RegisterNatives(cls, methods, 3);
 }
 }

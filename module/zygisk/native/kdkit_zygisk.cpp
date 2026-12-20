@@ -1,30 +1,49 @@
-// KdKit Zygisk loader — stage 2.
+// KdKit Zygisk loader.
 //
-// stage 1 (verified): zygisk ModuleBase loads, preAppSpecialize sees com.kuaiduizuoye.scan.
-// stage 2 (this):     in postAppSpecialize, read <module>/kdkit.apk's classes.dex into a
-//                     ByteBuffer, load with InMemoryDexClassLoader, call
-//                     dev.xalor.kdkit.zygisk.ZygiskEntry.attach(processName).
-// Hook engine: not wired (see docs/WEKIT-PORT.md §1.7 step 3).
+// 链路（每一步都有真机日志可查）：
+//   1. onLoad                      —— Magisk 把 .so dlopen 进每个新进程；
+//   2. preAppSpecialize            —— 命中 com.kuaiduizuoye.scan 时，用 getModuleDir() 的 fd
+//                                     读走 kdkit.apk（此时还是 root，能读 /data/adb）；
+//   3. postAppSpecialize           —— 已经是 app uid：
+//                                     a. 从内存里的 APK 解出 lib/arm64-v8a/*.so，写到 app 自己的
+//                                        files 目录（SELinux 允许 app 写自己的数据目录）；
+//                                     b. 把同一份 APK 写进 app 目录；
+//                                     c. 自写 zip 解析取出 classes*.dex → InMemoryDexClassLoader；
+//                                     d. RegisterNatives + 调 ZygiskEntry.attach。
+//
+// 为什么依赖库要走"从 APK 解出来再落盘"：
+//   * 从 /data/adb/modules/... dlopen → untrusted_app 读不了 adb 目录（报 not found）；
+//   * preAppSpecialize 阶段往 app 数据目录写 → 仍在 zygote 域，EACCES；
+//   * 反射拿 ApplicationInfo.nativeLibraryDir → 实测返回 null。
+// 只有"post 阶段、自己解、写自己目录"这三条同时满足。
 #include <jni.h>
 #include <android/log.h>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <cerrno>
 #include <zlib.h>
+#include <cerrno>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
 #include "zygisk.hpp"
 
 extern "C" jint kdkit_register_natives(JNIEnv *, jclass);
 extern "C" void kdkit_set_module_dir(const char *dir);
+extern "C" void kdkit_set_lib_dir(const char *dir);
 
 namespace {
 constexpr char kTag[] = "KdKitZygisk";
+constexpr char kPkg[] = "com.kuaiduizuoye.scan";
+constexpr char kModPath[] = "/data/adb/modules/kdkit_zygisk_skel";
+
 char *gApk = nullptr;
 size_t gApkLen = 0;
-constexpr char kPkg[] = "com.kuaiduizuoye.scan";
+
+uint32_t rd32(const unsigned char *p) {
+    return (uint32_t) p[0] | ((uint32_t) p[1] << 8) | ((uint32_t) p[2] << 16) | ((uint32_t) p[3] << 24);
+}
 
 bool isTarget(JNIEnv *env, jstring name) {
     if (name == nullptr) return false;
@@ -36,11 +55,12 @@ bool isTarget(JNIEnv *env, jstring name) {
     return hit;
 }
 
-// Read the whole file via a path built from the module dir fd. Returns malloc'd buffer.
-char *readAll(int dirfd, const char *name, size_t *outLen) {
+// 按 dirfd + 名字读整个文件。pre 阶段用（root 权限，能读 /data/adb）。
+char *readAt(int dirfd, const char *name, size_t *outLen) {
     int fd = openat(dirfd, name, O_RDONLY | O_CLOEXEC);
     if (fd < 0) {
-        __android_log_print(ANDROID_LOG_ERROR, kTag, "openat(%d,%s) errno=%d %s", dirfd, name, errno, strerror(errno));
+        __android_log_print(ANDROID_LOG_ERROR, kTag, "openat(%d,%s) errno=%d %s", dirfd, name, errno,
+                            strerror(errno));
         return nullptr;
     }
     struct stat st{};
@@ -57,71 +77,56 @@ char *readAll(int dirfd, const char *name, size_t *outLen) {
     return buf;
 }
 
-
-void logThrow(JNIEnv *env, const char *where) {
-    if (!env->ExceptionCheck()) return;
-    jthrowable t = env->ExceptionOccurred();
-    env->ExceptionClear();
-    if (t) {
-        jclass oc = env->FindClass("java/lang/Object");
-        jmethodID ts = env->GetMethodID(oc, "toString", "()Ljava/lang/String;");
-        jstring js = (jstring) env->CallObjectMethod(t, ts);
-        const char *cs = js ? env->GetStringUTFChars(js, nullptr) : "?";
-        __android_log_print(ANDROID_LOG_ERROR, kTag, "%s exception: %s", where, cs ? cs : "?");
-        if (cs) env->ReleaseStringUTFChars(js, cs);
-        env->DeleteLocalRef(t);
-    } else {
-        __android_log_print(ANDROID_LOG_ERROR, kTag, "%s exception (null)", where);
-    }
-}
-
-
-// Minimal zip reader: pull classes.dex out of the APK in memory (stored or deflate).
-static uint32_t rd32(const unsigned char *p) {
-    return (uint32_t) p[0] | ((uint32_t) p[1] << 8) | ((uint32_t) p[2] << 16) | ((uint32_t) p[3] << 24);
-}
-int extractAllDexes(const char *apk, size_t len, char *out[], size_t outLen[], int maxOut) {
+// 中央目录里按名字找一个条目，返回解压后的字节（stored / deflate）。
+char *zipEntry(const char *apk, size_t len, const char *want, size_t *outLen) {
     const unsigned char *p = (const unsigned char *) apk;
-    if (len < 22) return 0;
-    size_t eocd = 0; bool found = false;
-    size_t start = len > 65557 ? len - 65557 : 0;
-    for (size_t i = len - 22; i >= start; --i) {
+    if (len < 22) return nullptr;
+    size_t eocd = 0;
+    bool found = false;
+    size_t floor = len > 65557 ? len - 65557 : 0;
+    for (size_t i = len - 22;; --i) {
         if (rd32(p + i) == 0x06054b50) { eocd = i; found = true; break; }
-        if (i == 0) break;
+        if (i == floor) break;
     }
-    if (!found) return 0;
+    if (!found) return nullptr;
     uint32_t n = (uint16_t) rd32(p + eocd + 10), cdOff = rd32(p + eocd + 16);
-    __android_log_print(ANDROID_LOG_INFO, kTag, "zip: eocd=%zu n=%u cd=%u first=%x", eocd, n, cdOff, rd32(p + cdOff));
-    size_t q = cdOff; int foundCount = 0;
+    size_t q = cdOff;
+    const size_t wantLen = strlen(want);
     for (uint32_t k = 0; k < n; ++k) {
-        if (q + 46 > len || rd32(p + q) != 0x02014b50) return 0;
+        if (q + 46 > len || rd32(p + q) != 0x02014b50) return nullptr;
         uint32_t method = (uint16_t) rd32(p + q + 10);
         uint32_t csize = rd32(p + q + 20), usize = rd32(p + q + 24);
-        uint32_t nl = (uint16_t) rd32(p + q + 28), el = (uint16_t) rd32(p + q + 30), cl = (uint16_t) rd32(p + q + 32);
+        uint32_t nl = (uint16_t) rd32(p + q + 28), el = (uint16_t) rd32(p + q + 30),
+                 cl = (uint16_t) rd32(p + q + 32);
         uint32_t lo = rd32(p + q + 42);
-        bool isDex = nl > 7 && memcmp(p + q + 46, "classes", 7) == 0 &&
-                     memcmp(p + q + 46 + nl - 4, ".dex", 4) == 0;
-        if (isDex && foundCount < maxOut) {
+        bool nameHit = (nl == wantLen && memcmp(p + q + 46, want, wantLen) == 0);
+        if (nameHit) {
             uint32_t lnl = (uint16_t) rd32(p + lo + 26), lel = (uint16_t) rd32(p + lo + 28);
             const unsigned char *data = p + lo + 30 + lnl + lel;
-            char *obuf = (char *) malloc(usize);
-            if (!obuf) return 0;
+            char *obuf = static_cast<char *>(malloc(usize));
+            if (!obuf) return nullptr;
             if (method == 0) {
                 memcpy(obuf, data, usize);
             } else if (method == 8) {
                 z_stream zs{};
-                zs.next_in = (Bytef *) data; zs.avail_in = csize;
-                zs.next_out = (Bytef *) obuf; zs.avail_out = usize;
-                if (inflateInit2(&zs, -15) != Z_OK) { free(obuf); return 0; }
+                zs.next_in = (Bytef *) data;
+                zs.avail_in = csize;
+                zs.next_out = (Bytef *) obuf;
+                zs.avail_out = usize;
+                if (inflateInit2(&zs, -15) != Z_OK) { free(obuf); return nullptr; }
                 int rc = inflate(&zs, Z_FINISH);
                 inflateEnd(&zs);
-                if (rc != Z_STREAM_END) { free(obuf); return 0; }
-            } else { free(obuf); return 0; }
-            outLen[foundCount] = usize; out[foundCount] = obuf; foundCount++;
+                if (rc != Z_STREAM_END) { free(obuf); return nullptr; }
+            } else {
+                free(obuf);
+                return nullptr;
+            }
+            *outLen = usize;
+            return obuf;
         }
         q += 46 + nl + el + cl;
     }
-    return foundCount;
+    return nullptr;
 }
 
 class KdKitZygisk : public zygisk::ModuleBase {
@@ -139,71 +144,127 @@ public:
         }
         target_ = true;
         modDir_ = api_->getModuleDir();
-        // Magisk 的 getModuleDir() 返回的是模块目录 fd，这里还要拿到**绝对路径**给 dlopen 用。
-        // 模块名固定，直接拼（Zygisk 不给路径 API）。
-        kdkit_set_module_dir("/data/adb/modules/kdkit_zygisk_skel");
-        __android_log_print(ANDROID_LOG_INFO, kTag,
-                            "preAppSpecialize hit: uid=%d moduleDir=%d", (int) args->uid, modDir_);
-        gApk = readAll(modDir_, "kdkit.apk", &gApkLen);
-        __android_log_print(ANDROID_LOG_INFO, kTag, "pre read kdkit.apk: %d bytes", gApk ? (int) gApkLen : -1);
+        kdkit_set_module_dir(kModPath);
+        __android_log_print(ANDROID_LOG_INFO, kTag, "preAppSpecialize hit: uid=%d moduleDir=%d",
+                            (int) args->uid, modDir_);
+        gApk = readAt(modDir_, "kdkit.apk", &gApkLen);
+        __android_log_print(ANDROID_LOG_INFO, kTag, "pre read kdkit.apk: %d bytes",
+                            gApk ? (int) gApkLen : -1);
     }
 
     void postAppSpecialize(const zygisk::AppSpecializeArgs *args) override {
         if (!target_) return;
-        __android_log_print(ANDROID_LOG_INFO, kTag, "postAppSpecialize: loading kdkit.apk dex");
-        if (modDir_ < 0) { __android_log_print(ANDROID_LOG_ERROR, kTag, "no module dir"); return; }
-        if (!gApk) { __android_log_print(ANDROID_LOG_ERROR, kTag, "no apk buffer from pre"); return; }
+        if (!gApk) {
+            __android_log_print(ANDROID_LOG_ERROR, kTag, "no apk buffer from pre");
+            return;
+        }
         const char *dataDir = env_->GetStringUTFChars(args->app_data_dir, nullptr);
-        char dest[512];
-        snprintf(dest, sizeof(dest), "%s/kdkit_zygisk.apk", dataDir ? dataDir : "/data/local/tmp");
-        if (dataDir) env_->ReleaseStringUTFChars(args->app_data_dir, dataDir);
-        int out = open(dest, O_CREAT | O_WRONLY | O_TRUNC, 0600);
-        if (out < 0) { __android_log_print(ANDROID_LOG_ERROR, kTag, "write open %s errno=%d", dest, errno); return; }
-        ssize_t wr = write(out, gApk, gApkLen);
-        close(out);
-        __android_log_print(ANDROID_LOG_INFO, kTag, "wrote %zd bytes to %s", wr, dest);
-        // The whole APK is a zip; InMemoryDexClassLoader accepts a ByteBuffer holding a dex file,
-        // not the zip. We instead point it at the zip path via PathClassLoader? Simplest for
-        // this stage: use the standard DexClassLoader with the APK path (public API since API 26).
-        char *dbuf[8]; size_t dlen[8];
-        int dn = extractAllDexes(gApk, gApkLen, dbuf, dlen, 8);
-        __android_log_print(ANDROID_LOG_INFO, kTag, "dex count=%d", dn);
-        if (dn <= 0) { __android_log_print(ANDROID_LOG_ERROR, kTag, "extract dex failed"); return; }
+        if (!dataDir) {
+            __android_log_print(ANDROID_LOG_ERROR, kTag, "no app_data_dir");
+            return;
+        }
+        __android_log_print(ANDROID_LOG_INFO, kTag, "post: dataDir=%s", dataDir);
+
+        // ① 依赖库：从 APK 的 lib/arm64-v8a/ 解出来，落到 app 自己的 files 目录。
+        char libDir[512];
+        snprintf(libDir, sizeof(libDir), "%s/kdkit_libs", dataDir);
+        mkdir(libDir, 0755);
+        const char *libs[] = {"liblsplant.so", "libshadowhook.so", "libshadowhook_nothing.so"};
+        for (const char *n : libs) {
+            char entry[128];
+            snprintf(entry, sizeof(entry), "lib/arm64-v8a/%s", n);
+            size_t slen = 0;
+            char *sbuf = zipEntry(gApk, gApkLen, entry, &slen);
+            if (!sbuf) {
+                __android_log_print(ANDROID_LOG_ERROR, kTag, "extract %s failed", entry);
+                continue;
+            }
+            char dst[600];
+            snprintf(dst, sizeof(dst), "%s/%s", libDir, n);
+            int fd = open(dst, O_CREAT | O_WRONLY | O_TRUNC, 0755);
+            if (fd >= 0) {
+                ssize_t wr = write(fd, sbuf, slen);
+                close(fd);
+                __android_log_print(ANDROID_LOG_INFO, kTag, "staged %s (%zd bytes)", dst, wr);
+            } else {
+                __android_log_print(ANDROID_LOG_ERROR, kTag, "stage open %s errno=%d", dst, errno);
+            }
+            free(sbuf);
+        }
+        kdkit_set_lib_dir(libDir);
+
+        // ② 模块 APK 本身（dex 从内存读，这份落盘只是留档 / 排障用）。
+        char apkPath[512];
+        snprintf(apkPath, sizeof(apkPath), "%s/kdkit_zygisk.apk", dataDir);
+        int out = open(apkPath, O_CREAT | O_WRONLY | O_TRUNC, 0600);
+        if (out >= 0) {
+            ssize_t wr = write(out, gApk, gApkLen);
+            close(out);
+            __android_log_print(ANDROID_LOG_INFO, kTag, "wrote apk %zd bytes", wr);
+        }
+
+        // ③ 所有 classes*.dex 一起塞进 InMemoryDexClassLoader。
         jclass bbClass = env_->FindClass("java/nio/ByteBuffer");
         jmethodID alloc = env_->GetStaticMethodID(bbClass, "allocateDirect", "(I)Ljava/nio/ByteBuffer;");
-        jobjectArray arr = env_->NewObjectArray(dn, bbClass, nullptr);
-        for (int di = 0; di < dn; ++di) {
-            jobject bb = env_->CallStaticObjectMethod(bbClass, alloc, (jint) dlen[di]);
+        jobjectArray arr = env_->NewObjectArray(4, bbClass, nullptr);
+        int dn = 0;
+        for (int i = 1; i <= 4; ++i) {
+            char name[32];
+            if (i == 1) snprintf(name, sizeof(name), "classes.dex");
+            else snprintf(name, sizeof(name), "classes%d.dex", i);
+            size_t dlen = 0;
+            char *dbuf = zipEntry(gApk, gApkLen, name, &dlen);
+            if (!dbuf) continue;
+            jobject bb = env_->CallStaticObjectMethod(bbClass, alloc, (jint) dlen);
             void *addr = env_->GetDirectBufferAddress(bb);
-            memcpy(addr, dbuf[di], dlen[di]);
-            env_->SetObjectArrayElement(arr, di, bb);
+            memcpy(addr, dbuf, dlen);
+            env_->SetObjectArrayElement(arr, dn, bb);
+            ++dn;
+            free(dbuf);
         }
+        __android_log_print(ANDROID_LOG_INFO, kTag, "dex count=%d", dn);
+        if (dn == 0) {
+            __android_log_print(ANDROID_LOG_ERROR, kTag, "no dex found");
+            env_->ReleaseStringUTFChars(args->app_data_dir, dataDir);
+            return;
+        }
+        env_->ReleaseStringUTFChars(args->app_data_dir, dataDir);
+
         jclass cl = env_->FindClass("java/lang/ClassLoader");
         jmethodID getSys = env_->GetStaticMethodID(cl, "getSystemClassLoader", "()Ljava/lang/ClassLoader;");
         jobject parent = env_->CallStaticObjectMethod(cl, getSys);
         jclass imdcl = env_->FindClass("dalvik/system/InMemoryDexClassLoader");
-        jmethodID ctor = env_->GetMethodID(imdcl, "<init>", "([Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V");
+        jmethodID ctor = env_->GetMethodID(imdcl, "<init>",
+                                          "([Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V");
         jobject loader = env_->NewObject(imdcl, ctor, arr, parent);
         if (!loader || env_->ExceptionCheck()) {
-            logThrow(env_, "InMemoryDexClassLoader");
-            __android_log_print(ANDROID_LOG_ERROR, kTag, "InMemoryDexClassLoader failed");
+            env_->ExceptionDescribe();
+            env_->ExceptionClear();
             return;
         }
         jmethodID load = env_->GetMethodID(cl, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
         jstring cname = env_->NewStringUTF("dev.xalor.kdkit.zygisk.ZygiskEntry");
         jobject entry = env_->CallObjectMethod(loader, load, cname);
-        logThrow(env_, "loadClass");
-        if (env_->ExceptionCheck()) entry = nullptr;
-        if (!entry) { __android_log_print(ANDROID_LOG_ERROR, kTag, "ZygiskEntry not found"); return; }
+        if (env_->ExceptionCheck() || !entry) {
+            env_->ExceptionDescribe();
+            env_->ExceptionClear();
+            __android_log_print(ANDROID_LOG_ERROR, kTag, "ZygiskEntry not found");
+            return;
+        }
         jclass ec = static_cast<jclass>(entry);
         jint rn = kdkit_register_natives(env_, ec);
         __android_log_print(ANDROID_LOG_INFO, kTag, "RegisterNatives -> %d", (int) rn);
         jmethodID attach = env_->GetStaticMethodID(ec, "attach", "(Ljava/lang/String;)V");
-        if (!attach) { env_->ExceptionClear(); __android_log_print(ANDROID_LOG_ERROR, kTag, "attach not found"); return; }
-        jstring pname = env_->NewStringUTF("com.kuaiduizuoye.scan");
-        env_->CallStaticVoidMethod(ec, attach, pname);
-        if (env_->ExceptionCheck()) { env_->ExceptionDescribe(); env_->ExceptionClear(); }
-        __android_log_print(ANDROID_LOG_INFO, kTag, "ZygiskEntry.attach called");
+        if (!attach) {
+            env_->ExceptionClear();
+            return;
+        }
+        env_->CallStaticVoidMethod(ec, attach, env_->NewStringUTF(kPkg));
+        if (env_->ExceptionCheck()) {
+            env_->ExceptionDescribe();
+            env_->ExceptionClear();
+        }
+        __android_log_print(ANDROID_LOG_INFO, kTag, "attach done");
         api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
     }
 

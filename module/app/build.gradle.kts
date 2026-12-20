@@ -42,6 +42,15 @@ android {
         compose = true
     }
 
+    // Zygisk 路径要用的两个预编译库（LSPlant 6.4 + shadowhook 1.1.1）。
+    // 放进 APK 的 jniLibs 而不是模块目录：装好后系统会解压到
+    // `/data/app/.../lib/arm64/`，那是宿主自己能读的位置；从
+    // `/data/adb/modules/...` dlopen 会被 SELinux 拒（untrusted_app 读不了 adb 目录）。
+    sourceSets["main"].jniLibs.srcDir("src/main/jniLibs")
+    packaging {
+        jniLibs.useLegacyPackaging = false
+    }
+
     signingConfigs {
         if (releaseSigning != null) {
             create("release") {
