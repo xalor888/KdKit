@@ -175,6 +175,10 @@ object AntiDetect : SwitchFeature(
         n += installProbes()
 
         KdLog.i("AntiDetect installed ($n direct hooks + $bridge bridge)")
+        // 7.13.0 的 `AntiDebugThread` 仍在 `mg.g.a.run()`：每 800ms 查 `Debug.isDebuggerConnected()`，
+        // 再查 `mg.g.d()` 的 `TracerPid`。两处都由本功能的第 1/2 条钩子中和；
+        // 这行把"本版本实际用的混淆类名"写进日志，换版排障时不用再翻 smali。
+        KdLog.i("AntiDetect: host watchdog = mg.g (AntiDebugThread, TracerPid via mg.g.d)")
         // 6) 装机自检：等宿主起来后，用**宿主自己的 API**问一遍环境，
         //    把每条过滤的"过滤后结果"写一行 —— 这是"钩子真的生效"的进程内证据。
         //    对照面（包到底装没装、/data/adb 在不在）由 `adb shell` 另行取证。

@@ -47,6 +47,7 @@ object SettingsCopy {
         Copy("rm_tab_ad", Group.ADS, "页签广告", "首页、我的等页签里的广告卡片"),
         Copy("rm_popup", Group.ADS, "弹窗广告", "突然弹出的广告窗"),
         Copy("rm_feed_ad", Group.ADS, "信息流广告", "答案页、详情页里混在内容中的广告"),
+        Copy("promo_clean", Group.ADS, "推广清理清单", "统一管理要清掉的推广位，可逐项关闭"),
         Copy("rm_adconfig", Group.ADS, "广告位源头", "把广告位配置读成空，全部广告位一起失效"),
         Copy("block_ad_sdk", Group.ADS, "广告 SDK", "不让第三方广告 SDK 启动，彻底断掉请求"),
 

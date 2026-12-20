@@ -4,6 +4,7 @@ import dev.xalor.kdkit.hook.HookParam
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.config.KdOption
 import dev.xalor.kdkit.features.Category
+import dev.xalor.kdkit.features.ads.CleanupList
 import dev.xalor.kdkit.features.SwitchFeature
 import dev.xalor.kdkit.features.web.WebInjector
 import dev.xalor.kdkit.util.Capture
@@ -53,18 +54,27 @@ object VipPromo : SwitchFeature(
     override fun install() {
         val g = id
         var n = 0
+        // 每个推广位都先问清单：不在 `promo_clean_list` 里的条目**连钩子都不装**，
+        // 这样"清哪些"只有一处定义（`CleanupList`），功能自己的开关只管"这一组是否生效"。
+        fun on(key: String): Boolean {
+            val allowed = CleanupList.allows(key)
+            if (!allowed) KdLog.i("VipPromo: $key not in promo_clean_list, skipped")
+            return allowed
+        }
 
         // 1) 底部会员支付弹窗：两个 public 入口直接短路。
         //    形参类型走运行时解析：模块不依赖 androidx.fragment（少一个与宿主版本打架的点）。
-        val fragActivity = Xp.clazzOrNull("androidx.fragment.app.FragmentActivity")
-        if (fragActivity != null && Xp.hook(DIALOG, "Q", fragActivity, gate = g, onBefore = {
-                if (Xp.returnsVoid(it)) it.result = null
-            })) n++
-
-        Xp.clazzOrNull("fh.a")?.let { arg ->
-            if (Xp.hook(DIALOG, "P", arg, gate = g, onBefore = {
+        if (on("vip.payDialog")) {
+            val fragActivity = Xp.clazzOrNull("androidx.fragment.app.FragmentActivity")
+            if (fragActivity != null && Xp.hook(DIALOG, "Q", fragActivity, gate = g, onBefore = {
                     if (Xp.returnsVoid(it)) it.result = null
                 })) n++
+
+            Xp.clazzOrNull("fh.a")?.let { arg ->
+                if (Xp.hook(DIALOG, "P", arg, gate = g, onBefore = {
+                        if (Xp.returnsVoid(it)) it.result = null
+                    })) n++
+            }
         }
 
         // 2) 兜底：任何路径走到 DialogFragment.show() 时，只要 this 是它，就不 show。
@@ -94,7 +104,7 @@ object VipPromo : SwitchFeature(
 
         // 4) 「我的」页的会员推广卡（原生 FrameLayout 视图）。
         val cardModel = Xp.clazzOrNull("com.kuaiduizuoye.scan.common.net.model.v1.ConfMyCard")
-        if (cardModel != null && Xp.hook(
+        if (cardModel != null && on("vip.membershipCard") && Xp.hook(
                 "com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView",
                 "bindView", cardModel, Boolean::class.javaPrimitiveType,
                 gate = g, onAfter = { p ->
@@ -145,7 +155,7 @@ object VipPromo : SwitchFeature(
         // （`HostMap` id `mine.mallBannerVh`）。
         // 调用点写基线字面量，类名翻译交给 `Xp`（`HostMap` id `mine.mallBannerVh`）。
         val viewCls = Xp.clazzOrNull("android.view.View")
-        if (viewCls != null && Xp.hookCtor(
+        if (viewCls != null && on("vip.mallBanner") && Xp.hookCtor(
                 MALL_BANNER_VH, viewCls, gate = g, onAfter = { p ->
                     val vh = p.thisObject ?: return@hookCtor
                     runCatching {
@@ -174,7 +184,8 @@ object VipPromo : SwitchFeature(
         val lottie = Xp.clazzOrNull("com.airbnb.lottie.LottieAnimationView")
         val templateItems = Xp.clazzOrNull(TEMPLATE_ITEMS)
         val lottieComposition = Xp.clazzOrNull("com.airbnb.lottie.i")
-        if (lottie != null && templateItems != null && lottieComposition != null && Xp.hook(
+        if (lottie != null && templateItems != null && lottieComposition != null &&
+            on("vip.mineCardLottie") && Xp.hook(
                 MINE_AI_FRAGMENT, "Z0", viewCls, viewCls, templateItems, String::class.java,
                 cardModel, lottie, lottieComposition,
                 gate = g, onBefore = { p ->
@@ -197,7 +208,7 @@ object VipPromo : SwitchFeature(
         // 钩 `initDialog(Activity,String×5)` 直接不建 Dialog —— 比隐藏视图更干净，
         // 也不会留下一个能点的透明遮罩。
         val activityCls = Xp.clazzOrNull("android.app.Activity")
-        if (activityCls != null && Xp.hook(
+        if (activityCls != null && on("vip.videoPrivilege") && Xp.hook(
                 "com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege", "initDialog",
                 activityCls, String::class.java, String::class.java, String::class.java,
                 String::class.java, String::class.java,
@@ -214,7 +225,7 @@ object VipPromo : SwitchFeature(
         // 9) 播放器蒙层里的 VIP 遮罩（`MaskVipNormalView`，布局 `0x7f0c03fd`）。
         // 它由播放器 SDK 自己 attach 到 controller 上，`hideMask()` 是 SDK 的收起入口；
         // 这里在 `showUpdateUIData()` 之后强制 `hideMask()` + GONE，把整块蒙层拿掉。
-        if (Xp.hook(
+        if (on("vip.playerMask") && Xp.hook(
                 "com.zybang.sdk.player.ui.component.mask.MaskVipNormalView", "showUpdateUIData",
                 gate = g, onAfter = { p ->
                     val v = p.thisObject as? android.view.View ?: return@hook

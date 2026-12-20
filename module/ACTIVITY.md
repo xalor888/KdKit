@@ -219,6 +219,7 @@
 | `config_receiver` | —（只写 KdLog：`ConfigReceiver: applied N key(s)`） | log | — |
 | `settings_entry` | `SETTINGS entry opened` | cap | 每次打开 1 条 |
 | `rm_adconfig` | `blocked ad slot read:` | log+cap | 前 20 条 |
+| `promo_clean` | `PROMO clean list=`（启动 1 条）/ `PROMO hid home title VIP tab`（前 5 条） | cap+log | 启动 1 条 + 前 5 条 |
 | `ad_probe` | `ADSLOT call` / `ADSLOT ret` | cap | 每 key 12 条 |
 | `log_sink` | `APPSIGN <级别>/<tag>:`；**2026-10-25 前采集的样本里 99.7% 是模块自身日志的重复行**（`SELF_TAG` 排除是之后才加，见 `OPTIMIZATION.md` §22） | cap | 每 tag 2000 |
 | `sign_observer` | `SIGN URL:` / `SIGN params:` / `SIGN result:` / `RC4KEY b(…)` / `RC4KEY refreshed` / `H5 DECRYPT in|out` / `H5 ENCRYPT in|out` / `NET DECRYPT in|out` / `NET ENCRYPT in|out` | cap | 每类 30（`sign_observer_pairs`）|

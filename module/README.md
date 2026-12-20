@@ -136,7 +136,10 @@ from this network (see `settings.gradle.kts`).
 
 ## Feature set
 
-共 **53 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
+<<<<<<< Updated upstream
+共 **54 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
+=======
+>>>>>>> Stashed changes
 `热` 列 = 钩子常驻、开关在调用点判定 ⇒ **改完即时生效，不必重启快对**；空白表示冷开关（需重启宿主）。
 `选项` 列 = 该功能在设置页展开后可见的子选项（由代码里的 `KdOption` 声明，门禁校验）。
 `默认` 列就是 `BaseFeature.defaultOn`，设置页首次打开时的状态。
@@ -149,6 +152,7 @@ from this network (see `settings.gradle.kts`).
 | `rm_main_banner` | 主页/我的 横幅广告 | 广告 | 开 | 移除主页横幅，以及「我的」页最近书籍下方的运营浮窗广告（`kf.i0.g/h`） | 是 | — |
 | `rm_feed_ad` | 信息流广告 | 广告 | 开 | 清空 Adx 下发的自渲染广告（答案页、详情页等） | 是 | — |
 | `rm_popup` | 弹窗广告 | 广告 | 开 | 拦截广告弹窗的展示 | 是 | — |
+| `promo_clean` | 推广清理清单 | 广告 | 开 | 清单驱动（`promo_clean_list`）：各广告位/会员推广位按清单安装钩子；7.13.0 新增的首页顶栏 VIP 入口（`AiVipTabConfig.isEnabled`）也由这里统一关掉 | 是 | `promo_clean_list` |
 | `ad_probe` | 广告位读取观测 | 广告 | 关 | 只记录不拦截：把 App 对 `aj.a` 各广告位的调用与返回写进抓取文件 | 是 | — |
 | `block_ad_sdk` | 广告 SDK 阻断 | 广告 | 关 | 不初始化第三方广告 SDK，从进程内彻底断开广告请求 | 是 | — |
 | `pk_assist` | PK 自动作答 | 口算PK | 开 | 在口算 / 诗词 / 成语 / 单词 / 听力 PK 中自动提交正确答案（听力没有 `answer`，改调听力组件的 `handleSelect(right)`） | 是 | `pk_mock` `pk_auto_answer` `pk_answer_delay_ms` |
@@ -249,7 +253,10 @@ from this network (see `settings.gradle.kts`).
 
 一轮底座重构 + 热开关 + 三个新功能，详见 [`OPTIMIZATION.md`](OPTIMIZATION.md)。最该知道的三件事：
 
-1. **改开关不用再重启快对**：49/53 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
+<<<<<<< Updated upstream
+1. **改开关不用再重启快对**：50/54 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
+=======
+>>>>>>> Stashed changes
    剩下 4 个冷开关都因为"装钩子本身不可逆或必须早于宿主初始化"：`native_exit_guard`
    （seccomp 过滤器不可撤销）、`settings_entry`（要赶在设置页首次渲染前注入入口行）、
    `push_guard`（推送 SDK 一启动就建线程，晚装就错过）、`robust_probe`（热修在进程早期接管方法）。
@@ -338,7 +345,10 @@ python3 kit/scripts/acceptance.py --adb emulator-5558     # 其中一项就是�
 ## 每个功能"能拿什么证据说话"：`VERIFICATION.md`
 
 [`VERIFICATION.md`](VERIFICATION.md) 是**自动生成**的验证矩阵（来源：功能注册表 + 当前模块日志/抓取 + 轮次日志），
-53 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
+<<<<<<< Updated upstream
+54 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
+=======
+>>>>>>> Stashed changes
 
 等级只表示"我们现在能用什么证据说话"：`强` = 有专门轮次 + 轮次证据；`中` = 有可计数记录；
 `弱` = 只能说"已安装/已启用"。
@@ -413,7 +423,10 @@ $ python3 kit/scripts/module_report.py --adb emulator-5558 --out work/module_rep
 | 图标 | 自绘（`ui/KdIcons.kt`，24 网格 / 2px 圆头），不用图标库：线性图标在 17dp 色块里会糊 |
 | 材质 | 玻璃开关决定 `mochiGlassMaterials()` 或纯色 `MochiMaterials()`，布局与控件不变 |
 
-53 个功能仍然全部可达；`SettingsCopy` 的 55 条文案与 `SettingsCopyTest` 一一对应。子选项通过行详情里的
+<<<<<<< Updated upstream
+54 个功能仍然全部可达；`SettingsCopy` 的 55 条文案与 `SettingsCopyTest` 一一对应。子选项通过行详情里的
+=======
+>>>>>>> Stashed changes
 `OptionsSection` 可编辑（布尔 switch / 字符串输入）。反检测 `anti_detect` 归「省心」并默认开启。
 
 截图见 `docs/screenshots/`：`after-overview-light.png`、`after-overview-bottom.png`、
@@ -458,7 +471,10 @@ prints nothing the install state is broken, so `adb install -r` the APK and re-r
 |---|---|---|
 | 单元测试 | **173/173** | `./gw --offline testDebugUnitTest` |
 | 编译（含 Compose 设置页） | **通过** | `./gw --offline assembleDebug` |
-| 功能表 / 子选项 schema / README 列 | **一致（53 项）** | `python3 scripts/check_feature_parity.py` |
+<<<<<<< Updated upstream
+| 功能表 / 子选项 schema / README 列 | **一致（54 项）** | `python3 scripts/check_feature_parity.py` |
+=======
+>>>>>>> Stashed changes
 | 钩子目标（类+方法） | **36/36** | `python3 ../kit/scripts/check_hook_targets.py` |
 | 钩子签名（形参类型） | **24/24 吻合，0 无法判定** | `python3 ../kit/scripts/check_hook_signatures.py` |
 

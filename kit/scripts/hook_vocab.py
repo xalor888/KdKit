@@ -288,10 +288,14 @@ VERSION_CODE_1865 = 1865
 VERSION_CODE_7110 = 1870
 VERSION_CODE_7112 = 1880
 VERSION_CODE_7120 = 1890
+<<<<<<< Updated upstream
 #: 7.13.0 / 1900 —— 第四套映射（`HostMap` 的 `v7130` 列）。
 VERSION_CODE_7130 = 1900
 #: 7.13.2 / 1910 —— 与 1900 同一份代码（逐字节 diff 全等），复用 `v7130` 列。
 VERSION_CODE_7132 = 1910
+=======
+VERSION_CODE_7130 = 1900
+>>>>>>> Stashed changes
 
 #: 所有已知的"新侧"版本号；`resolve_target()` 用这一个集合判定。
 NEW_SIDE_VERSION_CODES = (VERSION_CODE_1865, VERSION_CODE_7110, VERSION_CODE_7112)
@@ -299,8 +303,13 @@ NEW_SIDE_VERSION_CODES = (VERSION_CODE_1865, VERSION_CODE_7110, VERSION_CODE_711
 #: 7.12.0/1890 —— 第三套映射（`HostMap` 的 `v7120` 列）。与上面三版**不共用**任何名字。
 SEVEN120_VERSION_CODES = (VERSION_CODE_7120,)
 
+<<<<<<< Updated upstream
 #: 7.13.0/1900、7.13.2/1910 —— 第四套映射（`HostMap` 的 `v7130` 列）。与前三套**不共用**任何名字。
 SEVEN130_VERSION_CODES = (VERSION_CODE_7130, VERSION_CODE_7132)
+=======
+#: 7.13.0/1900 —— 第四套映射（`HostMap` 的 `v7130` 列）。与上面所有版本都不共用名字。
+SEVEN130_VERSION_CODES = (VERSION_CODE_7130,)
+>>>>>>> Stashed changes
 
 _HOSTMAP_CACHE = {}
 _MEMBER_CACHE = {}
@@ -330,16 +339,27 @@ def host_map(module_dir: str = None):
                                 m.group(3).replace('\\$', '$'))
             # 第 4 列（7.12.0/1890 侧）可选：不写 ⇒ 与基线同名（None）。
             seven = m.group(4).replace('\\$', '$') if m.group(4) else None
+<<<<<<< Updated upstream
             # 第 5 列（7.13.0/1900 侧）可选：不写 ⇒ 沿用上一套映射（见 resolve_target）。
             seven30 = m.group(5).replace('\\$', '$') if m.group(5) else None
             entry = (ident, base, new, seven, seven30)
+=======
+            # 第 5 列（7.13.0/1900 侧）可选。
+            seven130 = m.group(5).replace('\\$', '$') if m.group(5) else None
+            entry = (ident, base, new, seven, seven130)
+>>>>>>> Stashed changes
             table[ident] = entry
             table[base] = entry
             table[new] = entry
             if seven:
                 table[seven] = entry
+<<<<<<< Updated upstream
             if seven30:
                 table[seven30] = entry
+=======
+            if seven130:
+                table[seven130] = entry
+>>>>>>> Stashed changes
     _HOSTMAP_CACHE[module_dir] = table
     return table
 
@@ -377,10 +397,17 @@ def resolve_target(cls: str, version_code, module_dir: str = None):
     entry = host_map(module_dir).get(cls)
     if not entry:
         return cls, None
+<<<<<<< Updated upstream
     _ident, base, new, seven, seven30 = entry
     if version_code in SEVEN130_VERSION_CODES:
         # 1900：只用自己的列，缺列时沿用 1890（纯搬包的那些在 1900 原样保留）。
         want = seven30 or seven or base
+=======
+    _ident, base, new, seven, seven130 = entry
+    if version_code in SEVEN130_VERSION_CODES:
+        # 1900：只用自己的列；没填则回落到 1890 再回落到基线（与运行时顺序一致）。
+        want = seven130 or seven or base
+>>>>>>> Stashed changes
     elif version_code in SEVEN120_VERSION_CODES:
         # 1890：**只用自己那一列**（没填 ⇒ 与基线同名）。1890 里基线短名多半还在，
         # 但指向别的类，拿它兜底会"钩到错的方法"（见 `HostMap.candidates` 的注释）。
@@ -414,16 +441,26 @@ def member_map(module_dir: str = None):
                                 m.group(2).replace('\\$', '$'),
                                 m.group(3).replace('\\$', '$'))
             seven = m.group(4).replace('\\$', '$') if m.group(4) else None
+<<<<<<< Updated upstream
             seven30 = m.group(5).replace('\\$', '$') if m.group(5) else None
             entry = (ident, base, new, seven, seven30)
+=======
+            seven130 = m.group(5).replace('\\$', '$') if m.group(5) else None
+            entry = (ident, base, new, seven, seven130)
+>>>>>>> Stashed changes
             table[ident] = entry
             cls = ident.split('#', 1)[0]
             table[f'{cls}#{base}'] = entry
             table[f'{cls}#{new}'] = entry
             if seven:
                 table[f'{cls}#{seven}'] = entry
+<<<<<<< Updated upstream
             if seven30:
                 table[f'{cls}#{seven30}'] = entry
+=======
+            if seven130:
+                table[f'{cls}#{seven130}'] = entry
+>>>>>>> Stashed changes
     _MEMBER_CACHE[module_dir] = table
     return table
 
@@ -433,9 +470,15 @@ def resolve_member(cls: str, method: str, version_code, module_dir: str = None):
     entry = member_map(module_dir).get(f'{cls}#{method}')
     if not entry:
         return method, None
+<<<<<<< Updated upstream
     _ident, base, new, seven, seven30 = entry
     if version_code in SEVEN130_VERSION_CODES:
         want = seven30 or seven or base
+=======
+    _ident, base, new, seven, seven130 = entry
+    if version_code in SEVEN130_VERSION_CODES:
+        want = seven130 or seven or base
+>>>>>>> Stashed changes
     elif version_code in SEVEN120_VERSION_CODES:
         want = seven or base
     elif version_code in NEW_SIDE_VERSION_CODES:
