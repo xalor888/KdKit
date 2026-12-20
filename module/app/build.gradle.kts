@@ -34,12 +34,16 @@ android {
         applicationId = "io.github.xalor888.kdkit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 73
-        versionName = "2.0.1"
+        versionCode = 74
+        versionName = "2.0.2"
     }
 
     buildFeatures {
         compose = true
+        // `BuildConfig.VERSION_NAME` —— 单包模式下没有「模块包」这个包，
+        // `getPackageInfo("io.github.xalor888.kdkit")` 必然 NameNotFound；
+        // `ctx.packageName` 又是宿主包名（快对）。所以版本号只能编译期定死。
+        buildConfig = true
     }
 
     // Zygisk 路径要用的两个预编译库（LSPlant 6.4 + shadowhook 1.1.1）。

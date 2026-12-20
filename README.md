@@ -154,6 +154,13 @@ LSPosed 官方索引也收录了：
 
 ## 更新日志
 
+**2.0.2**
+
+- 内置设置页的版本号改用 `BuildConfig.VERSION_NAME` ——
+  单包模式下 `getPackageInfo("io.github.xalor888.kdkit")` 必然 NameNotFound
+  （那个包不存在），原来会退回一个写死的旧版本号
+- 版本号 2.0.1 / 73 → 2.0.2 / 74
+
 **2.0.1**
 
 - **免 root 只需要一个安装包**：把设置界面做成模块内置的原生对话框，

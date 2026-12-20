@@ -198,7 +198,12 @@ object InAppSettings {
         return null
     }
 
-    private fun moduleVersion(ctx: Context): String = runCatching {
-        ctx.packageManager.getPackageInfo("io.github.xalor888.kdkit", 0).versionName ?: "?"
-    }.getOrDefault("2.0.0")
+    /**
+     * 模块版本 —— 用编译期的 [dev.xalor.kdkit.BuildConfig.VERSION_NAME]。
+     *
+     * 不能 `getPackageInfo("io.github.xalor888.kdkit")`：单包模式下那个包**不存在**
+     * （模块是被 LSPatch 内嵌的），会 NameNotFound 然后走 fallback，显示陈旧版本号。
+     * 也不能 `getPackageInfo(ctx.packageName)` —— 那是快对的包名，给的是 7.13.2。
+     */
+    private fun moduleVersion(ctx: Context): String = dev.xalor.kdkit.BuildConfig.VERSION_NAME
 }
