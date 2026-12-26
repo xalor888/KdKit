@@ -14,6 +14,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import dev.xalor.kdkit.config.KdConfig
+import dev.xalor.kdkit.config.KdConfigPush
 import dev.xalor.kdkit.features.FeatureRegistry
 import dev.xalor.kdkit.ui.Group
 import dev.xalor.kdkit.ui.SettingsCopy
@@ -143,7 +144,7 @@ object InAppSettings {
                     setPadding(dp(4), dp(2), 0, dp(2))
                     setOnCheckedChangeListener { _, v ->
                         runCatching {
-                            KdConfig.setApp(ctx, f.id, v)
+                            setFeature(ctx, f.id, v)
                             Capture.append("SETTINGS toggle ${f.id}=$v")
                             KdLog.i("$TAG: ${f.id} -> $v")
                         }.onFailure {
@@ -169,12 +170,22 @@ object InAppSettings {
         return root
     }
 
-    /** 一键恢复推荐配置。 */
+    /** 单包模式写开关：宿主 prefs（kdkit_host）+ KdConfig 本机缓存都更新。 */
+    private fun setFeature(ctx: Context, id: String, on: Boolean) {
+        KdConfig.setApp(ctx, id, on)
+        KdConfigPush.setValuesInHost(ctx, mapOf(id to on))
+    }
+
+    /** 一键恢复推荐配置（与独立设置页的「推荐配置」同一集合：非诊断组全开）。 */
     private fun applyRecommended(ctx: Context) {
         runCatching {
-            for (f in FeatureRegistry.all) {
-                KdConfig.setApp(ctx, f.id, f.defaultOn)
+            val values = FeatureRegistry.all.associate { f ->
+                f.id to (f.id in SettingsCopy.recommendedOn)
             }
+            for (f in FeatureRegistry.all) {
+                KdConfig.setApp(ctx, f.id, values[f.id] == true)
+            }
+            KdConfigPush.setValuesInHost(ctx, values)
             Capture.append("SETTINGS applied recommended config")
             KdLog.i("$TAG: 已恢复推荐配置")
         }.onFailure { KdLog.w("$TAG: 恢复失败 ${it.message}") }

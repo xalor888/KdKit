@@ -4,6 +4,7 @@ import android.content.Context
 import dev.xalor.kdkit.config.KdConfig
 import android.os.SystemClock
 import dev.xalor.kdkit.config.KdConfigBridge
+import dev.xalor.kdkit.config.KdConfigPush
 import dev.xalor.kdkit.features.FeatureRegistry
 import dev.xalor.kdkit.util.Capture
 import dev.xalor.kdkit.util.GatePolicy
@@ -41,6 +42,10 @@ object HookCore {
         // 下面 `CaptureSettings.apply()` 早就在干这件事，而且位置在 `installHostReader()` 之后。
         // 我那段在它之前，`hostReader` 还是 null，读出来永远是空 ⇒ 既多余又静默无效。
         // 一条通道只能有一个所有者；这里保留 CaptureSettings，删掉重复实现。
+        KdConfigPush.onConfigLoaded = {
+            runCatching { android.os.Handler(android.os.Looper.getMainLooper()).post { afterConfigLoaded() } }
+                .onFailure { KdLog.w("onConfigLoaded post failed: $it") }
+        }
         KdConfigBridge.installHostReader()
         KdConfig.invalidate()
         // 把 capture_max_mb / capture_max_line_kb / log_level 应用到运行期
@@ -86,14 +91,7 @@ object HookCore {
         // 不表示**开关是开的** —— `kit/scripts/feature_matrix.py` 的「当前」列正是读它，
         // 于是 24 个 defaultOn=false 的 hot 功能全被显示成 ON，看着像全开。
         // 这一行直接给可断言的数字：effective-on 应该 ≈ 默认开的 + prefs 里显式开的。
-        run {
-            val hot = FeatureRegistry.all.filter { it.hot }
-            val on = hot.filter { KdConfig.isOn(it.id, GatePolicy.defaultFor(it.id)) }
-            val offIds = hot.filterNot { KdConfig.isOn(it.id, GatePolicy.defaultFor(it.id)) }.map { it.id }
-            KdLog.i("HookCore gates: hot=${hot.size} effective-on=${on.size} effective-off=${hot.size - on.size}")
-            KdLog.d("HookCore gates off: ${offIds.joinToString(",")}")
-            Capture.mark("HookCore gates hot=${hot.size} on=${on.size} off=${hot.size - on.size}")
-        }
+        logGates()
 
         // 一行结论：功能数 + 钩子台账（少挂了几条在这里直接可读，不必翻几千行日志）。
         // 注意保留**旧格式** `HookCore ready (N features)` —— kit/scripts/module_report.py 用
@@ -115,6 +113,35 @@ object HookCore {
         val runtime = HookAudit.runtimeLine()
         KdLog.i(runtime)
         Capture.mark(runtime)
+    }
+
+    /**
+     * 宿主 prefs / 推送的配置迟到时（async load），补一次非热开关的启停。
+     * 热开关不用管：钩子常驻、回调按 gate 读最新配置。
+     */
+    fun afterConfigLoaded() {
+        for (f in FeatureRegistry.all) {
+            if (f.hot) continue
+            val want = runCatching { f.shouldRun() }.getOrDefault(false)
+            if (want && !f.isInstalled) {
+                KdLog.i("config loaded: enabling late cold feature ${f.id}")
+                runCatching { f.enable() }.onFailure { KdLog.w("enable late ${f.id} failed: $it") }
+            } else if (!want && f.isInstalled) {
+                KdLog.i("config loaded: disabling cold feature ${f.id}")
+                f.disable()
+            }
+        }
+        logGates()
+    }
+
+    /** 重新打印热开关实际生效数（配置迟到/推送后调用）。 */
+    fun logGates() {
+        val hot = FeatureRegistry.all.filter { it.hot }
+        val on = hot.filter { KdConfig.isOn(it.id, GatePolicy.defaultFor(it.id)) }
+        val offIds = hot.filterNot { KdConfig.isOn(it.id, GatePolicy.defaultFor(it.id)) }.map { it.id }
+        KdLog.i("HookCore gates: hot=${hot.size} effective-on=${on.size} effective-off=${hot.size - on.size}")
+        KdLog.d("HookCore gates off: ${offIds.joinToString(",")}")
+        Capture.mark("HookCore gates hot=${hot.size} on=${on.size} off=${hot.size - on.size}")
     }
 
     /** 这些功能靠 WebInjector 注入脚本工作，自己没有钩子，"0 hooks" 是正确状态。 */

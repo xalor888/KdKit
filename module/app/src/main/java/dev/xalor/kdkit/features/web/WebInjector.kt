@@ -95,7 +95,10 @@ object WebInjector {
                 ""
             }
             val code = InjectPlan.compose(payload(), userJs)
-            if (code.isBlank()) return                     // 全部关闭：不做任何跨进程调用
+            // 设置页入口要靠 JS 桥直连原生：`location.href='kdkit://...'` 会被宿主 WebView
+            // 当成普通 URL 加载成错误页（ERR_UNKNOWN_URL_SCHEME），回来还要重进设置页。
+            val wantBridge = KdConfig.isOn("settings_entry", true)
+            if (code.isBlank() && !wantBridge) return  // 全部关闭：不做任何跨进程调用
             val token = InjectPlan.dedupeKey(System.identityHashCode(wv), url)
             if (settled) {
                 synchronized(injected) {
@@ -103,8 +106,14 @@ object WebInjector {
                 }
             }
             main.postDelayed({
-                runCatching { wv.evaluateJavascript(code, null) }
-                    .onFailure { KdLog.e("inject failed", it) }
+                if (wantBridge) {
+                    runCatching { dev.xalor.kdkit.features.host.SettingsEntry.attachBridge(wv) }
+                        .onFailure { KdLog.w("inject: attach settings bridge failed: ${it.message}") }
+                }
+                if (code.isNotBlank()) {
+                    runCatching { wv.evaluateJavascript(code, null) }
+                        .onFailure { KdLog.e("inject failed", it) }
+                }
             }, 300)
         }
 

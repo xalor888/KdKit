@@ -156,6 +156,22 @@ LSPosed 官方索引也收录了：
 
 ## 更新日志
 
+**2.0.4**
+
+- **免 root 单包修复**：内置设置页的开关改走 `KdConfigPush.setValuesInHost` 写宿主
+  `kdkit_host`（冷启动实际操作的那份），修掉「拨完立即生效、重启后恢复默认」的问题；
+  「恢复推荐配置」同时改为与独立设置页相同的 `SettingsCopy.recommendedOn` 集合
+- **免 root 双包修复**：Android 11+ 包可见性会拦 `getPackageInfo`/`queryIntentActivities`，
+  设置页入口改用已导出的 `KdConfigProvider` 探测（真实 Activity Context），
+  装了独立设置 APK 时点击直达完整设置页；未装仍弹内置设置页
+- **配置迟读补装**：宿主 prefs 异步读取完成后补一次非热开关启停与 gates 重算，
+  `robust_probe` / `native_exit_guard` 等 `hot=false` 开关不再受启动时序影响
+- **设置入口不再跳到错误页**：点击「KdKit 模块设置」改为走 WebView JS 桥
+  `kdkitNative.openSettings()` 直连原生，页面不再加载 `kdkit://open-settings`
+  （修掉返回后停在 `net::ERR_UNKNOWN_URL_SCHEME`、入口行消失要重进设置页的问题）；
+  `shouldOverrideUrlLoading` 的旧 scheme 拦截保留作兜底
+- 版本号 2.0.3 / 75 → 2.0.4 / 76
+
 **2.0.3**
 
 - **适配快对 7.14.0 / 1920（正式版）与 6.24.13 / 1925（内测版）**：HostMap 新增

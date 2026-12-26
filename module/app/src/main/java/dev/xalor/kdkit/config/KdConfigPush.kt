@@ -35,6 +35,10 @@ object KdConfigPush {
     const val EXTRA = "kdkit_config"
     const val HOST_PREFS = "kdkit_host"
 
+    /** 配置已从宿主 prefs / 推送落到内存后回调（由 HookCore 注册，用来补装非热开关）。 */
+    @Volatile
+    var onConfigLoaded: (() -> Unit)? = null
+
     /** 把当前本地配置打包成 JSON 并推给宿主。返回是否成功发起。 */
     fun push(ctx: Context): Boolean = runCatching {
         val local = ctx.getSharedPreferences(KdConfig.PREFS_NAME, Context.MODE_PRIVATE).all
@@ -74,6 +78,12 @@ object KdConfigPush {
         mem = mem + m
         installReaderOnly()
         dev.xalor.kdkit.config.KdConfig.invalidate()
+        notifyConfigLoaded()
+    }
+
+    private fun notifyConfigLoaded() {
+        runCatching { onConfigLoaded?.invoke() }
+            .onFailure { KdLog.w("[KdKit] config-loaded callback failed: $it") }
     }
 
     private fun installReaderOnly() {
@@ -116,6 +126,7 @@ object KdConfigPush {
         dev.xalor.kdkit.config.KdConfig.invalidate()
         if (ctx != null) applyInHost(ctx, json)
         KdLog.i("[KdKit] config applied from push: ${map.size} key(s)")
+        notifyConfigLoaded()
         return map.size
     }
 
@@ -135,6 +146,26 @@ object KdConfigPush {
         KdLog.i("[KdKit] host config applied: $n key(s)")
         n
     }.onFailure { KdLog.w("[KdKit] host config apply failed: $it") }.getOrDefault(0)
+
+    /**
+     * 单包（内置设置页）写开关：直接写宿主自己的 `kdkit_host`（冷启动读的那份）
+     * 并同步内存 reader。旧实现只写 `KdConfig.setApp` 的 `kdkit` 文件，导致重启后丢失。
+     */
+    fun setValuesInHost(ctx: Context, values: Map<String, Boolean>): Int = runCatching {
+        if (values.isEmpty()) return@runCatching 0
+        val ed = ctx.getSharedPreferences(HOST_PREFS, Context.MODE_PRIVATE).edit()
+        for ((k, v) in values) ed.putBoolean(k, v)
+        if (!ed.commit()) {
+            KdLog.w("[KdKit] host config set: commit() returned false")
+            return@runCatching 0
+        }
+        mem = mem + values
+        installReaderOnly()
+        KdConfig.invalidate()
+        KdLog.i("[KdKit] host config set: ${values.size} key(s)")
+        notifyConfigLoaded()
+        values.size
+    }.onFailure { KdLog.w("[KdKit] host config set failed: $it") }.getOrDefault(0)
 
     /**
      * 后台把宿主 prefs 里上次推送的配置读进内存。

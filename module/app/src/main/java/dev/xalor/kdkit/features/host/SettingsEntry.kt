@@ -3,7 +3,12 @@ package dev.xalor.kdkit.features.host
 import dev.xalor.kdkit.hook.HookParam
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.view.View
+import android.webkit.JavascriptInterface
+import android.webkit.WebView
 import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.config.KdConfig
 import dev.xalor.kdkit.features.Category
@@ -44,14 +49,25 @@ import dev.xalor.kdkit.util.Xp
 object SettingsEntry : SwitchFeature(
     id = "settings_entry",
     title = "设置页 KdKit 入口",
-    summary = "在快对「设置」页注入一行「KdKit 模块设置」；点击走 kdkit://open-settings，" +
-        "由 com.zuoyebang.common.web.WebViewClient.shouldOverrideUrlLoading 消费并启动模块设置页",
+    summary = "在快对「设置」页注入一行「KdKit 模块设置」；点击调 JS 桥 kdkitNative.openSettings，" +
+        "原生启动模块设置页（无 JS 桥时回退 kdkit://open-settings）",
     category = Category.HOST,
     defaultOn = true,
     hot = false,
 ) {
-    /** 注入行点击后跳的地址；前缀比较，后面的 query 随便带。 */
+    /** 注入行点击后回退用的地址；JS 桥不可用时才走这里。 */
     const val SCHEME = "kdkit://open-settings"
+
+    /**
+     * 注入到 WebView 的 JS 桥名。
+     *
+     * 之前点击行是 `location.href = 'kdkit://open-settings'`，靠
+     * `shouldOverrideUrlLoading` 拦截。2.0.4 真机实测：拦截代码确实执行了（设置页/应用
+     * 被拉起），但宿主 WebView 仍然把 `kdkit://open-settings` 当普通 URL 去加载，返回后
+     * 页面停在 `ERR_UNKNOWN_URL_SCHEME`，注入的行也被错误页冲掉（要退出重进才回来）。
+     * 改成优先调 JS 桥：由原生直接启动设置页/应用，页面**不发起任何导航**。
+     */
+    const val BRIDGE_NAME = "kdkitNative"
 
     private const val MODULE_ACTIVITY = "dev.xalor.kdkit.ui.MainActivity"
 
@@ -83,18 +99,47 @@ object SettingsEntry : SwitchFeature(
     private fun onNavigate(p: HookParam) {
         val url = urlOf(p) ?: return
         if (!url.startsWith(SCHEME)) return
-        // 两层客户端都会回调；一次点击只该启动一次。
-        if (!RateLimit.every("settings_entry_open", 800)) return
+        // 两层客户端都会回调；一次点击只该启动一次。限流在 openFrom 里。
         // 消费掉这次导航：boolean 版返回 true，void 版直接跳过原方法。
         // 两种都写死会把返回值类型搞错（见 Xp.returnsBoolean/returnsVoid 的注释）。
         if (Xp.returnsBoolean(p)) p.result = true else if (Xp.returnsVoid(p)) p.result = null
 
-        val ctx = contextOf(p)
-        if (ctx == null) {
+        val ctx = contextOf(p) ?: run {
             KdLog.w("SettingsEntry: clicked but no Context on the WebView; cannot launch module UI")
             Capture.append("SETTINGS entry clicked without a Context")
             return
         }
+        openFrom(ctx)
+    }
+
+    /**
+     * 给真 WebView 挂 JS 桥（由 [WebInjector] 在注入脚本前调用）。
+     *
+     * 只注册一个 `openSettings()`：没有参数、没有返回值、不暴露任何宿主数据。
+     */
+    fun attachBridge(wv: WebView) {
+        if (!KdConfig.isOn(id, defaultOn)) return
+        runCatching {
+            wv.addJavascriptInterface(JsBridge(wv.context), BRIDGE_NAME)
+        }.onFailure {
+            KdLog.w("SettingsEntry: addJavascriptInterface failed ${it.javaClass.simpleName}: ${it.message}")
+        }
+    }
+
+    /** JS 桥回调对象。方法跑在 WebView 的 JavaBridge 线程，必须转主线程再碰 Activity。 */
+    class JsBridge(private val ctx: Context) {
+        @JavascriptInterface
+        fun openSettings() {
+            Handler(Looper.getMainLooper()).post { openFrom(ctx) }
+        }
+    }
+
+    // ── 原生侧：打开模块设置页 ────────────────────────────────────────────────
+
+    /** 真正打开设置（独立应用优先，没装才回退内置对话框）。可从任意线程/任意入口调用。 */
+    private fun openFrom(ctx: Context) {
+        // 一行同时绑了 pointerdown + click；两层 WebViewClient 也可能各回调一次。
+        if (!RateLimit.every("settings_entry_open", 800)) return
         // **先查模块包在不在**。
         //
         // 实测（LSPatch 内嵌、只装了快对一个包）：`setClassName` 到不存在的包，
@@ -136,15 +181,33 @@ object SettingsEntry : SwitchFeature(
     }
 
     /**
-     * 模块包是否装着。
+     * 模块设置应用是否装着。
      *
-     * 用 `PackageManager.getPackageInfo` 而不是 try-catch `startActivity` ——
-     * 后者对不存在的包**不抛异常**（实测），靠它判断会永远走错分支。
+     * Android 11+ 包可见性会拦 `getPackageInfo(MODULE_PKG)`（宿主 manifest 的 `<queries>`
+     * 没有 `<package io.github.xalor888.kdkit>`），实测 `queryIntentActivities` 也拿不到。
+     * 兜底走 KdKit 已导出的 `KdConfigProvider`（`content://io.github.xalor888.kdkit.config/config`）：
+     * 安装且 provider 可访问就会返回 Cursor；查询失败/抛异常按未安装处理。
      */
-    private fun isModuleInstalled(ctx: Context): Boolean = runCatching {
-        ctx.packageManager.getPackageInfo(KdConfig.MODULE_PKG, 0)
-        true
-    }.getOrDefault(false)
+    private fun isModuleInstalled(ctx: Context): Boolean {
+        val viaIntent = runCatching {
+            val intent = Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_LAUNCHER)
+                .setPackage(KdConfig.MODULE_PKG)
+            ctx.packageManager.queryIntentActivities(intent, 0).isNotEmpty()
+        }.getOrDefault(false)
+        if (viaIntent) return true
+        val viaProvider = runCatching {
+            val uri = Uri.parse("content://${KdConfig.MODULE_PKG}.config/config")
+            ctx.contentResolver.query(uri, null, null, null, null)?.let { c ->
+                c.close()
+                true
+            } ?: false
+        }.onFailure {
+            KdLog.d("SettingsEntry: module provider probe: ${it.javaClass.simpleName}: ${it.message}")
+        }.getOrDefault(false)
+        KdLog.i("SettingsEntry: module probe intent=$viaIntent provider=$viaProvider")
+        return viaProvider
+    }
 
     /** `(WebView, String)` → args[1] 是字符串；`(WebView, WebResourceRequest)` → 反射 `getUrl()`。 */
     @Volatile
@@ -277,6 +340,13 @@ object SettingsEntry : SwitchFeature(
             // Vue 会重建 DOM，所以用 pointerdown + click 双绑（capture 阶段，先于框架处理）
             var go = function (e) {
               e.preventDefault(); e.stopPropagation();
+              // 优先走 JS 桥：原生直接打开设置，页面不发生导航（也不会出现错误页）。
+              try {
+                if (window.kdkitNative && window.kdkitNative.openSettings) {
+                  window.kdkitNative.openSettings();
+                  return;
+                }
+              } catch (err) {}
               location.href = '$SCHEME';
             };
             mine.addEventListener('pointerdown', go, true);

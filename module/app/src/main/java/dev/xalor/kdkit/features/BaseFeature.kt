@@ -110,6 +110,18 @@ abstract class BaseFeature(
             KdLog.e("feature failed: $id (rolled back $undone hooks)", t)
         }
     }
+
+    /**
+     * 仅用于非热开关在配置迟读后撤销已装钩子（默认开但用户关掉）。
+     * 热开关不该走这里：它们的回调本来就按 gate 判配置。
+     */
+    @Synchronized
+    fun disable() {
+        if (!installed) return
+        val undone = runCatching { Xp.unhookAll(id) }.getOrDefault(0)
+        installed = false
+        KdLog.i("feature off: $id (unhooked $undone)")
+    }
 }
 
 /** Simple on/off feature. */
