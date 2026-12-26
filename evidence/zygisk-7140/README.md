@@ -89,3 +89,13 @@ Zygisk 测试中没有单独装，但其推送协议与 2.0.4 双包实测一致
 - `ZygiskXposed.getInvoker` / `hookClassInitializer` / `replaceHook` 未实现（当前功能未用到）。
 - `module/zygisk/README.md` 旧文里 2026-12-20 的「54 功能已跑通」当时并不属实（HookCore 未启动、
   API 未打包）；2.0.5 才是真正跑通，README 已重写。
+
+## CI 发布产物复验（2.0.5）
+
+- 从个人仓库 Release `77-2.0.5` 下载 CI 产物 `KdKit-zygisk-2.0.5.zip`
+  （sha256 `c66f002cc12e02f8b3d7faa0ec2f8e378868a2ebb98f99dc7f99104ea0338844`），解包推入
+  `/data/adb/modules/kdkit_zygisk` 后重启，设备内文件 sha256 与 zip 一致。
+- 冷启动 7.14.0（`logcat-7140-ci-zip-cold.txt`）：`HostMap fp side=SEVEN140 ok=41 mismatch=0 missing=0`、
+  `HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped`、
+  `VipPromo` 拦截会员推广、`blocked ad slot read: di.a.d(501)`、`config loaded from host prefs: 2 key(s)`，
+  进程存活、`MainActivity` 置顶。
