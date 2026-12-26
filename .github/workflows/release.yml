@@ -101,6 +101,25 @@ jobs:
           echo "VER=${VER}" >> "$GITHUB_ENV"
           ls -l "KdKit-${VER}.apk"
 
+      # Zygisk 模块随包发布：与 KdKit-<ver>.apk 同一个 Release。
+      # loader 从 module/zygisk/native 现场编译（需要 NDK；GitHub runner 一般自带，
+      # 没有就装 NDK 29.0.14033849）。
+      - name: Build Zygisk module ZIP
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [ -z "${ANDROID_NDK_HOME:-}" ] && ! ls "$SDK"/ndk/* >/dev/null 2>&1; then
+            echo "NDK not found in runner; installing ndk;29.0.14033849"
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "ndk;29.0.14033849" >/dev/null
+          fi
+          command -v zip >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq zip; }
+          # Zygisk 路径没有框架提供 libxposed API：单独构建一份内嵌 API 的 APK 放进 zip，
+          # 不覆盖已发布的 KdKit-<ver>.apk（LSPosed/LSPatch 拒绝自带 API 类的模块）。
+          ( cd module && ./gradlew --no-daemon --stacktrace assembleRelease -Pkdkit.zygiskApi=true )
+          module/scripts/make_zygisk_zip.sh module/app/build/outputs/apk/release/app-release.apk "KdKit-zygisk-${VER}.zip"
+          sha256sum "KdKit-zygisk-${VER}.zip" | tee "KdKit-zygisk-${VER}.zip.sha256"
+          ls -l "KdKit-zygisk-${VER}.zip"
+
       # LSPosed / Vector 的"模块仓库"读的是静态 JSON（repo.json + modules.json）。
       # md5 / size 必须和刚发出去的 APK 完全一致，所以在这里用脚本回写、再提交回 main，
       # GitHub Pages 会自动从 docs/ 发布成 https://xalor888.github.io/KdKit/repo.json
@@ -110,6 +129,8 @@ jobs:
           files: |
             KdKit-*.apk
             KdKit-*.apk.sha256
+            KdKit-zygisk-*.zip
+            KdKit-zygisk-*.zip.sha256
             docs/repo.json
             docs/modules.json
           generate_release_notes: true

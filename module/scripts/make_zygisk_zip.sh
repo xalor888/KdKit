@@ -1,24 +1,25 @@
 #!/usr/bin/env bash
-# 把已构建的 KdKit APK 打成 **Magisk / KernelSU 可直接刷入的模块 ZIP**。
+# 把 KdKit APK + 原生 Zygisk loader 打成可直接刷入 Magisk / KernelSU 的 Zygisk 模块 ZIP。
 #
-# 为什么是"Magisk 模块"而不是 WeKit 那种"自带 Zygisk native loader"：
-# KdKit 已经是现代 libxposed 模块（`META-INF/xposed/*`），Vector / LSPosed 的 Zygisk
-# 部分负责注入，模块侧只需要**被装进 /data/adb/modules 并注册进框架**。
-# 自己再写一套 LSPlant loader 属于重复实现，而且会和框架打架（任务书 §5 C1 也这么要求）。
+# Zygisk 路径是「自给自足」的：不需要 LSPosed / Vector。loader 在 zygote fork 出的
+# 宿主进程里（postAppSpecialize）自己用 InMemoryDexClassLoader 加载 APK 的 dex，
+# 再通过 LSPlant 跑完整 HookCore（与 LSPosed/Vector、LSPatch 同一套 54 个功能）。
 #
-# 产物结构：
-#   module.prop                       Magisk 模块元数据
-#   customize.sh                      安装时把 APK 装进系统（pm install）
-#   service.sh                        开机后确保模块在框架里是 enabled
-#   uninstall.sh                      卸载时清掉 /data/adb/kdkit
-#   kdkit.apk                         模块本体
-#   META-INF/com/google/android/update-binary   Magisk 旧版安装器入口
-#   META-INF/com/google/android/updater-script
+# 产物结构（与内核/框架无关的通用 Magisk 模块格式，KernelSU + ksud 同样识别）：
+#   module.prop                         模块元数据（id=kdkit_zygisk）
+#   kdkit.apk                           模块本体（dex + jniLibs 依赖库）
+#   zygisk/arm64-v8a.so                 原生 loader（由 module/zygisk/native 编译）
+#   customize.sh                        安装时提示，设好权限
+#   META-INF/com/google/android/{update-binary,updater-script}
 #
 # 用法：
 #   module/scripts/make_zygisk_zip.sh [APK] [OUT_ZIP]
-# 默认 APK = module/app/build/outputs/apk/release/app-release.apk
-# 默认 OUT = module/app/build/outputs/zygisk/kdkit-zygisk-<versionName>.zip
+#   APK 默认 = module/app/build/outputs/apk/release/app-release.apk
+#   OUT 默认 = module/app/build/outputs/zygisk/KdKit-zygisk-<versionName>.zip
+#
+# 环境变量：
+#   ANDROID_NDK_HOME / ANDROID_NDK_ROOT  指定 NDK（否则自动找 $ANDROID_HOME/ndk 或
+#                                        ~/Library/Android/sdk/ndk 下最新的 NDK）
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -31,94 +32,97 @@ if [ ! -f "$APK" ]; then
   exit 1
 fi
 
-# 从 APK 里读版本号（不依赖 aapt：直接读 build.gradle.kts，构建时已同步）
-VC=$(grep -oE 'versionCode = [0-9]+' "$MODULE_DIR/app/build.gradle.kts" | head -1 | grep -oE '[0-9]+')
-VN=$(grep -oE 'versionName = "[^"]+"' "$MODULE_DIR/app/build.gradle.kts" | head -1 | sed 's/.*"\(.*\)"/\1/')
-OUT="${2:-$MODULE_DIR/app/build/outputs/zygisk/kdkit-zygisk-${VN}.zip}"
+VC="$(grep -oE 'versionCode = [0-9]+' "$MODULE_DIR/app/build.gradle.kts" | head -1 | grep -oE '[0-9]+')"
+VN="$(grep -oE 'versionName = "[^"]+"' "$MODULE_DIR/app/build.gradle.kts" | head -1 | sed 's/.*"\(.*\)"/\1/')"
+OUT="${2:-$MODULE_DIR/app/build/outputs/zygisk/KdKit-zygisk-${VN}.zip}"
+# 之后要 `cd "$STAGE"` 打包，相对路径会解析错（zip 报 No such file or directory），先转绝对路径。
+case "$OUT" in /*) ;; *) OUT="$PWD/$OUT" ;; esac
+
+# ---------- NDK ----------
+find_ndk() {
+  local cand
+  for cand in "${ANDROID_NDK_HOME:-}" "${ANDROID_NDK_ROOT:-}" "${ANDROID_NDK:-}"; do
+    [ -n "$cand" ] && [ -d "$cand" ] && { printf '%s\n' "$cand"; return 0; }
+  done
+  for base in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/Library/Android/sdk" "$HOME/Android/Sdk"; do
+    [ -n "$base" ] && [ -d "$base/ndk" ] || continue
+    if [ -d "$base/ndk/29.0.14033849" ]; then
+      cand="$base/ndk/29.0.14033849"
+    else
+      cand="$(ls -d "$base"/ndk/* 2>/dev/null | sort -V | tail -1 || true)"
+    fi
+    [ -n "$cand" ] && [ -d "$cand" ] && { printf '%s\n' "$cand"; return 0; }
+  done
+  return 1
+}
+NDK="$(find_ndk || true)"
+if [ -z "$NDK" ]; then
+  echo "找不到 Android NDK（设置 ANDROID_NDK_HOME，或把 NDK 放在 \$ANDROID_HOME/ndk/）" >&2
+  exit 1
+fi
+CXX="$(ls "$NDK"/toolchains/llvm/prebuilt/*/bin/aarch64-linux-android24-clang++ 2>/dev/null | head -1 || true)"
+if [ -z "$CXX" ]; then
+  echo "NDK 里没有 aarch64-linux-android24-clang++：$NDK" >&2
+  exit 1
+fi
+NM="$(ls "$NDK"/toolchains/llvm/prebuilt/*/bin/llvm-nm 2>/dev/null | head -1 || true)"
 
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
+# ---------- 1. 编译 Zygisk loader ----------
+ZYG="$MODULE_DIR/zygisk"
+SO="$STAGE/libkdkit_zygisk.so"
+echo "[zygisk] NDK   : $NDK"
+echo "[zygisk] compile loader ..."
+"$CXX" -shared -fPIC -std=c++20 -O2 -static-libstdc++ \
+  -I"$ZYG/native/include" -I"$ZYG" \
+  "$ZYG/native/kdkit_zygisk.cpp" \
+  "$ZYG/native/art_symbols.cpp" \
+  "$ZYG/native/lsplant_bridge.cpp" \
+  "$ZYG/native/artmethod_hook.cpp" \
+  "$ZYG/native/inline_hook.cpp" \
+  "$ZYG/native/third_party/liblzma-android.a" \
+  -o "$SO" -llog -lz -ldl
+if [ -n "$NM" ]; then
+  # 入口符号必须在；项目内部符号不能是未定义（踩过：漏编 inline_hook.cpp 导致
+  # zygiskdlopen 报 cannot locate symbol "kdkit_inline_hook_probe"）。
+  "$NM" -D --defined-only "$SO" | grep -q 'zygisk_module_entry' \
+    || { echo "loader 缺少 zygisk_module_entry" >&2; exit 1; }
+  if "$NM" -D --undefined-only "$SO" | grep -qE 'kdkit_|lsplant|shadowhook'; then
+    echo "loader 里有未定义的项目符号：" >&2
+    "$NM" -D --undefined-only "$SO" | grep -E 'kdkit_|lsplant|shadowhook' >&2
+    exit 1
+  fi
+fi
+
+# ---------- 2. 组装模块 ----------
+mkdir -p "$STAGE/zygisk" "$STAGE/META-INF/com/google/android"
+mv "$SO" "$STAGE/zygisk/arm64-v8a.so"
 cp "$APK" "$STAGE/kdkit.apk"
 
 cat > "$STAGE/module.prop" <<PROP
-id=kdkit
-name=KdKit
+id=kdkit_zygisk
+name=KdKit Zygisk
 version=${VN} (${VC})
 versionCode=${VC}
 author=xalor
-description=KdKit —— 快对作业增强（现代 libxposed 模块）。刷入后自动安装 APK 并注册到 Vector / LSPosed。
+description=KdKit —— 快对（com.kuaiduizuoye.scan）的 Zygisk 自给自足增强模块：去广告、会员推广清理、视频讲解等 54 个功能
 PROP
 
 cat > "$STAGE/customize.sh" <<'SH'
 #!/system/bin/sh
-# 不设 SKIPUNZIP：让 Magisk 自己把 zip 里的文件（含 kdkit.apk）解压到 $MODPATH。
-# 之前设了 SKIPUNZIP=1 再自己 unzip，设备上只留下一个空的 update 标记 ——
-# Android 自带 unzip 对 pattern 参数的支持不可靠（2026-12-07 实测）。
-
-ui_print "- KdKit: 安装 APK"
-
-if [ -f "$MODPATH/kdkit.apk" ]; then
-  pm install -r -d "$MODPATH/kdkit.apk" >/dev/null 2>&1 \
-    && ui_print "- KdKit: APK 已安装" \
-    || ui_print "! KdKit: pm install 失败（可开机后在文件管理器里手动安装 $MODPATH/kdkit.apk）"
-else
-  ui_print "! KdKit: 模块包里没有 kdkit.apk（MODPATH=${MODPATH}）"
+# Magisk / KernelSU 通用：解压后设置权限。不安装额外 APK —— loader 直接从
+# 模块目录读 kdkit.apk，设置界面可选装同版本的独立 KdKit APK。
+ui_print "- KdKit Zygisk: 安装 loader 与 kdkit.apk"
+if command -v set_perm_recursive >/dev/null 2>&1; then
+  set_perm_recursive "$MODPATH" 0 0 0755 0644
+  set_perm "$MODPATH/zygisk/arm64-v8a.so" 0 0 0644
 fi
-
-mkdir -p /data/adb/kdkit
-ui_print "- KdKit: 模块已就位，重启后生效"
+ui_print "- KdKit Zygisk: 已就位，重启后生效（需 Magisk 内置 Zygisk / ZygiskNext / ReZygisk）"
 SH
 chmod 755 "$STAGE/customize.sh"
 
-cat > "$STAGE/service.sh" <<'SH'
-#!/system/bin/sh
-# 开机后（late_start service）确保 KdKit 在 Vector / LSPosed 里是 enabled 且 scope 含快对。
-# 只做"修正"，不改用户其它设置；找不到框架就静默退出，不影响开机。
-MODDIR="${0%/*}"
-until [ "$(getprop sys.boot_completed)" = "1" ]; do sleep 5; done
-sleep 5
-
-DB=/data/adb/lspd/config/modules_config.db
-PKG=io.github.xalor888.kdkit
-SCOPE=com.kuaiduizuoye.scan
-
-if [ ! -f "$DB" ]; then
-  log -t KdKit "no lspd db, skip"
-  exit 0
-fi
-
-APK=$(pm path "$PKG" 2>/dev/null | sed 's/package://' | tr -d '\r')
-if [ -z "$APK" ]; then
-  log -t KdKit "module apk not installed"
-  exit 0
-fi
-
-# 模块没登记过就插一条；登记过就把 apk_path 校正成当前路径（重装后路径会变）。
-MID=$(sqlite3 "$DB" "select mid from modules where module_pkg_name='$PKG';" 2>/dev/null)
-if [ -z "$MID" ]; then
-  sqlite3 "$DB" "insert into modules(module_pkg_name, apk_path, enabled, auto_include) values('$PKG','$APK',1,1);" 2>/dev/null
-  MID=$(sqlite3 "$DB" "select mid from modules where module_pkg_name='$PKG';" 2>/dev/null)
-  log -t KdKit "registered module mid=$MID"
-else
-  sqlite3 "$DB" "update modules set apk_path='$APK', enabled=1 where mid=$MID;" 2>/dev/null
-fi
-
-if [ -n "$MID" ]; then
-  N=$(sqlite3 "$DB" "select count(*) from scope where mid=$MID and app_pkg_name='$SCOPE';" 2>/dev/null)
-  [ "${N:-0}" = "0" ] && sqlite3 "$DB" "insert into scope(mid, app_pkg_name, user_id) values($MID,'$SCOPE',0);" 2>/dev/null
-fi
-log -t KdKit "service.sh done mid=$MID"
-SH
-chmod 755 "$STAGE/service.sh"
-
-cat > "$STAGE/uninstall.sh" <<'SH'
-#!/system/bin/sh
-rm -rf /data/adb/kdkit
-SH
-chmod 755 "$STAGE/uninstall.sh"
-
-mkdir -p "$STAGE/META-INF/com/google/android"
 cat > "$STAGE/META-INF/com/google/android/updater-script" <<'SH'
 #MAGISK
 SH
@@ -133,7 +137,7 @@ OUTFD=$2
 ZIPFILE=$3
 
 mount /data 2>/dev/null
-[ -f /data/adb/magisk/util_functions.sh ] || { echo "! 需要 Magisk"; exit 1; }
+[ -f /data/adb/magisk/util_functions.sh ] || { echo "! 需要 Magisk v20.4+"; exit 1; }
 . /data/adb/magisk/util_functions.sh
 
 install_module
@@ -143,7 +147,15 @@ chmod 755 "$STAGE/META-INF/com/google/android/update-binary"
 
 mkdir -p "$(dirname "$OUT")"
 rm -f "$OUT"
-( cd "$STAGE" && zip -qr "$OUT" . -x '.*' )
+( cd "$STAGE" && zip -qrX "$OUT" . )
+rm -f "$STAGE/libkdkit_zygisk.so"
 
-echo "built: $OUT"
+echo ""
+echo "产物 : $OUT"
+echo "大小 : $(wc -c <"$OUT" | tr -d ' ') bytes"
+if command -v sha256sum >/dev/null 2>&1; then
+  echo "SHA256: $(sha256sum "$OUT" | awk '{print $1}')"
+else
+  echo "SHA256: $(shasum -a 256 "$OUT" | awk '{print $1}')"
+fi
 unzip -l "$OUT"

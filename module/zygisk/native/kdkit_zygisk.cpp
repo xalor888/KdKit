@@ -20,6 +20,7 @@
 #include <android/log.h>
 #include <dirent.h>
 #include <fcntl.h>
+#include <limits.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <zlib.h>
@@ -35,12 +36,13 @@ extern "C" jint kdkit_register_natives(JNIEnv *, jclass);
 extern "C" void kdkit_set_module_dir(const char *dir);
 extern "C" void kdkit_set_lib_dir(const char *dir);
 extern "C" void kdkit_start_artmethod_hook(JNIEnv *env);
+extern "C" bool kdkit_lsplant_ready();
 extern "C" void kdkit_set_data_dir(const char *dir);
 
 namespace {
 constexpr char kTag[] = "KdKitZygisk";
 constexpr char kPkg[] = "com.kuaiduizuoye.scan";
-constexpr char kModPath[] = "/data/adb/modules/kdkit_zygisk_skel";
+constexpr char kModPath[] = "/data/adb/modules/kdkit_zygisk";
 
 char *gApk = nullptr;
 size_t gApkLen = 0;
@@ -59,6 +61,42 @@ bool isTarget(JNIEnv *env, jstring name) {
     bool hit = strncmp(s, kPkg, n) == 0 && (s[n] == '\0' || s[n] == ':');
     env->ReleaseStringUTFChars(name, s);
     return hit;
+}
+
+// 放宽 hidden API 限制：Zygisk 注入的模块 dex 不属于框架，反射
+// `Process.killProcessQuiet` 这类 hidden 方法会被拦（ExitGuard 从 5 条变 4 条，
+// 2026-12-27 实测）。LSPosed 框架会自动给模块豁免；Zygisk 路径要自己设。
+void exemptHiddenApi(JNIEnv *env) {
+    jclass vm = env->FindClass("dalvik/system/VMRuntime");
+    if (!vm) { env->ExceptionClear(); return; }
+    jmethodID get = env->GetStaticMethodID(vm, "getRuntime", "()Ldalvik/system/VMRuntime;");
+    jmethodID set = env->GetMethodID(vm, "setHiddenApiExemptions", "([Ljava/lang/String;)V");
+    if (!get || !set) { env->ExceptionClear(); return; }
+    jobject rt = env->CallStaticObjectMethod(vm, get);
+    jclass str = env->FindClass("java/lang/String");
+    jobjectArray arr = env->NewObjectArray(1, str, env->NewStringUTF("L"));
+    env->CallVoidMethod(rt, set, arr);
+    if (env->ExceptionCheck()) {
+        env->ExceptionClear();
+        __android_log_print(ANDROID_LOG_WARN, kTag, "hidden api exemption failed");
+    } else {
+        __android_log_print(ANDROID_LOG_INFO, kTag, "hidden api exemptions set");
+    }
+}
+
+// 把 Java 侧挂起的异常打成一行日志。`ExceptionDescribe()` 在 app 进程里写
+// stdout/stderr，logcat 里看不到 —— attach 里任何一步失败都会变成静默空转。
+void logPendingException(JNIEnv *env, const char *where) {
+    if (!env->ExceptionCheck()) return;
+    jthrowable ex = env->ExceptionOccurred();
+    env->ExceptionClear();
+    jclass tc = env->FindClass("java/lang/Throwable");
+    jmethodID ts = tc ? env->GetMethodID(tc, "toString", "()Ljava/lang/String;") : nullptr;
+    jstring js = (ts && ex) ? static_cast<jstring>(env->CallObjectMethod(ex, ts)) : nullptr;
+    const char *cs = js ? env->GetStringUTFChars(js, nullptr) : nullptr;
+    __android_log_print(ANDROID_LOG_ERROR, kTag, "%s threw: %s", where, cs ? cs : "?");
+    if (cs) env->ReleaseStringUTFChars(js, cs);
+    if (env->ExceptionCheck()) env->ExceptionClear();
 }
 
 // 按 dirfd + 名字读整个文件。pre 阶段用（root 权限，能读 /data/adb）。
@@ -150,7 +188,18 @@ public:
         }
         target_ = true;
         modDir_ = api_->getModuleDir();
-        kdkit_set_module_dir(kModPath);
+        {
+            char fdpath[64];
+            char resolved[PATH_MAX];
+            snprintf(fdpath, sizeof(fdpath), "/proc/self/fd/%d", modDir_);
+            ssize_t n = readlink(fdpath, resolved, sizeof(resolved) - 1);
+            if (n > 0) {
+                resolved[n] = '\0';
+                kdkit_set_module_dir(resolved);
+            } else {
+                kdkit_set_module_dir(kModPath);
+            }
+        }
         __android_log_print(ANDROID_LOG_INFO, kTag, "preAppSpecialize hit: uid=%d moduleDir=%d",
                             (int) args->uid, modDir_);
         gApk = readAt(modDir_, "kdkit.apk", &gApkLen);
@@ -213,6 +262,7 @@ public:
         }
         __android_log_print(ANDROID_LOG_INFO, kTag, "post: dataDir=%s", dataDir);
         kdkit_set_data_dir(dataDir);   // video_explain_unlock 开关 prefs 的目录
+        exemptHiddenApi(env_);
 
         // ① 依赖库：从 APK 的 lib/arm64-v8a/ 解出来，落到 app 自己的 files 目录。
         char libDir[512];
@@ -268,7 +318,7 @@ public:
         // 遇到 null 就**静默跳过后面所有 dex**（实测：`classes3.dex` 里的
         // `XposedInterface` 因此加载不到，报 `NoClassDefFoundError`）。
         struct DexBuf { char *buf; size_t len; };
-        std::vector<DexBuf> dexes;
+        std::vector<DexBuf> allDexes;
         for (int i = 1; i <= 8; ++i) {
             char name[32];
             if (i == 1) snprintf(name, sizeof(name), "classes.dex");
@@ -278,42 +328,74 @@ public:
             __android_log_print(ANDROID_LOG_INFO, kTag, "  dex %s -> %p (%zu)", name,
                                 (void *) dbuf, dlen);
             if (!dbuf) continue;
-            dexes.push_back({dbuf, dlen});
+            allDexes.push_back({dbuf, dlen});
         }
-        __android_log_print(ANDROID_LOG_INFO, kTag, "dex count=%zu", dexes.size());
+        // **含有 ZygiskEntry 的 dex 必须最后加载**（成为最终 loader）。
+        //
+        // 实测 2.0.4（未开 R8）：KdKit 自己的类在 classes3.dex，而它依赖的
+        // `kotlin.jvm.internal.Intrinsics` 在 classes4.dex。我们逐个 dex 建
+        // InMemoryDexClassLoader 父子链，后加载的能看到先加载的；若按原顺序
+        // classes3 在 classes4 之前，ZygiskEntry 的 defining loader 看不到 Kotlin
+        // 标准库 ⇒ `CallStaticVoidMethod(attach)` 静默抛 NoClassDefFoundError。
+        // 把 ZygiskEntry 所在 dex 挪到最后，让它继承前面所有 dex（Kotlin/AndroidX/
+        // libxposed 都在父链上），同时它自己仍然能被 loadClass 直接找到。
+        auto hasZygiskEntry = [](const DexBuf &d) -> bool {
+            static const char kMarker[] = "Ldev/xalor/kdkit/zygisk/ZygiskEntry;";
+            const size_t m = sizeof(kMarker) - 1;
+            if (d.len < m) return false;
+            for (size_t i = 0; i + m <= d.len; ++i) {
+                if (memcmp(d.buf + i, kMarker, m) == 0) return true;
+            }
+            return false;
+        };
+        for (size_t di = 0; di < allDexes.size(); ++di) {
+            __android_log_print(ANDROID_LOG_INFO, kTag, "  dex[%zu] size=%zu marker=%d",
+                                di, allDexes[di].len, hasZygiskEntry(allDexes[di]) ? 1 : 0);
+        }
+        std::vector<DexBuf> dexes;
+        for (const auto &d : allDexes) if (!hasZygiskEntry(d)) dexes.push_back(d);
+        for (const auto &d : allDexes) if (hasZygiskEntry(d)) dexes.push_back(d);
+        __android_log_print(ANDROID_LOG_INFO, kTag, "dex count=%zu order=%p,%p,%p,%p", dexes.size(),
+                            dexes.size() > 0 ? (void *) dexes[0].buf : nullptr,
+                            dexes.size() > 1 ? (void *) dexes[1].buf : nullptr,
+                            dexes.size() > 2 ? (void *) dexes[2].buf : nullptr,
+                            dexes.size() > 3 ? (void *) dexes[3].buf : nullptr);
         if (dexes.empty()) {
             __android_log_print(ANDROID_LOG_ERROR, kTag, "no dex in apk");
             return;
         }
-        // **逐个 dex 建 loader，串联成父子链**。
+        // **一次性把全部 dex 传给 InMemoryDexClassLoader**。
         //
-        // 为什么不一次传数组：实测 `InMemoryDexClassLoader(ByteBuffer[], parent)`
-        // 在这个 ROM 上只让**前两个 dex** 的类可见 ——
-        // `Hooks`（classes.dex）能加载，`ZygiskXposed`（classes3.dex）报
-        // `NoClassDefFoundError`。逐个建 loader 再串起来是确定可行的。
+        // 不能逐个 dex 串父子链：实际 APK（未 minify）的 dex 布局里，KdKit 自己的类
+        // （classes3.dex）依赖 kotlin stdlib（classes4.dex），但 kotlin/Function 又被
+        // 分到了 classes3.dex —— 两个 dex 互相依赖，父子链无论谁在前都有一个方向看不见
+        // （实测 Function1 找不到 superinterface → NoClassDefFoundError）。
+        // 单个 InMemoryDexClassLoader(ByteBuffer[], parent) 内部是一个 DexPathList，
+        // 所有 dex 互相可见，和正常安装的 PathClassLoader 多 dex 行为一致。
+        jobjectArray bufs = env_->NewObjectArray(static_cast<jsize>(dexes.size()), bbClass, nullptr);
+        for (size_t i = 0; i < dexes.size(); ++i) {
+            jobject bb = env_->CallStaticObjectMethod(bbClass, alloc, (jint) dexes[i].len);
+            void *addr = env_->GetDirectBufferAddress(bb);
+            if (addr) memcpy(addr, dexes[i].buf, dexes[i].len);
+            env_->SetObjectArrayElement(bufs, i, bb);
+            env_->DeleteLocalRef(bb);
+            free(dexes[i].buf);
+        }
         jobject loader = env_->CallStaticObjectMethod(
             env_->FindClass("java/lang/ClassLoader"),
             env_->GetStaticMethodID(env_->FindClass("java/lang/ClassLoader"),
                                     "getSystemClassLoader", "()Ljava/lang/ClassLoader;"));
-        for (size_t i = 0; i < dexes.size(); ++i) {
-            jobject bb = env_->CallStaticObjectMethod(bbClass, alloc, (jint) dexes[i].len);
-            void *addr = env_->GetDirectBufferAddress(bb);
-            memcpy(addr, dexes[i].buf, dexes[i].len);
-            free(dexes[i].buf);
-
-            jobjectArray one = env_->NewObjectArray(1, bbClass, bb);
-            jclass imdcl = env_->FindClass("dalvik/system/InMemoryDexClassLoader");
-            jmethodID ctor = env_->GetMethodID(imdcl, "<init>",
-                                              "([Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V");
-            jobject next = env_->NewObject(imdcl, ctor, one, loader);
-            if (!next || env_->ExceptionCheck()) {
-                env_->ExceptionDescribe();
-                env_->ExceptionClear();
-                __android_log_print(ANDROID_LOG_WARN, kTag, "dex %zu 建 loader 失败，跳过", i);
-                continue;
-            }
-            loader = next;
-            __android_log_print(ANDROID_LOG_INFO, kTag, "  loader[%zu] ok", i);
+        jclass imdcl = env_->FindClass("dalvik/system/InMemoryDexClassLoader");
+        jmethodID ctor = env_->GetMethodID(imdcl, "<init>",
+                                          "([Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V");
+        jobject combined = env_->NewObject(imdcl, ctor, bufs, loader);
+        if (combined && !env_->ExceptionCheck()) {
+            loader = combined;
+            __android_log_print(ANDROID_LOG_INFO, kTag, "combined InMemoryDexClassLoader: %zu dexes", dexes.size());
+        } else {
+            env_->ExceptionDescribe();
+            env_->ExceptionClear();
+            __android_log_print(ANDROID_LOG_ERROR, kTag, "combined InMemoryDexClassLoader failed");
         }
         env_->ReleaseStringUTFChars(args->app_data_dir, dataDir);
 
@@ -336,15 +418,18 @@ public:
             return;
         }
         env_->CallStaticVoidMethod(ec, attach, env_->NewStringUTF(kPkg));
-        if (env_->ExceptionCheck()) {
-            env_->ExceptionDescribe();
-            env_->ExceptionClear();
-        }
+        logPendingException(env_, "ZygiskEntry.attach");
         __android_log_print(ANDROID_LOG_INFO, kTag, "attach done");
 
-        // ArtMethod entry_point_ hook：不碰代码页，绕开 shadowhook 的 ±128MB 分支岛。
-        // 起后台线程等目标类加载完再装（这个阶段 app 的类还没加载）。
-        kdkit_start_artmethod_hook(env_);
+        // ArtMethod entry_point_ 硬桩是 LSPlant 不可用时的兜底（只覆盖视频讲解门控）。
+        // LSPlant 初始化成功时 HookCore 会装全部 54 个功能；硬桩再抢同一些方法会让
+        // LSPlant 后续 Hook 返回 null（Skip duplicate hook），必须跳过。
+        if (kdkit_lsplant_ready()) {
+            __android_log_print(ANDROID_LOG_INFO, kTag, "LSPlant ready: skip ArtMethod fallback (full HookCore path)");
+        } else {
+            __android_log_print(ANDROID_LOG_WARN, kTag, "LSPlant not ready: start ArtMethod fallback (video gate only)");
+            kdkit_start_artmethod_hook(env_);
+        }
 
         // 注意：这里**不**设 DLCLOSE_MODULE_LIBRARY。
         // 桩函数 kdkit_stub_ret_false 就在本模块 .so 的 .text 里，dlclose 之后

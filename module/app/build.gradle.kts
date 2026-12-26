@@ -34,8 +34,8 @@ android {
         applicationId = "io.github.xalor888.kdkit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 76
-        versionName = "2.0.4"
+        versionCode = 77
+        versionName = "2.0.5"
     }
 
     buildFeatures {
@@ -123,8 +123,19 @@ android {
 
 dependencies {
     // libxposed：现代模块 API（102 = LSPosed 当前 API 等级）。
-    // compileOnly：类由框架在运行时提供，不进 APK。
-    compileOnly("io.github.libxposed:api:102.0.0")
+    //
+    // 默认 compileOnly：类由框架在运行时提供。**不能**无条件打进发布 APK ——
+    // LSPatch / Vector / LSPosed 检测到模块自带 Xposed API 类会拒绝加载
+    // （`The Xposed API classes are compiled into io.github.xalor888.kdkit`，2026-12-27 实测）。
+    //
+    // Zygisk 自给自足路径没有框架提供这些类，所以打 Zygisk 模块 zip 时用
+    // `-Pkdkit.zygiskApi=true` 单独构建一份内嵌 API 的 APK（只放进 zip 里的 kdkit.apk，
+    // 不作为 Release 的 KdKit-<版本>.apk 发布）。
+    if ((project.findProperty("kdkit.zygiskApi") as String?)?.toBoolean() == true) {
+        implementation("io.github.libxposed:api:102.0.0")
+    } else {
+        compileOnly("io.github.libxposed:api:102.0.0")
+    }
 
     // libxposed service：**设置应用侧**写远程配置的官方通道。
     // 它是普通 implementation（不是 compileOnly）：`XposedServiceHelper` / `RemotePreferences`

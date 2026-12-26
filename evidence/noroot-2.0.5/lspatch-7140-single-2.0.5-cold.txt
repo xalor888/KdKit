@@ -1,0 +1,1242 @@
+--------- beginning of main
+12-27 02:48:36.081   929   929 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-27 02:48:36.083   674   674 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 02:48:36.083   674   674 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 02:48:36.083   674   674 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 02:48:36.083   674   674 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 02:48:36.083   674   674 W IPCThreadState: Sending oneway calls to frozen process.
+12-27 02:48:36.086   674   702 I system_server: AssetManager2(0xb4000073aa27efb8) locale list changing from [] to [en-US]
+12-27 02:48:36.092  1551 14332 I AiAiEcho: AppIndexer Package:[com.kuaiduizuoye.scan] UserProfile:[0] Enabled:[true].
+12-27 02:48:36.092  1551 14332 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.kuaiduizuoye.scan], userId:[0], reason:[package is updated.].
+12-27 02:48:36.101   674   739 W ParceledListSlice: Element #26 is 20784 bytes.
+12-27 02:48:36.101   674   739 W ParceledListSlice: Element #27 is 20820 bytes.
+12-27 02:48:36.101   674  1909 W ParceledListSlice: Element #28 is 20960 bytes.
+12-27 02:48:36.101   674  1909 W ParceledListSlice: Element #29 is 21048 bytes.
+12-27 02:48:36.101   674  1909 W ParceledListSlice: Element #30 is 20684 bytes.
+12-27 02:48:36.105  1551  2048 I AiAiEcho: EchoSearch: WidgetFetcherImpl is initialized with [34] widgets [reason=package added for userId: 0]
+--------- beginning of system
+12-27 02:48:36.105   674  1922 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.105   674  1904 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.106   674   739 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.106   674   739 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.107  1064  1250 D ImsResolver: maybeAddedImsService, packageName: com.kuaiduizuoye.scan
+12-27 02:48:36.107  1064  1250 V ImsResolver: searchForImsServices: package=com.kuaiduizuoye.scan, users=[UserHandle{0}]
+12-27 02:48:36.107  1064  1250 V ImsResolver: searchForImsServices: package=com.kuaiduizuoye.scan, users=[UserHandle{0}]
+12-27 02:48:36.116  1064  1064 W VvmPkgInstalledRcvr: carrierVvmPkgAdded: carrier vvm packages doesn't contain com.kuaiduizuoye.scan
+12-27 02:48:36.121  1064  1252 I SatelliteAppTracker: onPackageModified : com.kuaiduizuoye.scan
+12-27 02:48:36.121  1066  2002 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-27 02:48:36.121   929   929 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-27 02:48:36.121   674   856 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-27 02:48:36.123  1066  2002 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-27 02:48:36.125   674   674 D AppSearchAppsIndexerManagerS: userid in package receiver: 10228
+12-27 02:48:36.125  1064  1064 D CarrierSvcBindHelper: onPackageModified: com.kuaiduizuoye.scan
+12-27 02:48:36.127  1064  1064 D CarrierSvcBindHelper: No carrier app for: 0
+12-27 02:48:36.127  1066  1130 W HWUI    : Image decoding logging dropped!
+12-27 02:48:36.128  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: 快对AI sectionName: …
+12-27 02:48:36.128  1066  1066 D AllAppsStore: setApps: apps.length=19
+12-27 02:48:36.128  1066  1066 D AllAppsStore: notifyUpdate: notifying listeners
+12-27 02:48:36.128  1066  1066 D ActivityAllAppsContainerView: onAppsUpdated; number of apps: 19
+12-27 02:48:36.128   674   960 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-27 02:48:36.128  1066  1066 D ActivityAllAppsContainerView: rebindAdapters: force: false
+12-27 02:48:36.128  1066  1066 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+12-27 02:48:36.128  1066  1066 D StatsLog: LAUNCHER_ALLAPPS_COUNT
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: … with appInfoTitle: 快对AI
+12-27 02:48:36.128  1066  1066 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: … with appInfoTitle: 快对AI
+12-27 02:48:36.129  1066  1066 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+12-27 02:48:36.129  1066  1130 I s.nexuslauncher: AssetManager2(0xb4000073aa2d7118) locale list changing from [] to [en-US]
+12-27 02:48:36.132  1066  1130 W HWUI    : Image decoding logging dropped!
+12-27 02:48:36.143  1317  1330 I PermissionControllerServiceImpl: Updating user sensitive for uid 10228
+12-27 02:48:36.149   674  1586 I system_server: AssetManager2(0xb4000073aa2e80f8) locale list changing from [] to [en-US]
+12-27 02:48:36.150  1064  1064 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-27 02:48:36.150   674  1904 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10147, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.150   674  1904 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.151   674  1904 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.151   674  1904 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.151   674  1904 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.151   674   880 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 (has extras) }
+12-27 02:48:36.151   674   880 D ShortcutService: changing package: com.kuaiduizuoye.scan userId=0
+12-27 02:48:36.152   674  1904 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.153  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Settings sectionName: S
+12-27 02:48:36.154  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Photos sectionName: P
+12-27 02:48:36.154  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Battery sectionName: B
+12-27 02:48:36.154  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Chrome sectionName: C
+12-27 02:48:36.154  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Gmail sectionName: G
+12-27 02:48:36.154  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Drive sectionName: D
+12-27 02:48:36.154  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Clock sectionName: C
+12-27 02:48:36.154  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Contacts sectionName: C
+12-27 02:48:36.155  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Calendar sectionName: C
+12-27 02:48:36.155  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Maps sectionName: M
+12-27 02:48:36.155  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: YouTube Music sectionName: Y
+12-27 02:48:36.155  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: YouTube sectionName: Y
+12-27 02:48:36.155  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Google sectionName: G
+12-27 02:48:36.155  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Android System Intelligence sectionName: A
+12-27 02:48:36.156  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Digital Wellbeing sectionName: D
+12-27 02:48:36.156  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: Conversations sectionName: C
+12-27 02:48:36.164  1317  1330 I PermissionControllerServiceImpl: Updating user sensitive for uid 10228
+12-27 02:48:36.193   460   534 I netd    : tetherGetStats() -> {[]} <0.24ms>
+12-27 02:48:36.207   674  1910 W ActivityTaskManager: callingPackage for (uid=0, pid=14341) has no WPC
+12-27 02:48:36.208   674  1910 I system_server: AssetManager2(0xb4000073aa27e978) locale list changing from [] to [en-US]
+12-27 02:48:36.208   674  1910 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10228, packageName = null, attributionTag = null, token = android.os.Binder@f646be4, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-27 02:48:36.209   674  1910 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-27 02:48:36.209   674  1910 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-27 02:48:36.209   674  1910 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-27 02:48:36.209   674  1910 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-27 02:48:36.210  1064  1250 D ImsResolver: maybeAddedImsService, packageName: com.kuaiduizuoye.scan
+12-27 02:48:36.210  1064  1250 V ImsResolver: searchForImsServices: package=com.kuaiduizuoye.scan, users=[UserHandle{0}]
+12-27 02:48:36.212  1064  1250 V ImsResolver: searchForImsServices: package=com.kuaiduizuoye.scan, users=[UserHandle{0}]
+12-27 02:48:36.215   674  3470 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+12-27 02:48:36.224  1066  1130 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.kuaiduizuoye.scan], user=UserHandle{0}
+12-27 02:48:36.230   674  1910 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-27 02:48:36.233   523  1170 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-27 02:48:36.254   674  3470 W SignedPackage: Cannot get ApplicationInfo for package: com.google.android.devicelockcontroller
+12-27 02:48:36.260  1222 14298 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 xflg=0x4 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-27 02:48:36.264   674  1910 V SplashScreenExceptionList: SplashScreen checking exception for package com.kuaiduizuoye.scan (target sdk:30) -> false
+12-27 02:48:36.279  1064  1064 D SatelliteController: packageStateChanged: package:com.kuaiduizuoye.scan DefaultSmsPackageName:com.google.android.apps.messaging
+12-27 02:48:36.280  1646 14178 I gle.android.gms: AssetManager2(0xb4000073aa26d678) locale list changing from [] to [en-US]
+12-27 02:48:36.280  1064  1064 V SatelliteController: Neither SMS or SatelliteGateway package
+12-27 02:48:36.282  1066  1130 W HWUI    : Image decoding logging dropped!
+12-27 02:48:36.290   929  1041 V WindowManagerShell: Transition requested (#81): android.os.BinderProxy@92beb01 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=122 effectiveUid=10228 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.kuaiduizuoye.scan/.AliasActivityDefault } baseActivity=ComponentInfo{com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.activity.init.InitActivity} topActivity=ComponentInfo{com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.activity.init.InitActivity} origActivity=ComponentInfo{com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.AliasActivityDefault} realActivity=ComponentInfo{com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.activity.init.InitActivity} numActivities=1 lastActiveTime=4774812 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d138da6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{ae013e7 com.kuaiduizuoye.scan.AliasActivityDefault} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 128 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 81 }
+12-27 02:48:36.291   929  1041 D ShellSplitScreen: logExit: no-op, mLoggerSessionId is null
+12-27 02:48:36.290   674  1910 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=com.kuaiduizuoye.scan/.AliasActivityDefault} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-27 02:48:36.340  1064  1064 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-27 02:48:36.341   674   689 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10147, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.345   929  1154 I ndroid.systemui: AssetManager2(0xb4000073aa29c798) locale list changing from [] to [en-US]
+12-27 02:48:36.366   674   689 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.366   674   689 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.366   674   689 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.366   674   689 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.366   674   689 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-27 02:48:36.366  1064  1064 D SatelliteAccessController: Current default SMS app:ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.shared.receiver.SmsDeliverReceiver}
+12-27 02:48:36.366  1064  1064 D SatelliteController: getSelectedSatelliteSubId: subId=-1
+12-27 02:48:36.366  1064  1064 D SatelliteAccessController: supportedMsgApps:com.google.android.apps.messaging
+12-27 02:48:36.375   929  1155 W HWUI    : Image decoding logging dropped!
+12-27 02:48:36.378  1066  1066 W SplitSelectStateCtor: Missing session instanceIds
+12-27 02:48:36.378  1066  1066 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-27 02:48:36.378  1066  1130 W HWUI    : Image decoding logging dropped!
+12-27 02:48:36.379  1066  1130 D AlphabeticIndexCompat: computeSectionName: cs: 快对AI sectionName: …
+12-27 02:48:36.379   929  1041 W Looper  : Slow dispatch took 88ms wmshell.main app=com.android.systemui main=false group=FOREGROUND h=android.os.Handler c=com.android.wm.shell.transition.Transitions$ShellTransitionImpl$$ExternalSyntheticLambda1@150e3fb m=0
+12-27 02:48:36.379   929  1041 W Looper  : Slow delivery took 31ms wmshell.main app=com.android.systemui main=false group=FOREGROUND h=android.os.Handler c=null m=16
+12-27 02:48:36.380   929  1155 W HWUI    : Image decoding logging dropped!
+12-27 02:48:36.383   523   523 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-27 02:48:36.396   929  1041 W Looper  : Drained
+12-27 02:48:36.406   929  1155 D SplashScreenView: Build android.window.SplashScreenView{945c065 V.E...... ......ID 0,0-0,0}
+12-27 02:48:36.406   929  1155 D SplashScreenView: Icon: view: android.widget.ImageView{66fe13a V.ED..... ......I. 0,0-0,0 #1020542 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@11ec1eb size: 420
+12-27 02:48:36.406   929  1155 D SplashScreenView: Branding: view: android.view.View{ff05b48 G.ED..... ......I. 0,0-0,0 #1020541 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-27 02:48:36.406  1066  1066 D AllAppsStore: setApps: apps.length=19
+12-27 02:48:36.406  1066  1066 D AllAppsStore: notifyUpdate: notifying listeners
+12-27 02:48:36.406  1066  1066 D ActivityAllAppsContainerView: onAppsUpdated; number of apps: 19
+12-27 02:48:36.406  1066  1066 D ActivityAllAppsContainerView: rebindAdapters: force: false
+12-27 02:48:36.406  1066  1066 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+12-27 02:48:36.406  1066  1066 D StatsLog: LAUNCHER_ALLAPPS_COUNT
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: … with appInfoTitle: 快对AI
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: … with appInfoTitle: 快对AI
+12-27 02:48:36.407  1066  1066 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+12-27 02:48:36.412   929  1041 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=527
+12-27 02:48:36.435   674   960 D CoreBackPreview: Window{e5d63a8 u0 Splash Screen com.kuaiduizuoye.scan}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@66d0666, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-27 02:48:36.447   674   684 I system_server: Background concurrent mark compact GC freed 18MB AllocSpace bytes, 31(852KB) LOS objects, 42% free, 32MB/56MB, paused 3.422ms,1.608ms total 421.920ms
+12-27 02:48:36.461   674   697 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10228, packageName = null, attributionTag = null, token = android.os.Binder@f646be4, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-27 02:48:36.493  1066  1066 D b/387844520: getOutlineOffsetX: measured width = 173, mNormalizedIconSize = 159, last updated width = 173
+12-27 02:48:36.504   674   697 D CompatChangeReporter: Compat change id reported: 135754954; UID 10228; state: ENABLED
+12-27 02:48:36.504   674   697 W ActivityManager: Slow operation: 53ms so far, now at startProcess: done starting proc!
+12-27 02:48:36.528   674   704 W ActivityManager: Slow operation: 67ms so far, now at startProcess: asking zygote to start proc
+12-27 02:48:36.528   674   704 D CompatChangeReporter: Compat change id reported: 143937733; UID 10228; state: ENABLED
+12-27 02:48:36.546  1646 14294 I Auth    : [SupervisedAccountIntentOperationV2] onHandleIntent: android.intent.action.PACKAGE_ADDED [CONTEXT service_id=42 ]
+12-27 02:48:36.550   674   694 V WindowManager: Sent Transition (#81) createdAt=12-27 02:48:36.209 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=122 effectiveUid=10228 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.kuaiduizuoye.scan/.AliasActivityDefault } baseActivity=ComponentInfo{com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.activity.init.InitActivity} topActivity=ComponentInfo{com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.activity.init.InitActivity} origActivity=ComponentInfo{com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.AliasActivityDefault} realActivity=ComponentInfo{com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.activity.init.InitActivity} numActivities=1 lastActiveTime=4774812 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{72e70ee Task{a8ca1bf #122 type=standard A=10228:com.kuaiduizuoye.scan}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{b42c98f com.kuaiduizuoye.scan.AliasActivityDefault} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 128 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 81 }
+12-27 02:48:36.550   674   694 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-27 02:48:36.558  1646 14294 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package com.kuaiduizuoye.scan [CONTEXT service_id=258 ]
+12-27 02:48:36.564   674   694 V WindowManager:     info={id=81 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-27 02:48:36.564   674   694 V WindowManager:         {WCT{RemoteToken{72e70ee Task{a8ca1bf #122 type=standard A=10228:com.kuaiduizuoye.scan}}} m=OPEN f=NONE leash=Surface(name=Task=122)/@0x1762ca2 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-27 02:48:36.564   674   694 V WindowManager:         {WCT{RemoteToken{a539f10 Task{bd0c314 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x78bb1d1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-27 02:48:36.564   674   694 V WindowManager:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{8acc5f showWhenLocked=false})/@0xd8a8f8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+12-27 02:48:36.564   674   694 V WindowManager:     ]}
+12-27 02:48:36.576   674   787 I system_server: AssetManager2(0xb4000073aa2a4ad8) locale list changing from [] to [en-US]
+12-27 02:48:36.577  1646 14316 W Dck     : Disable DCK module - Android debug build without fullaccess [CONTEXT service_id=289 ]
+12-27 02:48:36.577  1646 14316 W Dck     : Dck module not eligible for asynchronous downloading [CONTEXT service_id=289 ]
+12-27 02:48:36.578   674   787 I system_server: AssetManager2(0xb4000073aa27d9d8) locale list changing from [] to [en-US]
+12-27 02:48:36.580   674   881 D BackgroundInstallControlService: Package event received: 0
+12-27 02:48:36.580   674   856 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-27 02:48:36.580   674   856 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10228 package com.kuaiduizuoye.scan isStopped false
+12-27 02:48:36.583   929  2516 V WindowManagerShell: onTransitionReady(transaction=2894807965581)
+12-27 02:48:36.609   463   463 D Zygote  : Forked child process 14348
+12-27 02:48:36.625   929  1041 V WindowManagerShell: onTransitionReady (#81) android.os.BinderProxy@92beb01: {id=81 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-27 02:48:36.625   929  1041 V WindowManagerShell:         {m=OPEN f=NONE leash=Surface(name=Task=122)/@0x4408cd5 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-27 02:48:36.625   929  1041 V WindowManagerShell:         {m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xc230cea sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-27 02:48:36.625   929  1041 V WindowManagerShell:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{8acc5f showWhenLocked=false})/@0xfd7fbdb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+12-27 02:48:36.625   929  1041 V WindowManagerShell:     ]}
+12-27 02:48:36.625   929  1041 V WindowManagerShell: Playing animation for (#81) android.os.BinderProxy@92beb01@0
+12-27 02:48:36.627   929  1041 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-27 02:48:36.627   929  1041 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=81 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=122)/@0x4408cd5 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xc230cea sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{8acc5f showWhenLocked=false})/@0xfd7fbdb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}]}
+12-27 02:48:36.627   929  1041 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@32edae8 windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9161501, appThread = android.app.IApplicationThread$Stub$Proxy@8936fa6, debugName = overlayBackTransition }}
+12-27 02:48:36.627   929  1041 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@32f4de7, appThread = android.app.IApplicationThread$Stub$Proxy@c8abd94, debugName = LauncherToDream }}
+12-27 02:48:36.628   929  1041 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@14e003d, appThread = android.app.IApplicationThread$Stub$Proxy@e76e032, debugName = QuickstepLaunchHome }}
+12-27 02:48:36.628   929  1041 V WindowManagerShell:  Delegate animation for (#81) to null
+12-27 02:48:36.628   929  1041 V WindowManagerShell: start default transition animation, info = {id=81 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=122)/@0x4408cd5 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xc230cea sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{8acc5f showWhenLocked=false})/@0xfd7fbdb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}]}
+12-27 02:48:36.628   929  1041 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@78a2151 animAttr=0x13 type=OPEN isEntrance=false
+12-27 02:48:36.628   929  1041 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@19d0db6 animAttr=0x12 type=OPEN isEntrance=true
+12-27 02:48:36.629   929  1041 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@1140a6b
+12-27 02:48:36.629   929  1041 W Looper  : Slow delivery took 42ms wmshell.main app=com.android.systemui main=false group=TOP_APP h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@ad07ab7 m=0
+12-27 02:48:36.630   674   704 W ActivityManager: Slow operation: 169ms so far, now at startProcess: returned from zygote!
+12-27 02:48:36.630   674   704 W ActivityManager: Slow operation: 169ms so far, now at startProcess: done updating battery stats
+12-27 02:48:36.630   674   704 W ActivityManager: Slow operation: 169ms so far, now at startProcess: building log message
+12-27 02:48:36.630   674   704 I ActivityManager: Start proc 14348:com.kuaiduizuoye.scan/u0a228 for next-top-activity {com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.AliasActivityDefault}
+12-27 02:48:36.630   674   704 W ActivityManager: Slow operation: 169ms so far, now at startProcess: starting to update pids map
+12-27 02:48:36.660 14348 14348 I aiduizuoye.scan: Using CollectorTypeCMC GC.
+12-27 02:48:36.662 14348 14348 E aiduizuoye.scan: Not starting debugger since process cannot load the jdwp agent.
+12-27 02:48:36.664 14348 14348 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-27 02:48:36.666  1646 14294 I Blockstore: [DataStoreImpl] Keyless data not found or its IsLastInstallationData = false. [CONTEXT service_id=258 ]
+12-27 02:48:36.696   674   704 I ActivityManager: ProcessObserver broadcast disabled
+12-27 02:48:36.696   674   704 W ActivityManager: Slow operation: 236ms so far, now at startProcess: done updating pids map
+12-27 02:48:36.744  1568  1568 I fiis    : (REDACTED) O received %s
+12-27 02:48:36.778   929  1143 W Looper  : Slow delivery took 44ms wmshell.anim app=com.android.systemui main=false group=TOP_APP h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@9c5597f m=0
+12-27 02:48:36.788   929  1041 W Looper  : Drained
+12-27 02:48:36.788   929  1041 W Looper  : Slow dispatch took 91ms wmshell.main app=com.android.systemui main=false group=TOP_APP h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda1@adea989 m=0
+12-27 02:48:36.991   674  1909 W ActivityManager: Slow operation: 129ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+12-27 02:48:37.007   674   881 D BackgroundInstallControlService: Package event received: 0
+12-27 02:48:37.007   674   881 D BackgroundInstallControlService: Package event received: 0
+12-27 02:48:37.012   674   881 D BackgroundInstallControlService: Package event received: 0
+12-27 02:48:37.021   929  1041 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#81) android.os.BinderProxy@92beb01@0
+12-27 02:48:37.029   674   694 V WindowManager: Finish Transition (#81): created at 12-27 02:48:36.209 collect-started=0.052ms request-sent=80.828ms started=167.646ms ready=291.548ms sent=340.336ms commit=127.649ms finished=819.659ms
+12-27 02:48:37.030   929  1041 V WindowManagerShell: Track 0 became idle
+12-27 02:48:37.030   929  1041 V WindowManagerShell: All active transition animations finished
+12-27 02:48:37.033 14348 14348 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-27 02:48:37.035 14348 14348 D nativeloader: Configuring clns-9 for other apk /data/app/~~6UluGdgnyeC83pgR56tZdg==/com.kuaiduizuoye.scan-mbpXeNm5rlqQ2lHDApAGpA==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~6UluGdgnyeC83pgR56tZdg==/com.kuaiduizuoye.scan-mbpXeNm5rlqQ2lHDApAGpA==/lib/arm64:/data/app/~~6UluGdgnyeC83pgR56tZdg==/com.kuaiduizuoye.scan-mbpXeNm5rlqQ2lHDApAGpA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.kuaiduizuoye.scan
+12-27 02:48:37.039 14348 14348 I LSPatch-MetaLoader: Bootstrap loader from embedment
+12-27 02:48:37.064  1222 14303 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.kuaiduizuoye.scan
+12-27 02:48:37.064  1222 14301 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-27 02:48:37.065  1222 14301 W NetworkScheduler: Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-27 02:48:37.066  1222 14303 I .gms.persistent: AssetManager2(0xb4000073aa284a58) locale list changing from [] to [en-US]
+12-27 02:48:37.068  1222 14303 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-27 02:48:37.069  1222 14302 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 xflg=0x4 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-27 02:48:37.072  1222 14311 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-27 02:48:37.156 14348 14348 D LSPatch-MetaLoader: Resource path: file:/data/app/~~6UluGdgnyeC83pgR56tZdg==/com.kuaiduizuoye.scan-mbpXeNm5rlqQ2lHDApAGpA==/base.apk!/assets/lspatch/so/arm64-v8a/liblspatch.so
+12-27 02:48:37.156  1066  1066 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-27 02:48:37.157 14348 14348 D nativeloader: Load /data/app/~~6UluGdgnyeC83pgR56tZdg==/com.kuaiduizuoye.scan-mbpXeNm5rlqQ2lHDApAGpA==/base.apk!/assets/lspatch/so/arm64-v8a/liblspatch.so using class loader ns clns-9 (caller=/data/app/~~6UluGdgnyeC83pgR56tZdg==/com.kuaiduizuoye.scan-mbpXeNm5rlqQ2lHDApAGpA==/base.apk): ok
+12-27 02:48:37.168  1066  1066 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-27 02:48:37.421   674  1192 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10145; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { xflg=0x4 cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<null>; allowWiu:58; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-27 02:48:37.435  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28d6f8) locale list changing from [] to [en-US]
+12-27 02:48:37.436  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2a0c58) locale list changing from [] to [en-US]
+12-27 02:48:37.436  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa286038) locale list changing from [] to [en-US]
+12-27 02:48:37.436  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27ff58) locale list changing from [] to [en-US]
+12-27 02:48:37.437  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa29b7f8) locale list changing from [] to [en-US]
+12-27 02:48:37.437  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2821b8) locale list changing from [] to [en-US]
+12-27 02:48:37.438  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27cd58) locale list changing from [] to [en-US]
+12-27 02:48:37.439  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa275698) locale list changing from [] to [en-US]
+12-27 02:48:37.439  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa275058) locale list changing from [] to [en-US]
+12-27 02:48:37.439  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa289b98) locale list changing from [] to [en-US]
+12-27 02:48:37.440  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa281e98) locale list changing from [] to [en-US]
+12-27 02:48:37.440  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2966b8) locale list changing from [] to [en-US]
+12-27 02:48:37.440  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa297978) locale list changing from [] to [en-US]
+12-27 02:48:37.440  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27ca38) locale list changing from [] to [en-US]
+12-27 02:48:37.457   674   960 W ForegroundServiceTypeLoggerModule: Foreground service start for UID: 10145 does not have any types
+12-27 02:48:37.484   674   739 W ForegroundServiceTypeLoggerModule: FGS stop call for: 10145 has no types!
+12-27 02:48:37.515   674   881 D BackgroundInstallControlService: Package event received: 0
+12-27 02:48:37.515   674   881 D BackgroundInstallControlService: Package event received: 0
+12-27 02:48:37.522 14348 14348 I LSPatch : Use manager: false
+12-27 02:48:37.522  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2872f8) locale list changing from [] to [en-US]
+12-27 02:48:37.522 14348 14348 I LSPatch : Signature bypass level: 2
+12-27 02:48:37.522 14348 14348 I LSPatch : Extract original apk
+12-27 02:48:37.529  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa288298) locale list changing from [] to [en-US]
+12-27 02:48:37.552  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2778f8) locale list changing from [] to [en-US]
+12-27 02:48:37.556  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa272178) locale list changing from [] to [en-US]
+12-27 02:48:37.556  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa292518) locale list changing from [] to [en-US]
+12-27 02:48:37.557  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27aaf8) locale list changing from [] to [en-US]
+12-27 02:48:37.557  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa288bf8) locale list changing from [] to [en-US]
+12-27 02:48:37.557  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2985f8) locale list changing from [] to [en-US]
+12-27 02:48:37.558  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa279518) locale list changing from [] to [en-US]
+12-27 02:48:37.559  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa296cf8) locale list changing from [] to [en-US]
+12-27 02:48:37.560  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2888d8) locale list changing from [] to [en-US]
+12-27 02:48:37.561  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2885b8) locale list changing from [] to [en-US]
+12-27 02:48:37.562  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa291898) locale list changing from [] to [en-US]
+12-27 02:48:37.563  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa285098) locale list changing from [] to [en-US]
+12-27 02:48:37.564  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2921f8) locale list changing from [] to [en-US]
+12-27 02:48:37.565  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28eff8) locale list changing from [] to [en-US]
+12-27 02:48:37.566  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa295d58) locale list changing from [] to [en-US]
+12-27 02:48:37.566  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2937d8) locale list changing from [] to [en-US]
+12-27 02:48:37.567  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28e9b8) locale list changing from [] to [en-US]
+12-27 02:48:37.571  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27efb8) locale list changing from [] to [en-US]
+12-27 02:48:37.595  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa288f18) locale list changing from [] to [en-US]
+12-27 02:48:37.597  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa280278) locale list changing from [] to [en-US]
+12-27 02:48:37.611  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa289238) locale list changing from [] to [en-US]
+12-27 02:48:37.613  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa283158) locale list changing from [] to [en-US]
+12-27 02:48:37.614  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27f2d8) locale list changing from [] to [en-US]
+12-27 02:48:37.615  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa291578) locale list changing from [] to [en-US]
+12-27 02:48:37.615  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa283dd8) locale list changing from [] to [en-US]
+12-27 02:48:37.615  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa286998) locale list changing from [] to [en-US]
+12-27 02:48:37.616  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28b7b8) locale list changing from [] to [en-US]
+12-27 02:48:37.616  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28ecd8) locale list changing from [] to [en-US]
+12-27 02:48:37.617  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28d0b8) locale list changing from [] to [en-US]
+12-27 02:48:37.618  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa29ed18) locale list changing from [] to [en-US]
+12-27 02:48:37.618  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa29da58) locale list changing from [] to [en-US]
+12-27 02:48:37.652  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2808b8) locale list changing from [] to [en-US]
+12-27 02:48:37.653  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa291258) locale list changing from [] to [en-US]
+12-27 02:48:37.654  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2824d8) locale list changing from [] to [en-US]
+12-27 02:48:37.657  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa293e18) locale list changing from [] to [en-US]
+12-27 02:48:37.657  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa295a38) locale list changing from [] to [en-US]
+12-27 02:48:37.658  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa297018) locale list changing from [] to [en-US]
+12-27 02:48:37.659  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa297658) locale list changing from [] to [en-US]
+12-27 02:48:37.659  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa29e098) locale list changing from [] to [en-US]
+12-27 02:48:37.660  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28e058) locale list changing from [] to [en-US]
+12-27 02:48:37.660  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa29b1b8) locale list changing from [] to [en-US]
+12-27 02:48:37.661  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28a818) locale list changing from [] to [en-US]
+12-27 02:48:37.661  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28c438) locale list changing from [] to [en-US]
+12-27 02:48:37.663  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27ae18) locale list changing from [] to [en-US]
+12-27 02:48:37.666  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2a1298) locale list changing from [] to [en-US]
+12-27 02:48:37.699  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2a0938) locale list changing from [] to [en-US]
+12-27 02:48:37.710  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28dd38) locale list changing from [] to [en-US]
+12-27 02:48:37.711  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28c758) locale list changing from [] to [en-US]
+12-27 02:48:37.712  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa286358) locale list changing from [] to [en-US]
+12-27 02:48:37.713  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa282e38) locale list changing from [] to [en-US]
+12-27 02:48:37.716  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa29fcb8) locale list changing from [] to [en-US]
+12-27 02:48:37.717  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa289878) locale list changing from [] to [en-US]
+12-27 02:48:37.718  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28ff98) locale list changing from [] to [en-US]
+12-27 02:48:37.727  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28bdf8) locale list changing from [] to [en-US]
+12-27 02:48:37.731  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2a0f78) locale list changing from [] to [en-US]
+12-27 02:48:37.733  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2840f8) locale list changing from [] to [en-US]
+12-27 02:48:37.734  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2772b8) locale list changing from [] to [en-US]
+12-27 02:48:37.736  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa29a218) locale list changing from [] to [en-US]
+12-27 02:48:37.737  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa281858) locale list changing from [] to [en-US]
+12-27 02:48:37.737  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28fc78) locale list changing from [] to [en-US]
+12-27 02:48:37.738  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2982d8) locale list changing from [] to [en-US]
+12-27 02:48:37.739  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa275378) locale list changing from [] to [en-US]
+12-27 02:48:37.739  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa283478) locale list changing from [] to [en-US]
+12-27 02:48:37.739  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2a2238) locale list changing from [] to [en-US]
+12-27 02:48:37.740  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa297338) locale list changing from [] to [en-US]
+12-27 02:48:37.741  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa286fd8) locale list changing from [] to [en-US]
+12-27 02:48:37.741  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa294778) locale list changing from [] to [en-US]
+12-27 02:48:37.742  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27fc38) locale list changing from [] to [en-US]
+12-27 02:48:37.744  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28cd98) locale list changing from [] to [en-US]
+12-27 02:48:37.745  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa280598) locale list changing from [] to [en-US]
+12-27 02:48:37.746  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa278ed8) locale list changing from [] to [en-US]
+12-27 02:48:37.746  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2853b8) locale list changing from [] to [en-US]
+12-27 02:48:37.758  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27ec98) locale list changing from [] to [en-US]
+12-27 02:48:37.768  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa294138) locale list changing from [] to [en-US]
+12-27 02:48:37.769  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa298c38) locale list changing from [] to [en-US]
+12-27 02:48:37.771  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2953f8) locale list changing from [] to [en-US]
+12-27 02:48:37.782  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa284a58) locale list changing from [] to [en-US]
+12-27 02:48:37.784  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa299598) locale list changing from [] to [en-US]
+12-27 02:48:37.785  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa280bd8) locale list changing from [] to [en-US]
+12-27 02:48:37.787  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27f5f8) locale list changing from [] to [en-US]
+12-27 02:48:37.789  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa274d38) locale list changing from [] to [en-US]
+12-27 02:48:37.798  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27e338) locale list changing from [] to [en-US]
+12-27 02:48:37.800  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa281218) locale list changing from [] to [en-US]
+12-27 02:48:37.804  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa286678) locale list changing from [] to [en-US]
+12-27 02:48:37.814  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28f958) locale list changing from [] to [en-US]
+12-27 02:48:37.816  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28a1d8) locale list changing from [] to [en-US]
+12-27 02:48:37.818  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa282b18) locale list changing from [] to [en-US]
+12-27 02:48:37.819  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa287c58) locale list changing from [] to [en-US]
+12-27 02:48:37.822  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa296398) locale list changing from [] to [en-US]
+12-27 02:48:37.827  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa281538) locale list changing from [] to [en-US]
+12-27 02:48:37.841  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2908f8) locale list changing from [] to [en-US]
+12-27 02:48:37.845  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa285d18) locale list changing from [] to [en-US]
+12-27 02:48:37.848  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa289558) locale list changing from [] to [en-US]
+12-27 02:48:37.850  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa292838) locale list changing from [] to [en-US]
+12-27 02:48:37.851  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa290c18) locale list changing from [] to [en-US]
+12-27 02:48:37.853  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2827f8) locale list changing from [] to [en-US]
+12-27 02:48:37.855  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28a4f8) locale list changing from [] to [en-US]
+12-27 02:48:37.857  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2856d8) locale list changing from [] to [en-US]
+12-27 02:48:37.860  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28c118) locale list changing from [] to [en-US]
+12-27 02:48:37.863  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa27d6b8) locale list changing from [] to [en-US]
+12-27 02:48:37.863  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa2727b8) locale list changing from [] to [en-US]
+12-27 02:48:37.866  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa284418) locale list changing from [] to [en-US]
+12-27 02:48:37.872  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa294458) locale list changing from [] to [en-US]
+12-27 02:48:37.910  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa29f998) locale list changing from [] to [en-US]
+12-27 02:48:37.911   674  1606 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-27 02:48:37.913  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa298918) locale list changing from [] to [en-US]
+12-27 02:48:37.914  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa29c158) locale list changing from [] to [en-US]
+12-27 02:48:37.916  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa29a538) locale list changing from [] to [en-US]
+12-27 02:48:37.919  1485  1678 I .apps.wellbeing: AssetManager2(0xb4000073aa28e698) locale list changing from [] to [en-US]
+12-27 02:48:37.945 14348 14348 I LSPatch : hooked app initialized: android.app.LoadedApk@28ae5c4
+12-27 02:48:37.947 14348 14348 I aiduizuoye.scan: AssetManager2(0xb4000073aa275378) locale list changing from [] to [en-US]
+12-27 02:48:37.948 14348 14348 W LSPatch : Original AppComponentFactory not found: androidx.core.app.CoreComponentFactory
+12-27 02:48:37.948 14348 14348 D LSPatch : Initialize service client
+12-27 02:48:37.949 14348 14348 I LSPatch : Extract module apk: io.github.xalor888.kdkit
+12-27 02:48:38.484   674   821 D WifiClientModeImpl[8765:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=24 freq=2437 RxLinkSpeed=2
+12-27 02:48:38.484   674   821 D WifiDataStall: tx tput in kbps: 37000
+12-27 02:48:38.485   674   821 D WifiDataStall: rx tput in kbps: 37000
+12-27 02:48:38.485   674   821 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-27 02:48:38.485   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:38.485   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:38.485   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:38.485   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:38.485   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:38.485   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:38.485   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:38.485   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:38.485   674   821 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 761302523 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b4:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-27 02:48:38.485   674   821 D WifiScoreCard: txRate: 1 txSpeed: 24
+12-27 02:48:38.485   674   821 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 192003889 RSSI -50 txSpeed -1
+12-27 02:48:38.485   674   821 D WifiClientModeImpl[8765:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=24 tx=0.0, 0.0, 0.0 rx=0.1 bcn=0 [on:0 tx:0 rx:0 period:3007] from screen [on:0 period:-1280378539] score=60
+12-27 02:48:38.496 14348 14348 D LSPatch : Processing /data/misc/profiles/cur/0/com.kuaiduizuoye.scan/primary.prof
+12-27 02:48:38.497 14348 14348 V VectorDeopter: Skipping deopt for android.app.Instrumentation#newApplication: android.app.Instrumentation.newApplication [class java.lang.ClassLoader, class android.content.Context]
+12-27 02:48:38.503 14348 14348 I LSPatch : Load modules
+12-27 02:48:38.503 14348 14348 D VectorModuleManager: Loading module io.github.xalor888.kdkit
+12-27 02:48:38.609   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 02:48:38.610   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 02:48:38.610   674   827 D InetDiagMessage: Destroyed live tcp sockets for uids={10153} in 1ms
+12-27 02:48:38.610   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 02:48:38.610   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 02:48:38.610   674   827 D InetDiagMessage: Destroyed live tcp sockets for uids={20153} in 0ms
+12-27 02:48:38.755 14348 14348 W aiduizuoye.scan: Unsupported class loader: java.lang.Class<org.matrix.vector.impl.utils.VectorModuleClassLoader>
+12-27 02:48:38.766 14348 14348 V VectorModuleManager: Loading class class dev.xalor.kdkit.KdEntry
+12-27 02:48:38.768 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] module loaded (api=102, framework=LSPatch 1.2)
+12-27 02:48:38.768 14348 14348 I KdKit   : module loaded (api=102, framework=LSPatch 1.2)
+12-27 02:48:38.768 14348 14348 D VectorModuleManager: Loaded module io.github.xalor888.kdkit successfully.
+12-27 02:48:38.770 14348 14348 I LSPatch : Delivered XposedService to io.github.xalor888.kdkit
+12-27 02:48:38.770 14348 14348 I LSPatch : Modules initialized
+12-27 02:48:38.776 14348 14348 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-27 02:48:39.535 14348 14348 D nativeloader: Configuring clns-10 for other apk /data/user/0/com.kuaiduizuoye.scan/cache/lspatch/origin/4041269406.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~6UluGdgnyeC83pgR56tZdg==/com.kuaiduizuoye.scan-mbpXeNm5rlqQ2lHDApAGpA==/lib/arm64:/data/user/0/com.kuaiduizuoye.scan/cache/lspatch/origin/4041269406.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.kuaiduizuoye.scan
+12-27 02:48:39.538 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] injected: pkg=com.kuaiduizuoye.scan first=true
+12-27 02:48:39.538 14348 14348 I KdKit   : injected: pkg=com.kuaiduizuoye.scan first=true
+12-27 02:48:39.556 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] W: HostVersion: no context yet, retrying on a background thread
+12-27 02:48:39.556 14348 14348 I KdKit   : W: HostVersion: no context yet, retrying on a background thread
+12-27 02:48:39.587 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] HostMap fp side=SEVEN140 ok=41 mismatch=0 missing=0
+12-27 02:48:39.587 14348 14348 I KdKit   : HostMap fp side=SEVEN140 ok=41 mismatch=0 missing=0
+12-27 02:48:39.612 14348 14348 W SQLiteCompatibilityWalFlags: Cannot read global setting sqlite_compatibility_wal_flags - Application state not available
+12-27 02:48:39.637 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] W: [KdKit] 远程配置为空（内置模式？），等设置应用推送
+12-27 02:48:39.637 14348 14348 I KdKit   : W: [KdKit] 远程配置为空（内置模式？），等设置应用推送
+12-27 02:48:39.638 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] CaptureSettings: capture_max=4MB line=4KB log_level=2
+12-27 02:48:39.638 14348 14348 I KdKit   : CaptureSettings: capture_max=4MB line=4KB log_level=2
+12-27 02:48:39.639 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore start: process=com.kuaiduizuoye.scan classLoader=dalvik.system.PathClassLoader[DexPathList[[zip file "/data/user/0/com.kuaiduizuoye.scan/cache/lspatch/origin/4041269406.apk"],nativeLibraryDirectories=[/data/app/~~6UluGdgnyeC83pgR56tZdg==/com.kuaiduizuoye.scan-mbpXeNm5rlqQ2lHDApAGpA==/lib/arm64, /data/user/0/com.kuaiduizuoye.scan/cache/lspatch/origin/4041269406.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]]
+12-27 02:48:39.639 14348 14348 I KdKit   : HookCore start: process=com.kuaiduizuoye.scan classLoader=dalvik.system.PathClassLoader[DexPathList[[zip file "/data/user/0/com.kuaiduizuoye.scan/cache/lspatch/origin/4041269406.apk"],nativeLibraryDirectories=[/data/app/~~6UluGdgnyeC83pgR56tZdg==/com.kuaiduizuoye.scan-mbpXeNm5rlqQ2lHDApAGpA==/lib/arm64, /data/user/0/com.kuaiduizuoye.scan/cache/lspatch/origin/4041269406.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]]
+12-27 02:48:39.640 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] HostMap side=SEVEN140 table=b099c2be76eb host=?/-1 ads.splash=lg.a,ads.slot=yf.f,ads.popup.showArg=ck.a,crypto=jp.f,vexplain.rewardGate=d40.a,vexplain.rewardIface=d40.b,host.popwin=ck.f,host.updateModel=com.kuaiduizuoye.scan.utils.UpdateChecker,host.parentmode=im.b,host.pagehelper=ov.f,host.pagehelper.cb=ov.f$e,host.bodyClass=uk.a,host.antidetect=lg.g,host.vipGate=xp.a,host.scanPage=ny.l,fastad.initArg=ad.a,ads.mainBanner=com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView,ads.feed.container=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView,ads.feed.image=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView,ads.popup.dialog=com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog,vip.payDialog=com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog,vip.membershipCard=com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView,vip.tabConfig=com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig,vip.titleTab=com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView,vip.statusAction=com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction,pay.fetchInfos=com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction,vip.limitModel=com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel,host.bookPicturePage=com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity,mine.mallBanner=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter,book.hdPrivilege=fh.s,book.zoomConst=op.c,policy.linkSpan=lf.h,policy.summary=lf.m,hybrid.cachePage=com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity,mine.mallBannerVh=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder,book.touchImage=com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView,ads.floatWindow=pf.u0,mine.aiFragment=com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment,book.answerAdapter=com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter,home.customTextView=com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView,vip.questionPrivilege=com.kuaiduizuoye.scan.vip.components.question.VipPrivilege
+12-27 02:48:39.640 14348 14348 I KdKit   : HostMap side=SEVEN140 table=b099c2be76eb host=?/-1 ads.splash=lg.a,ads.slot=yf.f,ads.popup.showArg=ck.a,crypto=jp.f,vexplain.rewardGate=d40.a,vexplain.rewardIface=d40.b,host.popwin=ck.f,host.updateModel=com.kuaiduizuoye.scan.utils.UpdateChecker,host.parentmode=im.b,host.pagehelper=ov.f,host.pagehelper.cb=ov.f$e,host.bodyClass=uk.a,host.antidetect=lg.g,host.vipGate=xp.a,host.scanPage=ny.l,fastad.initArg=ad.a,ads.mainBanner=com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView,ads.feed.container=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView,ads.feed.image=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView,ads.popup.dialog=com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog,vip.payDialog=com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog,vip.membershipCard=com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView,vip.tabConfig=com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig,vip.titleTab=com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView,vip.statusAction=com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction,pay.fetchInfos=com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction,vip.limitModel=com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel,host.bookPicturePage=com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity,mine.mallBanner=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter,book.hdPrivilege=fh.s,book.zoomConst=op.c,policy.linkSpan=lf.h,policy.summary=lf.m,hybrid.cachePage=com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity,mine.mallBannerVh=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder,book.touchImage=com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView,ads.floatWindow=pf.u0,mine.aiFragment=com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment,book.answerAdapter=com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter,home.customTextView=com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView,vip.questionPrivilege=com.kuaiduizuoye.scan.vip.components.question.VipPrivilege
+12-27 02:48:39.641 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked yf.f.f (from di.a) [gate=ad_probe]
+12-27 02:48:39.641 14348 14348 I KdKit   : hooked yf.f.f (from di.a) [gate=ad_probe]
+12-27 02:48:39.641 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked yf.f.h (from di.a) [gate=ad_probe]
+12-27 02:48:39.641 14348 14348 I KdKit   : hooked yf.f.h (from di.a) [gate=ad_probe]
+12-27 02:48:39.642 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked yf.f.j (from di.a) [gate=ad_probe]
+12-27 02:48:39.642 14348 14348 I KdKit   : hooked yf.f.j (from di.a) [gate=ad_probe]
+12-27 02:48:39.642 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked yf.f.l (from di.a) [gate=ad_probe]
+12-27 02:48:39.642 14348 14348 I KdKit   : hooked yf.f.l (from di.a) [gate=ad_probe]
+12-27 02:48:39.642 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked yf.f.m (from di.a) [gate=ad_probe]
+12-27 02:48:39.642 14348 14348 I KdKit   : hooked yf.f.m (from di.a) [gate=ad_probe]
+12-27 02:48:39.642 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] AdSlotProbe installed (5 hooks, observe-only)
+12-27 02:48:39.642 14348 14348 I KdKit   : AdSlotProbe installed (5 hooks, observe-only)
+12-27 02:48:39.643 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: ad_probe (hooks 5 ok / 0 failed, hot)
+12-27 02:48:39.643 14348 14348 I KdKit   : feature on: ad_probe (hooks 5 ok / 0 failed, hot)
+12-27 02:48:39.648 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked yf.f.f (from di.a) [gate=rm_adconfig]
+12-27 02:48:39.648 14348 14348 I KdKit   : hooked yf.f.f (from di.a) [gate=rm_adconfig]
+12-27 02:48:39.648 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked yf.f.h (from di.a) [gate=rm_adconfig]
+12-27 02:48:39.648 14348 14348 I KdKit   : hooked yf.f.h (from di.a) [gate=rm_adconfig]
+12-27 02:48:39.648 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked yf.f.j (from di.a) [gate=rm_adconfig]
+12-27 02:48:39.648 14348 14348 I KdKit   : hooked yf.f.j (from di.a) [gate=rm_adconfig]
+12-27 02:48:39.648 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked yf.f.l (from di.a) [gate=rm_adconfig]
+12-27 02:48:39.648 14348 14348 I KdKit   : hooked yf.f.l (from di.a) [gate=rm_adconfig]
+12-27 02:48:39.648 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked yf.f.m (from di.a) [gate=rm_adconfig]
+12-27 02:48:39.648 14348 14348 I KdKit   : hooked yf.f.m (from di.a) [gate=rm_adconfig]
+12-27 02:48:39.648 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveAdSlotConfig installed (5 hooks)
+12-27 02:48:39.648 14348 14348 I KdKit   : RemoveAdSlotConfig installed (5 hooks)
+12-27 02:48:39.648 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_adconfig (hooks 5 ok / 0 failed, hot)
+12-27 02:48:39.648 14348 14348 I KdKit   : feature on: rm_adconfig (hooks 5 ok / 0 failed, hot)
+12-27 02:48:39.649 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked lg.a.j (from dj.a) [gate=rm_splash]
+12-27 02:48:39.649 14348 14348 I KdKit   : hooked lg.a.j (from dj.a) [gate=rm_splash]
+12-27 02:48:39.650 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked lg.a.k (from dj.a) [gate=rm_splash]
+12-27 02:48:39.650 14348 14348 I KdKit   : hooked lg.a.k (from dj.a) [gate=rm_splash]
+12-27 02:48:39.651 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked lg.a.g (from dj.a) [gate=rm_splash]
+12-27 02:48:39.651 14348 14348 I KdKit   : hooked lg.a.g (from dj.a) [gate=rm_splash]
+12-27 02:48:39.651 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.init.InitActivity.x [gate=rm_splash]
+12-27 02:48:39.651 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.init.InitActivity.x [gate=rm_splash]
+12-27 02:48:39.651 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveSplashAd installed (4 hooks)
+12-27 02:48:39.651 14348 14348 I KdKit   : RemoveSplashAd installed (4 hooks)
+12-27 02:48:39.651 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_splash (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.651 14348 14348 I KdKit   : feature on: rm_splash (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.652 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.initData [gate=rm_tab_ad]
+12-27 02:48:39.652 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.initData [gate=rm_tab_ad]
+12-27 02:48:39.653 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.isInitDataSuccess [gate=rm_tab_ad]
+12-27 02:48:39.653 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.isInitDataSuccess [gate=rm_tab_ad]
+12-27 02:48:39.653 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.initData [gate=rm_tab_ad]
+12-27 02:48:39.653 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.initData [gate=rm_tab_ad]
+12-27 02:48:39.654 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.isDataNullOrEmpty [gate=rm_tab_ad]
+12-27 02:48:39.654 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.isDataNullOrEmpty [gate=rm_tab_ad]
+12-27 02:48:39.654 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveTabAd installed (4 hooks)
+12-27 02:48:39.654 14348 14348 I KdKit   : RemoveTabAd installed (4 hooks)
+12-27 02:48:39.654 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_tab_ad (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.654 14348 14348 I KdKit   : feature on: rm_tab_ad (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.654 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.show (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+12-27 02:48:39.654 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.show (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+12-27 02:48:39.654 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.showOrHideAdvertise (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+12-27 02:48:39.654 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.showOrHideAdvertise (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+12-27 02:48:39.655 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked pf.u0.g (from hh.x0) [gate=rm_main_banner]
+12-27 02:48:39.655 14348 14348 I KdKit   : hooked pf.u0.g (from hh.x0) [gate=rm_main_banner]
+12-27 02:48:39.655 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked pf.u0.h (from hh.x0) [gate=rm_main_banner]
+12-27 02:48:39.655 14348 14348 I KdKit   : hooked pf.u0.h (from hh.x0) [gate=rm_main_banner]
+12-27 02:48:39.655 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveMainBannerAd installed (4 hooks)
+12-27 02:48:39.655 14348 14348 I KdKit   : RemoveMainBannerAd installed (4 hooks)
+12-27 02:48:39.655 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_main_banner (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.655 14348 14348 I KdKit   : feature on: rm_main_banner (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.656 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog.g (from com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog) [gate=rm_popup]
+12-27 02:48:39.656 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog.g (from com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog) [gate=rm_popup]
+12-27 02:48:39.657 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.FloatAdView.showFloatAdView [gate=rm_popup]
+12-27 02:48:39.657 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.component.FloatAdView.showFloatAdView [gate=rm_popup]
+12-27 02:48:39.657 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemovePopupAd installed (2 hooks)
+12-27 02:48:39.657 14348 14348 I KdKit   : RemovePopupAd installed (2 hooks)
+12-27 02:48:39.657 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_popup (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.657 14348 14348 I KdKit   : feature on: rm_popup (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.658 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView.setAdData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView) [gate=rm_feed_ad]
+12-27 02:48:39.658 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView.setAdData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView) [gate=rm_feed_ad]
+12-27 02:48:39.659 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView.showData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView) [gate=rm_feed_ad]
+12-27 02:48:39.659 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView.showData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView) [gate=rm_feed_ad]
+12-27 02:48:39.659 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveFeedAd installed (2 hooks)
+12-27 02:48:39.659 14348 14348 I KdKit   : RemoveFeedAd installed (2 hooks)
+12-27 02:48:39.659 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_feed_ad (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.659 14348 14348 I KdKit   : feature on: rm_feed_ad (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.659 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] PromoClean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+12-27 02:48:39.659 14348 14348 I KdKit   : PromoClean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+12-27 02:48:39.660 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled [gate=promo_clean]
+12-27 02:48:39.660 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled [gate=promo_clean]
+12-27 02:48:39.660 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] PromoClean installed (1 hooks)
+12-27 02:48:39.660 14348 14348 I KdKit   : PromoClean installed (1 hooks)
+12-27 02:48:39.660 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: promo_clean (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.660 14348 14348 I KdKit   : feature on: promo_clean (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.661 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.csj.FastAdCsjManager.initCsjSDK [gate=block_ad_sdk]
+12-27 02:48:39.661 14348 14348 I KdKit   : hooked com.fastad.csj.FastAdCsjManager.initCsjSDK [gate=block_ad_sdk]
+12-27 02:48:39.661 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.ylh.FastAdYlhManager.initYlhSDK [gate=block_ad_sdk]
+12-27 02:48:39.661 14348 14348 I KdKit   : hooked com.fastad.ylh.FastAdYlhManager.initYlhSDK [gate=block_ad_sdk]
+12-27 02:48:39.661 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.ks.FastAdKsManager.initKsSdk [gate=block_ad_sdk]
+12-27 02:48:39.661 14348 14348 I KdKit   : hooked com.fastad.ks.FastAdKsManager.initKsSdk [gate=block_ad_sdk]
+12-27 02:48:39.662 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.baidu.FastAdBDManager.initBaiduSDK [gate=block_ad_sdk]
+12-27 02:48:39.662 14348 14348 I KdKit   : hooked com.fastad.baidu.FastAdBDManager.initBaiduSDK [gate=block_ad_sdk]
+12-27 02:48:39.662 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] BlockAdSdk installed (4 hooks)
+12-27 02:48:39.662 14348 14348 I KdKit   : BlockAdSdk installed (4 hooks)
+12-27 02:48:39.662 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: block_ad_sdk (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.662 14348 14348 I KdKit   : feature on: block_ad_sdk (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.662 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] PkAssist registered (webs will be injected by WebInjector)
+12-27 02:48:39.662 14348 14348 I KdKit   : PkAssist registered (webs will be injected by WebInjector)
+12-27 02:48:39.662 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: pk_assist (hooks 0 ok / 0 failed, hot)
+12-27 02:48:39.662 14348 14348 I KdKit   : feature on: pk_assist (hooks 0 ok / 0 failed, hot)
+12-27 02:48:39.668 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] SignObserver installed (14 hooks, capture via Capture)
+12-27 02:48:39.668 14348 14348 I KdKit   : SignObserver installed (14 hooks, capture via Capture)
+12-27 02:48:39.668 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: sign_observer (hooks 14 ok / 0 failed, hot)
+12-27 02:48:39.668 14348 14348 I KdKit   : feature on: sign_observer (hooks 14 ok / 0 failed, hot)
+12-27 02:48:39.669 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] NativeProbe installed (1 hooks)
+12-27 02:48:39.669 14348 14348 I KdKit   : NativeProbe installed (1 hooks)
+12-27 02:48:39.669 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: native_probe (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.669 14348 14348 I KdKit   : feature on: native_probe (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.673 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] LogSink ready (hooks=15)
+12-27 02:48:39.673 14348 14348 I KdKit   : LogSink ready (hooks=15)
+12-27 02:48:39.673 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: log_sink (hooks 6 ok / 0 failed, hot)
+12-27 02:48:39.673 14348 14348 I KdKit   : feature on: log_sink (hooks 6 ok / 0 failed, hot)
+12-27 02:48:39.674 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.os.Debug.isDebuggerConnected [gate=anti_detect]
+12-27 02:48:39.674 14348 14348 I KdKit   : hooked android.os.Debug.isDebuggerConnected [gate=anti_detect]
+12-27 02:48:39.675 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked lg.g.d (from dj.f) [gate=anti_detect]
+12-27 02:48:39.675 14348 14348 I KdKit   : hooked lg.g.d (from dj.f) [gate=anti_detect]
+12-27 02:48:39.675 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked lg.g.c (from dj.f) [gate=anti_detect]
+12-27 02:48:39.675 14348 14348 I KdKit   : hooked lg.g.c (from dj.f) [gate=anti_detect]
+12-27 02:48:39.739 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+12-27 02:48:39.741 14348 14348 I KdKit   : hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+12-27 02:48:39.742 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+12-27 02:48:39.742 14348 14348 I KdKit   : hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+12-27 02:48:39.742 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+12-27 02:48:39.742 14348 14348 I KdKit   : hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+12-27 02:48:39.743 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+12-27 02:48:39.743 14348 14348 I KdKit   : hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+12-27 02:48:39.760 14348 14348 W aiduizuoye.scan: Suspending all threads took: 14.736ms
+12-27 02:48:39.767 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect vectors: pkg=12 file=16 exec=7 maps=6 prop=3 class=5
+12-27 02:48:39.767 14348 14348 I KdKit   : AntiDetect vectors: pkg=12 file=16 exec=7 maps=6 prop=3 class=5
+12-27 02:48:39.767 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect installed (52 direct hooks + 1 bridge)
+12-27 02:48:39.767 14348 14348 I KdKit   : AntiDetect installed (52 direct hooks + 1 bridge)
+12-27 02:48:39.767 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: host watchdog = mg.g (AntiDebugThread, TracerPid via mg.g.d)
+12-27 02:48:39.767 14348 14348 I KdKit   : AntiDetect: host watchdog = mg.g (AntiDebugThread, TracerPid via mg.g.d)
+12-27 02:48:39.767 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: anti_detect (hooks 33 ok / 0 failed, hot)
+12-27 02:48:39.767 14348 14348 I KdKit   : feature on: anti_detect (hooks 33 ok / 0 failed, hot)
+12-27 02:48:39.768 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.E3 (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=allow_screenshot]
+12-27 02:48:39.768 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.E3 (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=allow_screenshot]
+12-27 02:48:39.769 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.M1 [gate=allow_screenshot]
+12-27 02:48:39.769 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.M1 [gate=allow_screenshot]
+12-27 02:48:39.771 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.Window.setFlags [gate=allow_screenshot]
+12-27 02:48:39.771 14348 14348 I KdKit   : hooked android.view.Window.setFlags [gate=allow_screenshot]
+12-27 02:48:39.772 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.Window.addFlags [gate=allow_screenshot]
+12-27 02:48:39.772 14348 14348 I KdKit   : hooked android.view.Window.addFlags [gate=allow_screenshot]
+12-27 02:48:39.772 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] AllowScreenshot installed (4 hooks)
+12-27 02:48:39.772 14348 14348 I KdKit   : AllowScreenshot installed (4 hooks)
+12-27 02:48:39.772 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: allow_screenshot (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.772 14348 14348 I KdKit   : feature on: allow_screenshot (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.772 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked fh.s.c (from qi.p0) [gate=book_hd_unlock]
+12-27 02:48:39.773 14348 14348 I KdKit   : hooked fh.s.c (from qi.p0) [gate=book_hd_unlock]
+12-27 02:48:39.774 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked fh.s.f (from qi.p0) [gate=book_hd_unlock]
+12-27 02:48:39.774 14348 14348 I KdKit   : hooked fh.s.f (from qi.p0) [gate=book_hd_unlock]
+12-27 02:48:39.774 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] BookHdUnlock installed (2 hooks, side=SEVEN140)
+12-27 02:48:39.774 14348 14348 I KdKit   : BookHdUnlock installed (2 hooks, side=SEVEN140)
+12-27 02:48:39.774 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: book_hd_unlock (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.774 14348 14348 I KdKit   : feature on: book_hd_unlock (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.774 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+12-27 02:48:39.774 14348 14348 I KdKit   : hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+12-27 02:48:39.775 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+12-27 02:48:39.776 14348 14348 I KdKit   : hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+12-27 02:48:39.776 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] BookZoomUnlock installed (2 hooks)
+12-27 02:48:39.776 14348 14348 I KdKit   : BookZoomUnlock installed (2 hooks)
+12-27 02:48:39.776 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: book_zoom_unlock (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.776 14348 14348 I KdKit   : feature on: book_zoom_unlock (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.776 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onResume (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+12-27 02:48:39.776 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onResume (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+12-27 02:48:39.777 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onCreate (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+12-27 02:48:39.777 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onCreate (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+12-27 02:48:39.778 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter.f (from com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter) [gate=book_download]
+12-27 02:48:39.778 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter.f (from com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter) [gate=book_download]
+12-27 02:48:39.778 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] BookDownload installed (3 hooks)
+12-27 02:48:39.778 14348 14348 I KdKit   : BookDownload installed (3 hooks)
+12-27 02:48:39.778 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: book_download (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.778 14348 14348 I KdKit   : feature on: book_download (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.780 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked lf.h.onClick (from tg.f) [gate=policy_link_open]
+12-27 02:48:39.780 14348 14348 I KdKit   : hooked lf.h.onClick (from tg.f) [gate=policy_link_open]
+12-27 02:48:39.780 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] PolicyLinkOpen installed (1 hook)
+12-27 02:48:39.780 14348 14348 I KdKit   : PolicyLinkOpen installed (1 hook)
+12-27 02:48:39.780 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: policy_link_open (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.780 14348 14348 I KdKit   : feature on: policy_link_open (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.784 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipOnboarding installed (2 hooks)
+12-27 02:48:39.784 14348 14348 I KdKit   : SkipOnboarding installed (2 hooks)
+12-27 02:48:39.784 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_onboarding (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.784 14348 14348 I KdKit   : feature on: skip_onboarding (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.784 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.hybrid.safe.SafeUrlCheckerConfig.isEnable [gate=skip_url_check]
+12-27 02:48:39.784 14348 14348 I KdKit   : hooked com.zuoyebang.hybrid.safe.SafeUrlCheckerConfig.isEnable [gate=skip_url_check]
+12-27 02:48:39.787 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.hybrid.safe.WebViewSafeUrlChecker.isBlocked [gate=skip_url_check]
+12-27 02:48:39.787 14348 14348 I KdKit   : hooked com.zuoyebang.hybrid.safe.WebViewSafeUrlChecker.isBlocked [gate=skip_url_check]
+12-27 02:48:39.787 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipSafeUrlCheck installed (hooks=2)
+12-27 02:48:39.787 14348 14348 I KdKit   : SkipSafeUrlCheck installed (hooks=2)
+12-27 02:48:39.787 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_url_check (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.787 14348 14348 I KdKit   : feature on: skip_url_check (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.791 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] ExitGuard installed (5 hooks, block=true)
+12-27 02:48:39.791 14348 14348 I KdKit   : ExitGuard installed (5 hooks, block=true)
+12-27 02:48:39.791 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: exit_guard (hooks 5 ok / 0 failed, hot)
+12-27 02:48:39.791 14348 14348 I KdKit   : feature on: exit_guard (hooks 5 ok / 0 failed, hot)
+12-27 02:48:39.791 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature off: native_exit_guard
+12-27 02:48:39.791 14348 14348 I KdKit   : feature off: native_exit_guard
+12-27 02:48:39.794 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.ui.widget.HybridWebView$ReturnCallback.call [gate=h5_bridge_log]
+12-27 02:48:39.795 14348 14348 I KdKit   : hooked com.baidu.homework.common.ui.widget.HybridWebView$ReturnCallback.call [gate=h5_bridge_log]
+12-27 02:48:39.795 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] H5BridgeLog installed (3 hooks)
+12-27 02:48:39.795 14348 14348 I KdKit   : H5BridgeLog installed (3 hooks)
+12-27 02:48:39.795 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: h5_bridge_log (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.795 14348 14348 I KdKit   : feature on: h5_bridge_log (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.795 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] WebRequestLog armed (java hook + page-side xhr recorder)
+12-27 02:48:39.795 14348 14348 I KdKit   : WebRequestLog armed (java hook + page-side xhr recorder)
+12-27 02:48:39.795 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: web_request_log (hooks 0 ok / 0 failed, hot)
+12-27 02:48:39.795 14348 14348 I KdKit   : feature on: web_request_log (hooks 0 ok / 0 failed, hot)
+12-27 02:48:39.795 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] PageJs armed (WebInjector reads page_js_script)
+12-27 02:48:39.795 14348 14348 I KdKit   : PageJs armed (WebInjector reads page_js_script)
+12-27 02:48:39.795 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: page_js (hooks 0 ok / 0 failed, hot)
+12-27 02:48:39.795 14348 14348 I KdKit   : feature on: page_js (hooks 0 ok / 0 failed, hot)
+12-27 02:48:39.797 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.Net.getStaticHeaders [gate=req_headers]
+12-27 02:48:39.797 14348 14348 I KdKit   : hooked com.baidu.homework.common.net.Net.getStaticHeaders [gate=req_headers]
+12-27 02:48:39.798 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.Net.d [gate=req_headers]
+12-27 02:48:39.798 14348 14348 I KdKit   : hooked com.baidu.homework.common.net.Net.d [gate=req_headers]
+12-27 02:48:39.800 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.android.volley.v.getHeaders [gate=req_headers]
+12-27 02:48:39.800 14348 14348 I KdKit   : hooked com.android.volley.v.getHeaders [gate=req_headers]
+12-27 02:48:39.800 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] ReqHeaders armed (hooks=3, budget=400)
+12-27 02:48:39.800 14348 14348 I KdKit   : ReqHeaders armed (hooks=3, budget=400)
+12-27 02:48:39.800 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: req_headers (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.800 14348 14348 I KdKit   : feature on: req_headers (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.801 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.router.r0.h [gate=route_log]
+12-27 02:48:39.801 14348 14348 I KdKit   : hooked com.zuoyebang.router.r0.h [gate=route_log]
+12-27 02:48:39.802 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.router.r0.I [gate=route_log]
+12-27 02:48:39.802 14348 14348 I KdKit   : hooked com.zuoyebang.router.r0.I [gate=route_log]
+12-27 02:48:39.803 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.router.r0.l [gate=route_log]
+12-27 02:48:39.803 14348 14348 I KdKit   : hooked com.zuoyebang.router.r0.l [gate=route_log]
+12-27 02:48:39.803 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] RouteLog installed (hooks=3)
+12-27 02:48:39.803 14348 14348 I KdKit   : RouteLog installed (hooks=3)
+12-27 02:48:39.804 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: route_log (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.804 14348 14348 I KdKit   : feature on: route_log (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.804 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.baidu.android.common.security.RC4.<init> [gate=rc4_probe]
+12-27 02:48:39.804 14348 14348 I KdKit   : hooked ctor com.baidu.android.common.security.RC4.<init> [gate=rc4_probe]
+12-27 02:48:39.805 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.android.common.security.RC4.setKey [gate=rc4_probe]
+12-27 02:48:39.805 14348 14348 I KdKit   : hooked com.baidu.android.common.security.RC4.setKey [gate=rc4_probe]
+12-27 02:48:39.805 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.android.common.security.RC4.decrypt [gate=rc4_probe]
+12-27 02:48:39.805 14348 14348 I KdKit   : hooked com.baidu.android.common.security.RC4.decrypt [gate=rc4_probe]
+12-27 02:48:39.805 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.android.common.security.RC4.encrypt [gate=rc4_probe]
+12-27 02:48:39.805 14348 14348 I KdKit   : hooked com.baidu.android.common.security.RC4.encrypt [gate=rc4_probe]
+12-27 02:48:39.805 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] RC4Probe installed (hooks=4, keys=0)
+12-27 02:48:39.805 14348 14348 I KdKit   : RC4Probe installed (hooks=4, keys=0)
+12-27 02:48:39.805 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rc4_probe (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.806 14348 14348 I KdKit   : feature on: rc4_probe (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.807 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl [gate=nav_log]
+12-27 02:48:39.807 14348 14348 I KdKit   : hooked android.webkit.WebView.loadUrl [gate=nav_log]
+12-27 02:48:39.808 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl [gate=nav_log]
+12-27 02:48:39.808 14348 14348 I KdKit   : hooked android.webkit.WebView.loadUrl [gate=nav_log]
+12-27 02:48:39.808 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.app.Activity.onCreate [gate=nav_log]
+12-27 02:48:39.809 14348 14348 I KdKit   : hooked android.app.Activity.onCreate [gate=nav_log]
+12-27 02:48:39.809 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] NavLog installed (hooks=3)
+12-27 02:48:39.809 14348 14348 I KdKit   : NavLog installed (hooks=3)
+12-27 02:48:39.809 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: nav_log (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.809 14348 14348 I KdKit   : feature on: nav_log (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.810 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.baidu.homework.common.net.NetError.<init> [gate=net_error_probe]
+12-27 02:48:39.810 14348 14348 I KdKit   : hooked ctor com.baidu.homework.common.net.NetError.<init> [gate=net_error_probe]
+12-27 02:48:39.810 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] NetErrorProbe installed (1 hooks)
+12-27 02:48:39.810 14348 14348 I KdKit   : NetErrorProbe installed (1 hooks)
+12-27 02:48:39.810 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: net_error_probe (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.810 14348 14348 I KdKit   : feature on: net_error_probe (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.813 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.core.HWRequest.getBody [gate=http_body_probe]
+12-27 02:48:39.813 14348 14348 I KdKit   : hooked com.baidu.homework.common.net.core.HWRequest.getBody [gate=http_body_probe]
+12-27 02:48:39.814 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked uk.a.getBody (from kl.a) [gate=http_body_probe]
+12-27 02:48:39.814 14348 14348 I KdKit   : hooked uk.a.getBody (from kl.a) [gate=http_body_probe]
+12-27 02:48:39.815 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.model.v1.common.InputBase.getJsonBody [gate=http_body_probe]
+12-27 02:48:39.815 14348 14348 I KdKit   : hooked com.baidu.homework.common.net.model.v1.common.InputBase.getJsonBody [gate=http_body_probe]
+12-27 02:48:39.816 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.android.volley.v.getParams [gate=http_body_probe]
+12-27 02:48:39.816 14348 14348 I KdKit   : hooked com.android.volley.v.getParams [gate=http_body_probe]
+12-27 02:48:39.817 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.core.HWRequest.parseNetworkResponse [gate=http_body_probe]
+12-27 02:48:39.817 14348 14348 I KdKit   : hooked com.baidu.homework.common.net.core.HWRequest.parseNetworkResponse [gate=http_body_probe]
+12-27 02:48:39.817 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] HttpBodyProbe installed (5 hooks)
+12-27 02:48:39.817 14348 14348 I KdKit   : HttpBodyProbe installed (5 hooks)
+12-27 02:48:39.817 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: http_body_probe (hooks 5 ok / 0 failed, hot)
+12-27 02:48:39.817 14348 14348 I KdKit   : feature on: http_body_probe (hooks 5 ok / 0 failed, hot)
+12-27 02:48:39.817 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] BridgeGuard installed (2 hooks, blacklist=[core_showDebuger])
+12-27 02:48:39.817 14348 14348 I KdKit   : BridgeGuard installed (2 hooks, blacklist=[core_showDebuger])
+12-27 02:48:39.817 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: bridge_guard (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.817 14348 14348 I KdKit   : feature on: bridge_guard (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.818 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.web.actions.FeDownloadMediaAction.onAction [gate=bridge_action_log]
+12-27 02:48:39.818 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.web.actions.FeDownloadMediaAction.onAction [gate=bridge_action_log]
+12-27 02:48:39.820 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.login.bridge.GetUserInfoWebAction.onAction [gate=bridge_action_log]
+12-27 02:48:39.820 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.login.bridge.GetUserInfoWebAction.onAction [gate=bridge_action_log]
+12-27 02:48:39.820 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction.onAction (from com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction) [gate=bridge_action_log]
+12-27 02:48:39.820 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction.onAction (from com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction) [gate=bridge_action_log]
+12-27 02:48:39.821 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.web.actions.DecodeHttpRequestWebAction.onAction [gate=bridge_action_log]
+12-27 02:48:39.821 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.web.actions.DecodeHttpRequestWebAction.onAction [gate=bridge_action_log]
+12-27 02:48:39.821 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] BridgeActionLog installed (4 hooks)
+12-27 02:48:39.821 14348 14348 I KdKit   : BridgeActionLog installed (4 hooks)
+12-27 02:48:39.821 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: bridge_action_log (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.821 14348 14348 I KdKit   : feature on: bridge_action_log (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.822 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ov.f.a (from ps.f) [gate=page_request_log]
+12-27 02:48:39.822 14348 14348 I KdKit   : hooked ov.f.a (from ps.f) [gate=page_request_log]
+12-27 02:48:39.822 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] PageRequestLog installed (1 hooks)
+12-27 02:48:39.822 14348 14348 I KdKit   : PageRequestLog installed (1 hooks)
+12-27 02:48:39.822 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: page_request_log (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.822 14348 14348 I KdKit   : feature on: page_request_log (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.822 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked im.b.h (from ul.b) [gate=parent_ctrl_probe]
+12-27 02:48:39.822 14348 14348 I KdKit   : hooked im.b.h (from ul.b) [gate=parent_ctrl_probe]
+12-27 02:48:39.822 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] ParentCtrlProbe installed (1 hooks)
+12-27 02:48:39.822 14348 14348 I KdKit   : ParentCtrlProbe installed (1 hooks)
+12-27 02:48:39.822 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: parent_ctrl_probe (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.822 14348 14348 I KdKit   : feature on: parent_ctrl_probe (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.823 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked im.b.n (from ul.b) [gate=parent_ctrl_write]
+12-27 02:48:39.823 14348 14348 I KdKit   : hooked im.b.n (from ul.b) [gate=parent_ctrl_write]
+12-27 02:48:39.823 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] ParentModeWriteProbe installed (1 hooks)
+12-27 02:48:39.823 14348 14348 I KdKit   : ParentModeWriteProbe installed (1 hooks)
+12-27 02:48:39.823 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: parent_ctrl_write (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.824 14348 14348 I KdKit   : feature on: parent_ctrl_write (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.825 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ck.f.L (from hh.y) [gate=popwin_gate]
+12-27 02:48:39.825 14348 14348 I KdKit   : hooked ck.f.L (from hh.y) [gate=popwin_gate]
+12-27 02:48:39.825 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] PopwinGate installed (1 hooks, known=10)
+12-27 02:48:39.825 14348 14348 I KdKit   : PopwinGate installed (1 hooks, known=10)
+12-27 02:48:39.825 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: popwin_gate (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.825 14348 14348 I KdKit   : feature on: popwin_gate (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.825 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ck.f.P (from hh.y) [gate=skip_update]
+12-27 02:48:39.825 14348 14348 I KdKit   : hooked ck.f.P (from hh.y) [gate=skip_update]
+12-27 02:48:39.826 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.utils.UpdateChecker.x (from um.z2) [gate=skip_update]
+12-27 02:48:39.826 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.utils.UpdateChecker.x (from um.z2) [gate=skip_update]
+12-27 02:48:39.828 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.utils.UpdateChecker.l (from um.z2) [gate=skip_update]
+12-27 02:48:39.828 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.utils.UpdateChecker.l (from um.z2) [gate=skip_update]
+12-27 02:48:39.828 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipForceUpdate installed (3 hooks)
+12-27 02:48:39.828 14348 14348 I KdKit   : SkipForceUpdate installed (3 hooks)
+12-27 02:48:39.828 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_update (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.828 14348 14348 I KdKit   : feature on: skip_update (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.829 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.R (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+12-27 02:48:39.829 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.R (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+12-27 02:48:39.830 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.Q (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+12-27 02:48:39.830 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.Q (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+12-27 02:48:39.833 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+12-27 02:48:39.833 14348 14348 I KdKit   : hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+12-27 02:48:39.835 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+12-27 02:48:39.835 14348 14348 I KdKit   : hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+12-27 02:48:39.836 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ck.f.J (from hh.y) [gate=rm_vip_promo]
+12-27 02:48:39.836 14348 14348 I KdKit   : hooked ck.f.J (from hh.y) [gate=rm_vip_promo]
+12-27 02:48:39.837 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView.bindView (from com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView) [gate=rm_vip_promo]
+12-27 02:48:39.837 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView.bindView (from com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView) [gate=rm_vip_promo]
+12-27 02:48:39.838 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder.<init> (from com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter$MallBannerViewHolder) [gate=rm_vip_promo]
+12-27 02:48:39.838 14348 14348 I KdKit   : hooked ctor com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder.<init> (from com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter$MallBannerViewHolder) [gate=rm_vip_promo]
+12-27 02:48:39.839 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment.e1 (from com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment) [gate=rm_vip_promo]
+12-27 02:48:39.839 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment.e1 (from com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment) [gate=rm_vip_promo]
+12-27 02:48:39.841 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.vip.components.question.VipPrivilege.initDialog (from com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege) [gate=rm_vip_promo]
+12-27 02:48:39.841 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.vip.components.question.VipPrivilege.initDialog (from com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege) [gate=rm_vip_promo]
+12-27 02:48:39.844 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+12-27 02:48:39.844 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+12-27 02:48:39.844 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+12-27 02:48:39.844 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+12-27 02:48:39.846 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.widget.TextView.setText [gate=rm_vip_promo]
+12-27 02:48:39.846 14348 14348 I KdKit   : hooked android.widget.TextView.setText [gate=rm_vip_promo]
+12-27 02:48:39.847 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.widget.TextView.setText [gate=rm_vip_promo]
+12-27 02:48:39.848 14348 14348 I KdKit   : hooked android.widget.TextView.setText [gate=rm_vip_promo]
+12-27 02:48:39.849 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.widget.TextView.setText [gate=rm_vip_promo]
+12-27 02:48:39.850 14348 14348 I KdKit   : hooked android.widget.TextView.setText [gate=rm_vip_promo]
+12-27 02:48:39.853 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.View.setVisibility [gate=rm_vip_promo]
+12-27 02:48:39.853 14348 14348 I KdKit   : hooked android.view.View.setVisibility [gate=rm_vip_promo]
+12-27 02:48:39.855 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.View.onScrollChanged [gate=rm_vip_promo]
+12-27 02:48:39.855 14348 14348 I KdKit   : hooked android.view.View.onScrollChanged [gate=rm_vip_promo]
+12-27 02:48:39.857 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked androidx.recyclerview.widget.RecyclerView.onScrolled [gate=rm_vip_promo]
+12-27 02:48:39.857 14348 14348 I KdKit   : hooked androidx.recyclerview.widget.RecyclerView.onScrolled [gate=rm_vip_promo]
+12-27 02:48:39.862 14348 14362 W aiduizuoye.scan: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-27 02:48:39.862 14348 14362 W aiduizuoye.scan: Common causes for lock verification issues are non-optimized dex code
+12-27 02:48:39.862 14348 14362 W aiduizuoye.scan: and incorrect proguard optimizations.
+12-27 02:48:39.862 14348 14362 W aiduizuoye.scan: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-27 02:48:39.862 14348 14362 W aiduizuoye.scan: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-27 02:48:39.863 14348 14362 W aiduizuoye.scan: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateMap.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-27 02:48:39.863 14348 14362 W aiduizuoye.scan: Method void androidx.compose.runtime.snapshots.SnapshotStateMap.update(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-27 02:48:39.863 14348 14362 W aiduizuoye.scan: Method boolean androidx.compose.runtime.snapshots.SnapshotStateMap.removeIf$runtime_release(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-27 02:48:39.866 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebViewClient.onPageFinished [gate=rm_vip_promo]
+12-27 02:48:39.867 14348 14348 I KdKit   : hooked android.webkit.WebViewClient.onPageFinished [gate=rm_vip_promo]
+12-27 02:48:39.867 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo installed (18 hooks + h5 provider)
+12-27 02:48:39.867 14348 14348 I KdKit   : VipPromo installed (18 hooks + h5 provider)
+12-27 02:48:39.867 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_vip_promo (hooks 18 ok / 0 failed, hot)
+12-27 02:48:39.867 14348 14348 I KdKit   : feature on: rm_vip_promo (hooks 18 ok / 0 failed, hot)
+12-27 02:48:39.867 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled (from com.kuaiduizuoye.scan.activity.main.viptab.AiVipTabConfig) [gate=rm_vip_tab]
+12-27 02:48:39.867 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled (from com.kuaiduizuoye.scan.activity.main.viptab.AiVipTabConfig) [gate=rm_vip_tab]
+12-27 02:48:39.868 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView.initView (from com.kuaiduizuoye.scan.activity.main.widget.homeai.MainAiTitleTabView) [gate=rm_vip_tab]
+12-27 02:48:39.868 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView.initView (from com.kuaiduizuoye.scan.activity.main.widget.homeai.MainAiTitleTabView) [gate=rm_vip_tab]
+12-27 02:48:39.868 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveVipTab installed (2 hooks)
+12-27 02:48:39.868 14348 14348 I KdKit   : RemoveVipTab installed (2 hooks)
+12-27 02:48:39.869 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_vip_tab (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.869 14348 14348 I KdKit   : feature on: rm_vip_tab (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.869 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction.onAction (from com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction) [gate=vip_unlock]
+12-27 02:48:39.869 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction.onAction (from com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction) [gate=vip_unlock]
+12-27 02:48:39.871 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked xp.a.p (from aj.a) [gate=vip_unlock]
+12-27 02:48:39.871 14348 14348 I KdKit   : hooked xp.a.p (from aj.a) [gate=vip_unlock]
+12-27 02:48:39.872 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked xp.a.n (from aj.a) [gate=vip_unlock]
+12-27 02:48:39.873 14348 14348 I KdKit   : hooked xp.a.n (from aj.a) [gate=vip_unlock]
+12-27 02:48:39.873 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipUnlock installed (3 hooks, silent=false)
+12-27 02:48:39.873 14348 14348 I KdKit   : VipUnlock installed (3 hooks, silent=false)
+12-27 02:48:39.873 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: vip_unlock (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.873 14348 14348 I KdKit   : feature on: vip_unlock (hooks 3 ok / 0 failed, hot)
+12-27 02:48:39.877 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.n [gate=video_explain_unlock]
+12-27 02:48:39.877 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.d.n [gate=video_explain_unlock]
+12-27 02:48:39.878 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.setHasBuy [gate=video_explain_unlock]
+12-27 02:48:39.878 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.setHasBuy [gate=video_explain_unlock]
+12-27 02:48:39.878 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked d40.a.b (from n30.a) [gate=video_explain_unlock]
+12-27 02:48:39.878 14348 14348 I KdKit   : hooked d40.a.b (from n30.a) [gate=video_explain_unlock]
+12-27 02:48:39.879 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+12-27 02:48:39.879 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+12-27 02:48:39.880 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskSVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+12-27 02:48:39.880 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskSVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+12-27 02:48:39.883 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskSVipWebViewYinLiuView.setAdBtnShow [gate=video_explain_unlock]
+12-27 02:48:39.883 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskSVipWebViewYinLiuView.setAdBtnShow [gate=video_explain_unlock]
+12-27 02:48:39.884 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.m [gate=video_explain_unlock]
+12-27 02:48:39.884 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.d.m [gate=video_explain_unlock]
+12-27 02:48:39.886 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.h [gate=video_explain_unlock]
+12-27 02:48:39.886 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.d.h [gate=video_explain_unlock]
+12-27 02:48:39.887 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.video.bridge.MultipleVideoAction.onAction [gate=video_explain_unlock]
+12-27 02:48:39.887 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.video.bridge.MultipleVideoAction.onAction [gate=video_explain_unlock]
+12-27 02:48:39.888 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.video.bridge.PlatformVerticalVideoAction.onAction [gate=video_explain_unlock]
+12-27 02:48:39.888 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.video.bridge.PlatformVerticalVideoAction.onAction [gate=video_explain_unlock]
+12-27 02:48:39.889 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.hd.VideoExplainLayer.loadUrlVideo [gate=video_explain_unlock]
+12-27 02:48:39.890 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.hd.VideoExplainLayer.loadUrlVideo [gate=video_explain_unlock]
+12-27 02:48:39.890 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] VideoExplainUnlock installed (11 hooks)
+12-27 02:48:39.890 14348 14348 I KdKit   : VideoExplainUnlock installed (11 hooks)
+12-27 02:48:39.890 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: video_explain_unlock (hooks 11 ok / 0 failed, hot)
+12-27 02:48:39.890 14348 14348 I KdKit   : feature on: video_explain_unlock (hooks 11 ok / 0 failed, hot)
+12-27 02:48:39.893 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.getUrl [gate=video_explain_download]
+12-27 02:48:39.893 14348 14348 I KdKit   : hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.getUrl [gate=video_explain_download]
+12-27 02:48:39.894 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] VideoExplainDownload: mask ctor hooks = 1
+12-27 02:48:39.894 14348 14348 I KdKit   : VideoExplainDownload: mask ctor hooks = 1
+12-27 02:48:39.894 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] VideoExplainDownload installed (2 hooks)
+12-27 02:48:39.894 14348 14348 I KdKit   : VideoExplainDownload installed (2 hooks)
+12-27 02:48:39.894 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: video_explain_download (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.894 14348 14348 I KdKit   : feature on: video_explain_download (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.897 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.picturesearch.components.bottomsheet.a$a.b [gate=skip_picsearch_verify]
+12-27 02:48:39.898 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.picturesearch.components.bottomsheet.a$a.b [gate=skip_picsearch_verify]
+12-27 02:48:39.898 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipPicSearchVerify installed (hooks=1)
+12-27 02:48:39.898 14348 14348 I KdKit   : SkipPicSearchVerify installed (hooks=1)
+12-27 02:48:39.898 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_picsearch_verify (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.898 14348 14348 I KdKit   : feature on: skip_picsearch_verify (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.900 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onCreate [gate=config_receiver]
+12-27 02:48:39.900 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onCreate [gate=config_receiver]
+12-27 02:48:39.902 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onCreate [gate=config_receiver]
+12-27 02:48:39.902 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onCreate [gate=config_receiver]
+12-27 02:48:39.904 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onNewIntent [gate=config_receiver]
+12-27 02:48:39.904 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onNewIntent [gate=config_receiver]
+12-27 02:48:39.905 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onNewIntent [gate=config_receiver]
+12-27 02:48:39.905 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onNewIntent [gate=config_receiver]
+12-27 02:48:39.905 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] ConfigReceiver installed (4 hooks)
+12-27 02:48:39.905 14348 14348 I KdKit   : ConfigReceiver installed (4 hooks)
+12-27 02:48:39.905 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: config_receiver (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.905 14348 14348 I KdKit   : feature on: config_receiver (hooks 4 ok / 0 failed, hot)
+12-27 02:48:39.905 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel.b (from com.kuaiduizuoye.scan.web.VipLimitViewModel) [gate=vip_limit_probe]
+12-27 02:48:39.905 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel.b (from com.kuaiduizuoye.scan.web.VipLimitViewModel) [gate=vip_limit_probe]
+12-27 02:48:39.905 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipLimitProbe installed (1 hooks)
+12-27 02:48:39.905 14348 14348 I KdKit   : VipLimitProbe installed (1 hooks)
+12-27 02:48:39.905 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: vip_limit_probe (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.905 14348 14348 I KdKit   : feature on: vip_limit_probe (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.946 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor ny.l.<init> (from ov.l) [gate=watermark_off]
+12-27 02:48:39.946 14348 14348 I KdKit   : hooked ctor ny.l.<init> (from ov.l) [gate=watermark_off]
+12-27 02:48:39.946 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] WatermarkOff installed (hooks=1, writing=false)
+12-27 02:48:39.946 14348 14348 I KdKit   : WatermarkOff installed (hooks=1, writing=false)
+12-27 02:48:39.946 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: watermark_off (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.946 14348 14348 I KdKit   : feature on: watermark_off (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.947 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.K1 [gate=web_picture_watermark]
+12-27 02:48:39.948 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.K1 [gate=web_picture_watermark]
+12-27 02:48:39.950 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.R1 [gate=web_picture_watermark]
+12-27 02:48:39.950 14348 14348 I KdKit   : hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.R1 [gate=web_picture_watermark]
+12-27 02:48:39.950 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] WebPictureWatermark installed (hooks=2)
+12-27 02:48:39.951 14348 14348 I KdKit   : WebPictureWatermark installed (hooks=2)
+12-27 02:48:39.951 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: web_picture_watermark (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.951 14348 14348 I KdKit   : feature on: web_picture_watermark (hooks 2 ok / 0 failed, hot)
+12-27 02:48:39.951 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature off: robust_probe
+12-27 02:48:39.951 14348 14348 I KdKit   : feature off: robust_probe
+12-27 02:48:39.951 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] H5DebugConsole registered
+12-27 02:48:39.951 14348 14348 I KdKit   : H5DebugConsole registered
+12-27 02:48:39.951 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: h5_debug (hooks 0 ok / 0 failed, hot)
+12-27 02:48:39.951 14348 14348 I KdKit   : feature on: h5_debug (hooks 0 ok / 0 failed, hot)
+12-27 02:48:39.952 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] ImeFocusFix installed (1 hooks + h5 provider)
+12-27 02:48:39.952 14348 14348 I KdKit   : ImeFocusFix installed (1 hooks + h5 provider)
+12-27 02:48:39.952 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: ime_focus_fix (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.953 14348 14348 I KdKit   : feature on: ime_focus_fix (hooks 1 ok / 0 failed, hot)
+12-27 02:48:39.958 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] SettingsEntry installed (4 hooks)
+12-27 02:48:39.958 14348 14348 I KdKit   : SettingsEntry installed (4 hooks)
+12-27 02:48:39.958 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: settings_entry (hooks 2 ok / 0 failed)
+12-27 02:48:39.958 14348 14348 I KdKit   : feature on: settings_entry (hooks 2 ok / 0 failed)
+12-27 02:48:39.967 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] PushDeadlockGuard installed (receiver=1, dispatch=1, prefix=com.baidu.techain)
+12-27 02:48:39.967 14348 14348 I KdKit   : PushDeadlockGuard installed (receiver=1, dispatch=1, prefix=com.baidu.techain)
+12-27 02:48:39.967 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: push_guard (hooks 1 ok / 0 failed)
+12-27 02:48:39.968 14348 14348 I KdKit   : feature on: push_guard (hooks 1 ok / 0 failed)
+12-27 02:48:39.985 14348 14348 W aiduizuoye.scan: Suspending all threads took: 12.239ms
+12-27 02:48:39.985 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.setWebViewClient
+12-27 02:48:39.985 14348 14348 I KdKit   : hooked android.webkit.WebView.setWebViewClient
+12-27 02:48:39.985 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl
+12-27 02:48:39.986 14348 14348 I KdKit   : hooked android.webkit.WebView.loadUrl
+12-27 02:48:39.986 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl
+12-27 02:48:39.986 14348 14348 I KdKit   : hooked android.webkit.WebView.loadUrl
+12-27 02:48:39.987 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadDataWithBaseURL
+12-27 02:48:39.987 14348 14348 I KdKit   : hooked android.webkit.WebView.loadDataWithBaseURL
+12-27 02:48:39.990 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] WebInjector installed (5 hooks)
+12-27 02:48:39.990 14348 14348 I KdKit   : WebInjector installed (5 hooks)
+12-27 02:48:39.990 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore gates: hot=50 effective-on=20 effective-off=30
+12-27 02:48:39.990 14348 14348 I KdKit   : HookCore gates: hot=50 effective-on=20 effective-off=30
+12-27 02:48:39.990 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore gates off: ad_probe,block_ad_sdk,sign_observer,native_probe,allow_screenshot,book_hd_unlock,book_zoom_unlock,policy_link_open,skip_onboarding,h5_bridge_log,web_request_log,page_js,req_headers,net_error_probe,http_body_probe,bridge_guard,bridge_action_log,page_request_log,parent_ctrl_probe,parent_ctrl_write,popwin_gate,skip_update,vip_unlock,video_explain_unlock,video_explain_download,skip_picsearch_verify,vip_limit_probe,watermark_off,web_picture_watermark,h5_debug
+12-27 02:48:39.990 14348 14348 I KdKit   : HookCore gates off: ad_probe,block_ad_sdk,sign_observer,native_probe,allow_screenshot,book_hd_unlock,book_zoom_unlock,policy_link_open,skip_onboarding,h5_bridge_log,web_request_log,page_js,req_headers,net_error_probe,http_body_probe,bridge_guard,bridge_action_log,page_request_log,parent_ctrl_probe,parent_ctrl_write,popwin_gate,skip_update,vip_unlock,video_explain_unlock,video_explain_download,skip_picsearch_verify,vip_limit_probe,watermark_off,web_picture_watermark,h5_debug
+12-27 02:48:39.990 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore ready (54 features) in 434ms
+12-27 02:48:39.990 14348 14348 I KdKit   : HookCore ready (54 features) in 434ms
+12-27 02:48:39.990 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+12-27 02:48:39.990 14348 14348 I KdKit   : HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+12-27 02:48:39.990 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=2/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+12-27 02:48:39.991 14348 14348 I KdKit   : runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=2/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+12-27 02:48:39.996 14348 14348 D VectorLifecycle: dispatchPackageReady org.matrix.vector.impl.PackageReadyParamImplP@77da606
+12-27 02:48:39.998 14348 14348 I LSPatch : LSPatch bootstrap completed
+12-27 02:48:40.002 14348 14348 V GraphicsEnvironment: Currently set values for:
+12-27 02:48:40.002 14348 14348 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-27 02:48:40.002 14348 14348 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-27 02:48:40.002 14348 14348 V GraphicsEnvironment: com.kuaiduizuoye.scan is not listed in per-application setting
+12-27 02:48:40.003 14348 14348 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-27 02:48:40.003 14348 14348 V GraphicsEnvironment: com.kuaiduizuoye.scan is not listed in ANGLE allowlist or settings, returning default
+12-27 02:48:40.003 14348 14348 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-27 02:48:40.013 14348 14348 I aiduizuoye.scan: AssetManager2(0xb4000073aa2775d8) locale list changing from [] to [en-US]
+12-27 02:48:40.021 14348 14348 I MultiDex: VM with version 2.1.0 has multidex support
+12-27 02:48:40.021 14348 14348 I MultiDex: Installing application
+12-27 02:48:40.021 14348 14348 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-27 02:48:40.026 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Thread.getStackTrace -3 (#1 on Thread.getStackTrace)
+12-27 02:48:40.026 14348 14348 I KdKit   : AntiDetect: filtered Thread.getStackTrace -3 (#1 on Thread.getStackTrace)
+12-27 02:48:40.027 14348 14348 W HMSSDK_PushPreferences: get new sharedPreferences failed,start to get from context. 
+12-27 02:48:40.040 14348 14372 W System.err: java.lang.NullPointerException: Attempt to invoke virtual method 'byte[] java.lang.String.getBytes()' on a null object reference
+12-27 02:48:40.040 14348 14372 W System.err: 	at android.util.Base64.decode(Base64.java:121)
+12-27 02:48:40.040 14348 14372 W System.err: 	at oj.o.H(SourceFile:78)
+12-27 02:48:40.040 14348 14372 W System.err: 	at com.kuaiduizuoye.scan.base.PreLoadSpContentProvider$a.work(SourceFile:60)
+12-27 02:48:40.040 14348 14372 W System.err: 	at com.baidu.homework.common.work.Worker.run(SourceFile:23)
+12-27 02:48:40.040 14348 14372 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-27 02:48:40.040 14348 14372 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-27 02:48:40.040 14348 14372 W System.err: 	at java.lang.Thread.run(Thread.java:1119)
+12-27 02:48:40.040 14348 14372 I LaunchCost: PreLoadSpContentProvider preLoadUserInfo end
+12-27 02:48:40.058 14348 14373 I LaunchCost: PreLoadSpContentProvider GlobalScope.launch(Dispatchers.IO) execute
+12-27 02:48:40.078 14348 14348 W RMonitor_launch_installer: isFileExist, fileName: RMonitor_launch_monitor, ret: false, context: not null
+12-27 02:48:40.086 14348 14365 I KdKit   : io.github.xalor888.kdkit: [KdKit] host com.kuaiduizuoye.scan 7.14.0 (1920) sdk=36
+12-27 02:48:40.086 14348 14365 I KdKit   : host com.kuaiduizuoye.scan 7.14.0 (1920) sdk=36
+12-27 02:48:40.131 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised lk.f.c (FLAG_DEBUGGABLE) (#1)
+12-27 02:48:40.131 14348 14348 I KdKit   : AntiDetect: neutralised lk.f.c (FLAG_DEBUGGABLE) (#1)
+12-27 02:48:40.136   674  1192 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-27 02:48:40.140 14348 14370 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /data/user/0/com.kuaiduizuoye.scan/shared_prefs/kdkit_host.xml.bak (#1 on File.exists)
+12-27 02:48:40.140 14348 14370 I KdKit   : AntiDetect: filtered File.exists /data/user/0/com.kuaiduizuoye.scan/shared_prefs/kdkit_host.xml.bak (#1 on File.exists)
+12-27 02:48:40.141 14348 14370 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /data/user/0/com.kuaiduizuoye.scan/shared_prefs/kdkit_host.xml (#2 on File.exists)
+12-27 02:48:40.141 14348 14370 I KdKit   : AntiDetect: filtered File.exists /data/user/0/com.kuaiduizuoye.scan/shared_prefs/kdkit_host.xml (#2 on File.exists)
+12-27 02:48:40.144 14348 14348 I aiduizuoye.scan: AssetManager2(0xb4000073aa278bb8) locale list changing from [] to [en-US]
+12-27 02:48:40.144   674   881 D BackgroundInstallControlService: Package event received: 0
+12-27 02:48:40.145 14348 14377 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-27 02:48:40.147   674   755 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-27 02:48:40.152   674   755 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-27 02:48:40.152   674   755 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-27 02:48:40.152   674   755 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-27 02:48:40.152   674   755 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-27 02:48:40.152   674   755 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-27 02:48:40.152   674   755 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-27 02:48:40.152   674   755 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-27 02:48:40.157   674   755 D IntervalStats: Unable to parse usage stats packages: [232, 233, 248, 249, 250]
+12-27 02:48:40.157 14348 14362 W aiduizuoye.scan: Method void com.baidu.techain.h.a.b() failed lock verification and will run slower.
+12-27 02:48:40.157 14348 14362 W aiduizuoye.scan: Method boolean com.baidu.techain.h.c.a(int, java.lang.String, android.content.pm.PackageInfo) failed lock verification and will run slower.
+12-27 02:48:40.157   674   755 D IntervalStats: Unable to parse event packages: [250]
+12-27 02:48:40.158   674   881 D BackgroundInstallControlService: Package event received: 0
+12-27 02:48:40.162 14348 14348 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-27 02:48:40.162 14348 14362 W aiduizuoye.scan: Method void com.baidu.techain.p.b.a(com.baidu.techain.p.b, int, int) failed lock verification and will run slower.
+12-27 02:48:40.254 14348 14377 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-27 02:48:40.255 14348 14377 I EGL_emulation: Opening libGLESv2_emulation.so
+12-27 02:48:40.259 14348 14348 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+12-27 02:48:40.266 14348 14348 W HWUI    : Image decoding logging dropped!
+12-27 02:48:40.271 14348 14377 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-27 02:48:40.272 14348 14377 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-27 02:48:40.273 14348 14348 W HWUI    : Image decoding logging dropped!
+12-27 02:48:40.282 14348 14348 I KdKit   : io.github.xalor888.kdkit: [KdKit] ConfigReceiver: activity com.kuaiduizuoye.scan.activity.init.InitActivity intent=Intent { flg=0x10000000 xflg=0x4 cmp=com.kuaiduizuoye.scan/.AliasActivityDefault }
+12-27 02:48:40.282 14348 14348 I KdKit   : ConfigReceiver: activity com.kuaiduizuoye.scan.activity.init.InitActivity intent=Intent { flg=0x10000000 xflg=0x4 cmp=com.kuaiduizuoye.scan/.AliasActivityDefault }
+12-27 02:48:40.309 14348 14348 W HWUI    : Unknown dataspace 0
+--------- beginning of kernel
+12-27 02:48:40.313   218   218 I servicemanager: Caller(pid=14348,uid=10228,sid=u:r:untrusted_app_30:s0:c228,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-27 02:48:40.314   218   218 I servicemanager: Caller(pid=14348,uid=10228,sid=u:r:untrusted_app_30:s0:c228,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-27 02:48:40.315   218   218 I servicemanager: Caller(pid=14348,uid=10228,sid=u:r:untrusted_app_30:s0:c228,c256,c512,c768) Found mapper/ranchu in device VINTF manifest.
+12-27 02:48:40.315 14348 14348 D InsetsController: Setting requestedVisibleTypes to -16 (was -9)
+12-27 02:48:40.326   674   960 D CoreBackPreview: Window{e773de5 u0 com.kuaiduizuoye.scan/com.kuaiduizuoye.scan.AliasActivityDefault}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9ef2347, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-27 02:48:40.329   523   726 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10228 pid=0
+12-27 02:48:40.329   523   726 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10228 => denied (437 us)
+12-27 02:48:40.329   523   726 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10228 pid=0
+12-27 02:48:40.329   523   726 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10228 => denied (51 us)
+12-27 02:48:40.329   523   726 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10228 pid=0
+12-27 02:48:40.329   523   726 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10228 => denied (28 us)
+12-27 02:48:40.329   523   650 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10228 pid=14348
+12-27 02:48:40.329   523   650 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10228 => denied (898 us)
+12-27 02:48:40.334   523   566 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-27 02:48:40.385   929  1041 W Looper  : Slow delivery took 47ms wmshell.main app=com.android.systemui main=false group=TOP_APP h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$PipImpl$$ExternalSyntheticLambda5@5de09af m=0
+12-27 02:48:40.429   929  1041 W Looper  : Drained
+12-27 02:48:40.477   674   960 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10228 pid=0
+12-27 02:48:40.477   674   960 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10228 => denied (239 us)
+12-27 02:48:40.477   674   960 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10228 pid=0
+12-27 02:48:40.477   674   960 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10228 => denied (45 us)
+12-27 02:48:40.477   674   960 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10228 pid=0
+12-27 02:48:40.477   674   960 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10228 => denied (22 us)
+12-27 02:48:40.534   674   694 I ActivityTaskManager: Displayed com.kuaiduizuoye.scan/.AliasActivityDefault for user 0: +4s310ms
+12-27 02:48:40.932 14348 14376 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised Debug.isDebuggerConnected (#2)
+12-27 02:48:40.932 14348 14376 I KdKit   : AntiDetect: neutralised Debug.isDebuggerConnected (#2)
+12-27 02:48:40.932 14348 14376 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised lk.f.a bridge (#3)
+12-27 02:48:40.932 14348 14376 I KdKit   : AntiDetect: neutralised lk.f.a bridge (#3)
+12-27 02:48:40.936 14348 14385 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.kuaiduizuoye.scan
+12-27 02:48:41.215   929  1154 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda13@3e4971d
+12-27 02:48:41.216   674   960 D CoreBackPreview: Window{e5d63a8 u0 Splash Screen com.kuaiduizuoye.scan EXITING}: Setting back callback null
+12-27 02:48:41.251 14348 14362 W aiduizuoye.scan: Verification of void androidx.fragment.app.FragmentTabHost.onAttachedToWindow() took 119.450ms (736.70 bytecodes/s) (0B arena alloc)
+12-27 02:48:41.259 14348 14383 I HWUI    : Davey! duration=855ms; Flags=0, FrameTimelineVsyncId=540050, IntendedVsync=4778872658157, Vsync=4779005991485, InputEventId=0, HandleInputStart=4779017672361, AnimationStart=4779017673028, PerformTraversalsStart=4779017673153, DrawStart=4779034802278, FrameDeadline=4779089324815, FrameStartTime=4779017568195, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=4779035320320, SyncStart=4779061551111, IssueDrawCommandsStart=4779061603028, SwapBuffers=4779632504903, FrameCompleted=4779754672820, DequeueBufferDuration=3792, QueueBufferDuration=579167, GpuCompleted=4779754672820, SwapBuffersCompleted=4779675055945, DisplayPresentTime=0, CommandSubmissionCompleted=4779632504903, 
+12-27 02:48:41.264   460   534 I netd    : tetherGetStats() -> {[]} <2.36ms>
+12-27 02:48:41.266   674   786 I ImeTracker: com.kuaiduizuoye.scan:6870d2eb: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-27 02:48:41.295  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2043 
+12-27 02:48:41.295  1066  1066 D BaseDepthController: setSurface:
+12-27 02:48:41.295  1066  1066 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-27 02:48:41.295  1066  1066 D BaseDepthController: 	mBaseSurface: null
+12-27 02:48:41.297  1509  1509 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+12-27 02:48:41.298  1509  1509 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.kuaiduizuoye.scan, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-27 02:48:41.298 14348 14348 D InsetsController: hide(ime(), fromIme=false)
+12-27 02:48:41.302   674   739 I ImeTracker: system_server:6374b3f8: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: EmojiCompatManager.getEmojiCompatIfLoaded():343 EmojiCompat.init() was never called.
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: java.lang.IllegalStateException: EmojiCompat is not initialized. Please call EmojiCompat.init() first
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at asx.p(PG:6)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at axb.b(PG:13)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at jnr.b(PG:2)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at jnr.c(PG:4)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at jnr.f(PG:3)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at jnx.c(PG:3)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at kif.cz(PG:47)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at lhl.run(PG:1025)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at jaf.execute(PG:12)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at nco.v(PG:13)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at lhn.m(PG:96)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at lhn.k(PG:25)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at kgn.onStartInput(PG:250)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at android.inputmethodservice.InputMethodService.doStartInput(InputMethodService.java:3521)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at android.inputmethodservice.InputMethodService$InputMethodImpl.startInput(InputMethodService.java:879)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at android.inputmethodservice.InputMethodService$InputMethodImpl.dispatchStartInput(InputMethodService.java:908)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:201)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at android.os.Looper.loop(Looper.java:338)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at java.lang.reflect.Method.invoke(Native Method)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-27 02:48:41.302  1509  1509 I EmojiCompatManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-27 02:48:41.302 14348 14348 I ImeTracker: com.kuaiduizuoye.scan:6870d2eb: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-27 02:48:41.303  1509  1509 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+12-27 02:48:41.304   674   697 I ImeTracker: system_server:6374b3f8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 02:48:41.304  1066  1066 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-27 02:48:41.305   674  1192 W PackageConfigPersister: App-specific configuration not found for packageName: com.kuaiduizuoye.scan and userId: 0
+12-27 02:48:41.306  1066  1066 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+12-27 02:48:41.306  1066  1066 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:4)
+12-27 02:48:41.306  1066  1066 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:1)
+12-27 02:48:41.306  1066  1066 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:34)
+12-27 02:48:41.323  1222  1230 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-27 02:48:41.325  1066  1066 D StatsLog: LAUNCHER_ONSTOP
+12-27 02:48:41.329  1066  1066 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-27 02:48:41.334  1222  1230 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} [CONTEXT service_id=132 ]
+12-27 02:48:41.344   674   960 I AppWidgetServiceImpl: setAppWidgetHidden() 0
+12-27 02:48:41.351  1222  1230 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}, isVf false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-27 02:48:41.356  1509  1509 W NotificationCenter: NotificationCenter$NotificationQueue.notifyPendingNotificationsOnExecutor():877 Heavy notify work detected on UI thread: [kig->jjs] takes 51ms
+12-27 02:48:41.520   674   881 D BackgroundInstallControlService: Package event received: 0
+12-27 02:48:41.522   674   821 D WifiClientModeImpl[8765:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=24 freq=2437 RxLinkSpeed=2
+12-27 02:48:41.523   674   821 D WifiDataStall: tx tput in kbps: 37000
+12-27 02:48:41.523   674   821 D WifiDataStall: rx tput in kbps: 37000
+12-27 02:48:41.524   674   821 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-27 02:48:41.524   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:41.524   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:41.524   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:41.524   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:41.524   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:41.524   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:41.524   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:41.524   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:41.525   674   821 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 761302523 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b4:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-27 02:48:41.525   674   821 D WifiScoreCard: txRate: 1 txSpeed: 24
+12-27 02:48:41.525   674   821 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 192003889 RSSI -50 txSpeed -1
+12-27 02:48:41.531  1222  1230 I FontLog : Pulling font file for id = 96, cache size = 7 [CONTEXT service_id=132 ]
+12-27 02:48:41.544   674   821 D WifiClientModeImpl[8765:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=24 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3059] from screen [on:0 period:-1280375480] score=60
+12-27 02:48:41.548  1222  1230 I FontLog : Pulling font file for id = 96, cache size = 7 [CONTEXT service_id=132 ]
+12-27 02:48:41.683  1064  1252 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-27 02:48:41.765 14348 14376 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised Debug.isDebuggerConnected (#4)
+12-27 02:48:41.765 14348 14376 I KdKit   : AntiDetect: neutralised Debug.isDebuggerConnected (#4)
+12-27 02:48:41.765 14348 14376 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised lk.f.a bridge (#5)
+12-27 02:48:41.765 14348 14376 I KdKit   : AntiDetect: neutralised lk.f.a bridge (#5)
+12-27 02:48:41.836  1066  1079 W System  : A resource failed to call release. 
+12-27 02:48:41.836  1066  1079 W System  : A resource failed to call release. 
+12-27 02:48:41.836  1066  1079 W System  : A resource failed to call release. 
+12-27 02:48:42.566 14348 14376 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised Debug.isDebuggerConnected (#6)
+12-27 02:48:42.566 14348 14376 I KdKit   : AntiDetect: neutralised Debug.isDebuggerConnected (#6)
+12-27 02:48:42.566 14348 14376 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #7 (still neutralising lk.f.a bridge)
+12-27 02:48:42.566 14348 14376 I KdKit   : AntiDetect: heartbeat #7 (still neutralising lk.f.a bridge)
+12-27 02:48:42.587 14348 14352 I aiduizuoye.scan: Background concurrent mark compact GC freed 19MB AllocSpace bytes, 25(9388KB) LOS objects, 49% free, 19MB/38MB, paused 805us,1.833ms total 105.809ms
+12-27 02:48:42.597  3078  3078 I logd    : start watching /data/system/packages.list ...
+12-27 02:48:42.597  3078  3078 I logd    : ReadPackageList, total packages: 221
+12-27 02:48:43.228   674   768 D ActivityManager: freezing 3487 com.google.android.documentsui
+12-27 02:48:43.232   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 02:48:43.233   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 02:48:43.233   674   827 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 2ms
+12-27 02:48:43.468   674   768 D ActivityManager: freezing 3282 com.android.chrome
+12-27 02:48:43.471   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 02:48:43.471   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 02:48:43.471   674   827 D InetDiagMessage: Destroyed live tcp sockets for uids={10153} in 0ms
+12-27 02:48:43.474   674   916 W FileUtils: Failed to chmod(AtomicFile[/data/system_de/0/system/game-manager-service.xml]): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+12-27 02:48:44.167 14348 14352 I aiduizuoye.scan: Background concurrent mark compact GC freed 9272KB AllocSpace bytes, 0(0B) LOS objects, 44% free, 30MB/54MB, paused 946us,1.075ms total 126.274ms
+12-27 02:48:44.530   674   821 D WifiClientModeImpl[8765:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=24 freq=2437 RxLinkSpeed=2
+12-27 02:48:44.531   674   821 D WifiDataStall: tx tput in kbps: 37000
+12-27 02:48:44.531   674   821 D WifiDataStall: rx tput in kbps: 37000
+12-27 02:48:44.537   674   821 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-27 02:48:44.537   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:44.538   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:44.538   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:44.538   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:44.545   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:44.545   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:44.545   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:44.545   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:44.546   674   821 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 761302523 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b4:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-27 02:48:44.546   674   821 D WifiScoreCard: txRate: 1 txSpeed: 24
+12-27 02:48:44.546   674   821 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 192003889 RSSI -50 txSpeed -1
+12-27 02:48:44.546   674   821 D WifiClientModeImpl[8765:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=24 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3002] from screen [on:0 period:-1280372478] score=60
+12-27 02:48:44.547   674   768 D ActivityManager: freezing 1833 android.process.media
+12-27 02:48:44.548   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 02:48:44.548   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 02:48:44.548   674   827 D InetDiagMessage: Destroyed live tcp sockets for uids={10095} in 1ms
+12-27 02:48:45.231 14348 14389 D ProfileInstaller: Installing profile for com.kuaiduizuoye.scan
+12-27 02:48:45.780 14348 14368 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /data/adb (#3 on File.exists)
+12-27 02:48:45.780 14348 14368 I KdKit   : AntiDetect: filtered File.exists /data/adb (#3 on File.exists)
+12-27 02:48:45.780 14348 14368 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Runtime.exec(su) (#1 on Runtime.exec(su))
+12-27 02:48:45.780 14348 14368 I KdKit   : AntiDetect: filtered Runtime.exec(su) (#1 on Runtime.exec(su))
+12-27 02:48:45.781 14348 14368 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered SystemProperties.get ro.debuggable (#1 on SystemProperties.get)
+12-27 02:48:45.781 14348 14368 I KdKit   : AntiDetect: filtered SystemProperties.get ro.debuggable (#1 on SystemProperties.get)
+12-27 02:48:45.781 14348 14368 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered SystemProperties.get ro.secure (#2 on SystemProperties.get)
+12-27 02:48:45.781 14348 14368 I KdKit   : AntiDetect: filtered SystemProperties.get ro.secure (#2 on SystemProperties.get)
+12-27 02:48:45.781 14348 14368 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered getPackageInfo io.github.xalor888.kdkit (#1 on getPackageInfo)
+12-27 02:48:45.781 14348 14368 I KdKit   : AntiDetect: filtered getPackageInfo io.github.xalor888.kdkit (#1 on getPackageInfo)
+12-27 02:48:45.782 14348 14368 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect selfcheck[t+6s]: pkgs=120 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true
+12-27 02:48:45.782 14348 14368 I KdKit   : AntiDetect selfcheck[t+6s]: pkgs=120 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true
+12-27 02:48:46.093   674   768 D ActivityManager: freezing 3064 com.google.android.packageinstaller
+12-27 02:48:46.095   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 02:48:46.095   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 02:48:46.095   674   827 D InetDiagMessage: Destroyed live tcp sockets for uids={10103} in 0ms
+12-27 02:48:46.312   460   534 I netd    : tetherGetStats() -> {[]} <1.74ms>
+12-27 02:48:46.556   249 14269 I keystore2: system/security/keystore2/watchdog/src/lib.rs:377 - Watchdog thread idle -> terminating. Have a great day.
+12-27 02:48:47.183   674   768 D ActivityManager: freezing 1629 com.google.android.googlequicksearchbox:search
+12-27 02:48:47.556   674   821 D WifiClientModeImpl[8765:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=24 freq=2437 RxLinkSpeed=2
+12-27 02:48:47.556   674   821 D WifiDataStall: tx tput in kbps: 37000
+12-27 02:48:47.556   674   821 D WifiDataStall: rx tput in kbps: 37000
+12-27 02:48:47.556   674   821 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-27 02:48:47.556   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:47.556   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:47.556   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:47.556   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:47.556   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:47.556   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:47.556   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:47.556   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:47.557   674   821 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 761302523 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b4:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-27 02:48:47.557   674   821 D WifiScoreCard: txRate: 1 txSpeed: 24
+12-27 02:48:47.557   674   821 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 192003889 RSSI -50 txSpeed -1
+12-27 02:48:47.557   674   821 D WifiClientModeImpl[8765:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=24 tx=0.0, 0.0, 0.0 rx=0.4 bcn=0 [on:0 tx:0 rx:0 period:3011] from screen [on:0 period:-1280369467] score=60
+12-27 02:48:47.597   460   534 I netd    : tetherGetStats() -> {[]} <0.56ms>
+12-27 02:48:50.021  1646  1646 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-27 02:48:50.563   674   821 D WifiClientModeImpl[8765:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=24 freq=2437 RxLinkSpeed=2
+12-27 02:48:50.563   674   821 D WifiDataStall: tx tput in kbps: 37000
+12-27 02:48:50.563   674   821 D WifiDataStall: rx tput in kbps: 37000
+12-27 02:48:50.563   674   821 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-27 02:48:50.563   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:50.563   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:50.563   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:50.563   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:50.563   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:50.563   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:50.563   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:50.563   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:50.564   674   821 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 761302523 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b4:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-27 02:48:50.564   674   821 D WifiScoreCard: txRate: 1 txSpeed: 24
+12-27 02:48:50.564   674   821 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 192003889 RSSI -50 txSpeed -1
+12-27 02:48:50.565   674   821 D WifiClientModeImpl[8765:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=24 tx=0.0, 0.0, 0.0 rx=0.1 bcn=0 [on:0 tx:0 rx:0 period:3008] from screen [on:0 period:-1280366459] score=60
+12-27 02:48:50.746   674   821 D WifiConfigStore: Writing to stores completed in 23 ms.
+12-27 02:48:51.569  1064  1252 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-27 02:48:53.565   674   821 D WifiClientModeImpl[8765:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=24 freq=2437 RxLinkSpeed=2
+12-27 02:48:53.565   674   821 D WifiDataStall: tx tput in kbps: 37000
+12-27 02:48:53.565   674   821 D WifiDataStall: rx tput in kbps: 37000
+12-27 02:48:53.565   674   821 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-27 02:48:53.566   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:53.566   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:53.566   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:53.566   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:53.566   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:53.566   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:53.566   674   821 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-27 02:48:53.566   674   821 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-27 02:48:53.566   674   821 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 761302523 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b4:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-27 02:48:53.566   674   821 D WifiScoreCard: txRate: 1 txSpeed: 24
+12-27 02:48:53.566   674   821 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 192003889 RSSI -50 txSpeed -1
+12-27 02:48:53.566   674   821 D WifiClientModeImpl[8765:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=24 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3001] from screen [on:0 period:-1280363458] score=60
+12-27 02:48:56.302   674   768 D ActivityManager: freezing 1317 com.google.android.permissioncontroller
+12-27 02:48:56.309   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-27 02:48:56.309   674   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-27 02:48:56.309   674   827 D InetDiagMessage: Destroyed live tcp sockets for uids={10212} in 2ms

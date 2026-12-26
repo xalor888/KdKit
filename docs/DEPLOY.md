@@ -219,75 +219,62 @@ HookCore audit: ready 52/52 features, hooks 194 ok / 0 failed / 0 skipped
 
 ### 现状
 
-**实验性**。只装了一个 hook（视频讲解的 10% 门禁），其余功能仍需要 Vector/LSPosed。
+**可用，覆盖全部 54 个功能**（2026-12-27 在快对 7.14.0 / 1920、Android 16 模拟器 + Magisk 内置 Zygisk 实测）：
+`HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped`，开屏/广告位/会员推广拦截、
+配置推送与冷重启保持均通过。loader 通过 LSPlant 跑完整 HookCore；只有 LSPlant 初始化失败时才退回
+`ArtMethod.entry_point_` 硬桩（仅覆盖视频讲解门控）。
 
-原因写在 `module/zygisk/README.md`：arm64 的 inline hook 要在目标函数 ±128MB
-内放分支岛，libart 周围没有空洞，LSPlant 初始化会失败（`Alloc island for exit failed`）。
-现在用的是 `ArtMethod.entry_point_` 数据写，绕开了这个限制，但只覆盖一个方法。
+### 装（随 Release 发布）
 
-### 装
+下载 Release 里的 `KdKit-zygisk-<版本>.zip`：
 
-模块目录 `/data/adb/modules/kdkit_zygisk_skel/` 里有 `disable` 标记（默认关闭）。
-启用：
-
-```bash
-adb root
-adb shell 'rm -f /data/adb/modules/kdkit_zygisk_skel/disable'
-adb shell 'rm -f /data/adb/modules/kdkit_zygisk_skel/zygisk/unloaded'
-adb reboot
-```
+- **Magisk**：先在 Magisk 设置里打开内置 Zygisk（或改用 ZygiskNext；两者不要同时开），
+  在 Magisk app 里刷入 zip（或 `magisk --install-module KdKit-zygisk-<版本>.zip`），重启。
+- **KernelSU**：KernelSU 本体不带 Zygisk，先装 ZygiskNext / ReZygisk（或使用 KernelSU Next 的内置
+  Zygisk），再在 KernelSU app 里刷入 zip（或 `ksud module install KdKit-zygisk-<版本>.zip`），重启。
+- 目前只提供 `arm64-v8a` loader（`zygisk/arm64-v8a.so`）。模块目录 `/data/adb/modules/kdkit_zygisk/`
+  内含 `module.prop`、`kdkit.apk`、`zygisk/arm64-v8a.so`。
+- 改开关：可选装同版本的独立 `KdKit-<版本>.apk`（设置应用），在它里面拨开关会把配置推送到宿主；
+  不装则使用默认配置。
 
 ### 验证
 
 ```bash
-adb logcat -d | grep KdKitZygisk
+adb logcat -d | grep -E "KdKitZygisk|KdKit   :" | grep -E "hidden api|HookCore audit|HostMap fp|RemoveSplashAd|VipPromo"
 ```
 
-正常的输出长这样：
+正常输出：
 
 ```
-I KdKitZygisk: onLoad
-I KdKitZygisk: preAppSpecialize hit: uid=10221 moduleDir=70
-I KdKitZygisk: pre read kdkit.apk: 16051558 bytes
-I KdKitZygisk: dex count=4
-I KdKitZygisk: RegisterNatives -> 0
-I KdKitZygisk: entry_point_ 实测偏移 = 24 (文档值 32)
-I KdKitZygisk: HOOK OK: com.zybang.sdk.player.ui.component.mask.d#n(I)Z
-I KdKitZygisk: HOOKED mask.d.n(I)Z arg=42008 -> false
+I KdKitZygisk: hidden api exemptions set
+I KdKitZygisk: LSPlant ready: skip ArtMethod fallback (full HookCore path)
+I KdKit   : HostMap fp side=SEVEN140 ok=41 mismatch=0 missing=0
+I KdKit   : HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+I KdKit   : RemoveSplashAd: blocked InitActivity.x (splash banner)
+I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
 ```
 
-关键三行：
-- `entry_point_ 实测偏移 = 24` —— 运行期扫出来的，不是硬编码
-- `HOOK OK` —— 装上了
-- `HOOKED ... -> false` —— 真的在被调用
+如果看到 `LSPlant not ready: start ArtMethod fallback`，说明当前进程 LSPlant 初始化失败，只剩
+`video_explain_unlock` 门控；带 logcat 反馈。
 
-如果看到 `probe: hook failed ... 跳过 LSPlant`，那是**正常的** ——
-探针拦住了半初始化的 LSPlant，否则宿主会崩。
-
-### 更新模块
-
-改了 `module/zygisk/native/` 的代码后：
+### 自己打包
 
 ```bash
-NDK=$HOME/Library/Android/sdk/ndk/29.0.14033849
-cd module/zygisk/native
-$NDK/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android24-clang++ \
-  -shared -fPIC -std=c++20 -O2 -static-libstdc++ -Iinclude -I. \
-  kdkit_zygisk.cpp art_symbols.cpp lsplant_bridge.cpp artmethod_hook.cpp \
-  third_party/liblzma-android.a \
-  -o /tmp/libkdkit_zygisk.so -llog -lz -ldl
-
-adb push /tmp/libkdkit_zygisk.so /data/adb/modules/kdkit_zygisk_skel/zygisk/arm64-v8a.so
-adb push <KdKit.apk> /data/adb/modules/kdkit_zygisk_skel/kdkit.apk
-adb shell 'chcon u:object_r:system_file:s0 /data/adb/modules/kdkit_zygisk_skel/zygisk/*.so'
-adb reboot
+module/scripts/make_zygisk_zip.sh <KdKit.apk> <out.zip>
+# 默认读取 module/app/build/outputs/apk/release/app-release.apk，NDK 自动探测
+# （优先 29.0.14033849，其次 ANDROID_NDK_HOME / $ANDROID_HOME/ndk 最新版）
 ```
 
-### 关掉
+脚本会从 `module/zygisk/native` 现场编译 `libkdkit_zygisk.so`（必须包含 `inline_hook.cpp`），
+校验 `zygisk_module_entry` 与无未定义项目符号，然后组装 `module.prop + kdkit.apk + zygisk/arm64-v8a.so`
+并输出 SHA-256。CI 的 `release` workflow 对每个版本 tag 自动产出该 zip 并附到 Release。
+
+### 关掉 / 卸载
 
 ```bash
-adb shell 'touch /data/adb/modules/kdkit_zygisk_skel/disable'
+adb shell 'touch /data/adb/modules/kdkit_zygisk/disable'   # 临时关闭
 adb reboot
+# 或在 Magisk / KernelSU 管理器里直接卸载模块
 ```
 
 ---

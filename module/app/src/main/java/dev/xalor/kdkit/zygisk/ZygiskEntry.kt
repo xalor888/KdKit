@@ -98,6 +98,7 @@ object ZygiskEntry {
                 val instance = impl.getField("INSTANCE").get(null)
                 ifaceField.set(null, instance)
                 Log.i(TAG, "Hooks.iface = ZygiskXposed（54 个功能走 LSPlant）")
+                startHookCoreWhenReady(processName)
             }.onFailure {
                 Log.e(TAG, "挂 Hooks.iface 失败: ${it.javaClass.simpleName}: ${it.message}")
                 // 诊断：看看 loader 里到底有哪些类
@@ -116,6 +117,93 @@ object ZygiskEntry {
                 }
             }
         }
+    }
+
+    // ── 等宿主类加载器就绪后启动完整 HookCore ────────────────────────────────
+    //
+    // Zygisk 的 postAppSpecialize 早于 ActivityThread.handleBindApplication：这时
+    // 宿主类加载器还不存在，HookCore.start 装不了任何功能钩子。以前只起 poller 装
+    // 9 个 ArtMethod 硬桩（只有 video_explain_unlock），其余功能在 Zygisk 路径上
+    // 根本没启动。现在轮询到宿主 PathClassLoader 后补一次 HookCore.start —— 让
+    // Zygisk 与 LSPosed/Vector、LSPatch 等价地跑全部 54 个功能。
+    //
+    // 为什么用反射而不是直接调用：ZygiskEntry 与 HookCore 虽然同在 classes3.dex，
+    // 但历史上跨 dex 类型引用被 R8 编到常量池后会报 NoClassDefFoundError；反射只传
+    // 字符串，最稳（与上面挂 Hooks.iface 的做法一致）。
+
+    private fun currentApplication(): android.app.Application? = runCatching {
+        Class.forName("android.app.ActivityThread")
+            .getMethod("currentApplication")
+            .invoke(null) as? android.app.Application
+    }.getOrNull()
+
+    /** 宿主 PathClassLoader：优先从 ActivityThread.mBoundApplication.info 取（Application 创建前）。 */
+    private fun hostClassLoader(): ClassLoader? {
+        currentApplication()?.let { app ->
+            val cl = app.classLoader
+            if (cl != null) return cl
+        }
+        return runCatching {
+            val at = Class.forName("android.app.ActivityThread")
+            val thread = at.getMethod("currentActivityThread").invoke(null) ?: return@runCatching null
+            val f = at.getDeclaredField("mBoundApplication").apply { isAccessible = true }
+            val data = f.get(thread) ?: return@runCatching null
+            val infoField = data.javaClass.getDeclaredField("info").apply { isAccessible = true }
+            val info = infoField.get(data) ?: return@runCatching null
+            val viaMethod = runCatching {
+                info.javaClass.getMethod("getClassLoader").invoke(info) as? ClassLoader
+            }.getOrNull()
+            if (viaMethod != null) return@runCatching viaMethod
+            runCatching {
+                info.javaClass.getDeclaredField("mClassLoader").apply { isAccessible = true }
+                    .get(info) as? ClassLoader
+            }.getOrNull()
+        }.getOrNull()
+    }
+
+    private fun startHookCoreWhenReady(processName: String) {
+        Thread({
+            var tries = 0
+            while (tries++ < 1000) {
+                val cl = hostClassLoader()
+                if (cl != null) {
+                    val selfCl = ZygiskEntry::class.java.classLoader
+                    Log.i(TAG, "hostClassLoader ready (tries=$tries) -> HookCore.start")
+                    var pc: ClassLoader? = selfCl
+                    var depth = 0
+                    while (pc != null && depth++ < 8) {
+                        Log.i(TAG, "  self loader[$depth] = ${pc.javaClass.name} parent=${pc.parent?.javaClass?.name}")
+                        pc = pc.parent
+                    }
+                    for (probe in listOf("kotlin.jvm.functions.Function1", "kotlin.jvm.internal.Intrinsics",
+                            "io.github.libxposed.api.XposedInterface", "dev.xalor.kdkit.HookCore")) {
+                        val ok = runCatching { Class.forName(probe, false, selfCl); true }.getOrDefault(false)
+                        Log.i(TAG, "  probe $probe via selfCl -> $ok")
+                    }
+                    runCatching {
+                        @Suppress("UNCHECKED_CAST")
+                        val hc = Class.forName(
+                            "dev.xalor.kdkit.HookCore", true, ZygiskEntry::class.java.classLoader,
+                        )
+                        val inst = hc.getField("INSTANCE").get(null)
+                        val m = hc.getMethod(
+                            "start", ClassLoader::class.java, android.content.Context::class.java,
+                            String::class.java,
+                        )
+                        m.invoke(inst, cl, currentApplication(), processName)
+                    }.onFailure {
+                        Log.e(TAG, "HookCore.start failed: ${it.javaClass.simpleName}: ${it.message}", it)
+                    }
+                    return@Thread
+                }
+                try {
+                    Thread.sleep(20)
+                } catch (_: InterruptedException) {
+                    return@Thread
+                }
+            }
+            Log.e(TAG, "hostClassLoader not found within 20s; HookCore not started")
+        }, "KdKit-zygisk-hookcore").apply { isDaemon = true }.start()
     }
 
     /** 告诉 native 侧依赖库在哪个目录。 */

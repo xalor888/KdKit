@@ -328,6 +328,12 @@ JNIEXPORT jint JNICALL kdkit_register_natives(JNIEnv *env, jclass cls) {
                  return Java_dev_xalor_kdkit_zygisk_ZygiskEntry_nativeHook(e, nullptr, t, h, cb);
              })},
     };
-    return env->RegisterNatives(cls, methods, 3);
+    return env->RegisterNatives(cls, methods, 4);
 }
+}
+
+// LSPlant 是否初始化成功。postAppSpecialize 用它决定要不要启动 ArtMethod 硬桩兜底：
+// LSPlant 已经能装全部 54 功能时不能再让硬桩抢占同一些方法（会 Skip duplicate hook）。
+extern "C" bool kdkit_lsplant_ready() {
+    return gInited;
 }

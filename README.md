@@ -156,6 +156,20 @@ LSPosed 官方索引也收录了：
 
 ## 更新日志
 
+**2.0.5**
+
+- **Zygisk 已修到可用并随包发布**：每个 Release 除了 `KdKit-<版本>.apk`（LSPosed / Vector / LSPatch），
+  还提供 `KdKit-zygisk-<版本>.zip`（Magisk / KernelSU 的 Zygisk 模块；需 Magisk 内置 Zygisk、
+  ZygiskNext / ReZygisk，或 KernelSU Next 的内置 Zygisk）
+- 修掉 Zygisk 路径只覆盖 `video_explain_unlock` 门控的问题：宿主类加载器就绪后真正启动
+  `HookCore.start()`，7.14.0 冷启动实测 `HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped`
+- 其他 Zygisk 修复：`inline_hook.cpp` 纳入 loader 编译；`libxposed.api` 改为随 APK 打包
+  （LSPosed/Vector 下仍优先用框架提供的那份）；dex 用单个 `InMemoryDexClassLoader(ByteBuffer[])`
+  加载（避免 classes3/classes4 互相依赖）；LSPlant 支持同一方法多钩子链（ad_probe/rm_adconfig 等共享目标）；
+  补 hidden API 豁免（`ExitGuard` 恢复 5 条钩子）
+- Zygisk 实测：冷启动拦截开屏/广告位/会员推广、独立配置推送（`ConfigReceiver` 写 `kdkit_host.xml`）与重启保持
+- 版本号 2.0.4 / 76 → 2.0.5 / 77
+
 **2.0.4**
 
 - **免 root 单包修复**：内置设置页的开关改走 `KdConfigPush.setValuesInHost` 写宿主
