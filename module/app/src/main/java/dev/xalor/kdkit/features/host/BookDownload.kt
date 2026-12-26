@@ -129,7 +129,11 @@ object BookDownload : SwitchFeature(
     }.getOrNull() ?: emptyList()
 
     private fun readString(act: Activity, field: String): String? =
-        runCatching { act.javaClass.getField(field).get(act) as? String }.getOrNull()
+        runCatching {
+            val f = runCatching { act.javaClass.getField(field) }
+                .getOrElse { act.javaClass.getDeclaredField(field).apply { isAccessible = true } }
+            f.get(act) as? String
+        }.getOrNull()
 
     private fun rootOf(adapter: Any): View? = runCatching {
         adapter.javaClass.getField("itemView").get(adapter) as? View

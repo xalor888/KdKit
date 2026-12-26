@@ -65,7 +65,11 @@ object PromoClean : SwitchFeature(
         //
         // 现在按版本分流：老宿主直接跳过这一项（不算失败），
         // 因为**顶栏 VIP 入口本来就是 7.13 才有的东西**，老版本上不存在可清的目标。
-        val newerHost = HostMap.side() == HostMap.HostSide.SEVEN130
+        val newerHost = HostMap.side() in setOf(
+            HostMap.HostSide.SEVEN130,
+            HostMap.HostSide.SEVEN140,
+            HostMap.HostSide.BETA62413,
+        )
         val cfg = if (newerHost) Xp.clazzOrNull(VIP_TAB_CONFIG) else null
         if (!newerHost) {
             KdLog.i("PromoClean: 宿主早于 7.13，没有顶栏 VIP 入口，跳过（不是失败）")

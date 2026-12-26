@@ -275,12 +275,14 @@ def repo_path(relative: str) -> str:
 # 方法名平移表当成类名映射读进来（键变成 `vm.g#h` 这种垃圾）。
 HOSTMAP_RE = _re.compile(
     r'(?<![A-Za-z])Rename\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"'
-    r'(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?\s*\)')
-#: 方法名平移：`MemberRename("类#基线方法", "基线", "1865", "7120"?)`。
-#: 与 `HOSTMAP_RE` 同一套"第 4 列可选"的约定。
+    r'(?:\s*,\s*(?:"([^"]*)"|null))?(?:\s*,\s*(?:"([^"]*)"|null))?'
+    r'(?:\s*,\s*(?:"([^"]*)"|null))?(?:\s*,\s*(?:"([^"]*)"|null))?\s*\)')
+#: 方法名平移：`MemberRename("类#基线方法", "基线", "1865", "7120"?, "7130"?, "7140"?, "62413"?)`。
+#: 与 `HOSTMAP_RE` 同一套可选列约定（允许 `null` 占位）。
 MEMBER_RE = _re.compile(
     r'MemberRename\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"'
-    r'(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?\s*\)')
+    r'(?:\s*,\s*(?:"([^"]*)"|null))?(?:\s*,\s*(?:"([^"]*)"|null))?'
+    r'(?:\s*,\s*(?:"([^"]*)"|null))?(?:\s*,\s*(?:"([^"]*)"|null))?\s*\)')
 
 #: 1865 = 内测包 6.21.11；1870 = 正式 7.11.0；1880 = 正式 7.11.2 ——
 #: 三者共用同一侧映射（1870/1880 的 14 对类逐条核过，2026-11-29）。
@@ -292,6 +294,10 @@ VERSION_CODE_7120 = 1890
 VERSION_CODE_7130 = 1900
 #: 7.13.2 / 1910 —— 与 1900 同一份代码（逐字节 diff 全等），复用 `v7130` 列。
 VERSION_CODE_7132 = 1910
+#: 7.14.0 / 1920 —— 正式版，第五套映射（`HostMap` 的 `v7140` 列）。
+VERSION_CODE_7140 = 1920
+#: 6.24.13 / 1925 —— 内测版，第六套映射（`HostMap` 的 `v62413` 列）。
+VERSION_CODE_BETA_62413 = 1925
 
 #: 所有已知的"新侧"版本号；`resolve_target()` 用这一个集合判定。
 NEW_SIDE_VERSION_CODES = (VERSION_CODE_1865, VERSION_CODE_7110, VERSION_CODE_7112)
@@ -302,15 +308,40 @@ SEVEN120_VERSION_CODES = (VERSION_CODE_7120,)
 #: 7.13.0/1900、7.13.2/1910 —— 第四套映射（`HostMap` 的 `v7130` 列）。与前三套**不共用**任何名字。
 SEVEN130_VERSION_CODES = (VERSION_CODE_7130, VERSION_CODE_7132)
 
+#: 7.14.0/1920 与 6.24.13/1925 —— 第五、六套映射（仅覆盖广告/推广/弹窗/更新/隐私/UI 目标）。
+SEVEN140_VERSION_CODES = (VERSION_CODE_7140,)
+BETA62413_VERSION_CODES = (VERSION_CODE_BETA_62413,)
+
 _HOSTMAP_CACHE = {}
 _MEMBER_CACHE = {}
 _VERSION_CACHE = {}
+_VERIFIED_SIDES_CACHE = {}
+
+
+def verified_sides_map(module_dir: str = None):
+    """读 `HostMap.kt` 的 `FINGERPRINTS` -> {logical_id: {side, ...}}。"""
+    import os
+    if module_dir is None:
+        module_dir = repo_path('module/app/src/main/java/dev/xalor/kdkit')
+    if module_dir in _VERIFIED_SIDES_CACHE:
+        return _VERIFIED_SIDES_CACHE[module_dir]
+    path = os.path.join(module_dir, 'HostMap.kt')
+    out = {}
+    if os.path.isfile(path):
+        txt = read_text(path)
+        for m in _re.finditer(r'"([^"]+)"\s+to\s+mapOf\(([^)]*)\)', txt):
+            ident, body = m.group(1), m.group(2)
+            sides = set(_re.findall(r'HostSide\.([A-Z0-9_]+)\s+to\s+"[0-9a-f]{16}"', body))
+            if sides:
+                out[ident] = sides
+    _VERIFIED_SIDES_CACHE[module_dir] = out
+    return out
 
 
 def host_map(module_dir: str = None):
-    """读 `HostMap.kt` 的 `Rename(...)` 行 -> {任意一侧的名字: (id, 基线名, 1865 名)}。
+    """读 `HostMap.kt` 的 `Rename(...)` 行 -> {任意一侧的名字: (id, base, new, v7120, v7130, v7140, v62413)}。
 
-    三种写法（id / 基线名 / 1865 名）都作为键，所以调用点无论写哪一侧都能查到同一条。
+    三种写法（id / 基线名 / 各版名）都作为键，所以调用点无论写哪一侧都能查到同一条。
     """
     import os
     if module_dir is None:
@@ -321,25 +352,20 @@ def host_map(module_dir: str = None):
     table = {}
     if os.path.isfile(path):
         for m in HOSTMAP_RE.finditer(read_text(path)):
-            # Kotlin 里 `$` 在字符串字面量中必须写成 `\$`（内部类名因此写作 `ps.f\$e`），
-            # 而运行时字符串与 smali 描述符里都是 `ps.f$e`。不反转义，键就与调用点的
-            # `"ps.f\$e"` 对不上 —— 表现是"表里有这条、但永远命中不了"（静默失效）。
-            # 三个字段都归一，`resolve_target()` 返回表里的值 ⇒ 自动是对的。
             ident, base, new = (m.group(1).replace('\\$', '$'),
                                 m.group(2).replace('\\$', '$'),
                                 m.group(3).replace('\\$', '$'))
-            # 第 4 列（7.12.0/1890 侧）可选：不写 ⇒ 与基线同名（None）。
             seven = m.group(4).replace('\\$', '$') if m.group(4) else None
-            # 第 5 列（7.13.0/1900 侧）可选：不写 ⇒ 沿用上一套映射（见 resolve_target）。
             seven30 = m.group(5).replace('\\$', '$') if m.group(5) else None
-            entry = (ident, base, new, seven, seven30)
+            seven40 = m.group(6).replace('\\$', '$') if m.group(6) else None
+            beta25 = m.group(7).replace('\\$', '$') if m.group(7) else None
+            entry = (ident, base, new, seven, seven30, seven40, beta25)
             table[ident] = entry
             table[base] = entry
             table[new] = entry
-            if seven:
-                table[seven] = entry
-            if seven30:
-                table[seven30] = entry
+            for alt in (seven, seven30, seven40, beta25):
+                if alt:
+                    table[alt] = entry
     _HOSTMAP_CACHE[module_dir] = table
     return table
 
@@ -377,8 +403,17 @@ def resolve_target(cls: str, version_code, module_dir: str = None):
     entry = host_map(module_dir).get(cls)
     if not entry:
         return cls, None
-    _ident, base, new, seven, seven30 = entry
-    if version_code in SEVEN130_VERSION_CODES:
+    ident, base, new, seven, seven30, seven40, beta25 = entry
+    verified = verified_sides_map(module_dir).get(ident, set())
+    if version_code in BETA62413_VERSION_CODES:
+        if beta25 is None and 'BETA62413' not in verified:
+            return cls, f'{cls} (unmapped on BETA62413)'
+        want = beta25 or seven30 or seven or base
+    elif version_code in SEVEN140_VERSION_CODES:
+        if seven40 is None and 'SEVEN140' not in verified:
+            return cls, f'{cls} (unmapped on SEVEN140)'
+        want = seven40 or seven30 or seven or base
+    elif version_code in SEVEN130_VERSION_CODES:
         # 1900：只用自己的列，缺列时沿用 1890（纯搬包的那些在 1900 原样保留）。
         want = seven30 or seven or base
     elif version_code in SEVEN120_VERSION_CODES:
@@ -395,12 +430,7 @@ def resolve_target(cls: str, version_code, module_dir: str = None):
 
 
 def member_map(module_dir: str = None):
-    """读 `HostMap.kt` 的 `MemberRename(...)` 行 -> {'类#方法': (基线, 1865, 7120?)}。
-
-    与 `host_map()` 一样三种键都登记，但键里带 `类#` 前缀，所以类名映射不会串味。
-    方法名平移在 7.12.0 是**少数类**（`oo.f` 整类、支付弹窗一个入口、大图浏览页两个方法），
-    逐条依据见 `MIGRATION-7120.md`。
-    """
+    """读 `HostMap.kt` 的 `MemberRename(...)` 行 -> {'类#方法': (id, base, new, v7120?, v7130?, v7140?, v62413?)}。"""
     import os
     if module_dir is None:
         module_dir = repo_path('module/app/src/main/java/dev/xalor/kdkit')
@@ -415,15 +445,16 @@ def member_map(module_dir: str = None):
                                 m.group(3).replace('\\$', '$'))
             seven = m.group(4).replace('\\$', '$') if m.group(4) else None
             seven30 = m.group(5).replace('\\$', '$') if m.group(5) else None
-            entry = (ident, base, new, seven, seven30)
+            seven40 = m.group(6).replace('\\$', '$') if m.group(6) else None
+            beta25 = m.group(7).replace('\\$', '$') if m.group(7) else None
+            entry = (ident, base, new, seven, seven30, seven40, beta25)
             table[ident] = entry
             cls = ident.split('#', 1)[0]
             table[f'{cls}#{base}'] = entry
             table[f'{cls}#{new}'] = entry
-            if seven:
-                table[f'{cls}#{seven}'] = entry
-            if seven30:
-                table[f'{cls}#{seven30}'] = entry
+            for alt in (seven, seven30, seven40, beta25):
+                if alt:
+                    table[f'{cls}#{alt}'] = entry
     _MEMBER_CACHE[module_dir] = table
     return table
 
@@ -433,8 +464,12 @@ def resolve_member(cls: str, method: str, version_code, module_dir: str = None):
     entry = member_map(module_dir).get(f'{cls}#{method}')
     if not entry:
         return method, None
-    _ident, base, new, seven, seven30 = entry
-    if version_code in SEVEN130_VERSION_CODES:
+    _ident, base, new, seven, seven30, seven40, beta25 = entry
+    if version_code in BETA62413_VERSION_CODES:
+        want = beta25 or seven30 or seven or base
+    elif version_code in SEVEN140_VERSION_CODES:
+        want = seven40 or seven30 or seven or base
+    elif version_code in SEVEN130_VERSION_CODES:
         want = seven30 or seven or base
     elif version_code in SEVEN120_VERSION_CODES:
         want = seven or base

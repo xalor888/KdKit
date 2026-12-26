@@ -84,11 +84,14 @@ class DiffFindsRenamedClass(unittest.TestCase):
 
 class KotlinTableIsComplete(unittest.TestCase):
 
-    def test_every_entry_has_four_sides_and_16_hex(self):
+    def test_every_entry_has_six_sides_and_16_hex(self):
         table = hfp.kotlin_fingerprints(os.path.join(ROOT, 'module/app/src/main/java/dev/xalor/kdkit'))
-        self.assertGreaterEqual(len(table), 37)
+        self.assertGreaterEqual(len(table), 41)
         for ident, sides in table.items():
-            self.assertEqual({'LEGACY', 'NEW', 'SEVEN120', 'SEVEN130'}, set(sides), ident)
+            self.assertEqual(
+                {'LEGACY', 'NEW', 'SEVEN120', 'SEVEN130', 'SEVEN140', 'BETA62413'},
+                set(sides), ident,
+            )
             for side, fp in sides.items():
                 self.assertRegex(fp, r'^[0-9a-f]{16}$', f'{ident}/{side}')
 

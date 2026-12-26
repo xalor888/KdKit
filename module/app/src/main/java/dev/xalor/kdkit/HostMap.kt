@@ -99,22 +99,28 @@ object HostMap {
      * 落进 `code > 0` 的"未知侧"分支去试 7.10.2 的基线短名（那 14 条全错）。
      */
     const val VERSION_CODE_7132 = 1910L
+    /** 7.14.0 / 1920 —— 正式版，第五套 R8 映射（41 条逻辑目标全部适配，见 `module/MIGRATION-7140.md`）。 */
+    const val VERSION_CODE_7140 = 1920L
+    /** 6.24.13 / 1925 —— 内测版，第六套 R8 映射（41 条逻辑目标全部适配，同上）。 */
+    const val VERSION_CODE_BETA_62413 = 1925L
 
     /**
-     * 宿主处于**哪一套混淆映射**。四侧各自独立，不能把"未知"当成任何一侧。
+     * 宿主处于**哪一套混淆映射**。各侧各自独立，不能把"未知"当成任何一侧。
      *
-     * * [LEGACY] —— 7.10.2/1860 及更早（表里的"基线字面量"侧）；
-     * * [NEW]    —— 6.21.11/1865、7.11.0/1870、7.11.2/1880（共用一套映射）；
-     * * [SEVEN120] —— 7.12.0/1890（整体重排，见 `module/MIGRATION-7120.md`）；
-     * * [SEVEN130] —— 7.13.0/1900、7.13.2/1910（第四套映射，短名整体平移，见 `module/MIGRATION-7130.md`）。
+     * * [LEGACY]    —— 7.10.2/1860 及更早（表里的"基线字面量"侧）；
+     * * [NEW]       —— 6.21.11/1865、7.11.0/1870、7.11.2/1880（共用一套映射）；
+     * * [SEVEN120]  —— 7.12.0/1890（整体重排，见 `module/MIGRATION-7120.md`）；
+     * * [SEVEN130]  —— 7.13.0/1900、7.13.2/1910（第四套映射，短名整体平移，见 `module/MIGRATION-7130.md`）；
+     * * [SEVEN140]  —— 7.14.0/1920（第五套映射，41 条逻辑目标逐条适配，见 `module/MIGRATION-7140.md`）；
+     * * [BETA62413] —— 6.24.13/1925（第六套映射，同上）。
      */
-    enum class HostSide { LEGACY, NEW, SEVEN120, SEVEN130 }
+    enum class HostSide { LEGACY, NEW, SEVEN120, SEVEN130, SEVEN140, BETA62413 }
 
     /**
      * 一个"逻辑目标"在各宿主里的混淆名。
      *
      * 文本格式被 `kit/scripts/hook_vocab.py::HOSTMAP_RE` 解析 —— 加条目照抄这一行的形状。
-     * [v7120] / [v7130] 为 null 表示这一侧仍与基线同名（该版本里没重排），而不是"不知道"。
+     * [v7120] / [v7130] / [v7140] / [v62413] 为 null 表示该列沿用上一侧（或未适配，见 [hasVerifiedMapping]）。
      */
     data class Rename(
         val id: String,
@@ -122,6 +128,8 @@ object HostMap {
         val v1865: String,
         val v7120: String? = null,
         val v7130: String? = null,
+        val v7140: String? = null,
+        val v62413: String? = null,
     )
 
     /**
@@ -129,6 +137,8 @@ object HostMap {
      *
      * 7.12.0 只有少数类动了方法名：`oo.f`（RC4）整类平移、`MainBottomPayDialog.P→Q`、
      * `CommonWebPictureBrowseActivity.o2→K1 / v2→R1`。证据逐条在 `MIGRATION-7120.md`。
+     * 7.14.0 / 6.24.13 动了 `ads.slot`（`d/f/h/j/k→f/h/j/l/m`）、`host.popwin`（`F/H/L→J/L/P`）、
+     * `host.updateModel`（`k/w→l/x`）、`host.parentmode`（`f/l→h/n`）、`mine.aiFragment`（`Z0→e1`）。
      * 文本格式同样被 `hook_vocab.MEMBER_RE` 解析 —— 照抄这一行的形状。
      */
     data class MemberRename(
@@ -137,35 +147,39 @@ object HostMap {
         val v1865: String,
         val v7120: String? = null,
         val v7130: String? = null,
+        val v7140: String? = null,
+        val v62413: String? = null,
     )
 
     // 表本体。顺序无关；id 唯一。**每加一行都要能在两棵树上验证**（ADS.md 的流程）。
     private val RENAMES = listOf(
-        Rename("ads.splash", "dj.a", "bj.a", "gg.a", "mg.a"),
-        Rename("ads.slot", "di.a", "bi.a", "tf.c", "zf.c"),
-        Rename("ads.popup.showArg", "fh.a", "dh.a", "qj.a", "wj.a"),
-        Rename("crypto", "vm.g", "tm.g", "oo.f", "uo.f"),
+        Rename("ads.splash", "dj.a", "bj.a", "gg.a", "mg.a", "lg.a", "gg.a"),
+        Rename("ads.slot", "di.a", "bi.a", "tf.c", "zf.c", "yf.f", "tf.f"),
+        Rename("ads.popup.showArg", "fh.a", "dh.a", "qj.a", "wj.a", "ck.a", "xj.a"),
+        Rename("crypto", "vm.g", "tm.g", "oo.f", "uo.f", "jp.f", "ep.f"),
+        Rename("vexplain.rewardGate", "r10.a", "p10.a", "f30.a", "n30.a", "d40.a", "x30.a"),
+        Rename("vexplain.rewardIface", "r10.b", "p10.b", "f30.b", "n30.b", "d40.b", "x30.b"),
         // ── 宿主角（features/host 下；证据逐条见 `work/compat1865/HOST.md`） ─────────────
         // 服务端弹窗总闸门：`PopwinGate.H`（10 个 win* 分支）/ `SkipForceUpdate.L` / `VipPromo.F`。
-        Rename("host.popwin", "hh.y", "fh.y", "qj.b", "wj.b"),
-        // 强制更新的判定输入：`SkipForceUpdate.k(CheckAppUpdate)`。
-        Rename("host.updateModel", "um.z2", "sm.z2", "no.p2", "to.p2"),
+        Rename("host.popwin", "hh.y", "fh.y", "qj.b", "wj.b", "ck.f", "xj.f"),
+        // 强制更新的判定输入：`SkipForceUpdate.k(CheckAppUpdate)`（7.14.0/6.24.13 恢复语义名 `UpdateChecker`）。
+        Rename("host.updateModel", "um.z2", "sm.z2", "no.p2", "to.p2", "com.kuaiduizuoye.scan.utils.UpdateChecker", "com.kuaiduizuoye.scan.utils.UpdateChecker"),
         // 家长模式门面：`ParentCtrlProbe.f()` 读侧 + `ParentModeWriteProbe.l(...)` 写侧。
-        Rename("host.parentmode", "ul.b", "sl.b", "tl.b", "zl.b"),
+        Rename("host.parentmode", "ul.b", "sl.b", "tl.b", "zl.b", "im.b", "dm.b"),
         // 页面请求的 7 参发出点：`PageRequestLog.a(回调,url,params,type,method,headers,extra)`。
-        Rename("host.pagehelper", "ps.f", "ns.f", "qu.f", "yu.f"),
+        Rename("host.pagehelper", "ps.f", "ns.f", "qu.f", "yu.f", "ov.f", "iv.f"),
         // 上面那条的首参接口（`ps.f$e` 的匿名实现是发起方 action）。
-        Rename("host.pagehelper.cb", "ps.f\$e", "ns.f\$e", "qu.f\$e", "yu.f\$e"),
+        Rename("host.pagehelper.cb", "ps.f\$e", "ns.f\$e", "qu.f\$e", "yu.f\$e", "ov.f\$e", "iv.f\$e"),
         // Compose 侧另一个 `d` 子类：`HttpBodyProbe` 钩它的 `getBody()`。
-        Rename("host.bodyClass", "kl.a", "il.a", "hk.a", "nk.a"),
+        Rename("host.bodyClass", "kl.a", "il.a", "hk.a", "nk.a", "uk.a", "pk.a"),
         // 反调试判定三件套：`AntiDetect` 的 `d()`/`a()`/`c(Context)`。
-        Rename("host.antidetect", "dj.f", "bj.f", "gg.g", "mg.g"),
+        Rename("host.antidetect", "dj.f", "bj.f", "gg.g", "mg.g", "lg.g", "gg.g"),
         // 会员判定类：`VipUnlock.p()`（vip）/ `.n()`（tbxVip）。
-        Rename("host.vipGate", "aj.a", "yi.a", "cp.a", "ip.a"),
+        Rename("host.vipGate", "aj.a", "yi.a", "cp.a", "ip.a", "xp.a", "sp.a"),
         // 扫描/合成页的会话对象：`WatermarkOff` 钩其 14 形参构造器置 `r`/`q` 字段。
-        Rename("host.scanPage", "ov.l", "mv.l", "ox.l", "wx.l"),
+        Rename("host.scanPage", "ov.l", "mv.l", "ox.l", "wx.l", "ny.l", "hy.l"),
         // 三方广告 SDK 四个 `init*` 的公共形参接口（`getSdk` 回调）。
-        Rename("fastad.initArg", "yc.a", "wc.a", "vc.a", "bd.a"),
+        Rename("fastad.initArg", "yc.a", "wc.a", "vc.a", "bd.a", "ad.a", "vc.a"),
         // ── 纯搬包（类名不变、包路径整体搬；7.12.0 侧见 MIGRATION-7120.md） ──────────
         Rename("ads.mainBanner", "com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView",
             "com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView",
@@ -196,13 +210,13 @@ object HostMap {
             "com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView"),
         Rename("vip.statusAction", "com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction",
             "com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction",
-            "com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction"),
+            "com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction", "com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction", "com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction"),
         Rename("pay.fetchInfos", "com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction",
             "com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction",
-            "com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction"),
+            "com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction", "com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction", "com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction"),
         Rename("vip.limitModel", "com.kuaiduizuoye.scan.web.VipLimitViewModel",
             "com.kuaiduizuoye.scan.web.VipLimitViewModel",
-            "com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel"),
+            "com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel", "com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel", "com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel"),
         // 整本书图片浏览页（B1 允许截屏的钩子目标）：7.12.0 搬进 `bookdetail.pages.picture`。
         Rename("host.bookPicturePage",
             "com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity",
@@ -217,16 +231,16 @@ object HostMap {
         // 书籍 HD 特权判定（`o.c()` = 有 HD 特权；`o.f(String)` = 今天还弹不弹购买窗）。
         // 7.10.2/1860 = `qi.p0`，6.21.11~7.11.2 = `oi.p0`，7.12.0 = `zg.o`；
         // 三个文件逐行同构（唯一差异：1890 多一个 `h(SaleClarity)` 写入方），见 MIGRATION-7120.md。
-        Rename("book.hdPrivilege", "qi.p0", "oi.p0", "zg.o", "fh.o"),
+        Rename("book.hdPrivilege", "qi.p0", "oi.p0", "zg.o", "fh.o", "fh.s", "ah.s"),
         // 书籍图片浏览的缩放上限常量：`b:F = 5.0f`（`<clinit>` 里 `const/high16 0x40a00000`）。
         // 7.10.2/1860 = `cn.c`，6.21.11~7.11.2 = `an.c`，7.12.0 = `to.c`（三份逐行一致）。
-        Rename("book.zoomConst", "cn.c", "an.c", "to.c", "zo.c"),
+        Rename("book.zoomConst", "cn.c", "an.c", "to.c", "zo.c", "op.c", "jp.c"),
         // 隐私政策摘要里的链接点击处理（`ClickableSpan.onClick`）：
         // 7.10.2/1860 = `tg.f`，6.21.11~7.11.2 = `rg.f`，7.12.0 = `ff.f`
         // （`<init>(String,Activity)` / `onClick(View)` / `updateDrawState` 逐行一致）。
-        Rename("policy.linkSpan", "tg.f", "rg.f", "ff.f", "mf.f"),
+        Rename("policy.linkSpan", "tg.f", "rg.f", "ff.f", "mf.f", "lf.h", "ff.h"),
         // 隐私政策摘要页本身（`q()` 硬编码 HTML，`u(String,TextView)` 把 URLSpan 换成上面那个 span）。
-        Rename("policy.summary", "tg.k", "rg.k", "ff.k", "mf.k"),
+        Rename("policy.summary", "tg.k", "rg.k", "ff.k", "mf.k", "lf.m", "ff.m"),
         // 宿主内置 WebView 页（隐私政策链接的落点）：
         // 7.10.2~7.11.2 = `activity.common`，7.12.0 = `hybrid.pages.web`。
         Rename("hybrid.cachePage",
@@ -243,14 +257,14 @@ object HostMap {
         Rename("book.touchImage",
             "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
             "com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView",
-            "com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView"),
+            "com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView", "com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView", "com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView"),
         // 「运营浮窗」广告的数据源：`g()` = 首页 MAIN_FLOATING_DATA，`h()` = 「我的」页
         // MINE_FLOATING_DATA。两个方法在 1860/7112/7120 三棵树里**行号完全一致**
         // （`:2699` / `:2847`），方法名也没变，只有类名搬了：
         //   7.10.2/1860 `hh.x0` → 6.21.11~7.11.2 `fh.x0` → 7.12.0 `kf.i0`。
         // 「我的」页那条彩色横幅（最近书籍卡片下面）就是 `MineFragment.z0()` 读 `h()` 渲染的
         // —— 它是**原生** `AdConfig.MineFloatingItem`，不是 H5，也不是最近书籍本身。
-        Rename("ads.floatWindow", "hh.x0", "fh.x0", "kf.i0", "qf.i0"),
+        Rename("ads.floatWindow", "hh.x0", "fh.x0", "kf.i0", "qf.i0", "pf.u0", "kf.u0"),
         // 「我的」页顶部的会员卡（`ConfMyCard`）：`MineFragment` 的子类
         // 7.10.2/1860 `activity.mine.fragment.MineAiFragment` →
         // 6.21.11~7.11.2 同名 → 7.12.0 `mine.pages.mine.MineAiFragment`。
@@ -284,13 +298,16 @@ object HostMap {
             "com.kuaiduizuoye.scan.vip.components.question.VipPrivilege"),
     )
 
-    /** 基线名 / 1865 名 / id 三种写法都能查到同一条。 */
+    /** 基线名 / 1865 名 / 各版名 / id 都能查到同一条。 */
     private val BY_KEY: Map<String, Rename> = buildMap {
         for (r in RENAMES) {
             put(r.id, r)
             put(r.baseline, r)
             put(r.v1865, r)
             r.v7120?.let { put(it, r) }
+            r.v7130?.let { put(it, r) }
+            r.v7140?.let { put(it, r) }
+            r.v62413?.let { put(it, r) }
         }
     }
 
@@ -300,6 +317,10 @@ object HostMap {
     private const val FINGERPRINT_7120 = "oo.f"
     /** 只在 7.13.0/1900 侧存在的类名（RC4 类在 1900 叫 `uo.f`，1890 里没有）。 */
     private const val FINGERPRINT_7130 = "uo.f"
+    /** 只在 7.14.0/1920 侧存在的类名（`ads.floatWindow` 在 1920 叫 `pf.u0`，其余 7 棵树均无）。 */
+    private const val FINGERPRINT_7140 = "pf.u0"
+    /** 只在 6.24.13/1925 侧存在的类名（`ads.floatWindow` 在 1925 叫 `kf.u0`，其余 7 棵树均无）。 */
+    private const val FINGERPRINT_62413 = "kf.u0"
 
     @Volatile
     private var cachedSide: HostSide? = null
@@ -307,7 +328,7 @@ object HostMap {
     /** 当前宿主处于哪一侧（结果缓存；见类注释的三档判定）。 */
     fun side(): HostSide = cachedSide ?: detect().also { cachedSide = it }
 
-    /** 兼容旧调用点：宿主是否属于"新侧"（1865/1870/1880），7.12.0 不算。 */
+    /** 兼容旧调用点：宿主是否属于"新侧"（1865/1870/1880），7.12.0+ 不算。 */
     fun is1865(): Boolean = side() == HostSide.NEW
 
     /** 仅供测试/诊断：丢掉缓存（宿主进程内不会用到）。 */
@@ -321,9 +342,13 @@ object HostMap {
             VERSION_CODE_1865, VERSION_CODE_7110, VERSION_CODE_7112 -> return HostSide.NEW
             VERSION_CODE_7120 -> return HostSide.SEVEN120
             VERSION_CODE_7130, VERSION_CODE_7132 -> return HostSide.SEVEN130
+            VERSION_CODE_7140 -> return HostSide.SEVEN140
+            VERSION_CODE_BETA_62413 -> return HostSide.BETA62413
         }
         if (code > 0) return HostSide.LEGACY
         // 版本行还没读到：用类名指纹。从新到旧判，最后按基线。
+        if (fingerprint(FINGERPRINT_62413)) return HostSide.BETA62413
+        if (fingerprint(FINGERPRINT_7140)) return HostSide.SEVEN140
         if (fingerprint(FINGERPRINT_7130)) return HostSide.SEVEN130
         if (fingerprint(FINGERPRINT_7120)) return HostSide.SEVEN120
         if (fingerprint(FINGERPRINT_NEW)) return HostSide.NEW
@@ -339,56 +364,69 @@ object HostMap {
         }
     }
 
+    /** 7.14.0 / 6.24.13 只放行已在对应版本验证过指纹的目标，其余不回退到旧短名。 */
+    private fun hasVerifiedMapping(r: Rename, s: HostSide): Boolean = when (s) {
+        HostSide.SEVEN140 -> r.v7140 != null || FINGERPRINTS[r.id]?.containsKey(HostSide.SEVEN140) == true
+        HostSide.BETA62413 -> r.v62413 != null || FINGERPRINTS[r.id]?.containsKey(HostSide.BETA62413) == true
+        else -> true
+    }
+
     /** 某条映射在 [s] 侧的名字（新侧列未填 ⇒ 沿用上一套映射，最后才是基线）。 */
     private fun nameFor(r: Rename, s: HostSide): String = when (s) {
         HostSide.LEGACY -> r.baseline
         HostSide.NEW -> r.v1865
         HostSide.SEVEN120 -> r.v7120 ?: r.baseline
         HostSide.SEVEN130 -> r.v7130 ?: r.v7120 ?: r.baseline
+        HostSide.SEVEN140 -> r.v7140 ?: r.v7130 ?: r.v7120 ?: r.baseline
+        HostSide.BETA62413 -> r.v62413 ?: r.v7130 ?: r.v7120 ?: r.baseline
     }
 
     /**
-     * 由 `kit/scripts/hostmap_fingerprint.py --emit-kotlin` 生成；不要手改。
+     * 由 `kit/scripts/hostmap_fingerprint.py --emit-kotlin` 生成（1920/1925 行按已验证范围追加）。
      * 指纹 = 类内全部方法签名（去方法名）排序后的 sha256 前 16 位。
      */
     internal val FINGERPRINTS: Map<String, Map<HostSide, String>> = mapOf(
-        "ads.splash" to mapOf(HostSide.LEGACY to "41497288e69c9a64", HostSide.NEW to "41497288e69c9a64", HostSide.SEVEN120 to "41497288e69c9a64", HostSide.SEVEN130 to "41497288e69c9a64"),
-        "ads.slot" to mapOf(HostSide.LEGACY to "53214c278396c444", HostSide.NEW to "53214c278396c444", HostSide.SEVEN120 to "53214c278396c444", HostSide.SEVEN130 to "53214c278396c444"),
-        "ads.popup.showArg" to mapOf(HostSide.LEGACY to "fd9e031b3c19684a", HostSide.NEW to "fd9e031b3c19684a", HostSide.SEVEN120 to "fd9e031b3c19684a", HostSide.SEVEN130 to "fd9e031b3c19684a"),
-        "crypto" to mapOf(HostSide.LEGACY to "5e966efaa4f9b9e1", HostSide.NEW to "1fdd5e03f97f5e0d", HostSide.SEVEN120 to "dc2faed62695c217", HostSide.SEVEN130 to "f19455e9f344e359"),
-        "host.popwin" to mapOf(HostSide.LEGACY to "40601ea5cbe13def", HostSide.NEW to "40601ea5cbe13def", HostSide.SEVEN120 to "40601ea5cbe13def", HostSide.SEVEN130 to "40601ea5cbe13def"),
-        "host.updateModel" to mapOf(HostSide.LEGACY to "c752a07058a83113", HostSide.NEW to "785299169c92b449", HostSide.SEVEN120 to "d6171152a5b69cc4", HostSide.SEVEN130 to "8312f580ebf56e01"),
-        "host.parentmode" to mapOf(HostSide.LEGACY to "58793a7f5f100a81", HostSide.NEW to "58793a7f5f100a81", HostSide.SEVEN120 to "58793a7f5f100a81", HostSide.SEVEN130 to "58793a7f5f100a81"),
-        "host.pagehelper" to mapOf(HostSide.LEGACY to "6d3e8a1bac36633d", HostSide.NEW to "bcab8a582d502647", HostSide.SEVEN120 to "50a12c6b959c0091", HostSide.SEVEN130 to "aa2b331aecec8ce8"),
-        "host.pagehelper.cb" to mapOf(HostSide.LEGACY to "398934ab29ef5fa1", HostSide.NEW to "398934ab29ef5fa1", HostSide.SEVEN120 to "398934ab29ef5fa1", HostSide.SEVEN130 to "398934ab29ef5fa1"),
-        "host.bodyClass" to mapOf(HostSide.LEGACY to "8025fda9a01b4dee", HostSide.NEW to "8025fda9a01b4dee", HostSide.SEVEN120 to "8025fda9a01b4dee", HostSide.SEVEN130 to "8025fda9a01b4dee"),
-        "host.antidetect" to mapOf(HostSide.LEGACY to "46681d133523fc1a", HostSide.NEW to "46681d133523fc1a", HostSide.SEVEN120 to "46681d133523fc1a", HostSide.SEVEN130 to "46681d133523fc1a"),
-        "host.vipGate" to mapOf(HostSide.LEGACY to "5a14d02e2bd8f554", HostSide.NEW to "5a14d02e2bd8f554", HostSide.SEVEN120 to "5a14d02e2bd8f554", HostSide.SEVEN130 to "5a14d02e2bd8f554"),
-        "host.scanPage" to mapOf(HostSide.LEGACY to "3dcc01a2fbe40491", HostSide.NEW to "1803d7b24bb70c21", HostSide.SEVEN120 to "49e08f290e8d67a2", HostSide.SEVEN130 to "b6ae70cf98454291"),
-        "fastad.initArg" to mapOf(HostSide.LEGACY to "35fee387dd37408e", HostSide.NEW to "35fee387dd37408e", HostSide.SEVEN120 to "35fee387dd37408e", HostSide.SEVEN130 to "35fee387dd37408e"),
-        "ads.mainBanner" to mapOf(HostSide.LEGACY to "9bab122a8c3d64b2", HostSide.NEW to "9bab122a8c3d64b2", HostSide.SEVEN120 to "9bab122a8c3d64b2", HostSide.SEVEN130 to "9bab122a8c3d64b2"),
-        "ads.feed.container" to mapOf(HostSide.LEGACY to "cc3439bc8a1656c5", HostSide.NEW to "cc3439bc8a1656c5", HostSide.SEVEN120 to "cc3439bc8a1656c5", HostSide.SEVEN130 to "cc3439bc8a1656c5"),
-        "ads.feed.image" to mapOf(HostSide.LEGACY to "70c43a065712db67", HostSide.NEW to "70c43a065712db67", HostSide.SEVEN120 to "5430e56b38712707", HostSide.SEVEN130 to "5430e56b38712707"),
-        "ads.popup.dialog" to mapOf(HostSide.LEGACY to "891dacbd0a59c2ef", HostSide.NEW to "60d467edeecc1557", HostSide.SEVEN120 to "68b5e369c9702e8c", HostSide.SEVEN130 to "873e0e3987ec34f2"),
-        "vip.payDialog" to mapOf(HostSide.LEGACY to "5df4cc2ea7bbbdb5", HostSide.NEW to "20041aaf97d8518d", HostSide.SEVEN120 to "0b63d5adc3c68fc4", HostSide.SEVEN130 to "7efed910f5d28b83"),
-        "vip.membershipCard" to mapOf(HostSide.LEGACY to "eb0f33f433f0fb60", HostSide.NEW to "7e412e469a42b4bb", HostSide.SEVEN120 to "443a84b54ae2f36d", HostSide.SEVEN130 to "1795b2d6ded0c2f6"),
-        "vip.statusAction" to mapOf(HostSide.LEGACY to "f7e02789445779d6", HostSide.NEW to "f7e02789445779d6", HostSide.SEVEN120 to "f7e02789445779d6", HostSide.SEVEN130 to "f7e02789445779d6"),
-        "pay.fetchInfos" to mapOf(HostSide.LEGACY to "c98cff6ed2a38013", HostSide.NEW to "c98cff6ed2a38013", HostSide.SEVEN120 to "c98cff6ed2a38013", HostSide.SEVEN130 to "c98cff6ed2a38013"),
-        "vip.limitModel" to mapOf(HostSide.LEGACY to "e1798c126d81118c", HostSide.NEW to "e22377cec70d60bf", HostSide.SEVEN120 to "584968965828cff6", HostSide.SEVEN130 to "9afddf592cdb87a8"),
-        "host.bookPicturePage" to mapOf(HostSide.LEGACY to "ffc79fc212067509", HostSide.NEW to "23c6bc92515bd855", HostSide.SEVEN120 to "a69c7a5e899457ae", HostSide.SEVEN130 to "63e419586cb4d918"),
-        "mine.mallBanner" to mapOf(HostSide.LEGACY to "73a73a4068e1743f", HostSide.NEW to "73a73a4068e1743f", HostSide.SEVEN120 to "73a73a4068e1743f", HostSide.SEVEN130 to "73a73a4068e1743f"),
-        "book.hdPrivilege" to mapOf(HostSide.LEGACY to "c53b8ef827a01e6b", HostSide.NEW to "c53b8ef827a01e6b", HostSide.SEVEN120 to "c53b8ef827a01e6b", HostSide.SEVEN130 to "c53b8ef827a01e6b"),
-        "book.zoomConst" to mapOf(HostSide.LEGACY to "e3b0c44298fc1c14", HostSide.NEW to "e3b0c44298fc1c14", HostSide.SEVEN120 to "e3b0c44298fc1c14", HostSide.SEVEN130 to "e3b0c44298fc1c14"),
-        "policy.linkSpan" to mapOf(HostSide.LEGACY to "80a2d769f3d347d6", HostSide.NEW to "80a2d769f3d347d6", HostSide.SEVEN120 to "80a2d769f3d347d6", HostSide.SEVEN130 to "80a2d769f3d347d6"),
-        "policy.summary" to mapOf(HostSide.LEGACY to "53634e5bee0937af", HostSide.NEW to "c5e738202f619fc0", HostSide.SEVEN120 to "cbd12792330371bd", HostSide.SEVEN130 to "85e80879f871db01"),
-        "hybrid.cachePage" to mapOf(HostSide.LEGACY to "923bef20550b47c8", HostSide.NEW to "048665ecb02378bc", HostSide.SEVEN120 to "f5c4b2576606ade6", HostSide.SEVEN130 to "b53af4621a0b6361"),
-        "mine.mallBannerVh" to mapOf(HostSide.LEGACY to "f05b7fce6a7f7853", HostSide.NEW to "f05b7fce6a7f7853", HostSide.SEVEN120 to "f05b7fce6a7f7853", HostSide.SEVEN130 to "f05b7fce6a7f7853"),
-        "book.touchImage" to mapOf(HostSide.LEGACY to "5923ead5f1425c8d", HostSide.NEW to "5923ead5f1425c8d", HostSide.SEVEN120 to "e1726f6f2974bda9", HostSide.SEVEN130 to "e1726f6f2974bda9"),
-        "ads.floatWindow" to mapOf(HostSide.LEGACY to "c6ef3e906870d953", HostSide.NEW to "c6ef3e906870d953", HostSide.SEVEN120 to "c6ef3e906870d953", HostSide.SEVEN130 to "c6ef3e906870d953"),
-        "mine.aiFragment" to mapOf(HostSide.LEGACY to "0458083fb856ad1d", HostSide.NEW to "0458083fb856ad1d", HostSide.SEVEN120 to "0458083fb856ad1d", HostSide.SEVEN130 to "0458083fb856ad1d"),
-        "book.answerAdapter" to mapOf(HostSide.LEGACY to "c8fbf91e810ccd61", HostSide.NEW to "c8fbf91e810ccd61", HostSide.SEVEN120 to "cb52a48f085cf937", HostSide.SEVEN130 to "cb52a48f085cf937"),
-        "home.customTextView" to mapOf(HostSide.LEGACY to "2711b19fb9f6575d", HostSide.NEW to "2711b19fb9f6575d", HostSide.SEVEN120 to "2711b19fb9f6575d", HostSide.SEVEN130 to "2711b19fb9f6575d"),
-        "vip.questionPrivilege" to mapOf(HostSide.LEGACY to "b15eae30f2ec335b", HostSide.NEW to "b15eae30f2ec335b", HostSide.SEVEN120 to "663d406357d97ee5", HostSide.SEVEN130 to "663d406357d97ee5"),
+        "ads.splash" to mapOf(HostSide.LEGACY to "41497288e69c9a64", HostSide.NEW to "41497288e69c9a64", HostSide.SEVEN120 to "41497288e69c9a64", HostSide.SEVEN130 to "41497288e69c9a64", HostSide.SEVEN140 to "41497288e69c9a64", HostSide.BETA62413 to "41497288e69c9a64"),
+        "ads.slot" to mapOf(HostSide.LEGACY to "53214c278396c444", HostSide.NEW to "53214c278396c444", HostSide.SEVEN120 to "53214c278396c444", HostSide.SEVEN130 to "53214c278396c444", HostSide.SEVEN140 to "684115ea64c644f7", HostSide.BETA62413 to "684115ea64c644f7"),
+        "ads.popup.showArg" to mapOf(HostSide.LEGACY to "fd9e031b3c19684a", HostSide.NEW to "fd9e031b3c19684a", HostSide.SEVEN120 to "fd9e031b3c19684a", HostSide.SEVEN130 to "fd9e031b3c19684a", HostSide.SEVEN140 to "fd9e031b3c19684a", HostSide.BETA62413 to "fd9e031b3c19684a"),
+        "vexplain.rewardGate" to mapOf(HostSide.LEGACY to "4240b6f9f6d657a7", HostSide.NEW to "ffc50f7a9638194c", HostSide.SEVEN120 to "6e7566bc2899a8b8", HostSide.SEVEN130 to "ce34e1c35e8e3c35", HostSide.SEVEN140 to "b2d58dcce0a5368a", HostSide.BETA62413 to "a90cd072973bf2a1"),
+        "vexplain.rewardIface" to mapOf(HostSide.LEGACY to "67b187f0fd035a9b", HostSide.NEW to "67b187f0fd035a9b", HostSide.SEVEN120 to "67b187f0fd035a9b", HostSide.SEVEN130 to "67b187f0fd035a9b", HostSide.SEVEN140 to "67b187f0fd035a9b", HostSide.BETA62413 to "67b187f0fd035a9b"),
+        "crypto" to mapOf(HostSide.LEGACY to "5e966efaa4f9b9e1", HostSide.NEW to "1fdd5e03f97f5e0d", HostSide.SEVEN120 to "dc2faed62695c217", HostSide.SEVEN130 to "f19455e9f344e359", HostSide.SEVEN140 to "82c9a8315c6d406f", HostSide.BETA62413 to "742b8a780b08d3a8"),
+        "host.popwin" to mapOf(HostSide.LEGACY to "40601ea5cbe13def", HostSide.NEW to "40601ea5cbe13def", HostSide.SEVEN120 to "40601ea5cbe13def", HostSide.SEVEN130 to "40601ea5cbe13def", HostSide.SEVEN140 to "55771acfd68981c3", HostSide.BETA62413 to "55771acfd68981c3"),
+        "host.updateModel" to mapOf(HostSide.LEGACY to "c752a07058a83113", HostSide.NEW to "785299169c92b449", HostSide.SEVEN120 to "d6171152a5b69cc4", HostSide.SEVEN130 to "8312f580ebf56e01", HostSide.SEVEN140 to "d1c7719de5d6b5a7", HostSide.BETA62413 to "fecb89e091ac754c"),
+        "host.parentmode" to mapOf(HostSide.LEGACY to "58793a7f5f100a81", HostSide.NEW to "58793a7f5f100a81", HostSide.SEVEN120 to "58793a7f5f100a81", HostSide.SEVEN130 to "58793a7f5f100a81", HostSide.SEVEN140 to "7ca2efe316c17439", HostSide.BETA62413 to "7ca2efe316c17439"),
+        "host.pagehelper" to mapOf(HostSide.LEGACY to "6d3e8a1bac36633d", HostSide.NEW to "bcab8a582d502647", HostSide.SEVEN120 to "50a12c6b959c0091", HostSide.SEVEN130 to "aa2b331aecec8ce8", HostSide.SEVEN140 to "73a0b886b1046b22", HostSide.BETA62413 to "8aeda20e42643500"),
+        "host.pagehelper.cb" to mapOf(HostSide.LEGACY to "398934ab29ef5fa1", HostSide.NEW to "398934ab29ef5fa1", HostSide.SEVEN120 to "398934ab29ef5fa1", HostSide.SEVEN130 to "398934ab29ef5fa1", HostSide.SEVEN140 to "398934ab29ef5fa1", HostSide.BETA62413 to "398934ab29ef5fa1"),
+        "host.bodyClass" to mapOf(HostSide.LEGACY to "8025fda9a01b4dee", HostSide.NEW to "8025fda9a01b4dee", HostSide.SEVEN120 to "8025fda9a01b4dee", HostSide.SEVEN130 to "8025fda9a01b4dee", HostSide.SEVEN140 to "8025fda9a01b4dee", HostSide.BETA62413 to "8025fda9a01b4dee"),
+        "host.antidetect" to mapOf(HostSide.LEGACY to "46681d133523fc1a", HostSide.NEW to "46681d133523fc1a", HostSide.SEVEN120 to "46681d133523fc1a", HostSide.SEVEN130 to "46681d133523fc1a", HostSide.SEVEN140 to "46681d133523fc1a", HostSide.BETA62413 to "46681d133523fc1a"),
+        "host.vipGate" to mapOf(HostSide.LEGACY to "5a14d02e2bd8f554", HostSide.NEW to "5a14d02e2bd8f554", HostSide.SEVEN120 to "5a14d02e2bd8f554", HostSide.SEVEN130 to "5a14d02e2bd8f554", HostSide.SEVEN140 to "5a14d02e2bd8f554", HostSide.BETA62413 to "5a14d02e2bd8f554"),
+        "host.scanPage" to mapOf(HostSide.LEGACY to "3dcc01a2fbe40491", HostSide.NEW to "1803d7b24bb70c21", HostSide.SEVEN120 to "49e08f290e8d67a2", HostSide.SEVEN130 to "b6ae70cf98454291", HostSide.SEVEN140 to "c54d6b43baa3a96f", HostSide.BETA62413 to "6c9693d5056589c7"),
+        "fastad.initArg" to mapOf(HostSide.LEGACY to "35fee387dd37408e", HostSide.NEW to "35fee387dd37408e", HostSide.SEVEN120 to "35fee387dd37408e", HostSide.SEVEN130 to "35fee387dd37408e", HostSide.SEVEN140 to "35fee387dd37408e", HostSide.BETA62413 to "35fee387dd37408e"),
+        "ads.mainBanner" to mapOf(HostSide.LEGACY to "9bab122a8c3d64b2", HostSide.NEW to "9bab122a8c3d64b2", HostSide.SEVEN120 to "9bab122a8c3d64b2", HostSide.SEVEN130 to "9bab122a8c3d64b2", HostSide.SEVEN140 to "9bab122a8c3d64b2", HostSide.BETA62413 to "9bab122a8c3d64b2"),
+        "ads.feed.container" to mapOf(HostSide.LEGACY to "cc3439bc8a1656c5", HostSide.NEW to "cc3439bc8a1656c5", HostSide.SEVEN120 to "cc3439bc8a1656c5", HostSide.SEVEN130 to "cc3439bc8a1656c5", HostSide.SEVEN140 to "cc3439bc8a1656c5", HostSide.BETA62413 to "cc3439bc8a1656c5"),
+        "ads.feed.image" to mapOf(HostSide.LEGACY to "70c43a065712db67", HostSide.NEW to "70c43a065712db67", HostSide.SEVEN120 to "5430e56b38712707", HostSide.SEVEN130 to "5430e56b38712707", HostSide.SEVEN140 to "5430e56b38712707", HostSide.BETA62413 to "5430e56b38712707"),
+        "ads.popup.dialog" to mapOf(HostSide.LEGACY to "891dacbd0a59c2ef", HostSide.NEW to "60d467edeecc1557", HostSide.SEVEN120 to "68b5e369c9702e8c", HostSide.SEVEN130 to "873e0e3987ec34f2", HostSide.SEVEN140 to "ac37ad652d7b401a", HostSide.BETA62413 to "2ac6bddb6463654a"),
+        "vip.payDialog" to mapOf(HostSide.LEGACY to "5df4cc2ea7bbbdb5", HostSide.NEW to "20041aaf97d8518d", HostSide.SEVEN120 to "0b63d5adc3c68fc4", HostSide.SEVEN130 to "7efed910f5d28b83", HostSide.SEVEN140 to "5003492cdfff4992", HostSide.BETA62413 to "4f4a7c25e7c59dc7"),
+        "vip.membershipCard" to mapOf(HostSide.LEGACY to "eb0f33f433f0fb60", HostSide.NEW to "7e412e469a42b4bb", HostSide.SEVEN120 to "443a84b54ae2f36d", HostSide.SEVEN130 to "1795b2d6ded0c2f6", HostSide.SEVEN140 to "771f920bd0d57099", HostSide.BETA62413 to "e7184c9ad6e62ebb"),
+        "vip.tabConfig" to mapOf(HostSide.LEGACY to "5ad8eac9ab770289", HostSide.NEW to "5ad8eac9ab770289", HostSide.SEVEN120 to "5ad8eac9ab770289", HostSide.SEVEN130 to "5ad8eac9ab770289", HostSide.SEVEN140 to "5ad8eac9ab770289", HostSide.BETA62413 to "5ad8eac9ab770289"),
+        "vip.titleTab" to mapOf(HostSide.LEGACY to "4d8c0a434562d8cb", HostSide.NEW to "ca9cad073bca223e", HostSide.SEVEN120 to "5b9c1d98987ac20c", HostSide.SEVEN130 to "c08a1166d5fbf140", HostSide.SEVEN140 to "89f59bcbb27a2738", HostSide.BETA62413 to "70e5fe5278b54915"),
+        "vip.statusAction" to mapOf(HostSide.LEGACY to "f7e02789445779d6", HostSide.NEW to "f7e02789445779d6", HostSide.SEVEN120 to "f7e02789445779d6", HostSide.SEVEN130 to "f7e02789445779d6", HostSide.SEVEN140 to "f7e02789445779d6", HostSide.BETA62413 to "f7e02789445779d6"),
+        "pay.fetchInfos" to mapOf(HostSide.LEGACY to "c98cff6ed2a38013", HostSide.NEW to "c98cff6ed2a38013", HostSide.SEVEN120 to "c98cff6ed2a38013", HostSide.SEVEN130 to "c98cff6ed2a38013", HostSide.SEVEN140 to "7fdff6ee2ea92988", HostSide.BETA62413 to "7fdff6ee2ea92988"),
+        "vip.limitModel" to mapOf(HostSide.LEGACY to "e1798c126d81118c", HostSide.NEW to "e22377cec70d60bf", HostSide.SEVEN120 to "584968965828cff6", HostSide.SEVEN130 to "9afddf592cdb87a8", HostSide.SEVEN140 to "b11be7dd29f16b19", HostSide.BETA62413 to "86fc4e8afb7c0f40"),
+        "host.bookPicturePage" to mapOf(HostSide.LEGACY to "ffc79fc212067509", HostSide.NEW to "23c6bc92515bd855", HostSide.SEVEN120 to "a69c7a5e899457ae", HostSide.SEVEN130 to "63e419586cb4d918", HostSide.SEVEN140 to "5bbb03508c0960b2", HostSide.BETA62413 to "e8a7ba98e826b962"),
+        "mine.mallBanner" to mapOf(HostSide.LEGACY to "73a73a4068e1743f", HostSide.NEW to "73a73a4068e1743f", HostSide.SEVEN120 to "73a73a4068e1743f", HostSide.SEVEN130 to "73a73a4068e1743f", HostSide.SEVEN140 to "73a73a4068e1743f", HostSide.BETA62413 to "73a73a4068e1743f"),
+        "book.hdPrivilege" to mapOf(HostSide.LEGACY to "c53b8ef827a01e6b", HostSide.NEW to "c53b8ef827a01e6b", HostSide.SEVEN120 to "c53b8ef827a01e6b", HostSide.SEVEN130 to "c53b8ef827a01e6b", HostSide.SEVEN140 to "c53b8ef827a01e6b", HostSide.BETA62413 to "c53b8ef827a01e6b"),
+        "book.zoomConst" to mapOf(HostSide.LEGACY to "e3b0c44298fc1c14", HostSide.NEW to "e3b0c44298fc1c14", HostSide.SEVEN120 to "e3b0c44298fc1c14", HostSide.SEVEN130 to "e3b0c44298fc1c14", HostSide.SEVEN140 to "e3b0c44298fc1c14", HostSide.BETA62413 to "e3b0c44298fc1c14"),
+        "policy.linkSpan" to mapOf(HostSide.LEGACY to "80a2d769f3d347d6", HostSide.NEW to "80a2d769f3d347d6", HostSide.SEVEN120 to "80a2d769f3d347d6", HostSide.SEVEN130 to "80a2d769f3d347d6", HostSide.SEVEN140 to "80a2d769f3d347d6", HostSide.BETA62413 to "80a2d769f3d347d6"),
+        "policy.summary" to mapOf(HostSide.LEGACY to "53634e5bee0937af", HostSide.NEW to "c5e738202f619fc0", HostSide.SEVEN120 to "cbd12792330371bd", HostSide.SEVEN130 to "85e80879f871db01", HostSide.SEVEN140 to "60e04ab5a87ad3e9", HostSide.BETA62413 to "2841c4f2d3d94b46"),
+        "hybrid.cachePage" to mapOf(HostSide.LEGACY to "923bef20550b47c8", HostSide.NEW to "048665ecb02378bc", HostSide.SEVEN120 to "f5c4b2576606ade6", HostSide.SEVEN130 to "b53af4621a0b6361", HostSide.SEVEN140 to "1211e3dd38fd8b64", HostSide.BETA62413 to "5a1ab0f915155c44"),
+        "mine.mallBannerVh" to mapOf(HostSide.LEGACY to "f05b7fce6a7f7853", HostSide.NEW to "f05b7fce6a7f7853", HostSide.SEVEN120 to "f05b7fce6a7f7853", HostSide.SEVEN130 to "f05b7fce6a7f7853", HostSide.SEVEN140 to "f05b7fce6a7f7853", HostSide.BETA62413 to "f05b7fce6a7f7853"),
+        "book.touchImage" to mapOf(HostSide.LEGACY to "5923ead5f1425c8d", HostSide.NEW to "5923ead5f1425c8d", HostSide.SEVEN120 to "e1726f6f2974bda9", HostSide.SEVEN130 to "e1726f6f2974bda9", HostSide.SEVEN140 to "e1726f6f2974bda9", HostSide.BETA62413 to "e1726f6f2974bda9"),
+        "ads.floatWindow" to mapOf(HostSide.LEGACY to "c6ef3e906870d953", HostSide.NEW to "c6ef3e906870d953", HostSide.SEVEN120 to "c6ef3e906870d953", HostSide.SEVEN130 to "c6ef3e906870d953", HostSide.SEVEN140 to "c6ef3e906870d953", HostSide.BETA62413 to "c6ef3e906870d953"),
+        "mine.aiFragment" to mapOf(HostSide.LEGACY to "0458083fb856ad1d", HostSide.NEW to "0458083fb856ad1d", HostSide.SEVEN120 to "0458083fb856ad1d", HostSide.SEVEN130 to "0458083fb856ad1d", HostSide.SEVEN140 to "0458083fb856ad1d", HostSide.BETA62413 to "0458083fb856ad1d"),
+        "book.answerAdapter" to mapOf(HostSide.LEGACY to "c8fbf91e810ccd61", HostSide.NEW to "c8fbf91e810ccd61", HostSide.SEVEN120 to "cb52a48f085cf937", HostSide.SEVEN130 to "cb52a48f085cf937", HostSide.SEVEN140 to "cb52a48f085cf937", HostSide.BETA62413 to "cb52a48f085cf937"),
+        "home.customTextView" to mapOf(HostSide.LEGACY to "2711b19fb9f6575d", HostSide.NEW to "2711b19fb9f6575d", HostSide.SEVEN120 to "2711b19fb9f6575d", HostSide.SEVEN130 to "2711b19fb9f6575d", HostSide.SEVEN140 to "2711b19fb9f6575d", HostSide.BETA62413 to "2711b19fb9f6575d"),
+        "vip.questionPrivilege" to mapOf(HostSide.LEGACY to "b15eae30f2ec335b", HostSide.NEW to "b15eae30f2ec335b", HostSide.SEVEN120 to "663d406357d97ee5", HostSide.SEVEN130 to "663d406357d97ee5", HostSide.SEVEN140 to "663d406357d97ee5", HostSide.BETA62413 to "663d406357d97ee5"),
     )
 
     /**
@@ -483,8 +521,26 @@ object HostMap {
         // 整本书图片浏览页的 `FLAG_SECURE` 设置点：`i4()V`（1860/1865/1870/1880）→ `E3()V`（1890）。
         MemberRename("com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity#i4", "i4", "i4", "E3"),
         // 会员卡 Lottie 的**应用点**：`(View,View,TemplateItems,String,ConfMyCard,LottieAnimationView,i)V`。
-        // 1860/1865/1870/1880 叫 `Z0`，1890 叫 `b1`（描述符逐条相同，`:516` 同号）。
-        MemberRename("com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment#Z0", "Z0", "Z0", "b1"),
+        // 1860/1865/1870/1880 叫 `Z0`，1890/1900/1910 叫 `b1`，1920/1925 叫 `e1`（`:516` 同号）。
+        MemberRename("com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment#Z0", "Z0", "Z0", "b1", null, "e1", "e1"),
+        // 7.14.0 / 6.24.13 `ads.slot`（`yf.f` / `tf.f`）新增 2 个 synthetic lambda，方法整体 +2。
+        // **顺序不能乱**：`d→f`、`f→h`、`h→j`、`j→l`、`k→m` 彼此重叠，按升序排让每个基线键最终指向自身。
+        MemberRename("di.a#d", "d", "d", null, null, "f", "f"),
+        MemberRename("di.a#f", "f", "f", null, null, "h", "h"),
+        MemberRename("di.a#h", "h", "h", null, null, "j", "j"),
+        MemberRename("di.a#j", "j", "j", null, null, "l", "l"),
+        MemberRename("di.a#k", "k", "k", null, null, "m", "m"),
+        // 7.14.0 / 6.24.13 `host.popwin`（`ck.f` / `xj.f`）：`F`→`J`、`H`→`L`、`L`→`P`（`H` 排在 `L` 前面）。
+        MemberRename("hh.y#F", "F", "F", null, null, "J", "J"),
+        MemberRename("hh.y#H", "H", "H", null, null, "L", "L"),
+        MemberRename("hh.y#L", "L", "L", null, null, "P", "P"),
+        // 7.14.0 / 6.24.13 `host.updateModel`（`UpdateChecker`）：`k`→`l`、`w`→`x`。
+        MemberRename("um.z2#k", "k", "k", null, null, "l", "l"),
+        MemberRename("um.z2#w", "w", "w", null, null, "x", "x"),
+        // 7.14.0 / 6.24.13 `host.parentmode`（`im.b` / `dm.b`）：新增 2 个 synthetic lambda 在前，方法整体 +2。
+        // 旧 `f()L...ParentCtrlData;` → `h()`；旧 `l(ParentCtrlData,int,Callback)` → `n(...)`（`n`/`r` 同签名，按方法体认）。
+        MemberRename("ul.b#f", "f", "f", null, null, "h", "h"),
+        MemberRename("ul.b#l", "l", "l", null, null, "n", "n"),
     )
 
     private val MEMBER_BY_KEY: Map<String, MemberRename> = buildMap {
@@ -495,6 +551,8 @@ object HostMap {
             put("$cls#${m.v1865}", m)
             m.v7120?.let { put("$cls#$it", m) }
             m.v7130?.let { put("$cls#$it", m) }
+            m.v7140?.let { put("$cls#$it", m) }
+            m.v62413?.let { put("$cls#$it", m) }
         }
     }
 
@@ -510,6 +568,8 @@ object HostMap {
             HostSide.NEW -> r.v1865
             HostSide.SEVEN120 -> r.v7120 ?: r.baseline
             HostSide.SEVEN130 -> r.v7130 ?: r.v7120 ?: r.baseline
+            HostSide.SEVEN140 -> r.v7140 ?: r.v7130 ?: r.v7120 ?: r.baseline
+            HostSide.BETA62413 -> r.v62413 ?: r.v7130 ?: r.v7120 ?: r.baseline
         }
     }
 
@@ -517,10 +577,13 @@ object HostMap {
      * 某个逻辑目标的**候选名**，当前宿主的那一侧排第一。
      *
      * 表里没有的名字原样返回一条 —— 于是调用点对**未映射**的类保持旧语义（零风险）。
+     * 在 `SEVEN140` / `BETA62413` 上，未验证指纹的条目返回空列表，避免误钩被 R8 复用的短名。
      */
     fun candidates(logicalOrObfuscated: String): List<String> {
         val r = BY_KEY[logicalOrObfuscated] ?: return listOf(logicalOrObfuscated)
-        return when (side()) {
+        val s = side()
+        if (!hasVerifiedMapping(r, s)) return emptyList()
+        return when (s) {
             // 基线侧：老行为（基线名 + 新侧兜底）。
             HostSide.LEGACY -> listOf(r.baseline, r.v1865).distinct()
             // 1865/1870/1880：新名 + 基线兜底（与加 1890 之前逐字节相同）。
@@ -532,10 +595,12 @@ object HostMap {
             // 仍存在但已是别的类（只剩 2~5 个方法），兜底就是钩错。没填 7130 列的条目
             // （纯搬包那几条）说明 1890 的包路径在 1900 原样保留，可以直接用。
             HostSide.SEVEN130 -> listOf(r.v7130 ?: r.v7120 ?: r.baseline)
+            HostSide.SEVEN140 -> listOf(r.v7140 ?: r.v7130 ?: r.v7120 ?: r.baseline)
+            HostSide.BETA62413 -> listOf(r.v62413 ?: r.v7130 ?: r.v7120 ?: r.baseline)
         }
     }
 
-    /** 当前宿主应该用的名字（表外的名字原样返回）。 */
+    /** 当前宿主应该用的名字（表外的名字原样返回；新侧未验证映射时返回 null）。 */
     fun name(logicalOrObfuscated: String): String = candidates(logicalOrObfuscated).first()
 
     /**
@@ -560,7 +625,10 @@ object HostMap {
     /** 一行诊断：把"这一侧用的是哪个名字"写进启动日志，换版排障时不用再猜。 */
     fun describe(): String {
         val s = side()
-        val mapped = RENAMES.joinToString(",") { "${it.id}=${nameFor(it, s)}" }
+        val mapped = RENAMES.joinToString(",") {
+            val v = if (hasVerifiedMapping(it, s)) nameFor(it, s) else "<unmapped>"
+            "${it.id}=$v"
+        }
         return "HostMap side=$s table=${GeneratedHostMapHashes.TABLE_SHA256.take(12)} " +
             "host=${HostVersion.versionName}/${HostVersion.versionCode} $mapped"
     }

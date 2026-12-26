@@ -175,15 +175,19 @@ def side_for(version):
     # 1910（7.13.2）与 1900 逐字节同一份代码，同一侧。
     if v in (1900, 1910):
         return 'SEVEN130'
+    if v == 1920:
+        return 'SEVEN140'
+    if v == 1925:
+        return 'BETA62413'
     return 'LEGACY'
 
 
 def renames(module_dir):
-    """HostMap.kt -> [(id, baseline, v1865, v7120, v7130)]（复用门禁的唯一解析器）。"""
+    """HostMap.kt -> [(id, baseline, v1865, v7120, v7130, v7140, v62413)]（复用门禁的唯一解析器）。"""
     path = os.path.join(module_dir, 'HostMap.kt')
     out = []
     for m in hook_vocab.HOSTMAP_RE.finditer(hook_vocab.read_text(path)):
-        entry = tuple(m.group(i) for i in range(1, 6))
+        entry = tuple(m.group(i) for i in range(1, 8))
         # 文档注释里的 `Rename("id", "基线名", "1865 名")` 是格式示例，不是表项。
         # 判据用"基线名必须是合法 Java 类名"，与 `check_hook_targets` 对假目标的判据一致。
         if not re.fullmatch(r'[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*',
@@ -194,7 +198,11 @@ def renames(module_dir):
 
 
 def name_for(entry, side):
-    ident, base, new, seven, seven30 = entry
+    ident, base, new, seven, seven30, seven40, beta25 = entry
+    if side == 'BETA62413':
+        return beta25 or seven30 or seven or base
+    if side == 'SEVEN140':
+        return seven40 or seven30 or seven or base
     if side == 'SEVEN130':
         return seven30 or seven or base
     if side == 'SEVEN120':
@@ -210,7 +218,7 @@ def emit(trees, module_dir):
     for entry in renames(module_dir):
         ident = entry[0]
         cells = []
-        for side in ('LEGACY', 'NEW', 'SEVEN120', 'SEVEN130'):
+        for side in ('LEGACY', 'NEW', 'SEVEN120', 'SEVEN130', 'SEVEN140', 'BETA62413'):
             tree = trees.get(side)
             if tree is None:
                 continue
@@ -433,7 +441,7 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--module', default=os.path.join(ROOT, 'module/app/src/main/java/dev/xalor/kdkit'))
     ap.add_argument('--emit-kotlin', action='store_true')
-    ap.add_argument('--trees', nargs='*', default=[], help='SIDE=PATH，SIDE ∈ LEGACY/NEW/SEVEN120/SEVEN130')
+    ap.add_argument('--trees', nargs='*', default=[], help='SIDE=PATH，SIDE ∈ LEGACY/NEW/SEVEN120/SEVEN130/SEVEN140/BETA62413')
     ap.add_argument('--check', metavar='TREE')
     ap.add_argument('--verify-kotlin', metavar='TREE')
     ap.add_argument('--version', default=None)

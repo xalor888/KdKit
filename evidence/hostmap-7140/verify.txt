@@ -1,0 +1,25 @@
+# 快对 7.14.0 / 1920 与 6.24.13 / 1925 适配复核
+date: 2026-12-27 01:16:49 +0800
+
+release apk sha256: 7ec9d9886d82ac364d17cee78eb8e65ca883005e51d8d0643f0b5f760c72ac5d  module/app/build/outputs/apk/release/app-release.apk
+
+===== apktool_out_7140 =====
+-- targets
+[check] 233/233 resolved
+-- signatures
+[sig] 187 hooks: 186 签名吻合 / 0 不符 / 1 无法静态判定
+-- callers
+[callers] 187 个目标：182 有外部调用 / 0 无调用方 / 0 仅自调用 / 5 已登记死代码
+-- hostmap verify-kotlin
+[fp] kotlin-vs-tree side=SEVEN140: 41 entries, 0 mismatched, 0 missing
+
+===== apktool_out_beta_1226 =====
+-- targets
+[check] 233/233 resolved
+-- signatures
+[sig] 187 hooks: 186 签名吻合 / 0 不符 / 1 无法静态判定
+-- callers
+[callers] 187 个目标：182 有外部调用 / 0 无调用方 / 0 仅自调用 / 5 已登记死代码
+-- hostmap verify-kotlin
+[fp] kotlin-vs-tree side=BETA62413: 41 entries, 0 mismatched, 0 missing
+

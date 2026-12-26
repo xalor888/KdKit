@@ -133,7 +133,7 @@ fun AboutPage(
             row(key = "baseline") {
                 MochiListRow(
                     title = "基线 快对 ${HostVersion.BASELINE_VERSION_NAME}",
-                    subtitle = "（${HostVersion.BASELINE_VERSION_CODE}）；兼容 7.12.0 / 7.11.2 / 7.11.0 / 7.10.x / 内测 1865",
+                    subtitle = "（${HostVersion.BASELINE_VERSION_CODE}）；兼容 7.13.x / 7.12.0 / 7.11.x / 7.10.x / 内测 6.24.13",
                     leading = { KdTileIcon("phone", GroupDiagColor) },
                 )
             }

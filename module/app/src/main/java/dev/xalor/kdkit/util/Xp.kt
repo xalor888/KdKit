@@ -119,6 +119,11 @@ object Xp {
     fun clazzOrNull(name: String, cl: ClassLoader? = classLoader): Class<*>? {
         prefetchHostMap()
         val cands = HostMap.candidates(name)
+        if (cands.isEmpty()) {
+            HookAudit.recordSkipped(owner.get(), "$name (unmapped on ${HostMap.side()})")
+            KdLog.d("clazzOrNull unmapped: $name on ${HostMap.side()}")
+            return null
+        }
         var mismatch = false
         for (cand in cands) {
             try {
@@ -216,8 +221,14 @@ object Xp {
     ): Boolean {
         prefetchHostMap()
         val cb = callback(gate, onBefore, onAfter)
+        val cands = HostMap.candidates(className)
+        if (cands.isEmpty()) {
+            HookAudit.recordSkipped(owner.get(), "$className.$methodName (unmapped on ${HostMap.side()})")
+            KdLog.i("hook skipped $className.$methodName (unmapped on ${HostMap.side()})")
+            return false
+        }
         var last: Throwable? = null
-        for (cand in HostMap.candidates(className)) {
+        for (cand in cands) {
             // 方法名也可能随版本平移（7.12.0 的 `oo.f`/`MainBottomPayDialog`/大图浏览页）；
             // 平移表按**基线字面量**建键，所以先翻译再找。
             val realMethod = HostMap.member(className, methodName)
@@ -270,8 +281,14 @@ object Xp {
     ): Boolean {
         prefetchHostMap()
         val cb = callback(gate, onBefore, onAfter)
+        val cands = HostMap.candidates(className)
+        if (cands.isEmpty()) {
+            HookAudit.recordSkipped(owner.get(), "$className.<init> (unmapped on ${HostMap.side()})")
+            KdLog.i("hook ctor skipped $className.<init> (unmapped on ${HostMap.side()})")
+            return false
+        }
         var last: Throwable? = null
-        for (cand in HostMap.candidates(className)) {
+        for (cand in cands) {
             val tag = "$cand.<init>"
             try {
                 val cls = Helpers.findClass(cand, cl)

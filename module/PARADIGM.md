@@ -647,10 +647,9 @@ variant 分支。所以契约必须是 `(kind, variant) -> keys`。
 | `HybridWebView.dispatchAction` | `BridgeGuard.kt:69` | `H5BridgeLog.kt:39` |
 | `HybridWebView.dispatchActionToListeners` | `BridgeGuard.kt:70` | `H5BridgeLog.kt:41` |
 | `WebView.loadUrl`（两个重载） | `NavLog.kt:41`（before） | `WebInjector.kt:125`（after） |
-| `android.app.Activity.onCreate` | `NavLog.kt:51`（after，只记一行 `NAVACT`） | `Md3Skin.kt:98`（after，设状态栏/窗口色） |
-| `android.app.Activity.onCreate`（第三个参与者，2026-12-06 深色模式） | `NavLog.kt:51` / `Md3Skin.kt:98` | `DarkMode.kt:103`（after，遍历 decorView 压暗） |
-| `android.app.Activity.onResume` | `DarkMode.kt:109`（after，遍历压暗） | `SkipOnboarding.kt:43`（after，找引导弹窗） |
-| `android.view.View.setBackground` | `DarkMode.kt:128`（after，`darken(v)` 改背景） | `Md3Skin.kt:136`（after，浅色下中性化大色块） |
+
+> 历史上还登记过 `Activity.onCreate`（NavLog / Md3Skin / DarkMode）、`Activity.onResume` 与
+> `View.setBackground` 的共享；`DarkMode` / `Md3Skin` 已在 1.9.0 删除，这些共享不再存在，已从共享表移除。
 
 **`WebView.loadUrl` 的相互作用**（2026-11-02 补登记）：
 
