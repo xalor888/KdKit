@@ -1,0 +1,36 @@
+01-02 01:29:06.046  4477  4477 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "开通VIP百万视频免费看"
+01-02 01:29:06.046  4477  4477 I KdKit   : VipPromo: hid on setText "开通VIP百万视频免费看"
+01-02 01:29:06.843  1076  1076 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: K with appInfoTitle: KdKit
+01-02 01:29:06.843  1076  1076 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: K with appInfoTitle: KdKit
+01-02 01:29:07.432  1594  1670 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/KdKit/.pending-1799429347-kdkit_1798824546265.ts. Uid: 10230
+01-02 01:29:07.439  1594  1670 D MediaProvider: Moving /storage/emulated/0/Movies/KdKit/.pending-1799429347-kdkit_1798824546265.ts to /storage/emulated/0/Movies/KdKit/kdkit_1798824546265.ts
+01-02 01:29:07.457  1594  1670 W ModernMediaScanner: Trouble scanning /storage/emulated/0/Movies/KdKit/kdkit_1798824546265.ts
+01-02 01:29:07.464  1594  1769 V MediaProvider: Deleted backup of old file path: /storage/emulated/0/Movies/KdKit/.pending-1799429347-kdkit_1798824546265.ts
+01-02 01:29:11.061  4477  4477 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipOnboarding: activity VideoPlayerActivity 重试 6 次仍未命中（decorView=true）
+01-02 01:29:11.061  4477  4477 I KdKit   : SkipOnboarding: activity VideoPlayerActivity 重试 6 次仍未命中（decorView=true）
+01-02 01:29:17.594  1594  1670 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/KdKit/kdkit_1798824546265.ts. Uid: 10170
+01-02 01:29:17.616  1594  1670 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/KdKit/kdkit_1798824546265.ts. Uid: 10170
+01-02 01:29:17.623  1594  1670 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/KdKit/kdkit_1798824546265.ts. Uid: 10170
+01-02 01:29:17.633  1594  1670 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/KdKit/kdkit_1798824546265.ts. Uid: 10170
+01-02 01:29:17.640  1594  1670 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/KdKit/kdkit_1798824546265.ts. Uid: 10170
+01-02 01:29:17.646  1594  1670 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/KdKit/kdkit_1798824546265.ts. Uid: 10170
+01-02 01:32:13.610  4477  4555 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #6722 (still neutralising Debug.isDebuggerConnected)
+01-02 01:32:13.610  4477  4555 I KdKit   : AntiDetect: heartbeat #6722 (still neutralising Debug.isDebuggerConnected)
+01-02 01:37:13.716  4477  4555 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #7470 (still neutralising Debug.isDebuggerConnected)
+01-02 01:37:13.716  4477  4555 I KdKit   : AntiDetect: heartbeat #7470 (still neutralising Debug.isDebuggerConnected)
+01-02 01:42:13.754  4477  4555 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #8218 (still neutralising Debug.isDebuggerConnected)
+01-02 01:42:13.754  4477  4555 I KdKit   : AntiDetect: heartbeat #8218 (still neutralising Debug.isDebuggerConnected)
+01-02 01:47:13.870  4477  4555 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #8966 (still neutralising Debug.isDebuggerConnected)
+01-02 01:47:13.870  4477  4555 I KdKit   : AntiDetect: heartbeat #8966 (still neutralising Debug.isDebuggerConnected)
+01-02 01:52:14.648  4477  4555 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #9716 (still neutralising Debug.isDebuggerConnected)
+01-02 01:52:14.649  4477  4555 I KdKit   : AntiDetect: heartbeat #9716 (still neutralising Debug.isDebuggerConnected)
+01-02 01:57:14.699  4477  4555 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #10464 (still neutralising Debug.isDebuggerConnected)
+01-02 01:57:14.700  4477  4555 I KdKit   : AntiDetect: heartbeat #10464 (still neutralising Debug.isDebuggerConnected)
+01-02 02:02:14.760  4477  4555 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #11212 (still neutralising Debug.isDebuggerConnected)
+01-02 02:02:14.760  4477  4555 I KdKit   : AntiDetect: heartbeat #11212 (still neutralising Debug.isDebuggerConnected)
+01-02 02:07:14.765  4477  4555 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #11960 (still neutralising Debug.isDebuggerConnected)
+01-02 02:07:14.766  4477  4555 I KdKit   : AntiDetect: heartbeat #11960 (still neutralising Debug.isDebuggerConnected)
+01-02 02:12:14.864  4477  4555 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #12708 (still neutralising Debug.isDebuggerConnected)
+01-02 02:12:14.864  4477  4555 I KdKit   : AntiDetect: heartbeat #12708 (still neutralising Debug.isDebuggerConnected)
+01-02 02:17:14.895  4477  4555 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #13456 (still neutralising Debug.isDebuggerConnected)
+01-02 02:17:14.896  4477  4555 I KdKit   : AntiDetect: heartbeat #13456 (still neutralising Debug.isDebuggerConnected)

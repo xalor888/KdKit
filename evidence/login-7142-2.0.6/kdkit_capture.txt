@@ -1,0 +1,3256 @@
+02:50:21.148 === HookCore start process=com.kuaiduizuoye.scan
+02:50:21.150 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+02:50:21.150 VEXPLAIN hook h() = true
+02:50:21.150 VEDL ctor hooks=1
+02:50:21.150 === HookCore gates hot=50 on=20 off=30
+02:50:21.150 === HookCore ready in 97ms
+02:50:21.150 === HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+02:50:21.150 === runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=<redacted>/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+02:50:21.150 NAVACT InitActivity
+02:50:21.150 === KdKit host=6.24.13/1925 sdk=36 baseline=true
+00:06:21.383 === HookCore start process=com.kuaiduizuoye.scan
+00:06:21.386 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:06:21.386 VEXPLAIN hook h() = true
+00:06:21.386 VEDL ctor hooks=1
+00:06:21.386 === HookCore gates hot=50 on=20 off=30
+00:06:21.386 === HookCore ready in 78ms
+00:06:21.386 === HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+00:06:21.386 === runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=<redacted>/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+00:06:21.386 === KdKit host=7.14.2/1930 sdk=36 baseline=true
+00:06:21.386 NAVACT InitActivity
+00:06:58.337 APPSIGN I/zybnetwork: enableNetworkQualityEstimator: true
+00:06:58.352 APPSIGN I/zybnetwork: cronetEngine is used.
+00:06:58.373 APPSIGN I/zybnetwork: onEffectiveConnectionTypeChanged: 5
+00:06:58.598 blocked ad slot read: di.a.d(501)
+00:06:58.598 SPLASH blocked InitActivity.x
+00:06:58.614 RC4KEYSTR vVkiD!@9vaXB0INQ | len=16
+00:06:58.729 RC4KEYSTR aa73dbb8da56c61ac63f835b2283a7f06a5c14a3d1b012c8e7843d426547323cd1397f53156f3ce0 | len=128
+00:06:58.802 NAVACT NewIdentitySelectActivity
+00:06:58.897 RC4KEY 6161373364626238646135366336316163363366383335623232383361376630366135633134613364316230313263386537383433643432363534373332336364313339376635333135366633636530343537623033343132656430333539323331636432323934316166316439383938626335626137303330336537653666 | len=128
+00:06:58.932 RC4PT {"md5":"","url":"","version":"","jarTime":0}
+00:07:05.384 NAVACT MainActivity
+00:07:05.408 VIPTAB hidden
+00:07:05.473 NAV ai-home-page-2ef7e181-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+00:07:05.555 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:07:05.555 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:07:05.555 RC4PT 暑假作业
+00:07:05.555 RC4PT 八年级全册通用版江西教育出版社
+00:07:05.555 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:07:05.556 RC4PT 2026年语文作业本八年级语文上册人教版
+00:07:05.556 RC4PT 语文作业本
+00:07:05.556 RC4PT 八年级语文上册人教版
+00:07:05.556 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:07:05.557 RC4PT 2027年化学作业本九年级化学全册人教版
+00:07:05.557 RC4PT 化学作业本
+00:07:05.557 RC4PT 九年级化学全册人教版
+00:07:05.557 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:07:05.557 RC4PT 新视野大学英语读写教程 第四版
+00:07:05.557 RC4PT 新视野
+00:07:05.558 RC4PT 大学英语读写教程 第四版
+00:07:05.558 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:07:05.558 RC4PT 2027年历史作业本九年级历史全册人教版
+00:07:05.558 RC4PT 历史作业本
+00:07:05.558 RC4PT 九年级历史全册人教版
+00:07:05.558 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:07:05.558 RC4PT 2026年语文作业本七年级语文上册人教版
+00:07:05.558 RC4PT 语文作业本
+00:07:05.558 RC4PT 七年级语文上册人教版
+00:07:05.559 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:07:05.559 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:07:05.559 RC4PT 语文作业本九年级语文全册人教版
+00:07:05.559 RC4PT 九年级语文全册人教版
+00:07:05.559 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:07:05.559 RC4PT 2027年英语作业本九年级英语全册人教版
+00:07:05.559 RC4PT 英语作业本
+00:07:05.559 RC4PT 九年级英语全册人教版
+00:07:05.559 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:07:05.559 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:07:05.559 RC4PT 道德与法治作业本
+00:07:05.560 RC4PT 九年级政治全册人教版
+00:07:05.560 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:07:05.560 RC4PT 2026年英语作业本八年级英语上册人教版
+00:07:05.560 RC4PT 英语作业本
+00:07:05.560 RC4PT 八年级英语上册人教版
+00:07:05.560 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:07:05.561 RC4PT 2026年数学作业本六年级数学上册人教版
+00:07:05.566 RC4PT 数学作业本
+00:07:05.566 RC4PT 六年级数学上册人教版
+00:07:05.566 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:07:05.566 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:07:05.566 RC4PT 数学作业本九年级数学全册人教版
+00:07:05.566 RC4PT 九年级数学全册人教版
+00:07:05.566 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:07:05.566 RC4PT 2026年数学作业本八年级数学上册人教版
+00:07:05.566 RC4PT 数学作业本
+00:07:05.566 RC4PT 八年级数学上册人教版
+00:07:05.566 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:07:05.566 RC4PT 听力随身练 上册 第四版
+00:07:05.566 RC4PT 听力随身练 上册 第四版
+00:07:05.566 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:07:05.566 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:07:05.566 RC4PT 数学作业本
+00:07:05.567 RC4PT 九年级数学全册北师大版
+00:07:05.567 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:07:05.567 RC4PT 2026年历史作业本八年级历史上册人教版
+00:07:05.567 RC4PT 历史作业本
+00:07:05.567 RC4PT 八年级历史上册人教版
+00:07:05.567 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:07:05.567 RC4PT 道德与法治作业本
+00:07:05.567 RC4PT 八年级政治上册人教版
+00:07:05.567 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:07:05.567 RC4PT 新视野大学英语读写教程 第四版
+00:07:05.567 RC4PT 新视野
+00:07:05.567 RC4PT 大学英语读写教程 第四版
+00:07:05.567 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:07:05.567 RC4PT 2026年英语作业本七年级英语上册人教版
+00:07:05.567 RC4PT 英语作业本
+00:07:05.568 RC4PT 七年级英语上册人教版
+00:07:05.568 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:07:05.568 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:07:05.568 RC4PT 数学作业本
+00:07:05.568 RC4PT 八年级数学上册北师大版
+00:07:05.568 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:07:05.568 RC4PT 2027年物理作业本九年级物理全册人教版
+00:07:05.568 RC4PT 物理作业本
+00:07:05.568 RC4PT 九年级物理全册人教版
+00:07:05.568 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:07:05.569 RC4PT 2026年历史作业本七年级历史上册人教版
+00:07:05.569 RC4PT 历史作业本
+00:07:05.569 RC4PT 七年级历史上册人教版
+00:07:05.569 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:07:05.569 RC4PT 视听说教程1学生用书
+00:07:05.569 RC4PT 视听说教程1学生用书
+00:07:05.569 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:07:05.569 RC4PT 2027年基础训练九年级化学全册人教版
+00:07:05.569 RC4PT 基础训练
+00:07:05.569 RC4PT 九年级化学全册人教版
+00:07:05.569 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:07:05.569 RC4PT 机械制图习题集 第8版
+00:07:05.572 RC4PT 机械制图习题集 第8版
+00:07:05.573 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:07:05.573 RC4PT 2026年数学作业本七年级数学上册人教版
+00:07:05.585 RC4PT 数学作业本
+00:07:05.585 RC4PT 七年级数学上册人教版
+00:07:05.586 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:07:05.586 RC4PT 机械制图习题集
+00:07:05.586 RC4PT 机械制图习题集
+00:07:05.586 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:07:05.586 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:07:05.586 RC4PT 数学作业本
+00:07:05.586 RC4PT 七年级数学上册北师大版
+00:07:05.586 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:07:05.586 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:07:05.586 RC4PT 道德与法治作业本
+00:07:05.586 RC4PT 七年级政治上册人教版
+00:07:05.586 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:07:05.586 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:07:05.586 RC4PT 全新版
+00:07:05.586 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:07:05.648 === PROMO hid membership card view
+00:07:05.747 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:07:05.747 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:07:05.747 RC4PT 暑假作业
+00:07:05.747 RC4PT 八年级全册通用版江西教育出版社
+00:07:05.748 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:07:05.748 RC4PT 2026年语文作业本八年级语文上册人教版
+00:07:05.748 RC4PT 语文作业本
+00:07:05.748 RC4PT 八年级语文上册人教版
+00:07:05.748 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:07:05.748 RC4PT 2027年化学作业本九年级化学全册人教版
+00:07:05.748 RC4PT 化学作业本
+00:07:05.748 RC4PT 九年级化学全册人教版
+00:07:05.748 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:07:05.748 RC4PT 新视野大学英语读写教程 第四版
+00:07:05.748 RC4PT 新视野
+00:07:05.748 RC4PT 大学英语读写教程 第四版
+00:07:05.753 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:07:05.753 RC4PT 2027年历史作业本九年级历史全册人教版
+00:07:05.754 RC4PT 历史作业本
+00:07:05.754 RC4PT 九年级历史全册人教版
+00:07:05.754 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:07:05.754 RC4PT 2026年语文作业本七年级语文上册人教版
+00:07:05.755 RC4PT 语文作业本
+00:07:05.755 RC4PT 七年级语文上册人教版
+00:07:05.755 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:07:05.755 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:07:05.755 RC4PT 语文作业本九年级语文全册人教版
+00:07:05.755 RC4PT 九年级语文全册人教版
+00:07:05.755 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:07:05.755 RC4PT 2027年英语作业本九年级英语全册人教版
+00:07:05.755 RC4PT 英语作业本
+00:07:05.755 RC4PT 九年级英语全册人教版
+00:07:05.755 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:07:05.755 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:07:05.755 RC4PT 道德与法治作业本
+00:07:05.755 RC4PT 九年级政治全册人教版
+00:07:05.755 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:07:05.755 RC4PT 2026年英语作业本八年级英语上册人教版
+00:07:05.755 RC4PT 英语作业本
+00:07:05.755 RC4PT 八年级英语上册人教版
+00:07:05.755 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:07:05.758 RC4PT 2026年数学作业本六年级数学上册人教版
+00:07:05.758 RC4PT 数学作业本
+00:07:05.766 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:05.766 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:05.766 === PROMO hid membership card view
+00:07:05.781 RC4PT 六年级数学上册人教版
+00:07:05.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:07:05.781 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:07:05.781 RC4PT 数学作业本九年级数学全册人教版
+00:07:05.781 RC4PT 九年级数学全册人教版
+00:07:05.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:07:05.781 RC4PT 2026年数学作业本八年级数学上册人教版
+00:07:05.781 RC4PT 数学作业本
+00:07:05.781 RC4PT 八年级数学上册人教版
+00:07:05.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:07:05.781 RC4PT 听力随身练 上册 第四版
+00:07:05.781 RC4PT 听力随身练 上册 第四版
+00:07:05.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:07:05.781 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:07:05.781 RC4PT 数学作业本
+00:07:05.781 RC4PT 九年级数学全册北师大版
+00:07:05.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:07:05.781 RC4PT 2026年历史作业本八年级历史上册人教版
+00:07:05.781 RC4PT 历史作业本
+00:07:05.781 RC4PT 八年级历史上册人教版
+00:07:05.781 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:07:05.781 RC4PT 道德与法治作业本
+00:07:05.781 RC4PT 八年级政治上册人教版
+00:07:05.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:07:05.781 RC4PT 新视野大学英语读写教程 第四版
+00:07:05.781 RC4PT 新视野
+00:07:05.781 RC4PT 大学英语读写教程 第四版
+00:07:05.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:07:05.781 RC4PT 2026年英语作业本七年级英语上册人教版
+00:07:05.781 RC4PT 英语作业本
+00:07:05.781 RC4PT 七年级英语上册人教版
+00:07:05.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:07:05.781 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:07:05.781 RC4PT 数学作业本
+00:07:05.781 RC4PT 八年级数学上册北师大版
+00:07:05.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:07:05.781 RC4PT 2027年物理作业本九年级物理全册人教版
+00:07:05.781 RC4PT 物理作业本
+00:07:05.781 RC4PT 九年级物理全册人教版
+00:07:05.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:07:05.781 RC4PT 2026年历史作业本七年级历史上册人教版
+00:07:05.781 RC4PT 历史作业本
+00:07:05.782 RC4PT 七年级历史上册人教版
+00:07:05.782 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:07:05.782 RC4PT 视听说教程1学生用书
+00:07:05.783 RC4PT 视听说教程1学生用书
+00:07:05.784 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:07:05.784 RC4PT 2027年基础训练九年级化学全册人教版
+00:07:05.784 RC4PT 基础训练
+00:07:05.784 RC4PT 九年级化学全册人教版
+00:07:05.784 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:07:05.789 RC4PT 机械制图习题集 第8版
+00:07:05.789 RC4PT 机械制图习题集 第8版
+00:07:05.789 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:07:05.789 RC4PT 2026年数学作业本七年级数学上册人教版
+00:07:05.789 RC4PT 数学作业本
+00:07:05.789 RC4PT 七年级数学上册人教版
+00:07:05.789 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:07:05.789 RC4PT 机械制图习题集
+00:07:05.789 RC4PT 机械制图习题集
+00:07:05.789 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:07:05.789 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:07:05.789 RC4PT 数学作业本
+00:07:05.789 RC4PT 七年级数学上册北师大版
+00:07:05.789 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:07:05.789 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:07:05.789 RC4PT 道德与法治作业本
+00:07:05.789 RC4PT 七年级政治上册人教版
+00:07:05.789 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:07:05.789 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:07:05.789 RC4PT 全新版
+00:07:05.789 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:07:05.946 RC4PT -----BEGIN CERTIFICATE----- MIIFoTCCA4mgAwIBAgICO/cwDQYJKoZIhvcNAQELBQAwgYAxCzAJBgNVBAYTAkNO MRAwDgYDVQQIDAdCZWlqaW5nMQw
+00:07:06.302 === PROMO blocked winVIPBottom
+00:07:08.766 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:08.766 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:09.507 NAV ai-calculator-page-27a7d2f5-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+00:07:11.768 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:11.769 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:14.770 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:14.771 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:17.259 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:17.260 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:17.342 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:07:17.342 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:07:17.342 RC4PT 暑假作业
+00:07:17.342 RC4PT 八年级全册通用版江西教育出版社
+00:07:17.342 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:07:17.342 RC4PT 2026年语文作业本八年级语文上册人教版
+00:07:17.342 RC4PT 语文作业本
+00:07:17.342 RC4PT 八年级语文上册人教版
+00:07:17.343 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:07:17.343 RC4PT 2027年化学作业本九年级化学全册人教版
+00:07:17.343 RC4PT 化学作业本
+00:07:17.343 RC4PT 九年级化学全册人教版
+00:07:17.343 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:07:17.343 RC4PT 新视野大学英语读写教程 第四版
+00:07:17.343 RC4PT 新视野
+00:07:17.343 RC4PT 大学英语读写教程 第四版
+00:07:17.343 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:07:17.343 RC4PT 2027年历史作业本九年级历史全册人教版
+00:07:17.344 RC4PT 历史作业本
+00:07:17.344 RC4PT 九年级历史全册人教版
+00:07:17.344 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:07:17.344 RC4PT 2026年语文作业本七年级语文上册人教版
+00:07:17.344 RC4PT 语文作业本
+00:07:17.344 RC4PT 七年级语文上册人教版
+00:07:17.344 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:07:17.344 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:07:17.344 RC4PT 语文作业本九年级语文全册人教版
+00:07:17.344 RC4PT 九年级语文全册人教版
+00:07:17.345 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:07:17.345 RC4PT 2027年英语作业本九年级英语全册人教版
+00:07:17.345 RC4PT 英语作业本
+00:07:17.345 RC4PT 九年级英语全册人教版
+00:07:17.345 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:07:17.345 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:07:17.345 RC4PT 道德与法治作业本
+00:07:17.345 RC4PT 九年级政治全册人教版
+00:07:17.345 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:07:17.345 RC4PT 2026年英语作业本八年级英语上册人教版
+00:07:17.346 RC4PT 英语作业本
+00:07:17.346 RC4PT 八年级英语上册人教版
+00:07:17.346 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:07:17.346 RC4PT 2026年数学作业本六年级数学上册人教版
+00:07:17.346 RC4PT 数学作业本
+00:07:17.346 RC4PT 六年级数学上册人教版
+00:07:17.346 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:07:17.346 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:07:17.346 RC4PT 数学作业本九年级数学全册人教版
+00:07:17.346 RC4PT 九年级数学全册人教版
+00:07:17.347 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:07:17.347 RC4PT 2026年数学作业本八年级数学上册人教版
+00:07:17.347 RC4PT 数学作业本
+00:07:17.347 RC4PT 八年级数学上册人教版
+00:07:17.347 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:07:17.347 RC4PT 听力随身练 上册 第四版
+00:07:17.347 RC4PT 听力随身练 上册 第四版
+00:07:17.347 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:07:17.347 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:07:17.347 RC4PT 数学作业本
+00:07:17.347 RC4PT 九年级数学全册北师大版
+00:07:17.348 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:07:17.348 RC4PT 2026年历史作业本八年级历史上册人教版
+00:07:17.348 RC4PT 历史作业本
+00:07:17.348 RC4PT 八年级历史上册人教版
+00:07:17.348 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:07:17.348 RC4PT 道德与法治作业本
+00:07:17.348 RC4PT 八年级政治上册人教版
+00:07:17.348 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:07:17.348 RC4PT 新视野大学英语读写教程 第四版
+00:07:17.348 RC4PT 新视野
+00:07:17.348 RC4PT 大学英语读写教程 第四版
+00:07:17.349 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:07:17.349 RC4PT 2026年英语作业本七年级英语上册人教版
+00:07:17.349 RC4PT 英语作业本
+00:07:17.349 RC4PT 七年级英语上册人教版
+00:07:17.349 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:07:17.349 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:07:17.349 RC4PT 数学作业本
+00:07:17.349 RC4PT 八年级数学上册北师大版
+00:07:17.349 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:07:17.349 RC4PT 2027年物理作业本九年级物理全册人教版
+00:07:17.349 RC4PT 物理作业本
+00:07:17.349 RC4PT 九年级物理全册人教版
+00:07:17.349 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:07:17.350 RC4PT 2026年历史作业本七年级历史上册人教版
+00:07:17.350 RC4PT 历史作业本
+00:07:17.350 RC4PT 七年级历史上册人教版
+00:07:17.350 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:07:17.350 RC4PT 视听说教程1学生用书
+00:07:17.350 RC4PT 视听说教程1学生用书
+00:07:17.350 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:07:17.350 RC4PT 2027年基础训练九年级化学全册人教版
+00:07:17.350 RC4PT 基础训练
+00:07:17.351 RC4PT 九年级化学全册人教版
+00:07:17.351 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:07:17.351 RC4PT 机械制图习题集 第8版
+00:07:17.351 RC4PT 机械制图习题集 第8版
+00:07:17.351 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:07:17.351 RC4PT 2026年数学作业本七年级数学上册人教版
+00:07:17.351 RC4PT 数学作业本
+00:07:17.351 RC4PT 七年级数学上册人教版
+00:07:17.351 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:07:17.351 RC4PT 机械制图习题集
+00:07:17.352 RC4PT 机械制图习题集
+00:07:17.352 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:07:17.352 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:07:17.352 RC4PT 数学作业本
+00:07:17.352 RC4PT 七年级数学上册北师大版
+00:07:17.352 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:07:17.352 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:07:17.352 RC4PT 道德与法治作业本
+00:07:17.352 RC4PT 七年级政治上册人教版
+00:07:17.352 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:07:17.352 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:07:17.352 RC4PT 全新版
+00:07:17.353 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:07:17.426 === PROMO hid membership card view
+00:07:20.261 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:20.261 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:23.263 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:23.263 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:26.266 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:26.267 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:29.267 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:29.267 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:32.270 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:32.270 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:35.272 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:35.273 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:38.275 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:38.275 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:38.686 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:38.686 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:38.774 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:07:38.774 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:07:38.774 RC4PT 暑假作业
+00:07:38.775 RC4PT 八年级全册通用版江西教育出版社
+00:07:38.775 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:07:38.775 RC4PT 2026年语文作业本八年级语文上册人教版
+00:07:38.775 RC4PT 语文作业本
+00:07:38.775 RC4PT 八年级语文上册人教版
+00:07:38.775 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:07:38.775 RC4PT 2027年化学作业本九年级化学全册人教版
+00:07:38.775 RC4PT 化学作业本
+00:07:38.775 RC4PT 九年级化学全册人教版
+00:07:38.775 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:07:38.775 RC4PT 新视野大学英语读写教程 第四版
+00:07:38.775 RC4PT 新视野
+00:07:38.776 RC4PT 大学英语读写教程 第四版
+00:07:38.776 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:07:38.776 RC4PT 2027年历史作业本九年级历史全册人教版
+00:07:38.776 RC4PT 历史作业本
+00:07:38.776 RC4PT 九年级历史全册人教版
+00:07:38.776 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:07:38.776 RC4PT 2026年语文作业本七年级语文上册人教版
+00:07:38.776 RC4PT 语文作业本
+00:07:38.776 RC4PT 七年级语文上册人教版
+00:07:38.776 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:07:38.776 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:07:38.777 RC4PT 语文作业本九年级语文全册人教版
+00:07:38.777 RC4PT 九年级语文全册人教版
+00:07:38.777 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:07:38.777 RC4PT 2027年英语作业本九年级英语全册人教版
+00:07:38.777 RC4PT 英语作业本
+00:07:38.777 RC4PT 九年级英语全册人教版
+00:07:38.777 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:07:38.777 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:07:38.777 RC4PT 道德与法治作业本
+00:07:38.777 RC4PT 九年级政治全册人教版
+00:07:38.777 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:07:38.777 RC4PT 2026年英语作业本八年级英语上册人教版
+00:07:38.778 RC4PT 英语作业本
+00:07:38.778 RC4PT 八年级英语上册人教版
+00:07:38.778 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:07:38.778 RC4PT 2026年数学作业本六年级数学上册人教版
+00:07:38.778 RC4PT 数学作业本
+00:07:38.778 RC4PT 六年级数学上册人教版
+00:07:38.778 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:07:38.778 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:07:38.778 RC4PT 数学作业本九年级数学全册人教版
+00:07:38.779 RC4PT 九年级数学全册人教版
+00:07:38.779 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:07:38.779 RC4PT 2026年数学作业本八年级数学上册人教版
+00:07:38.779 RC4PT 数学作业本
+00:07:38.779 RC4PT 八年级数学上册人教版
+00:07:38.779 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:07:38.779 RC4PT 听力随身练 上册 第四版
+00:07:38.779 RC4PT 听力随身练 上册 第四版
+00:07:38.779 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:07:38.779 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:07:38.779 RC4PT 数学作业本
+00:07:38.779 RC4PT 九年级数学全册北师大版
+00:07:38.780 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:07:38.780 RC4PT 2026年历史作业本八年级历史上册人教版
+00:07:38.780 RC4PT 历史作业本
+00:07:38.780 RC4PT 八年级历史上册人教版
+00:07:38.780 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:07:38.780 RC4PT 道德与法治作业本
+00:07:38.780 RC4PT 八年级政治上册人教版
+00:07:38.780 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:07:38.780 RC4PT 新视野大学英语读写教程 第四版
+00:07:38.780 RC4PT 新视野
+00:07:38.780 RC4PT 大学英语读写教程 第四版
+00:07:38.780 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:07:38.780 RC4PT 2026年英语作业本七年级英语上册人教版
+00:07:38.781 RC4PT 英语作业本
+00:07:38.781 RC4PT 七年级英语上册人教版
+00:07:38.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:07:38.781 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:07:38.781 RC4PT 数学作业本
+00:07:38.781 RC4PT 八年级数学上册北师大版
+00:07:38.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:07:38.781 RC4PT 2027年物理作业本九年级物理全册人教版
+00:07:38.781 RC4PT 物理作业本
+00:07:38.781 RC4PT 九年级物理全册人教版
+00:07:38.781 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:07:38.782 RC4PT 2026年历史作业本七年级历史上册人教版
+00:07:38.782 RC4PT 历史作业本
+00:07:38.782 RC4PT 七年级历史上册人教版
+00:07:38.782 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:07:38.782 RC4PT 视听说教程1学生用书
+00:07:38.782 RC4PT 视听说教程1学生用书
+00:07:38.782 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:07:38.782 RC4PT 2027年基础训练九年级化学全册人教版
+00:07:38.782 RC4PT 基础训练
+00:07:38.782 RC4PT 九年级化学全册人教版
+00:07:38.782 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:07:38.783 RC4PT 机械制图习题集 第8版
+00:07:38.783 RC4PT 机械制图习题集 第8版
+00:07:38.783 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:07:38.783 RC4PT 2026年数学作业本七年级数学上册人教版
+00:07:38.783 RC4PT 数学作业本
+00:07:38.783 RC4PT 七年级数学上册人教版
+00:07:38.783 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:07:38.783 RC4PT 机械制图习题集
+00:07:38.783 RC4PT 机械制图习题集
+00:07:38.783 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:07:38.783 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:07:38.784 RC4PT 数学作业本
+00:07:38.784 RC4PT 七年级数学上册北师大版
+00:07:38.784 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:07:38.784 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:07:38.784 RC4PT 道德与法治作业本
+00:07:38.784 RC4PT 七年级政治上册人教版
+00:07:38.784 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:07:38.784 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:07:38.784 RC4PT 全新版
+00:07:38.784 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:07:41.690 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:41.690 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:44.691 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:44.691 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:47.692 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:47.692 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:50.696 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:50.696 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:53.697 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:53.698 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:56.700 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:56.700 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:07:59.706 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:07:59.707 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:02.707 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:02.707 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:05.707 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:05.708 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:08.708 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:08.708 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:11.708 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:11.709 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:14.710 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:14.711 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:17.712 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:17.713 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:20.714 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:20.714 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:23.718 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:23.720 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:26.719 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:26.719 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:29.720 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:29.721 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:32.285 NAVACT LoginActivity
+00:08:47.417 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:47.418 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:47.419 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:47.419 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:47.480 === PROMO hid membership card view
+00:08:47.503 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:08:47.503 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:08:47.503 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:08:47.503 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:08:47.503 RC4PT 暑假作业
+00:08:47.503 RC4PT 暑假作业
+00:08:47.503 RC4PT 八年级全册通用版江西教育出版社
+00:08:47.503 RC4PT 八年级全册通用版江西教育出版社
+00:08:47.504 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:08:47.504 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:08:47.504 RC4PT 2026年语文作业本八年级语文上册人教版
+00:08:47.504 RC4PT 2026年语文作业本八年级语文上册人教版
+00:08:47.504 RC4PT 语文作业本
+00:08:47.504 RC4PT 语文作业本
+00:08:47.504 RC4PT 八年级语文上册人教版
+00:08:47.504 RC4PT 八年级语文上册人教版
+00:08:47.504 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:08:47.504 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:08:47.504 RC4PT 2027年化学作业本九年级化学全册人教版
+00:08:47.504 RC4PT 2027年化学作业本九年级化学全册人教版
+00:08:47.504 RC4PT 化学作业本
+00:08:47.504 RC4PT 化学作业本
+00:08:47.505 RC4PT 九年级化学全册人教版
+00:08:47.505 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:08:47.505 RC4PT 新视野大学英语读写教程 第四版
+00:08:47.505 RC4PT 新视野
+00:08:47.505 RC4PT 大学英语读写教程 第四版
+00:08:47.505 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:08:47.505 RC4PT 2027年历史作业本九年级历史全册人教版
+00:08:47.505 RC4PT 历史作业本
+00:08:47.505 RC4PT 九年级历史全册人教版
+00:08:47.505 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:08:47.506 RC4PT 2026年语文作业本七年级语文上册人教版
+00:08:47.506 RC4PT 语文作业本
+00:08:47.506 RC4PT 七年级语文上册人教版
+00:08:47.506 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:08:47.506 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:08:47.506 RC4PT 语文作业本九年级语文全册人教版
+00:08:47.506 RC4PT 九年级语文全册人教版
+00:08:47.506 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:08:47.506 RC4PT 2027年英语作业本九年级英语全册人教版
+00:08:47.507 RC4PT 英语作业本
+00:08:47.507 RC4PT 九年级英语全册人教版
+00:08:47.507 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:08:47.507 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:08:47.507 RC4PT 道德与法治作业本
+00:08:47.507 RC4PT 九年级政治全册人教版
+00:08:47.508 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:08:47.508 RC4PT 2026年英语作业本八年级英语上册人教版
+00:08:47.508 RC4PT 英语作业本
+00:08:47.508 RC4PT 八年级英语上册人教版
+00:08:47.508 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:08:47.508 RC4PT 2026年数学作业本六年级数学上册人教版
+00:08:47.518 RC4PT 数学作业本
+00:08:47.518 RC4PT 九年级化学全册人教版
+00:08:47.518 RC4PT 六年级数学上册人教版
+00:08:47.518 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:08:47.518 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:08:47.518 RC4PT 新视野大学英语读写教程 第四版
+00:08:47.518 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:08:47.518 RC4PT 新视野
+00:08:47.518 RC4PT 数学作业本九年级数学全册人教版
+00:08:47.518 RC4PT 大学英语读写教程 第四版
+00:08:47.518 RC4PT 九年级数学全册人教版
+00:08:47.518 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2027年历史作业本九年级历史全册人教版
+00:08:47.519 RC4PT 2026年数学作业本八年级数学上册人教版
+00:08:47.519 RC4PT 历史作业本
+00:08:47.519 RC4PT 数学作业本
+00:08:47.519 RC4PT 九年级历史全册人教版
+00:08:47.519 RC4PT 八年级数学上册人教版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2026年语文作业本七年级语文上册人教版
+00:08:47.519 RC4PT 听力随身练 上册 第四版
+00:08:47.519 RC4PT 语文作业本
+00:08:47.519 RC4PT 听力随身练 上册 第四版
+00:08:47.519 RC4PT 七年级语文上册人教版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:08:47.519 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:08:47.519 RC4PT 数学作业本
+00:08:47.519 RC4PT 语文作业本九年级语文全册人教版
+00:08:47.519 RC4PT 九年级数学全册北师大版
+00:08:47.519 RC4PT 九年级语文全册人教版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2026年历史作业本八年级历史上册人教版
+00:08:47.519 RC4PT 2027年英语作业本九年级英语全册人教版
+00:08:47.519 RC4PT 历史作业本
+00:08:47.519 RC4PT 英语作业本
+00:08:47.519 RC4PT 八年级历史上册人教版
+00:08:47.519 RC4PT 九年级英语全册人教版
+00:08:47.519 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 道德与法治作业本
+00:08:47.519 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:08:47.519 RC4PT 八年级政治上册人教版
+00:08:47.519 RC4PT 道德与法治作业本
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 九年级政治全册人教版
+00:08:47.519 RC4PT 新视野大学英语读写教程 第四版
+00:08:47.519 RC4PT 新视野
+00:08:47.519 RC4PT 大学英语读写教程 第四版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2026年英语作业本七年级英语上册人教版
+00:08:47.519 RC4PT 英语作业本
+00:08:47.519 RC4PT 七年级英语上册人教版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:08:47.519 RC4PT 数学作业本
+00:08:47.519 RC4PT 八年级数学上册北师大版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2027年物理作业本九年级物理全册人教版
+00:08:47.519 RC4PT 物理作业本
+00:08:47.519 RC4PT 九年级物理全册人教版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2026年历史作业本七年级历史上册人教版
+00:08:47.519 RC4PT 历史作业本
+00:08:47.519 RC4PT 七年级历史上册人教版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 视听说教程1学生用书
+00:08:47.519 RC4PT 视听说教程1学生用书
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2027年基础训练九年级化学全册人教版
+00:08:47.519 RC4PT 基础训练
+00:08:47.519 RC4PT 九年级化学全册人教版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 机械制图习题集 第8版
+00:08:47.519 RC4PT 机械制图习题集 第8版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2026年数学作业本七年级数学上册人教版
+00:08:47.519 RC4PT 数学作业本
+00:08:47.519 RC4PT 七年级数学上册人教版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 机械制图习题集
+00:08:47.519 RC4PT 机械制图习题集
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:08:47.519 RC4PT 数学作业本
+00:08:47.519 RC4PT 七年级数学上册北师大版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:08:47.519 RC4PT 道德与法治作业本
+00:08:47.519 RC4PT 七年级政治上册人教版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:08:47.519 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:08:47.519 RC4PT 全新版
+00:08:47.519 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:08:47.519 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:08:47.520 RC4PT 2026年英语作业本八年级英语上册人教版
+00:08:47.520 RC4PT 英语作业本
+00:08:47.520 RC4PT 八年级英语上册人教版
+00:08:47.520 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:08:47.520 RC4PT 2026年数学作业本六年级数学上册人教版
+00:08:47.520 RC4PT 数学作业本
+00:08:47.520 RC4PT 六年级数学上册人教版
+00:08:47.520 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:08:47.520 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:08:47.520 RC4PT 数学作业本九年级数学全册人教版
+00:08:47.521 RC4PT 九年级数学全册人教版
+00:08:47.521 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:08:47.521 RC4PT 2026年数学作业本八年级数学上册人教版
+00:08:47.521 RC4PT 数学作业本
+00:08:47.521 RC4PT 八年级数学上册人教版
+00:08:47.521 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:08:47.521 RC4PT 听力随身练 上册 第四版
+00:08:47.521 RC4PT 听力随身练 上册 第四版
+00:08:47.521 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:08:47.521 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:08:47.521 RC4PT 数学作业本
+00:08:47.521 RC4PT 九年级数学全册北师大版
+00:08:47.522 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:08:47.522 RC4PT 2026年历史作业本八年级历史上册人教版
+00:08:47.522 RC4PT 历史作业本
+00:08:47.522 RC4PT 八年级历史上册人教版
+00:08:47.522 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:08:47.522 RC4PT 道德与法治作业本
+00:08:47.522 RC4PT 八年级政治上册人教版
+00:08:47.522 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:08:47.522 RC4PT 新视野大学英语读写教程 第四版
+00:08:47.523 RC4PT 新视野
+00:08:47.523 RC4PT 大学英语读写教程 第四版
+00:08:47.523 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:08:47.523 RC4PT 2026年英语作业本七年级英语上册人教版
+00:08:47.524 RC4PT 英语作业本
+00:08:47.524 RC4PT 七年级英语上册人教版
+00:08:47.524 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:08:47.524 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:08:47.524 RC4PT 数学作业本
+00:08:47.525 RC4PT 八年级数学上册北师大版
+00:08:47.525 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:08:47.525 RC4PT 2027年物理作业本九年级物理全册人教版
+00:08:47.525 RC4PT 物理作业本
+00:08:47.525 RC4PT 九年级物理全册人教版
+00:08:47.526 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:08:47.526 RC4PT 2026年历史作业本七年级历史上册人教版
+00:08:47.526 RC4PT 历史作业本
+00:08:47.526 RC4PT 七年级历史上册人教版
+00:08:47.526 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:08:47.526 RC4PT 视听说教程1学生用书
+00:08:47.526 RC4PT 视听说教程1学生用书
+00:08:47.526 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:08:47.526 RC4PT 2027年基础训练九年级化学全册人教版
+00:08:47.526 RC4PT 基础训练
+00:08:47.526 RC4PT 九年级化学全册人教版
+00:08:47.526 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:08:47.526 RC4PT 机械制图习题集 第8版
+00:08:47.526 RC4PT 机械制图习题集 第8版
+00:08:47.526 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:08:47.526 RC4PT 2026年数学作业本七年级数学上册人教版
+00:08:47.532 RC4PT 数学作业本
+00:08:47.532 RC4PT 七年级数学上册人教版
+00:08:47.532 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:08:47.532 RC4PT 机械制图习题集
+00:08:47.532 RC4PT 机械制图习题集
+00:08:47.532 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:08:47.532 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:08:47.532 RC4PT 数学作业本
+00:08:47.532 RC4PT 七年级数学上册北师大版
+00:08:47.532 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:08:47.532 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:08:47.532 RC4PT 道德与法治作业本
+00:08:47.532 RC4PT 七年级政治上册人教版
+00:08:47.532 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:08:47.532 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:08:47.532 RC4PT 全新版
+00:08:47.532 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:08:50.420 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:50.420 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:53.422 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:53.422 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:56.423 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:56.424 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:08:59.425 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:08:59.425 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:09:02.426 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:09:02.426 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:09:05.426 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:09:05.426 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:09:08.429 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:09:08.429 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:09:10.039 NAVACT CommonCacheHybridActivity
+00:09:10.064 NAV newSetUp-658c5a8e-hycache.html | https://www.kuaiduizuoye.com/static/hy/app-vue/newSetUp-658c5a8e-hycache.html
+00:10:25.111 SETTINGS embedded -> in-app dialog
+00:10:25.125 === SETTINGS in-app dialog shown (native)
+00:10:40.714 SETTINGS toggle rm_splash=false
+00:10:40.742 === HookCore gates hot=50 on=19 off=31
+00:10:49.900 === HookCore start process=com.kuaiduizuoye.scan
+00:10:49.917 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:10:49.917 VEXPLAIN hook h() = true
+00:10:49.917 VEDL ctor hooks=1
+00:10:49.917 === HookCore gates hot=50 on=20 off=30
+00:10:49.917 === HookCore ready in 67ms
+00:10:49.917 === HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+00:10:49.917 === runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=<redacted>/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+00:10:49.917 APPSIGN I/zybnetwork: enableNetworkQualityEstimator: true
+00:10:49.917 APPSIGN I/zybnetwork: cronetEngine is used.
+00:10:49.917 === KdKit host=7.14.2/1930 sdk=36 baseline=true
+00:10:49.917 NAVACT InitActivity
+00:10:49.917 APPSIGN I/zybnetwork: onEffectiveConnectionTypeChanged: 5
+00:10:49.917 blocked ad slot read: di.a.d(501)
+00:10:49.917 SPLASH blocked InitActivity.x
+00:10:49.946 === HookCore gates hot=50 on=19 off=31
+00:10:49.959 RC4KEYSTR aa73dbb8da56c61ac63f835b2283a7f06a5c14a3d1b012c8e7843d426547323cd1397f53156f3ce0 | len=128
+00:10:50.021 RC4KEY 6161373364626238646135366336316163363366383335623232383361376630366135633134613364316230313263386537383433643432363534373332336364313339376635333135366633636530343537623033343132656430333539323331636432323934316166316439383938626335626137303330336537653666 | len=128
+00:10:50.021 RC4PT {"md5":"","url":"","version":"","jarTime":0}
+00:10:50.036 NAVACT MainActivity
+00:10:50.092 VIPTAB hidden
+00:10:50.213 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:10:50.213 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:10:50.213 RC4PT 暑假作业
+00:10:50.213 RC4PT 八年级全册通用版江西教育出版社
+00:10:50.213 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:10:50.214 RC4PT 2026年语文作业本八年级语文上册人教版
+00:10:50.214 RC4PT 语文作业本
+00:10:50.214 RC4PT 八年级语文上册人教版
+00:10:50.214 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:10:50.214 RC4PT 2027年化学作业本九年级化学全册人教版
+00:10:50.214 RC4PT 化学作业本
+00:10:50.214 RC4PT 九年级化学全册人教版
+00:10:50.214 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:10:50.216 RC4PT 新视野大学英语读写教程 第四版
+00:10:50.216 RC4PT 新视野
+00:10:50.217 RC4PT 大学英语读写教程 第四版
+00:10:50.232 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:10:50.233 RC4PT 2027年历史作业本九年级历史全册人教版
+00:10:50.233 RC4PT 历史作业本
+00:10:50.234 RC4PT 九年级历史全册人教版
+00:10:50.234 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:10:50.235 RC4PT 2026年语文作业本七年级语文上册人教版
+00:10:50.235 RC4PT 语文作业本
+00:10:50.235 RC4PT 七年级语文上册人教版
+00:10:50.241 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:10:50.241 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:10:50.242 RC4PT 语文作业本九年级语文全册人教版
+00:10:50.242 RC4PT 九年级语文全册人教版
+00:10:50.242 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:10:50.242 RC4PT 2027年英语作业本九年级英语全册人教版
+00:10:50.242 RC4PT 英语作业本
+00:10:50.242 RC4PT 九年级英语全册人教版
+00:10:50.242 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:10:50.243 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:10:50.243 RC4PT 道德与法治作业本
+00:10:50.243 RC4PT 九年级政治全册人教版
+00:10:50.243 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:10:50.243 RC4PT 2026年英语作业本八年级英语上册人教版
+00:10:50.243 RC4PT 英语作业本
+00:10:50.244 RC4PT 八年级英语上册人教版
+00:10:50.244 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:10:50.244 RC4PT 2026年数学作业本六年级数学上册人教版
+00:10:50.244 RC4PT 数学作业本
+00:10:50.244 RC4PT 六年级数学上册人教版
+00:10:50.245 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:10:50.245 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:10:50.248 RC4PT 数学作业本九年级数学全册人教版
+00:10:50.248 RC4PT 九年级数学全册人教版
+00:10:50.248 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:10:50.248 RC4PT 2026年数学作业本八年级数学上册人教版
+00:10:50.248 RC4PT 数学作业本
+00:10:50.248 RC4PT 八年级数学上册人教版
+00:10:50.249 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:10:50.250 RC4PT 听力随身练 上册 第四版
+00:10:50.250 RC4PT 听力随身练 上册 第四版
+00:10:50.250 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:10:50.251 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:10:50.255 RC4PT 数学作业本
+00:10:50.255 RC4PT 九年级数学全册北师大版
+00:10:50.255 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:10:50.255 RC4PT 2026年历史作业本八年级历史上册人教版
+00:10:50.256 RC4PT 历史作业本
+00:10:50.256 RC4PT 八年级历史上册人教版
+00:10:50.256 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:10:50.256 RC4PT 道德与法治作业本
+00:10:50.257 RC4PT 八年级政治上册人教版
+00:10:50.259 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:10:50.259 RC4PT 新视野大学英语读写教程 第四版
+00:10:50.259 RC4PT 新视野
+00:10:50.259 RC4PT 大学英语读写教程 第四版
+00:10:50.259 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:10:50.259 RC4PT 2026年英语作业本七年级英语上册人教版
+00:10:50.259 RC4PT 英语作业本
+00:10:50.259 RC4PT 七年级英语上册人教版
+00:10:50.260 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:10:50.260 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:10:50.260 RC4PT 数学作业本
+00:10:50.260 RC4PT 八年级数学上册北师大版
+00:10:50.260 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:10:50.260 RC4PT 2027年物理作业本九年级物理全册人教版
+00:10:50.260 RC4PT 物理作业本
+00:10:50.260 RC4PT 九年级物理全册人教版
+00:10:50.261 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:10:50.261 RC4PT 2026年历史作业本七年级历史上册人教版
+00:10:50.261 RC4PT 历史作业本
+00:10:50.261 RC4PT 七年级历史上册人教版
+00:10:50.261 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:10:50.264 RC4PT 视听说教程1学生用书
+00:10:50.264 RC4PT 视听说教程1学生用书
+00:10:50.264 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:10:50.264 RC4PT 2027年基础训练九年级化学全册人教版
+00:10:50.264 RC4PT 基础训练
+00:10:50.264 RC4PT 九年级化学全册人教版
+00:10:50.264 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:10:50.264 RC4PT 机械制图习题集 第8版
+00:10:50.264 RC4PT 机械制图习题集 第8版
+00:10:50.267 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:10:50.267 RC4PT 2026年数学作业本七年级数学上册人教版
+00:10:50.268 RC4PT 数学作业本
+00:10:50.268 RC4PT 七年级数学上册人教版
+00:10:50.268 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:10:50.268 RC4PT 机械制图习题集
+00:10:50.268 RC4PT 机械制图习题集
+00:10:50.268 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:10:50.268 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:10:50.268 RC4PT 数学作业本
+00:10:50.268 RC4PT 七年级数学上册北师大版
+00:10:50.270 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:10:50.271 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:10:50.271 RC4PT 道德与法治作业本
+00:10:50.271 RC4PT 七年级政治上册人教版
+00:10:50.271 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:10:50.271 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:10:50.271 RC4PT 全新版
+00:10:50.272 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:10:50.307 NAV ai-home-page-2ef7e181-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+00:10:50.535 === PROMO hid membership card view
+00:10:50.662 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:10:50.663 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:10:50.663 RC4PT 暑假作业
+00:10:50.663 RC4PT 八年级全册通用版江西教育出版社
+00:10:50.663 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:10:50.663 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:10:50.663 === PROMO hid membership card view
+00:10:50.667 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:10:50.667 RC4PT 2026年语文作业本八年级语文上册人教版
+00:10:50.667 RC4PT 语文作业本
+00:10:50.667 RC4PT 八年级语文上册人教版
+00:10:50.670 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:10:50.670 RC4PT 2027年化学作业本九年级化学全册人教版
+00:10:50.670 RC4PT 化学作业本
+00:10:50.670 RC4PT 九年级化学全册人教版
+00:10:50.670 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:10:50.670 RC4PT 新视野大学英语读写教程 第四版
+00:10:50.670 RC4PT 新视野
+00:10:50.670 RC4PT 大学英语读写教程 第四版
+00:10:50.670 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:10:50.670 RC4PT 2027年历史作业本九年级历史全册人教版
+00:10:50.670 RC4PT 历史作业本
+00:10:50.670 RC4PT 九年级历史全册人教版
+00:10:50.670 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:10:50.670 RC4PT 2026年语文作业本七年级语文上册人教版
+00:10:50.670 RC4PT 语文作业本
+00:10:50.670 RC4PT 七年级语文上册人教版
+00:10:50.670 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:10:50.670 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:10:50.670 RC4PT 语文作业本九年级语文全册人教版
+00:10:50.670 RC4PT 九年级语文全册人教版
+00:10:50.670 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:10:50.670 RC4PT 2027年英语作业本九年级英语全册人教版
+00:10:50.670 RC4PT 英语作业本
+00:10:50.670 RC4PT 九年级英语全册人教版
+00:10:50.670 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:10:50.670 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:10:50.670 RC4PT 道德与法治作业本
+00:10:50.670 RC4PT 九年级政治全册人教版
+00:10:50.670 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:10:50.670 RC4PT 2026年英语作业本八年级英语上册人教版
+00:10:50.670 RC4PT 英语作业本
+00:10:50.687 RC4PT 八年级英语上册人教版
+00:10:50.687 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:10:50.687 RC4PT 2026年数学作业本六年级数学上册人教版
+00:10:50.687 RC4PT 数学作业本
+00:10:50.687 RC4PT 六年级数学上册人教版
+00:10:50.687 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:10:50.687 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:10:50.687 RC4PT 数学作业本九年级数学全册人教版
+00:10:50.687 RC4PT 九年级数学全册人教版
+00:10:50.687 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:10:50.687 RC4PT 2026年数学作业本八年级数学上册人教版
+00:10:50.687 RC4PT 数学作业本
+00:10:50.687 RC4PT 八年级数学上册人教版
+00:10:50.687 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:10:50.687 RC4PT 听力随身练 上册 第四版
+00:10:50.687 RC4PT 听力随身练 上册 第四版
+00:10:50.687 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:10:50.687 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:10:50.687 RC4PT 数学作业本
+00:10:50.688 RC4PT 九年级数学全册北师大版
+00:10:50.688 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:10:50.688 RC4PT 2026年历史作业本八年级历史上册人教版
+00:10:50.688 RC4PT 历史作业本
+00:10:50.688 RC4PT 八年级历史上册人教版
+00:10:50.688 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:10:50.688 RC4PT 道德与法治作业本
+00:10:50.688 RC4PT 八年级政治上册人教版
+00:10:50.688 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:10:50.688 RC4PT 新视野大学英语读写教程 第四版
+00:10:50.688 RC4PT 新视野
+00:10:50.688 RC4PT 大学英语读写教程 第四版
+00:10:50.688 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:10:50.688 RC4PT 2026年英语作业本七年级英语上册人教版
+00:10:50.688 RC4PT 英语作业本
+00:10:50.688 RC4PT 七年级英语上册人教版
+00:10:50.688 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:10:50.688 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:10:50.688 RC4PT 数学作业本
+00:10:50.688 RC4PT 八年级数学上册北师大版
+00:10:50.688 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:10:50.688 RC4PT 2027年物理作业本九年级物理全册人教版
+00:10:50.689 RC4PT 物理作业本
+00:10:50.689 RC4PT 九年级物理全册人教版
+00:10:50.689 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:10:50.689 RC4PT 2026年历史作业本七年级历史上册人教版
+00:10:50.689 RC4PT 历史作业本
+00:10:50.689 RC4PT 七年级历史上册人教版
+00:10:50.689 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:10:50.689 RC4PT 视听说教程1学生用书
+00:10:50.689 RC4PT 视听说教程1学生用书
+00:10:50.689 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:10:50.689 RC4PT 2027年基础训练九年级化学全册人教版
+00:10:50.689 RC4PT 基础训练
+00:10:50.689 RC4PT 九年级化学全册人教版
+00:10:50.689 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:10:50.695 RC4PT 机械制图习题集 第8版
+00:10:50.695 RC4PT 机械制图习题集 第8版
+00:10:50.699 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:10:50.699 RC4PT 2026年数学作业本七年级数学上册人教版
+00:10:50.699 RC4PT 数学作业本
+00:10:50.699 RC4PT 七年级数学上册人教版
+00:10:50.701 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:10:50.701 RC4PT 机械制图习题集
+00:10:50.701 RC4PT 机械制图习题集
+00:10:50.702 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:10:50.702 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:10:50.702 RC4PT 数学作业本
+00:10:50.702 RC4PT 七年级数学上册北师大版
+00:10:50.702 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:10:50.702 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:10:50.703 RC4PT 道德与法治作业本
+00:10:50.703 RC4PT 七年级政治上册人教版
+00:10:50.703 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:10:50.705 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:10:50.705 RC4PT 全新版
+00:10:50.705 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:10:51.201 RC4PT -----BEGIN CERTIFICATE----- MIIFoTCCA4mgAwIBAgICO/cwDQYJKoZIhvcNAQELBQAwgYAxCzAJBgNVBAYTAkNO MRAwDgYDVQQIDAdCZWlqaW5nMQw
+00:10:51.391 === PROMO blocked winVIPBottom
+00:10:53.660 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:10:53.660 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:10:54.351 NAV ai-calculator-page-27a7d2f5-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+00:10:56.661 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:10:56.662 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:10:59.662 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:10:59.663 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:02.665 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:02.666 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:05.667 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:05.668 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:08.667 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:08.668 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:11.671 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:11.672 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:14.674 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:14.675 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:17.675 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:17.676 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:20.676 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:20.677 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:23.677 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:23.678 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:26.679 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:26.679 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:29.679 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:29.680 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:32.681 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:32.682 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:35.686 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:35.686 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:38.688 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:38.689 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:41.692 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:41.692 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:44.692 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:44.694 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:47.694 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:47.695 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:50.696 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:50.696 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:53.698 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:53.699 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:56.700 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:56.700 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:11:59.704 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:11:59.704 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:02.705 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:02.705 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:05.706 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:05.706 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:08.706 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:08.706 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:11.707 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:11.707 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:14.707 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:14.707 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:17.708 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:17.708 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:20.709 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:20.709 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:23.709 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:23.710 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:26.711 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:26.711 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:29.713 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:29.713 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:32.716 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:32.716 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:35.720 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:35.720 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:38.727 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:38.727 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:41.727 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:41.727 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:44.728 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:44.728 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:47.731 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:47.732 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:50.733 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:50.733 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:53.735 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:53.735 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:56.739 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:56.740 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:12:59.740 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:12:59.740 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:02.741 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:02.741 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:05.741 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:05.742 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:08.741 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:08.741 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:11.742 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:11.742 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:14.743 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:14.743 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:17.745 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:17.745 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:20.745 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:20.745 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:23.745 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:23.746 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:26.749 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:26.749 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:29.752 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:29.753 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:32.755 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:32.755 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:35.755 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:35.755 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:38.755 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:38.755 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:41.759 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:41.759 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:44.760 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:44.760 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:47.761 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:47.761 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:50.763 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:50.763 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:53.764 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:53.764 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:56.765 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:56.765 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:13:59.768 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:13:59.768 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:02.769 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:02.769 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:05.773 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:05.773 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:08.775 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:08.775 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:11.775 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:11.776 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:14.775 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:14.775 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:17.775 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:17.776 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:20.777 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:20.777 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:23.780 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:23.780 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:26.783 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:26.783 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:29.785 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:29.785 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:32.790 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:32.790 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:35.794 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:35.795 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:38.794 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:38.795 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:41.796 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:41.797 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:44.799 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:44.800 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:47.801 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:47.801 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:50.805 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:50.805 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:53.807 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:53.807 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:56.808 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:56.808 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:14:59.812 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:14:59.812 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:02.814 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:02.814 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:05.815 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:05.815 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:08.815 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:08.816 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:11.818 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:11.818 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:14.819 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:14.819 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:17.822 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:17.823 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:20.823 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:20.824 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:23.828 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:23.828 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:26.830 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:26.830 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:29.830 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:29.830 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:32.834 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:32.834 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:35.835 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:35.835 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:38.840 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:38.840 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:41.842 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:41.842 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:44.843 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:44.843 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:47.845 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:47.846 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:50.849 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:50.849 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:53.850 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:53.851 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:56.853 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:56.854 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:15:59.855 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:15:59.855 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:02.858 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:02.858 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:05.858 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:05.858 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:08.860 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:08.861 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:11.862 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:11.862 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:14.863 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:14.863 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:17.865 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:17.865 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:20.869 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:20.869 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:23.871 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:23.871 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:26.871 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:26.871 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:29.873 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:29.873 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:32.878 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:32.879 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:35.878 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:35.879 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:38.881 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:38.881 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:41.885 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:41.885 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:44.885 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:44.886 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:47.891 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:47.891 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:50.892 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:50.893 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:53.894 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:53.895 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:56.896 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:56.896 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:16:59.898 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:16:59.898 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:02.899 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:02.899 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:05.903 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:05.903 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:08.904 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:08.904 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:11.905 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:11.905 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:14.908 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:14.908 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:17.909 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:17.909 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:20.910 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:20.911 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:23.912 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:23.912 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:26.912 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:26.912 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:29.913 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:29.914 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:32.915 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:32.915 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:35.917 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:35.918 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:38.922 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:38.922 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:41.925 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:41.926 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:44.925 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:44.926 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:47.926 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:47.926 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:50.926 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:50.926 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:53.928 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:53.928 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:56.930 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:56.930 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:17:59.933 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:17:59.933 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:02.935 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:02.935 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:05.940 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:05.941 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:08.943 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:08.943 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:11.944 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:11.944 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:14.947 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:14.947 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:17.951 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:17.952 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:20.952 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:20.953 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:23.955 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:23.955 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:26.956 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:26.956 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:29.960 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:29.960 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:32.962 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:32.962 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:35.962 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:35.963 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:38.964 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:38.964 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:41.965 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:41.965 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:44.965 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:44.966 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:47.966 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:47.966 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:50.967 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:50.967 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:53.968 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:53.968 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:56.969 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:56.969 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:18:59.974 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:18:59.974 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:02.974 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:02.974 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:05.981 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:05.981 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:08.983 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:08.983 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:11.985 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:11.985 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:14.987 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:14.988 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:17.989 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:17.989 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:20.996 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:20.996 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:23.999 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:23.999 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:27.001 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:27.002 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:30.003 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:30.004 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:33.010 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:33.012 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:36.012 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:36.012 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:39.014 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:39.015 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:42.016 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:42.016 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:45.020 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:45.020 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:48.025 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:48.025 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:51.028 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:51.028 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:54.029 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:54.029 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:19:57.031 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:19:57.031 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:00.039 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:00.039 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:03.043 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:03.043 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:06.045 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:06.045 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:09.046 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:09.046 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:12.046 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:12.046 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:15.047 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:15.048 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:18.052 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:18.053 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:21.054 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:21.055 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:24.060 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:24.060 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:27.062 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:27.063 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:30.064 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:30.064 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:33.066 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:33.067 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:36.068 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:36.068 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:39.070 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:39.071 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:42.075 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:42.075 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:45.075 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:45.076 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:48.077 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:48.078 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:51.079 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:51.079 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:54.080 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:54.080 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:20:57.082 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:20:57.082 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:00.084 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:00.085 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:03.088 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:03.088 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:06.093 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:06.093 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:09.094 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:09.094 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:12.095 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:12.095 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:15.096 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:15.096 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:18.097 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:18.097 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:21.097 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:21.097 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:24.098 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:24.098 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:27.099 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:27.099 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:30.101 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:30.101 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:33.104 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:33.104 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:36.104 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:36.104 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:39.104 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:39.105 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:42.105 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:42.106 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:45.107 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:45.108 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:48.110 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:48.111 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:51.112 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:51.112 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:54.115 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:54.115 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:21:57.116 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:21:57.117 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:00.120 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:00.121 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:03.125 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:03.126 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:06.127 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:06.128 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:09.129 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:09.130 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:12.130 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:12.131 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:15.132 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:15.133 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:18.134 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:18.135 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:21.135 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:21.135 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:24.138 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:24.138 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:27.141 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:27.141 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:30.145 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:30.145 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:33.149 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:33.150 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:36.154 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:36.154 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:39.158 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:39.159 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:42.162 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:42.162 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:45.162 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:45.163 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:48.163 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:48.164 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:51.166 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:51.167 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:54.169 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:54.170 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:22:57.172 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:22:57.174 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:00.175 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:00.176 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:03.180 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:03.180 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:06.181 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:06.181 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:09.182 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:09.182 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:12.182 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:12.182 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:15.186 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:15.186 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:18.191 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:18.191 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:21.192 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:21.192 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:24.192 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:24.192 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:27.195 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:27.195 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:30.197 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:30.197 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:33.197 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:33.198 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:36.200 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:36.200 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:39.202 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:39.202 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:42.206 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:42.206 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:45.207 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:45.207 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:48.207 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:48.207 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:51.208 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:51.208 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:54.212 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:54.212 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:23:57.212 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:23:57.213 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:00.215 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:00.215 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:03.217 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:03.217 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:06.218 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:06.218 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:09.220 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:09.220 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:12.222 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:12.223 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:15.224 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:15.226 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:18.226 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:18.227 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:21.228 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:21.229 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:24.230 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:24.231 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:27.232 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:27.233 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:30.234 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:30.235 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:33.240 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:33.241 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:36.243 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:36.244 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:39.245 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:39.246 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:42.248 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:42.248 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:45.249 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:45.249 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:48.250 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:48.251 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:51.251 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:51.252 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:54.253 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:54.253 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:24:57.255 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:24:57.255 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:00.261 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:00.262 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:03.262 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:03.262 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:06.262 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:06.263 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:09.264 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:09.265 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:12.265 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:12.265 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:15.267 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:15.268 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:18.273 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:18.275 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:21.274 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:21.275 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:24.277 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:24.278 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:27.277 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:27.277 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:30.278 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:30.278 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:33.280 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:33.280 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:36.282 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:36.282 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:39.283 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:39.283 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:42.285 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:42.287 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:45.286 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:45.287 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:48.289 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:48.291 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:51.293 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:51.294 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:54.294 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:54.295 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:25:57.294 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:25:57.295 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:00.295 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:00.296 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:03.298 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:03.299 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:06.301 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:06.301 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:09.305 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:09.305 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:12.305 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:12.305 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:15.305 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:15.305 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:18.306 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:18.306 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:21.307 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:21.308 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:24.309 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:24.309 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:27.311 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:27.311 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:30.312 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:30.312 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:33.314 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:33.315 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:36.314 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:36.314 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:39.318 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:39.318 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:42.324 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:42.324 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:45.325 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:45.325 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:48.325 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:48.325 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:51.325 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:51.325 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:54.328 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:54.328 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:26:57.328 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:26:57.328 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:00.328 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:00.328 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:03.330 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:03.330 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:06.332 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:06.332 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:09.332 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:09.332 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:12.334 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:12.335 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:15.335 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:15.335 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:18.337 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:18.337 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:21.341 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:21.342 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:24.342 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:24.342 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:27.344 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:27.345 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:30.346 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:30.346 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:33.348 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:33.348 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:36.351 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:36.352 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:39.354 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:39.355 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:42.356 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:42.358 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:45.360 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:45.360 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:48.360 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:48.360 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:51.361 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:51.361 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:54.363 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:54.364 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:27:57.366 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:27:57.366 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:00.371 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:00.372 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:03.375 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:03.376 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:06.377 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:06.378 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:09.377 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:09.377 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:12.380 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:12.380 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:15.380 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:15.381 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:18.381 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:18.381 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:21.382 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:21.382 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:24.385 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:24.385 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:27.387 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:27.387 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:30.389 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:30.389 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:33.393 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:33.393 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:36.394 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:36.394 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:39.394 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:39.394 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:42.395 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:42.396 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:45.398 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:45.398 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:48.400 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:48.400 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:51.402 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:51.402 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:54.403 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:54.403 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:28:56.964 === HookCore start process=com.kuaiduizuoye.scan
+00:28:56.965 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:28:56.965 VEXPLAIN hook h() = true
+00:28:56.965 VEDL ctor hooks=1
+00:28:56.965 === HookCore gates hot=50 on=20 off=30
+00:28:56.965 === HookCore ready in 64ms
+00:28:56.965 === HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+00:28:56.965 === runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=<redacted>/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+00:28:56.965 APPSIGN I/zybnetwork: enableNetworkQualityEstimator: true
+00:28:56.965 APPSIGN I/zybnetwork: cronetEngine is used.
+00:28:56.965 NAVACT InitActivity
+00:28:56.965 === KdKit host=7.14.2/1930 sdk=36 baseline=true
+00:28:56.965 blocked ad slot read: di.a.d(501)
+00:28:56.965 APPSIGN I/zybnetwork: onEffectiveConnectionTypeChanged: 5
+00:28:56.965 SPLASH blocked InitActivity.x
+00:28:57.007 === HookCore gates hot=50 on=19 off=31
+00:28:57.009 RC4KEYSTR aa73dbb8da56c61ac63f835b2283a7f06a5c14a3d1b012c8e7843d426547323cd1397f53156f3ce0 | len=128
+00:28:57.043 RC4KEY 6161373364626238646135366336316163363366383335623232383361376630366135633134613364316230313263386537383433643432363534373332336364313339376635333135366633636530343537623033343132656430333539323331636432323934316166316439383938626335626137303330336537653666 | len=128
+00:28:57.043 RC4PT {"md5":"","url":"","version":"","jarTime":0}
+00:28:57.113 NAVACT MainActivity
+00:28:57.158 VIPTAB hidden
+00:28:57.262 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:28:57.262 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:28:57.262 RC4PT 暑假作业
+00:28:57.270 RC4PT 八年级全册通用版江西教育出版社
+00:28:57.270 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:28:57.270 RC4PT 2026年语文作业本八年级语文上册人教版
+00:28:57.270 RC4PT 语文作业本
+00:28:57.270 RC4PT 八年级语文上册人教版
+00:28:57.270 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:28:57.270 RC4PT 2027年化学作业本九年级化学全册人教版
+00:28:57.270 RC4PT 化学作业本
+00:28:57.270 RC4PT 九年级化学全册人教版
+00:28:57.270 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:28:57.270 RC4PT 新视野大学英语读写教程 第四版
+00:28:57.270 RC4PT 新视野
+00:28:57.270 RC4PT 大学英语读写教程 第四版
+00:28:57.274 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:28:57.274 RC4PT 2027年历史作业本九年级历史全册人教版
+00:28:57.274 RC4PT 历史作业本
+00:28:57.274 RC4PT 九年级历史全册人教版
+00:28:57.274 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:28:57.274 RC4PT 2026年语文作业本七年级语文上册人教版
+00:28:57.274 RC4PT 语文作业本
+00:28:57.274 RC4PT 七年级语文上册人教版
+00:28:57.274 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:28:57.274 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:28:57.274 RC4PT 语文作业本九年级语文全册人教版
+00:28:57.274 RC4PT 九年级语文全册人教版
+00:28:57.274 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:28:57.274 RC4PT 2027年英语作业本九年级英语全册人教版
+00:28:57.274 RC4PT 英语作业本
+00:28:57.275 RC4PT 九年级英语全册人教版
+00:28:57.275 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:28:57.283 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:28:57.284 RC4PT 道德与法治作业本
+00:28:57.284 RC4PT 九年级政治全册人教版
+00:28:57.284 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:28:57.284 RC4PT 2026年英语作业本八年级英语上册人教版
+00:28:57.284 RC4PT 英语作业本
+00:28:57.284 RC4PT 八年级英语上册人教版
+00:28:57.284 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:28:57.284 RC4PT 2026年数学作业本六年级数学上册人教版
+00:28:57.284 RC4PT 数学作业本
+00:28:57.284 RC4PT 六年级数学上册人教版
+00:28:57.284 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:28:57.284 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:28:57.284 RC4PT 数学作业本九年级数学全册人教版
+00:28:57.284 RC4PT 九年级数学全册人教版
+00:28:57.284 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:28:57.284 RC4PT 2026年数学作业本八年级数学上册人教版
+00:28:57.284 RC4PT 数学作业本
+00:28:57.284 RC4PT 八年级数学上册人教版
+00:28:57.284 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:28:57.284 RC4PT 听力随身练 上册 第四版
+00:28:57.287 RC4PT 听力随身练 上册 第四版
+00:28:57.287 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:28:57.287 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:28:57.303 RC4PT 数学作业本
+00:28:57.303 RC4PT 九年级数学全册北师大版
+00:28:57.304 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:28:57.304 RC4PT 2026年历史作业本八年级历史上册人教版
+00:28:57.304 RC4PT 历史作业本
+00:28:57.304 RC4PT 八年级历史上册人教版
+00:28:57.304 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:28:57.304 RC4PT 道德与法治作业本
+00:28:57.304 RC4PT 八年级政治上册人教版
+00:28:57.304 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:28:57.304 RC4PT 新视野大学英语读写教程 第四版
+00:28:57.304 RC4PT 新视野
+00:28:57.304 RC4PT 大学英语读写教程 第四版
+00:28:57.304 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:28:57.304 RC4PT 2026年英语作业本七年级英语上册人教版
+00:28:57.304 RC4PT 英语作业本
+00:28:57.304 RC4PT 七年级英语上册人教版
+00:28:57.304 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:28:57.304 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:28:57.304 RC4PT 数学作业本
+00:28:57.304 RC4PT 八年级数学上册北师大版
+00:28:57.305 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:28:57.305 RC4PT 2027年物理作业本九年级物理全册人教版
+00:28:57.305 RC4PT 物理作业本
+00:28:57.305 RC4PT 九年级物理全册人教版
+00:28:57.305 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:28:57.305 RC4PT 2026年历史作业本七年级历史上册人教版
+00:28:57.305 RC4PT 历史作业本
+00:28:57.305 RC4PT 七年级历史上册人教版
+00:28:57.305 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:28:57.307 RC4PT 视听说教程1学生用书
+00:28:57.311 RC4PT 视听说教程1学生用书
+00:28:57.311 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:28:57.311 RC4PT 2027年基础训练九年级化学全册人教版
+00:28:57.311 RC4PT 基础训练
+00:28:57.311 RC4PT 九年级化学全册人教版
+00:28:57.311 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:28:57.311 RC4PT 机械制图习题集 第8版
+00:28:57.311 RC4PT 机械制图习题集 第8版
+00:28:57.311 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:28:57.312 RC4PT 2026年数学作业本七年级数学上册人教版
+00:28:57.313 RC4PT 数学作业本
+00:28:57.313 RC4PT 七年级数学上册人教版
+00:28:57.313 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:28:57.313 RC4PT 机械制图习题集
+00:28:57.313 RC4PT 机械制图习题集
+00:28:57.314 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:28:57.314 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:28:57.314 RC4PT 数学作业本
+00:28:57.314 RC4PT 七年级数学上册北师大版
+00:28:57.314 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:28:57.314 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:28:57.314 RC4PT 道德与法治作业本
+00:28:57.314 RC4PT 七年级政治上册人教版
+00:28:57.314 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:28:57.315 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:28:57.316 RC4PT 全新版
+00:28:57.316 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:28:57.425 NAV ai-home-page-2ef7e181-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+00:28:57.702 === PROMO hid membership card view
+00:28:57.798 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:28:57.798 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:28:57.798 RC4PT 暑假作业
+00:28:57.798 RC4PT 八年级全册通用版江西教育出版社
+00:28:57.799 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:28:57.799 RC4PT 2026年语文作业本八年级语文上册人教版
+00:28:57.799 RC4PT 语文作业本
+00:28:57.799 RC4PT 八年级语文上册人教版
+00:28:57.799 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:28:57.799 RC4PT 2027年化学作业本九年级化学全册人教版
+00:28:57.799 RC4PT 化学作业本
+00:28:57.799 RC4PT 九年级化学全册人教版
+00:28:57.799 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:28:57.799 RC4PT 新视野大学英语读写教程 第四版
+00:28:57.800 RC4PT 新视野
+00:28:57.800 RC4PT 大学英语读写教程 第四版
+00:28:57.800 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:28:57.800 RC4PT 2027年历史作业本九年级历史全册人教版
+00:28:57.800 RC4PT 历史作业本
+00:28:57.800 RC4PT 九年级历史全册人教版
+00:28:57.800 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:28:57.800 RC4PT 2026年语文作业本七年级语文上册人教版
+00:28:57.800 RC4PT 语文作业本
+00:28:57.800 RC4PT 七年级语文上册人教版
+00:28:57.800 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:28:57.801 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:28:57.801 RC4PT 语文作业本九年级语文全册人教版
+00:28:57.801 RC4PT 九年级语文全册人教版
+00:28:57.801 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:28:57.801 RC4PT 2027年英语作业本九年级英语全册人教版
+00:28:57.801 RC4PT 英语作业本
+00:28:57.801 RC4PT 九年级英语全册人教版
+00:28:57.801 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:28:57.801 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:28:57.801 RC4PT 道德与法治作业本
+00:28:57.801 RC4PT 九年级政治全册人教版
+00:28:57.802 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:28:57.802 RC4PT 2026年英语作业本八年级英语上册人教版
+00:28:57.802 RC4PT 英语作业本
+00:28:57.802 RC4PT 八年级英语上册人教版
+00:28:57.802 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:28:57.802 RC4PT 2026年数学作业本六年级数学上册人教版
+00:28:57.802 RC4PT 数学作业本
+00:28:57.802 RC4PT 六年级数学上册人教版
+00:28:57.802 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:28:57.802 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:28:57.802 RC4PT 数学作业本九年级数学全册人教版
+00:28:57.803 RC4PT 九年级数学全册人教版
+00:28:57.803 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:28:57.803 RC4PT 2026年数学作业本八年级数学上册人教版
+00:28:57.803 RC4PT 数学作业本
+00:28:57.803 RC4PT 八年级数学上册人教版
+00:28:57.803 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:28:57.803 RC4PT 听力随身练 上册 第四版
+00:28:57.803 RC4PT 听力随身练 上册 第四版
+00:28:57.803 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:28:57.803 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:28:57.803 RC4PT 数学作业本
+00:28:57.803 RC4PT 九年级数学全册北师大版
+00:28:57.803 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:28:57.803 RC4PT 2026年历史作业本八年级历史上册人教版
+00:28:57.804 RC4PT 历史作业本
+00:28:57.804 RC4PT 八年级历史上册人教版
+00:28:57.804 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:28:57.804 RC4PT 道德与法治作业本
+00:28:57.804 RC4PT 八年级政治上册人教版
+00:28:57.804 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:28:57.804 RC4PT 新视野大学英语读写教程 第四版
+00:28:57.804 RC4PT 新视野
+00:28:57.804 RC4PT 大学英语读写教程 第四版
+00:28:57.804 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:28:57.804 RC4PT 2026年英语作业本七年级英语上册人教版
+00:28:57.804 RC4PT 英语作业本
+00:28:57.804 RC4PT 七年级英语上册人教版
+00:28:57.805 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:28:57.805 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:28:57.805 RC4PT 数学作业本
+00:28:57.805 RC4PT 八年级数学上册北师大版
+00:28:57.805 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:28:57.805 RC4PT 2027年物理作业本九年级物理全册人教版
+00:28:57.805 RC4PT 物理作业本
+00:28:57.805 RC4PT 九年级物理全册人教版
+00:28:57.805 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:28:57.805 RC4PT 2026年历史作业本七年级历史上册人教版
+00:28:57.806 RC4PT 历史作业本
+00:28:57.806 RC4PT 七年级历史上册人教版
+00:28:57.806 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:28:57.806 RC4PT 视听说教程1学生用书
+00:28:57.806 RC4PT 视听说教程1学生用书
+00:28:57.806 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:28:57.806 RC4PT 2027年基础训练九年级化学全册人教版
+00:28:57.806 RC4PT 基础训练
+00:28:57.806 RC4PT 九年级化学全册人教版
+00:28:57.808 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:28:57.808 RC4PT 机械制图习题集 第8版
+00:28:57.808 RC4PT 机械制图习题集 第8版
+00:28:57.808 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:28:57.808 RC4PT 2026年数学作业本七年级数学上册人教版
+00:28:57.808 RC4PT 数学作业本
+00:28:57.808 RC4PT 七年级数学上册人教版
+00:28:57.808 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:28:57.808 RC4PT 机械制图习题集
+00:28:57.814 RC4PT 机械制图习题集
+00:28:57.815 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:28:57.815 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:28:57.815 RC4PT 数学作业本
+00:28:57.815 RC4PT 七年级数学上册北师大版
+00:28:57.815 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:28:57.815 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:28:57.815 RC4PT 道德与法治作业本
+00:28:57.815 RC4PT 七年级政治上册人教版
+00:28:57.815 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:28:57.815 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:28:57.816 RC4PT 全新版
+00:28:57.816 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:28:57.838 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:57.864 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:28:57.864 === PROMO hid membership card view
+00:28:58.275 RC4PT -----BEGIN CERTIFICATE----- MIIFoTCCA4mgAwIBAgICO/cwDQYJKoZIhvcNAQELBQAwgYAxCzAJBgNVBAYTAkNO MRAwDgYDVQQIDAdCZWlqaW5nMQw
+00:28:58.524 === PROMO blocked winVIPBottom
+00:29:00.844 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:00.844 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:01.493 NAV ai-calculator-page-27a7d2f5-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+00:29:03.845 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:03.846 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:06.845 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:06.845 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:09.845 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:09.846 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:12.848 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:12.849 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:15.851 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:15.852 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:18.857 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:18.858 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:21.860 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:21.860 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:24.861 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:24.861 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:27.862 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:27.862 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:28.534 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:28.534 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:28.609 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:29:28.609 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:29:28.609 RC4PT 暑假作业
+00:29:28.609 RC4PT 八年级全册通用版江西教育出版社
+00:29:28.609 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:29:28.609 RC4PT 2026年语文作业本八年级语文上册人教版
+00:29:28.609 RC4PT 语文作业本
+00:29:28.609 RC4PT 八年级语文上册人教版
+00:29:28.609 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:29:28.609 RC4PT 2027年化学作业本九年级化学全册人教版
+00:29:28.609 RC4PT 化学作业本
+00:29:28.609 RC4PT 九年级化学全册人教版
+00:29:28.609 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:29:28.609 RC4PT 新视野大学英语读写教程 第四版
+00:29:28.609 RC4PT 新视野
+00:29:28.609 RC4PT 大学英语读写教程 第四版
+00:29:28.609 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:29:28.609 === PROMO hid membership card view
+00:29:28.609 RC4PT 2027年历史作业本九年级历史全册人教版
+00:29:28.609 RC4PT 历史作业本
+00:29:28.609 RC4PT 九年级历史全册人教版
+00:29:28.609 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:29:28.609 RC4PT 2026年语文作业本七年级语文上册人教版
+00:29:28.610 RC4PT 语文作业本
+00:29:28.610 RC4PT 七年级语文上册人教版
+00:29:28.610 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:29:28.610 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:29:28.610 RC4PT 语文作业本九年级语文全册人教版
+00:29:28.610 RC4PT 九年级语文全册人教版
+00:29:28.610 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:29:28.610 RC4PT 2027年英语作业本九年级英语全册人教版
+00:29:28.610 RC4PT 英语作业本
+00:29:28.610 RC4PT 九年级英语全册人教版
+00:29:28.611 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:29:28.611 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:29:28.611 RC4PT 道德与法治作业本
+00:29:28.611 RC4PT 九年级政治全册人教版
+00:29:28.611 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:29:28.611 RC4PT 2026年英语作业本八年级英语上册人教版
+00:29:28.611 RC4PT 英语作业本
+00:29:28.611 RC4PT 八年级英语上册人教版
+00:29:28.612 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:29:28.612 RC4PT 2026年数学作业本六年级数学上册人教版
+00:29:28.612 RC4PT 数学作业本
+00:29:28.612 RC4PT 六年级数学上册人教版
+00:29:28.612 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:29:28.612 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:29:28.612 RC4PT 数学作业本九年级数学全册人教版
+00:29:28.613 RC4PT 九年级数学全册人教版
+00:29:28.613 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:29:28.613 RC4PT 2026年数学作业本八年级数学上册人教版
+00:29:28.613 RC4PT 数学作业本
+00:29:28.613 RC4PT 八年级数学上册人教版
+00:29:28.613 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:29:28.613 RC4PT 听力随身练 上册 第四版
+00:29:28.613 RC4PT 听力随身练 上册 第四版
+00:29:28.613 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:29:28.613 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:29:28.613 RC4PT 数学作业本
+00:29:28.613 RC4PT 九年级数学全册北师大版
+00:29:28.613 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:29:28.614 RC4PT 2026年历史作业本八年级历史上册人教版
+00:29:28.614 RC4PT 历史作业本
+00:29:28.614 RC4PT 八年级历史上册人教版
+00:29:28.614 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:29:28.614 RC4PT 道德与法治作业本
+00:29:28.614 RC4PT 八年级政治上册人教版
+00:29:28.614 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:29:28.614 RC4PT 新视野大学英语读写教程 第四版
+00:29:28.615 RC4PT 新视野
+00:29:28.615 RC4PT 大学英语读写教程 第四版
+00:29:28.615 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:29:28.615 RC4PT 2026年英语作业本七年级英语上册人教版
+00:29:28.615 RC4PT 英语作业本
+00:29:28.615 RC4PT 七年级英语上册人教版
+00:29:28.615 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:29:28.615 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:29:28.615 RC4PT 数学作业本
+00:29:28.615 RC4PT 八年级数学上册北师大版
+00:29:28.615 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:29:28.615 RC4PT 2027年物理作业本九年级物理全册人教版
+00:29:28.615 RC4PT 物理作业本
+00:29:28.615 RC4PT 九年级物理全册人教版
+00:29:28.615 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:29:28.615 RC4PT 2026年历史作业本七年级历史上册人教版
+00:29:28.615 RC4PT 历史作业本
+00:29:28.615 RC4PT 七年级历史上册人教版
+00:29:28.615 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:29:28.616 RC4PT 视听说教程1学生用书
+00:29:28.616 RC4PT 视听说教程1学生用书
+00:29:28.616 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:29:28.617 RC4PT 2027年基础训练九年级化学全册人教版
+00:29:28.617 RC4PT 基础训练
+00:29:28.617 RC4PT 九年级化学全册人教版
+00:29:28.618 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:29:28.618 RC4PT 机械制图习题集 第8版
+00:29:28.618 RC4PT 机械制图习题集 第8版
+00:29:28.618 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:29:28.618 RC4PT 2026年数学作业本七年级数学上册人教版
+00:29:28.618 RC4PT 数学作业本
+00:29:28.619 RC4PT 七年级数学上册人教版
+00:29:28.619 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:29:28.619 RC4PT 机械制图习题集
+00:29:28.619 RC4PT 机械制图习题集
+00:29:28.619 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:29:28.619 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:29:28.619 RC4PT 数学作业本
+00:29:28.619 RC4PT 七年级数学上册北师大版
+00:29:28.619 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:29:28.619 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:29:28.619 RC4PT 道德与法治作业本
+00:29:28.620 RC4PT 七年级政治上册人教版
+00:29:28.620 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:29:28.620 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:29:28.620 RC4PT 全新版
+00:29:28.620 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:29:31.538 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:31.538 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:29:34.541 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:34.541 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:29:37.140 NAVACT CommonCacheHybridActivity
+00:29:37.167 NAV newSetUp-658c5a8e-hycache.html | https://www.kuaiduizuoye.com/static/hy/app-vue/newSetUp-658c5a8e-hycache.html
+00:29:47.756 SETTINGS embedded -> in-app dialog
+00:29:47.764 === SETTINGS in-app dialog shown (native)
+00:39:40.708 === HookCore start process=com.kuaiduizuoye.scan
+00:39:40.790 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:39:40.790 VEXPLAIN hook h() = true
+00:39:40.790 VEDL ctor hooks=1
+00:39:40.790 === HookCore gates hot=50 on=20 off=30
+00:39:40.790 === HookCore ready in 48ms
+00:39:40.790 === HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+00:39:40.790 === runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=<redacted>/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+00:39:40.790 APPSIGN I/zybnetwork: enableNetworkQualityEstimator: true
+00:39:40.790 APPSIGN I/zybnetwork: cronetEngine is used.
+00:39:40.790 === KdKit host=7.14.2/1930 sdk=36 baseline=true
+00:39:40.790 NAVACT InitActivity
+00:39:40.790 blocked ad slot read: di.a.d(501)
+00:39:40.791 SPLASH blocked InitActivity.x
+00:39:40.791 === HookCore gates hot=50 on=19 off=31
+00:39:40.826 RC4KEYSTR aa73dbb8da56c61ac63f835b2283a7f06a5c14a3d1b012c8e7843d426547323cd1397f53156f3ce0 | len=128
+00:39:40.839 RC4KEY 6161373364626238646135366336316163363366383335623232383361376630366135633134613364316230313263386537383433643432363534373332336364313339376635333135366633636530343537623033343132656430333539323331636432323934316166316439383938626335626137303330336537653666 | len=128
+00:39:40.839 RC4PT {"md5":"","url":"","version":"","jarTime":0}
+00:39:40.967 NAVACT MainActivity
+00:39:41.058 VIPTAB hidden
+00:39:41.175 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:39:41.175 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:39:41.176 RC4PT 暑假作业
+00:39:41.177 RC4PT 八年级全册通用版江西教育出版社
+00:39:41.177 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:39:41.177 RC4PT 2026年语文作业本八年级语文上册人教版
+00:39:41.177 RC4PT 语文作业本
+00:39:41.177 RC4PT 八年级语文上册人教版
+00:39:41.177 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:39:41.177 RC4PT 2027年化学作业本九年级化学全册人教版
+00:39:41.177 RC4PT 化学作业本
+00:39:41.177 RC4PT 九年级化学全册人教版
+00:39:41.177 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:39:41.177 RC4PT 新视野大学英语读写教程 第四版
+00:39:41.181 RC4PT 新视野
+00:39:41.181 RC4PT 大学英语读写教程 第四版
+00:39:41.181 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:39:41.181 RC4PT 2027年历史作业本九年级历史全册人教版
+00:39:41.181 RC4PT 历史作业本
+00:39:41.181 RC4PT 九年级历史全册人教版
+00:39:41.181 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:39:41.181 RC4PT 2026年语文作业本七年级语文上册人教版
+00:39:41.181 RC4PT 语文作业本
+00:39:41.181 RC4PT 七年级语文上册人教版
+00:39:41.181 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:39:41.182 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:39:41.182 RC4PT 语文作业本九年级语文全册人教版
+00:39:41.182 RC4PT 九年级语文全册人教版
+00:39:41.183 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:39:41.184 RC4PT 2027年英语作业本九年级英语全册人教版
+00:39:41.184 RC4PT 英语作业本
+00:39:41.184 RC4PT 九年级英语全册人教版
+00:39:41.187 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:39:41.187 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:39:41.187 RC4PT 道德与法治作业本
+00:39:41.187 RC4PT 九年级政治全册人教版
+00:39:41.187 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:39:41.187 RC4PT 2026年英语作业本八年级英语上册人教版
+00:39:41.187 RC4PT 英语作业本
+00:39:41.188 RC4PT 八年级英语上册人教版
+00:39:41.188 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:39:41.189 RC4PT 2026年数学作业本六年级数学上册人教版
+00:39:41.189 RC4PT 数学作业本
+00:39:41.189 RC4PT 六年级数学上册人教版
+00:39:41.189 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:39:41.189 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:39:41.189 RC4PT 数学作业本九年级数学全册人教版
+00:39:41.194 RC4PT 九年级数学全册人教版
+00:39:41.194 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:39:41.194 RC4PT 2026年数学作业本八年级数学上册人教版
+00:39:41.194 RC4PT 数学作业本
+00:39:41.194 RC4PT 八年级数学上册人教版
+00:39:41.194 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:39:41.194 RC4PT 听力随身练 上册 第四版
+00:39:41.194 RC4PT 听力随身练 上册 第四版
+00:39:41.194 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:39:41.194 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:39:41.194 RC4PT 数学作业本
+00:39:41.194 RC4PT 九年级数学全册北师大版
+00:39:41.194 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:39:41.194 RC4PT 2026年历史作业本八年级历史上册人教版
+00:39:41.204 RC4PT 历史作业本
+00:39:41.204 RC4PT 八年级历史上册人教版
+00:39:41.205 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:39:41.206 RC4PT 道德与法治作业本
+00:39:41.206 RC4PT 八年级政治上册人教版
+00:39:41.206 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:39:41.206 RC4PT 新视野大学英语读写教程 第四版
+00:39:41.206 RC4PT 新视野
+00:39:41.206 RC4PT 大学英语读写教程 第四版
+00:39:41.207 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:39:41.207 RC4PT 2026年英语作业本七年级英语上册人教版
+00:39:41.207 RC4PT 英语作业本
+00:39:41.207 RC4PT 七年级英语上册人教版
+00:39:41.207 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:39:41.207 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:39:41.207 RC4PT 数学作业本
+00:39:41.208 RC4PT 八年级数学上册北师大版
+00:39:41.208 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:39:41.208 RC4PT 2027年物理作业本九年级物理全册人教版
+00:39:41.209 RC4PT 物理作业本
+00:39:41.209 RC4PT 九年级物理全册人教版
+00:39:41.209 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:39:41.209 RC4PT 2026年历史作业本七年级历史上册人教版
+00:39:41.210 RC4PT 历史作业本
+00:39:41.211 RC4PT 七年级历史上册人教版
+00:39:41.211 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:39:41.211 RC4PT 视听说教程1学生用书
+00:39:41.211 RC4PT 视听说教程1学生用书
+00:39:41.211 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:39:41.211 RC4PT 2027年基础训练九年级化学全册人教版
+00:39:41.211 RC4PT 基础训练
+00:39:41.211 RC4PT 九年级化学全册人教版
+00:39:41.211 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:39:41.211 RC4PT 机械制图习题集 第8版
+00:39:41.212 RC4PT 机械制图习题集 第8版
+00:39:41.212 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:39:41.212 RC4PT 2026年数学作业本七年级数学上册人教版
+00:39:41.218 RC4PT 数学作业本
+00:39:41.220 RC4PT 七年级数学上册人教版
+00:39:41.220 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:39:41.220 RC4PT 机械制图习题集
+00:39:41.220 RC4PT 机械制图习题集
+00:39:41.220 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:39:41.220 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:39:41.220 RC4PT 数学作业本
+00:39:41.220 RC4PT 七年级数学上册北师大版
+00:39:41.220 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:39:41.220 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:39:41.220 RC4PT 道德与法治作业本
+00:39:41.222 RC4PT 七年级政治上册人教版
+00:39:41.222 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:39:41.222 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:39:41.222 RC4PT 全新版
+00:39:41.222 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:39:41.417 NAV ai-home-page-2ef7e181-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+00:39:41.685 === PROMO hid membership card view
+00:39:41.776 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:39:41.776 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:39:41.788 RC4PT 暑假作业
+00:39:41.788 RC4PT 八年级全册通用版江西教育出版社
+00:39:41.788 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:39:41.788 RC4PT 2026年语文作业本八年级语文上册人教版
+00:39:41.788 RC4PT 语文作业本
+00:39:41.790 RC4PT 八年级语文上册人教版
+00:39:41.790 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:39:41.790 RC4PT 2027年化学作业本九年级化学全册人教版
+00:39:41.790 RC4PT 化学作业本
+00:39:41.790 RC4PT 九年级化学全册人教版
+00:39:41.790 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:39:41.790 RC4PT 新视野大学英语读写教程 第四版
+00:39:41.790 RC4PT 新视野
+00:39:41.790 RC4PT 大学英语读写教程 第四版
+00:39:41.790 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:39:41.804 RC4PT 2027年历史作业本九年级历史全册人教版
+00:39:41.804 RC4PT 历史作业本
+00:39:41.804 RC4PT 九年级历史全册人教版
+00:39:41.804 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:39:41.804 RC4PT 2026年语文作业本七年级语文上册人教版
+00:39:41.804 RC4PT 语文作业本
+00:39:41.804 RC4PT 七年级语文上册人教版
+00:39:41.804 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:39:41.804 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:39:41.804 RC4PT 语文作业本九年级语文全册人教版
+00:39:41.804 RC4PT 九年级语文全册人教版
+00:39:41.804 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:39:41.804 RC4PT 2027年英语作业本九年级英语全册人教版
+00:39:41.804 RC4PT 英语作业本
+00:39:41.804 RC4PT 九年级英语全册人教版
+00:39:41.804 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:39:41.804 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:39:41.804 RC4PT 道德与法治作业本
+00:39:41.804 RC4PT 九年级政治全册人教版
+00:39:41.804 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:39:41.804 RC4PT 2026年英语作业本八年级英语上册人教版
+00:39:41.804 RC4PT 英语作业本
+00:39:41.804 RC4PT 八年级英语上册人教版
+00:39:41.804 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:39:41.804 RC4PT 2026年数学作业本六年级数学上册人教版
+00:39:41.804 RC4PT 数学作业本
+00:39:41.804 RC4PT 六年级数学上册人教版
+00:39:41.804 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:39:41.804 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:39:41.804 RC4PT 数学作业本九年级数学全册人教版
+00:39:41.804 RC4PT 九年级数学全册人教版
+00:39:41.804 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:39:41.804 RC4PT 2026年数学作业本八年级数学上册人教版
+00:39:41.804 RC4PT 数学作业本
+00:39:41.804 RC4PT 八年级数学上册人教版
+00:39:41.816 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:39:41.818 RC4PT 听力随身练 上册 第四版
+00:39:41.818 RC4PT 听力随身练 上册 第四版
+00:39:41.818 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:39:41.822 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:39:41.825 RC4PT 数学作业本
+00:39:41.825 RC4PT 九年级数学全册北师大版
+00:39:41.825 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:39:41.825 RC4PT 2026年历史作业本八年级历史上册人教版
+00:39:41.825 RC4PT 历史作业本
+00:39:41.825 RC4PT 八年级历史上册人教版
+00:39:41.825 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:39:41.825 RC4PT 道德与法治作业本
+00:39:41.825 RC4PT 八年级政治上册人教版
+00:39:41.825 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:39:41.825 RC4PT 新视野大学英语读写教程 第四版
+00:39:41.825 RC4PT 新视野
+00:39:41.825 RC4PT 大学英语读写教程 第四版
+00:39:41.825 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:39:41.825 RC4PT 2026年英语作业本七年级英语上册人教版
+00:39:41.825 RC4PT 英语作业本
+00:39:41.825 RC4PT 七年级英语上册人教版
+00:39:41.825 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:39:41.825 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:39:41.825 RC4PT 数学作业本
+00:39:41.825 RC4PT 八年级数学上册北师大版
+00:39:41.825 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:39:41.825 RC4PT 2027年物理作业本九年级物理全册人教版
+00:39:41.825 RC4PT 物理作业本
+00:39:41.825 RC4PT 九年级物理全册人教版
+00:39:41.826 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:39:41.826 RC4PT 2026年历史作业本七年级历史上册人教版
+00:39:41.826 RC4PT 历史作业本
+00:39:41.826 RC4PT 七年级历史上册人教版
+00:39:41.826 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:39:41.826 RC4PT 视听说教程1学生用书
+00:39:41.826 RC4PT 视听说教程1学生用书
+00:39:41.828 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:39:41.828 RC4PT 2027年基础训练九年级化学全册人教版
+00:39:41.828 RC4PT 基础训练
+00:39:41.828 RC4PT 九年级化学全册人教版
+00:39:41.828 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:39:41.828 RC4PT 机械制图习题集 第8版
+00:39:41.828 RC4PT 机械制图习题集 第8版
+00:39:41.828 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:39:41.828 RC4PT 2026年数学作业本七年级数学上册人教版
+00:39:41.828 RC4PT 数学作业本
+00:39:41.828 RC4PT 七年级数学上册人教版
+00:39:41.828 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:39:41.828 RC4PT 机械制图习题集
+00:39:41.828 RC4PT 机械制图习题集
+00:39:41.828 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:39:41.828 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:39:41.828 RC4PT 数学作业本
+00:39:41.828 RC4PT 七年级数学上册北师大版
+00:39:41.830 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:39:41.830 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:39:41.830 RC4PT 道德与法治作业本
+00:39:41.830 RC4PT 七年级政治上册人教版
+00:39:41.830 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:39:41.830 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:39:41.830 RC4PT 全新版
+00:39:41.830 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:39:41.842 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:39:41.842 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:39:41.842 === PROMO hid membership card view
+00:39:42.476 RC4PT -----BEGIN CERTIFICATE----- MIIFoTCCA4mgAwIBAgICO/cwDQYJKoZIhvcNAQELBQAwgYAxCzAJBgNVBAYTAkNO MRAwDgYDVQQIDAdCZWlqaW5nMQw
+00:39:42.695 === PROMO blocked winVIPBottom
+00:39:44.842 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:39:44.842 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:39:45.468 NAV ai-calculator-page-27a7d2f5-hycache.html | https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+00:39:47.845 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:39:47.845 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:39:50.847 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:39:50.848 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:39:53.850 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:39:53.850 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:39:56.851 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:39:56.853 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:39:59.853 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:39:59.854 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:02.856 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:02.857 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:05.858 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:05.858 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:08.860 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:08.861 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:11.862 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:11.863 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:14.863 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:14.864 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:17.866 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:17.867 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:19.183 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:19.184 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:19.280 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:40:19.280 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:40:19.280 RC4PT 暑假作业
+00:40:19.280 RC4PT 八年级全册通用版江西教育出版社
+00:40:19.280 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:40:19.280 RC4PT 2026年语文作业本八年级语文上册人教版
+00:40:19.280 RC4PT 语文作业本
+00:40:19.280 RC4PT 八年级语文上册人教版
+00:40:19.280 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:40:19.280 RC4PT 2027年化学作业本九年级化学全册人教版
+00:40:19.280 RC4PT 化学作业本
+00:40:19.280 RC4PT 九年级化学全册人教版
+00:40:19.280 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:40:19.281 RC4PT 新视野大学英语读写教程 第四版
+00:40:19.281 RC4PT 新视野
+00:40:19.281 RC4PT 大学英语读写教程 第四版
+00:40:19.281 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:40:19.281 RC4PT 2027年历史作业本九年级历史全册人教版
+00:40:19.281 RC4PT 历史作业本
+00:40:19.281 RC4PT 九年级历史全册人教版
+00:40:19.281 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:40:19.281 RC4PT 2026年语文作业本七年级语文上册人教版
+00:40:19.281 RC4PT 语文作业本
+00:40:19.281 RC4PT 七年级语文上册人教版
+00:40:19.281 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:40:19.281 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:40:19.281 RC4PT 语文作业本九年级语文全册人教版
+00:40:19.281 RC4PT 九年级语文全册人教版
+00:40:19.281 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:40:19.281 RC4PT 2027年英语作业本九年级英语全册人教版
+00:40:19.281 RC4PT 英语作业本
+00:40:19.281 RC4PT 九年级英语全册人教版
+00:40:19.284 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:40:19.284 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:40:19.284 RC4PT 道德与法治作业本
+00:40:19.284 RC4PT 九年级政治全册人教版
+00:40:19.284 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:40:19.284 RC4PT 2026年英语作业本八年级英语上册人教版
+00:40:19.284 RC4PT 英语作业本
+00:40:19.284 RC4PT 八年级英语上册人教版
+00:40:19.284 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:40:19.284 RC4PT 2026年数学作业本六年级数学上册人教版
+00:40:19.284 RC4PT 数学作业本
+00:40:19.284 RC4PT 六年级数学上册人教版
+00:40:19.284 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:40:19.284 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:40:19.284 RC4PT 数学作业本九年级数学全册人教版
+00:40:19.286 RC4PT 九年级数学全册人教版
+00:40:19.286 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:40:19.286 RC4PT 2026年数学作业本八年级数学上册人教版
+00:40:19.286 RC4PT 数学作业本
+00:40:19.286 RC4PT 八年级数学上册人教版
+00:40:19.286 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:40:19.286 RC4PT 听力随身练 上册 第四版
+00:40:19.286 RC4PT 听力随身练 上册 第四版
+00:40:19.286 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:40:19.286 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:40:19.286 RC4PT 数学作业本
+00:40:19.287 RC4PT 九年级数学全册北师大版
+00:40:19.287 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:40:19.287 RC4PT 2026年历史作业本八年级历史上册人教版
+00:40:19.287 RC4PT 历史作业本
+00:40:19.287 RC4PT 八年级历史上册人教版
+00:40:19.287 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:40:19.287 RC4PT 道德与法治作业本
+00:40:19.287 RC4PT 八年级政治上册人教版
+00:40:19.287 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:40:19.287 RC4PT 新视野大学英语读写教程 第四版
+00:40:19.287 RC4PT 新视野
+00:40:19.287 RC4PT 大学英语读写教程 第四版
+00:40:19.287 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:40:19.287 RC4PT 2026年英语作业本七年级英语上册人教版
+00:40:19.288 RC4PT 英语作业本
+00:40:19.288 RC4PT 七年级英语上册人教版
+00:40:19.288 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:40:19.295 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:40:19.295 RC4PT 数学作业本
+00:40:19.295 RC4PT 八年级数学上册北师大版
+00:40:19.295 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:40:19.295 RC4PT 2027年物理作业本九年级物理全册人教版
+00:40:19.296 RC4PT 物理作业本
+00:40:19.296 RC4PT 九年级物理全册人教版
+00:40:19.296 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:40:19.296 RC4PT 2026年历史作业本七年级历史上册人教版
+00:40:19.296 RC4PT 历史作业本
+00:40:19.296 RC4PT 七年级历史上册人教版
+00:40:19.296 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:40:19.296 RC4PT 视听说教程1学生用书
+00:40:19.296 RC4PT 视听说教程1学生用书
+00:40:19.296 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:40:19.296 RC4PT 2027年基础训练九年级化学全册人教版
+00:40:19.296 RC4PT 基础训练
+00:40:19.296 RC4PT 九年级化学全册人教版
+00:40:19.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:40:19.297 RC4PT 机械制图习题集 第8版
+00:40:19.297 RC4PT 机械制图习题集 第8版
+00:40:19.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:40:19.297 RC4PT 2026年数学作业本七年级数学上册人教版
+00:40:19.297 RC4PT 数学作业本
+00:40:19.297 RC4PT 七年级数学上册人教版
+00:40:19.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:40:19.297 RC4PT 机械制图习题集
+00:40:19.297 RC4PT 机械制图习题集
+00:40:19.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:40:19.297 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:40:19.297 RC4PT 数学作业本
+00:40:19.297 RC4PT 七年级数学上册北师大版
+00:40:19.298 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:40:19.298 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:40:19.298 RC4PT 道德与法治作业本
+00:40:19.298 RC4PT 七年级政治上册人教版
+00:40:19.298 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:40:19.298 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:40:19.298 RC4PT 全新版
+00:40:19.298 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:40:19.347 === PROMO hid membership card view
+00:40:22.185 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:22.185 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:25.185 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:25.186 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:28.188 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:28.188 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:31.188 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:31.189 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:34.192 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:34.193 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:37.194 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:37.202 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:40.195 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:40.199 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:43.197 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:43.198 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:46.198 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:46.199 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:49.199 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:49.200 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:52.201 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:52.201 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:55.201 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:55.203 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:40:58.203 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:40:58.203 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:01.204 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:41:01.205 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:41:04.205 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:04.205 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:07.205 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:41:07.205 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:41:10.206 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:10.207 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:13.211 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:41:13.211 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:41:16.214 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:16.215 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:19.216 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:41:19.217 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:41:22.217 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:22.217 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:25.219 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:41:25.219 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:41:28.221 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:28.221 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:41:29.756 NAVACT LoginActivity
+00:42:51.530 RC4PT {"loginType":3,"showEntry":0}
+00:42:51.539 NAVACT VerificationCodeLoginActivity
+00:42:51.652 RC4PT {}
+00:44:04.839 RC4PT {"isNewUser":0,"kduss":"WuO3ZQuKbzuXcxvwXsLrojLVvTcDWiJ5N9BoBgJj2kGk5ft2BjDvoC9NizVaTiqi"}
+00:44:04.954 RC4PT 13575503072
+00:44:04.954 RC4PT 起名字这么麻烦还是不起好了
+00:44:04.954 RC4PT 1001
+00:44:04.954 RC4PT 0
+00:44:04.954 RC4PT 0
+00:44:04.955 RC4PT 0
+00:44:04.955 RC4PT 0
+00:44:04.984 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:04.985 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:04.991 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:04.991 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:05.055 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_4b160752392ed1c3750c88b5dec6f112.jpg?imageView2/2/w/170
+00:44:05.055 RC4PT 2027年浙江省普通高中作业本（含卷子）高中物理必修第二册全册浙江专版
+00:44:05.055 RC4PT 浙江省普通高中作业本（含卷子）
+00:44:05.055 RC4PT 高中物理必修第二册全册浙江专版
+00:44:05.056 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_e4d385242172050c281a4231dc055ac5.jpg?imageView2/2/w/170
+00:44:05.056 RC4PT 2026年杨柳文化历史与社会中考总复习学习手册初中历史全册浙江专版
+00:44:05.056 RC4PT 杨柳文化历史与社会中考总复习学习手册
+00:44:05.056 RC4PT 初中历史全册浙江专版
+00:44:05.057 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_116a6bca8b8df4869ded87a880e5c7fd.jpg?imageView2/2/w/170
+00:44:05.057 RC4PT 2026年励耘精品励耘新中考初中科学全册浙江专版
+00:44:05.057 RC4PT 励耘精品励耘新中考
+00:44:05.057 RC4PT 初中科学全册浙江专版
+00:44:05.057 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_2ea211fe8eb383492d782b8fff268a11.jpg?imageView2/2/w/170
+00:44:05.057 RC4PT 2026年初中全程阶段测评卷（Z）九年级数学全册
+00:44:05.057 RC4PT 初中全程阶段测评卷（Z）
+00:44:05.059 RC4PT 九年级数学全册
+00:44:05.059 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_2000189890d8066e95585b9301202e38.jpg?imageView2/2/w/170
+00:44:05.059 RC4PT 2026年初中全程阶段测评卷九年级科学全册通用版
+00:44:05.059 RC4PT 初中全程阶段测评卷
+00:44:05.059 RC4PT 九年级科学全册通用版
+00:44:05.059 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27586616fa6152377376015c759266d8.jpg?imageView2/2/w/170
+00:44:05.060 RC4PT 2026年浙江良品精彩练习就练这一本九年级数学全册通用版
+00:44:05.060 RC4PT 浙江良品精彩练习就练这一本
+00:44:05.060 RC4PT 九年级数学全册通用版
+00:44:05.060 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5895ebb1626d9540d6bb6735049fb5de.jpg?imageView2/2/w/170
+00:44:05.060 RC4PT 2026年名师面对面学科素养评价九年级科学全册课标版
+00:44:05.060 RC4PT 名师面对面学科素养评价
+00:44:05.060 RC4PT 九年级科学全册课标版
+00:44:05.060 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_616ea0b046686afeb36a70915f818307.jpg?imageView2/2/w/170
+00:44:05.060 RC4PT 2026年精准学与练九年级政治全册通用版
+00:44:05.060 RC4PT 精准学与练
+00:44:05.069 RC4PT 九年级政治全册通用版
+00:44:05.069 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_1b4ff2e3d1be30ec48d4b28d347f46bb.jpg?imageView2/2/w/170
+00:44:05.069 RC4PT 2025年新起点暑假作业（合订本）八年级全册通用版湖南大学出版社,杭州出版社
+00:44:05.069 RC4PT 新起点暑假作业（合订本）
+00:44:05.069 RC4PT 八年级全册通用版湖南大学出版社,杭州出版社
+00:44:05.069 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8e6ee47b9a89cf5a142b37e1b733cba2.jpg?imageView2/2/w/170
+00:44:05.069 RC4PT 2025年励耘精品浙江期末八年级英语下册人教版浙江专版
+00:44:05.069 RC4PT 励耘精品浙江期末
+00:44:05.069 RC4PT 八年级英语下册人教版浙江专版
+00:44:05.069 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_2db93fe8c1104056f3caa1a9b6623026.jpg?imageView2/2/w/170
+00:44:05.069 RC4PT 2025年良品书业精彩练习就练这一本（浙江版）八年级英语下册人教版
+00:44:05.069 RC4PT 良品书业精彩练习就练这一本（浙江版）
+00:44:05.069 RC4PT 八年级英语下册人教版
+00:44:05.069 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d025eca087674ed202fa1afda0e2382f.jpg?imageView2/2/w/170
+00:44:05.069 RC4PT 2025年BFB系列丛书周周清检测八年级数学下册浙教版
+00:44:05.069 RC4PT BFB系列丛书周周清检测
+00:44:05.069 RC4PT 八年级数学下册浙教版
+00:44:05.070 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d300303c2eeee67ebc7b2531cfe57bba.jpg?imageView2/2/w/170
+00:44:05.070 RC4PT 2025年良品书业精彩练习就练这一本八年级英语下册通用版
+00:44:05.070 RC4PT 良品书业精彩练习就练这一本
+00:44:05.070 RC4PT 八年级英语下册通用版
+00:44:05.079 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:44:05.079 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:44:05.079 RC4PT 暑假作业
+00:44:05.079 RC4PT 八年级全册通用版江西教育出版社
+00:44:05.079 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:44:05.079 RC4PT 2026年语文作业本八年级语文上册人教版
+00:44:05.079 RC4PT 语文作业本
+00:44:05.079 RC4PT 八年级语文上册人教版
+00:44:05.079 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:44:05.079 RC4PT 2027年化学作业本九年级化学全册人教版
+00:44:05.079 RC4PT 化学作业本
+00:44:05.079 RC4PT 九年级化学全册人教版
+00:44:05.079 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:44:05.079 RC4PT 新视野大学英语读写教程 第四版
+00:44:05.079 RC4PT 新视野
+00:44:05.079 RC4PT 大学英语读写教程 第四版
+00:44:05.079 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:44:05.079 RC4PT 2027年历史作业本九年级历史全册人教版
+00:44:05.080 RC4PT 历史作业本
+00:44:05.080 RC4PT 九年级历史全册人教版
+00:44:05.080 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:44:05.080 RC4PT 2026年语文作业本七年级语文上册人教版
+00:44:05.080 RC4PT 语文作业本
+00:44:05.080 RC4PT 七年级语文上册人教版
+00:44:05.080 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:44:05.081 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:44:05.081 RC4PT 语文作业本九年级语文全册人教版
+00:44:05.081 RC4PT 九年级语文全册人教版
+00:44:05.081 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:44:05.081 RC4PT 2027年英语作业本九年级英语全册人教版
+00:44:05.081 RC4PT 英语作业本
+00:44:05.081 RC4PT 九年级英语全册人教版
+00:44:05.081 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:44:05.081 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:44:05.081 RC4PT 道德与法治作业本
+00:44:05.082 RC4PT 九年级政治全册人教版
+00:44:05.082 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:44:05.082 RC4PT 2026年英语作业本八年级英语上册人教版
+00:44:05.082 RC4PT 英语作业本
+00:44:05.082 RC4PT 八年级英语上册人教版
+00:44:05.082 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:44:05.082 RC4PT 2026年数学作业本六年级数学上册人教版
+00:44:05.082 RC4PT 数学作业本
+00:44:05.082 RC4PT 六年级数学上册人教版
+00:44:05.082 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:44:05.082 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:44:05.082 RC4PT 数学作业本九年级数学全册人教版
+00:44:05.082 RC4PT 九年级数学全册人教版
+00:44:05.082 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:44:05.082 RC4PT 2026年数学作业本八年级数学上册人教版
+00:44:05.082 RC4PT 数学作业本
+00:44:05.082 RC4PT 八年级数学上册人教版
+00:44:05.083 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:44:05.083 RC4PT 听力随身练 上册 第四版
+00:44:05.083 RC4PT 听力随身练 上册 第四版
+00:44:05.086 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:44:05.086 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:44:05.086 RC4PT 数学作业本
+00:44:05.086 RC4PT 九年级数学全册北师大版
+00:44:05.086 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:44:05.086 RC4PT 2026年历史作业本八年级历史上册人教版
+00:44:05.087 RC4PT 历史作业本
+00:44:05.087 RC4PT 八年级历史上册人教版
+00:44:05.087 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:44:05.087 RC4PT 道德与法治作业本
+00:44:05.087 RC4PT 八年级政治上册人教版
+00:44:05.087 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:44:05.087 RC4PT 新视野大学英语读写教程 第四版
+00:44:05.087 RC4PT 新视野
+00:44:05.087 RC4PT 大学英语读写教程 第四版
+00:44:05.087 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:44:05.087 RC4PT 2026年英语作业本七年级英语上册人教版
+00:44:05.087 RC4PT 英语作业本
+00:44:05.087 RC4PT 七年级英语上册人教版
+00:44:05.088 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:44:05.088 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:44:05.088 RC4PT 数学作业本
+00:44:05.088 RC4PT 八年级数学上册北师大版
+00:44:05.089 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:44:05.089 RC4PT 2027年物理作业本九年级物理全册人教版
+00:44:05.089 RC4PT 物理作业本
+00:44:05.090 RC4PT 九年级物理全册人教版
+00:44:05.091 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:44:05.091 RC4PT 2026年历史作业本七年级历史上册人教版
+00:44:05.091 RC4PT 历史作业本
+00:44:05.091 RC4PT 七年级历史上册人教版
+00:44:05.091 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:44:05.091 RC4PT 视听说教程1学生用书
+00:44:05.091 RC4PT 视听说教程1学生用书
+00:44:05.091 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:44:05.091 RC4PT 2027年基础训练九年级化学全册人教版
+00:44:05.091 RC4PT 基础训练
+00:44:05.092 RC4PT 九年级化学全册人教版
+00:44:05.092 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:44:05.092 RC4PT 机械制图习题集 第8版
+00:44:05.092 RC4PT 机械制图习题集 第8版
+00:44:05.093 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:44:05.093 RC4PT 2026年数学作业本七年级数学上册人教版
+00:44:05.093 RC4PT 数学作业本
+00:44:05.093 RC4PT 七年级数学上册人教版
+00:44:05.093 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:44:05.096 RC4PT 机械制图习题集
+00:44:05.096 RC4PT 机械制图习题集
+00:44:05.096 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:44:05.096 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:44:05.096 RC4PT 数学作业本
+00:44:05.096 RC4PT 七年级数学上册北师大版
+00:44:05.096 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:44:05.096 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:44:05.096 RC4PT 道德与法治作业本
+00:44:05.096 RC4PT 七年级政治上册人教版
+00:44:05.096 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:44:05.096 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:44:05.096 RC4PT 全新版
+00:44:05.096 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:44:05.152 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:44:05.152 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:44:05.152 RC4PT 暑假作业
+00:44:05.152 RC4PT 八年级全册通用版江西教育出版社
+00:44:05.152 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:44:05.152 RC4PT 2026年语文作业本八年级语文上册人教版
+00:44:05.152 RC4PT 语文作业本
+00:44:05.152 RC4PT 八年级语文上册人教版
+00:44:05.152 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:44:05.152 RC4PT 2027年化学作业本九年级化学全册人教版
+00:44:05.152 RC4PT 化学作业本
+00:44:05.152 RC4PT 九年级化学全册人教版
+00:44:05.152 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:44:05.152 RC4PT 新视野大学英语读写教程 第四版
+00:44:05.152 RC4PT 13575503072
+00:44:05.152 RC4PT 起名字这么麻烦还是不起好了
+00:44:05.152 RC4PT 1001
+00:44:05.152 RC4PT 0
+00:44:05.152 RC4PT 新视野
+00:44:05.152 RC4PT 大学英语读写教程 第四版
+00:44:05.152 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:44:05.152 RC4PT 2027年历史作业本九年级历史全册人教版
+00:44:05.152 RC4PT 历史作业本
+00:44:05.152 RC4PT 九年级历史全册人教版
+00:44:05.152 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:44:05.152 RC4PT 2026年语文作业本七年级语文上册人教版
+00:44:05.153 RC4PT 语文作业本
+00:44:05.153 RC4PT 七年级语文上册人教版
+00:44:05.153 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:44:05.153 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:44:05.153 RC4PT 语文作业本九年级语文全册人教版
+00:44:05.153 RC4PT 九年级语文全册人教版
+00:44:05.153 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:44:05.153 RC4PT 2027年英语作业本九年级英语全册人教版
+00:44:05.153 RC4PT 英语作业本
+00:44:05.153 RC4PT 九年级英语全册人教版
+00:44:05.153 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:44:05.153 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:44:05.153 RC4PT 道德与法治作业本
+00:44:05.153 RC4PT 九年级政治全册人教版
+00:44:05.153 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:44:05.153 RC4PT 2026年英语作业本八年级英语上册人教版
+00:44:05.153 RC4PT 英语作业本
+00:44:05.153 RC4PT 八年级英语上册人教版
+00:44:05.153 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:44:05.153 RC4PT 2026年数学作业本六年级数学上册人教版
+00:44:05.153 RC4PT 数学作业本
+00:44:05.153 RC4PT 六年级数学上册人教版
+00:44:05.153 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:44:05.153 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:44:05.153 RC4PT 数学作业本九年级数学全册人教版
+00:44:05.153 RC4PT 九年级数学全册人教版
+00:44:05.153 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:44:05.153 RC4PT 2026年数学作业本八年级数学上册人教版
+00:44:05.153 RC4PT 0
+00:44:05.153 RC4PT 0
+00:44:05.153 RC4PT 0
+00:44:05.156 RC4PT 数学作业本
+00:44:05.156 RC4PT 八年级数学上册人教版
+00:44:05.156 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:44:05.156 RC4PT 听力随身练 上册 第四版
+00:44:05.156 RC4PT 听力随身练 上册 第四版
+00:44:05.156 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:44:05.156 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:44:05.156 RC4PT 数学作业本
+00:44:05.156 RC4PT 九年级数学全册北师大版
+00:44:05.156 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:44:05.156 RC4PT 2026年历史作业本八年级历史上册人教版
+00:44:05.157 RC4PT 历史作业本
+00:44:05.157 RC4PT 八年级历史上册人教版
+00:44:05.157 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:44:05.157 RC4PT 道德与法治作业本
+00:44:05.157 RC4PT 八年级政治上册人教版
+00:44:05.158 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:44:05.158 RC4PT 新视野大学英语读写教程 第四版
+00:44:05.158 RC4PT 新视野
+00:44:05.159 RC4PT 大学英语读写教程 第四版
+00:44:05.160 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:44:05.161 RC4PT 2026年英语作业本七年级英语上册人教版
+00:44:05.161 RC4PT 英语作业本
+00:44:05.161 RC4PT 七年级英语上册人教版
+00:44:05.161 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:44:05.161 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:44:05.161 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:05.161 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:05.161 === PROMO hid membership card view
+00:44:05.162 RC4PT 数学作业本
+00:44:05.162 RC4PT 八年级数学上册北师大版
+00:44:05.162 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:44:05.162 RC4PT 2027年物理作业本九年级物理全册人教版
+00:44:05.162 RC4PT 物理作业本
+00:44:05.162 RC4PT 九年级物理全册人教版
+00:44:05.163 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:44:05.163 RC4PT 2026年历史作业本七年级历史上册人教版
+00:44:05.163 RC4PT 历史作业本
+00:44:05.163 RC4PT 七年级历史上册人教版
+00:44:05.163 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:44:05.164 RC4PT 视听说教程1学生用书
+00:44:05.166 RC4PT 视听说教程1学生用书
+00:44:05.166 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:44:05.166 RC4PT 2027年基础训练九年级化学全册人教版
+00:44:05.166 RC4PT 基础训练
+00:44:05.166 RC4PT 九年级化学全册人教版
+00:44:05.166 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:44:05.166 RC4PT 机械制图习题集 第8版
+00:44:05.166 RC4PT 机械制图习题集 第8版
+00:44:05.166 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:44:05.166 RC4PT 2026年数学作业本七年级数学上册人教版
+00:44:05.166 RC4PT 数学作业本
+00:44:05.166 RC4PT 七年级数学上册人教版
+00:44:05.166 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:44:05.167 RC4PT 机械制图习题集
+00:44:05.167 RC4PT 机械制图习题集
+00:44:05.167 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:44:05.167 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:44:05.167 RC4PT 数学作业本
+00:44:05.167 RC4PT 七年级数学上册北师大版
+00:44:05.168 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:44:05.168 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:44:05.168 RC4PT 道德与法治作业本
+00:44:05.168 RC4PT 七年级政治上册人教版
+00:44:05.168 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:44:05.169 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:44:05.169 RC4PT 全新版
+00:44:05.169 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:44:05.185 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:05.185 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:05.293 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8cff4af01dbd98e1214b8ae4847cc9f9.jpg?imageView2/2/w/170
+00:44:05.294 RC4PT 2026年暑假作业八年级全册通用版江西教育出版社
+00:44:05.294 RC4PT 暑假作业
+00:44:05.294 RC4PT 八年级全册通用版江西教育出版社
+00:44:05.294 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6bdcd4ac22955b36f27998298c917c08.jpg?imageView2/2/w/170
+00:44:05.294 RC4PT 2026年语文作业本八年级语文上册人教版
+00:44:05.294 RC4PT 语文作业本
+00:44:05.294 RC4PT 八年级语文上册人教版
+00:44:05.294 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_620a0558f07e6f5fe410c60bd2532419.jpg?imageView2/2/w/170
+00:44:05.294 RC4PT 2027年化学作业本九年级化学全册人教版
+00:44:05.294 RC4PT 化学作业本
+00:44:05.294 RC4PT 九年级化学全册人教版
+00:44:05.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ce8a2c81592b695433f0e161b63d161d.jpg?imageView2/2/w/170
+00:44:05.297 RC4PT 新视野大学英语读写教程 第四版
+00:44:05.297 RC4PT 新视野
+00:44:05.297 RC4PT 大学英语读写教程 第四版
+00:44:05.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b785cc1701d25aaa4e5fb0142c4297cb.jpg?imageView2/2/w/170
+00:44:05.297 RC4PT 2027年历史作业本九年级历史全册人教版
+00:44:05.297 RC4PT 历史作业本
+00:44:05.297 RC4PT 九年级历史全册人教版
+00:44:05.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f06846aa35373101dd831b249bf359d3.jpg?imageView2/2/w/170
+00:44:05.297 RC4PT 2026年语文作业本七年级语文上册人教版
+00:44:05.297 RC4PT 语文作业本
+00:44:05.297 RC4PT 七年级语文上册人教版
+00:44:05.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_702b5baa73db4332e8f16b6251bafd9b.jpg?imageView2/2/w/170
+00:44:05.297 RC4PT 2027年语文作业本九年级语文全册人教版九年级语文全册人教版
+00:44:05.297 RC4PT 语文作业本九年级语文全册人教版
+00:44:05.297 RC4PT 九年级语文全册人教版
+00:44:05.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_16ba942318fa4dd9fbb315e009cfe2e5.jpg?imageView2/2/w/170
+00:44:05.297 RC4PT 2027年英语作业本九年级英语全册人教版
+00:44:05.297 RC4PT 英语作业本
+00:44:05.297 RC4PT 九年级英语全册人教版
+00:44:05.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_46f2c940c28b914a04f0631eb22aea38.jpg?imageView2/2/w/170
+00:44:05.297 RC4PT 2027年道德与法治作业本九年级政治全册人教版
+00:44:05.297 RC4PT 道德与法治作业本
+00:44:05.297 RC4PT 九年级政治全册人教版
+00:44:05.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7bae3b19219e7ecdf32342ad8d44037a.jpg?imageView2/2/w/170
+00:44:05.297 RC4PT 2026年英语作业本八年级英语上册人教版
+00:44:05.297 RC4PT 英语作业本
+00:44:05.297 RC4PT 八年级英语上册人教版
+00:44:05.297 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b13d3a9f389d5cb13f39af3c4476615f.jpg?imageView2/2/w/170
+00:44:05.302 RC4PT 2026年数学作业本六年级数学上册人教版
+00:44:05.302 RC4PT 数学作业本
+00:44:05.302 RC4PT 六年级数学上册人教版
+00:44:05.302 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_529d917573c887f81e8c3da910764077.jpg?imageView2/2/w/170
+00:44:05.302 RC4PT 2027年数学作业本九年级数学全册人教版九年级数学全册人教版
+00:44:05.302 RC4PT 数学作业本九年级数学全册人教版
+00:44:05.302 RC4PT 九年级数学全册人教版
+00:44:05.302 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_5e3f02c210de905f4c646decc1fb2845.jpg?imageView2/2/w/170
+00:44:05.302 RC4PT 2026年数学作业本八年级数学上册人教版
+00:44:05.302 RC4PT 数学作业本
+00:44:05.302 RC4PT 八年级数学上册人教版
+00:44:05.302 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_b593c87f44638df319558823b0430096.jpg?imageView2/2/w/170
+00:44:05.302 RC4PT 听力随身练 上册 第四版
+00:44:05.302 RC4PT 听力随身练 上册 第四版
+00:44:05.302 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_7ec25f6b37c86b80243972ce0e531999.jpg?imageView2/2/w/170
+00:44:05.302 RC4PT 2027年数学作业本九年级数学全册北师大版
+00:44:05.302 RC4PT 数学作业本
+00:44:05.302 RC4PT 九年级数学全册北师大版
+00:44:05.302 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_a7e1449a939e3796c9c486eae38f8852.jpg?imageView2/2/w/170
+00:44:05.302 RC4PT 2026年历史作业本八年级历史上册人教版
+00:44:05.303 RC4PT 历史作业本
+00:44:05.303 RC4PT 八年级历史上册人教版
+00:44:05.303 RC4PT 2026年道德与法治作业本八年级政治上册人教版
+00:44:05.303 RC4PT 道德与法治作业本
+00:44:05.303 RC4PT 八年级政治上册人教版
+00:44:05.303 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_f349d2fab473ec9167de1e186b39029d.jpg?imageView2/2/w/170
+00:44:05.303 RC4PT 新视野大学英语读写教程 第四版
+00:44:05.304 RC4PT 新视野
+00:44:05.304 RC4PT 大学英语读写教程 第四版
+00:44:05.304 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_009df74b16f81c2611dc1617af19ef33.jpg?imageView2/2/w/170
+00:44:05.304 RC4PT 2026年英语作业本七年级英语上册人教版
+00:44:05.304 RC4PT 英语作业本
+00:44:05.304 RC4PT 七年级英语上册人教版
+00:44:05.304 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_daca718d5699f5cf5d4a3487919b97b7.jpg?imageView2/2/w/170
+00:44:05.306 RC4PT 2026年数学作业本八年级数学上册北师大版
+00:44:05.306 RC4PT 数学作业本
+00:44:05.306 RC4PT 八年级数学上册北师大版
+00:44:05.306 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c310b345b78abc53e388ff771746fb75.jpg?imageView2/2/w/170
+00:44:05.306 RC4PT 2027年物理作业本九年级物理全册人教版
+00:44:05.306 RC4PT 物理作业本
+00:44:05.306 RC4PT 九年级物理全册人教版
+00:44:05.306 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_27ad9458b7c90d83232949e9105d8280.jpg?imageView2/2/w/170
+00:44:05.306 RC4PT 2026年历史作业本七年级历史上册人教版
+00:44:05.306 RC4PT 历史作业本
+00:44:05.306 RC4PT 七年级历史上册人教版
+00:44:05.306 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_ff1e099992a350f5538ae0db91e3dbc9.jpg?imageView2/2/w/170
+00:44:05.307 RC4PT 视听说教程1学生用书
+00:44:05.307 RC4PT 视听说教程1学生用书
+00:44:05.307 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_cc93ba26d22f7f1ecfde43af460a238d.jpg?imageView2/2/w/170
+00:44:05.307 RC4PT 2027年基础训练九年级化学全册人教版
+00:44:05.307 RC4PT 基础训练
+00:44:05.307 RC4PT 九年级化学全册人教版
+00:44:05.307 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d391428332eedc8e13e8be8828d2a791.jpg?imageView2/2/w/170
+00:44:05.307 RC4PT 机械制图习题集 第8版
+00:44:05.307 RC4PT 机械制图习题集 第8版
+00:44:05.307 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6c9f99b7973d27a9da2242731b56a5c6.jpg?imageView2/2/w/170
+00:44:05.307 RC4PT 2026年数学作业本七年级数学上册人教版
+00:44:05.308 RC4PT 数学作业本
+00:44:05.308 RC4PT 七年级数学上册人教版
+00:44:05.308 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_d46ee70a8912e2a3601e77c185dc591b.jpg?imageView2/2/w/170
+00:44:05.308 RC4PT 机械制图习题集
+00:44:05.308 RC4PT 机械制图习题集
+00:44:05.308 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_6ac600cb7747052b1df95a956fc94557.jpg?imageView2/2/w/170
+00:44:05.308 RC4PT 2026年数学作业本七年级数学上册北师大版
+00:44:05.308 RC4PT 数学作业本
+00:44:05.308 RC4PT 七年级数学上册北师大版
+00:44:05.308 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_c000a605af983995ffe32f773f5cd882.jpg?imageView2/2/w/170
+00:44:05.308 RC4PT 2026年道德与法治作业本七年级政治上册人教版
+00:44:05.308 RC4PT 道德与法治作业本
+00:44:05.308 RC4PT 七年级政治上册人教版
+00:44:05.309 RC4PT https://kd-book.cdnjtzy.com/scanimg/scan_8bcc72853a0fa54b7230c14db1d15179.jpg?imageView2/2/w/170
+00:44:05.309 RC4PT 全新版大学进阶英语综合教程 增强版 第二版
+00:44:05.309 RC4PT 全新版
+00:44:05.309 RC4PT 大学进阶英语综合教程 增强版 第二版
+00:44:08.179 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:08.179 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:11.181 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:11.182 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:14.182 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:14.183 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:17.183 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:17.185 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:20.186 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:20.187 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:23.187 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:23.188 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:26.191 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:26.191 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:29.194 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:29.195 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:32.199 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:32.199 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:35.200 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:35.200 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:38.203 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:38.203 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:41.205 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:41.205 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:44.207 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:44.208 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:47.211 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:47.211 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:50.213 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:50.214 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:53.214 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:53.215 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:56.217 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:56.217 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:44:59.218 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:44:59.219 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:02.220 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:02.221 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:05.221 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:05.221 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:08.223 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:08.223 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:11.225 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:11.226 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:14.226 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:14.227 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:17.227 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:17.228 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:20.228 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:20.228 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:23.228 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:23.228 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:26.230 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:26.230 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:29.230 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:29.231 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:32.232 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:32.232 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:35.233 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:35.234 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:38.235 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:38.236 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:45:41.236 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:41.236 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:45:42.058 NAVACT CommonCacheHybridActivity
+00:45:42.086 NAV newSetUp-658c5a8e-hycache.html | https://www.kuaiduizuoye.com/static/hy/app-vue/newSetUp-658c5a8e-hycache.html
+00:45:52.690 SETTINGS embedded -> in-app dialog
+00:45:52.699 === SETTINGS in-app dialog shown (native)
+00:46:19.179 SETTINGS applied recommended config
+00:46:19.276 === HookCore gates hot=50 on=30 off=20
+00:47:05.125 === HookCore start process=com.kuaiduizuoye.scan
+00:47:05.150 === PROMO clean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+00:47:05.150 VEXPLAIN hook h() = true
+00:47:05.150 VEDL ctor hooks=1
+00:47:05.150 === HookCore gates hot=50 on=20 off=30
+00:47:05.150 === HookCore ready in 48ms
+00:47:05.150 === HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+00:47:05.150 === runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=<redacted>/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+00:47:05.150 APPSIGN I/zybnetwork: enableNetworkQualityEstimator: true
+00:47:05.150 APPSIGN I/zybnetwork: cronetEngine is used.
+00:47:05.150 NAVACT InitActivity
+00:47:05.150 APPSIGN I/zybnetwork: onEffectiveConnectionTypeChanged: 5
+00:47:05.150 === KdKit host=7.14.2/1930 sdk=36 baseline=true
+00:47:05.150 blocked ad slot read: di.a.d(501)
+00:47:05.150 SPLASH blocked InitActivity.x
+00:47:05.173 === HookCore gates hot=50 on=30 off=20
+00:47:05.330 VIPTAB hidden
+00:47:05.739 === PROMO hid membership card view
+00:47:05.857 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:05.859 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:05.859 === PROMO hid membership card view
+00:47:06.404 POPWIN seen type=winFlow block=false action=PASS
+00:47:06.510 POPWIN seen type=winVIPBottom block=true action=BLOCK
+00:47:08.860 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:08.861 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:10.049 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+00:47:11.862 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:11.863 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:14.862 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:14.863 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:17.862 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:17.862 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:20.864 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:20.864 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:23.866 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:23.866 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:26.869 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:26.869 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:29.872 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:29.872 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:32.874 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:32.874 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:35.878 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:35.879 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:36.977 === PROMO hid membership card view
+00:47:36.986 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:36.986 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:39.991 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:39.991 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:42.991 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:42.992 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:45.995 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:45.995 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:48.997 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:48.997 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:51.998 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:51.999 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:55.001 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:55.001 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:47:58.004 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:47:58.005 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:48:01.006 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:48:01.007 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:48:04.013 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:48:04.013 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:48:07.013 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:48:07.014 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+00:48:10.013 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:48:10.014 === PROMO hid "新用户特惠 ¥1.9开通会员"
+00:48:22.885 ONBOARD giveup where="dialog AlertDialog" tries=6 decorReady=true
+00:48:22.886 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+00:48:49.817 ONBOARD giveup where="activity PermissionActivity" tries=6 decorReady=true
+00:48:54.911 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+00:53:54.409 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+00:54:33.410 ONBOARD giveup where="dialog AlertDialog" tries=6 decorReady=true
+00:55:22.262 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+00:55:43.205 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+00:55:46.523 ONBOARD giveup where="activity PermissionActivity" tries=6 decorReady=true
+00:57:46.792 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+01:01:14.908 ONBOARD giveup where="dialog AlertDialog" tries=6 decorReady=true
+01:01:56.891 ONBOARD giveup where="activity PermissionActivity" tries=6 decorReady=true
+01:03:08.143 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+01:03:08.347 ONBOARD giveup where="activity MatisseActivity" tries=6 decorReady=true
+01:04:27.669 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+01:05:02.519 ONBOARD giveup where="activity MatisseActivity" tries=6 decorReady=true
+01:06:02.495 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+01:25:37.022 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+01:25:37.022 === PROMO hid "会员专享3900万视频资源 搜一题会一题"
+01:25:39.681 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+01:25:41.725 ONBOARD giveup where="activity MainActivity" tries=6 decorReady=true
+01:25:47.977 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+01:26:35.083 ADBLOCK di.a.j -> false
+01:26:35.083 ADBLOCK di.a.j -> false
+01:26:35.084 blocked ad slot read: di.a.d(24)
+01:26:35.970 ONBOARD giveup where="activity MatisseActivity" tries=6 decorReady=true
+01:26:38.782 ONBOARD giveup where="activity SearchCameraSDKActivity" tries=6 decorReady=true
+01:26:38.979 ONBOARD giveup where="activity PicSearchPortraitLoadingV3Activity" tries=6 decorReady=true
+01:26:39.941 ONBOARD giveup where="activity PicManySearchPortraitResultV3Activity" tries=6 decorReady=true
+01:29:05.915 VEXPLAIN sanitize hasBuy=1 freePercent=1
+01:29:06.039 VEDL url https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_81f2f27410f906003e054fb45681d6d4.m3u8?p=<redacted>
+01:29:06.039 VEDL start https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_81f2f27410f906003e054fb45681d6d4.m3u8?p=<redacted>
+01:29:06.048 === PROMO hid "开通VIP百万视频免费看"
+01:29:06.216 VEDL playlist segments=3 ENDLIST aes=true
+01:29:06.220 VEDL segments=3 (first=3 polls=0)
+01:29:06.265 VEDL key-ok
+01:29:06.968 VEDL progress 1/3
+01:29:07.194 VEXPLAIN gate n(int)
+01:29:07.462 VEDL done 3/3 bytes=965944 aes=true saved=true
+01:29:08.185 VEXPLAIN gate n(int)
+01:29:08.325 VEXPLAIN gate n(int)
+01:29:09.328 VEXPLAIN gate n(int)
+01:29:10.337 VEXPLAIN gate n(int)
+01:29:11.077 ONBOARD giveup where="activity VideoPlayerActivity" tries=6 decorReady=true
+01:29:11.321 VEXPLAIN gate n(int)
