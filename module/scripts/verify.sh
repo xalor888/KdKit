@@ -256,11 +256,12 @@ run_gate "③ 功能表/子选项一致" python3 scripts/check_feature_parity.py
 
 if [ "$SKIP_APK" -eq 0 ]; then
   # 解包树可切换：同一套门禁可分别对旧版回归与新主基线跑。
-  # 默认查**主基线**那棵树（`HostVersion.BASELINE_VERSION_CODE = 1920` ⇒ 7.14.0）；
-  # 内测线 6.24.13/1925 用 `KD_APK_TREE=work/apktool_out_beta_1226`，旧版回归可显式
+  # 默认查**主基线**那棵树（`HostVersion.BASELINE_VERSION_CODE = 1930` ⇒ 7.14.2）；
+  # 上一代 7.14.0/1920 用 `KD_APK_TREE=work/apktool_out_7140`，内测线 6.24.13/1925 用
+  # `KD_APK_TREE=work/apktool_out_beta_1226`（与 7.14.2 同一份 smali），旧版回归可显式
   # `KD_APK_TREE=work/apktool_out_7132`（7.13.2/1910）、`work/apktool_out_7130`（1900）、
   # `work/apktool_out_7120`（1890）或 `work/apktool_out`（1860）。
-  APK_TREE="${KD_APK_TREE:-work/apktool_out_7140}"
+  APK_TREE="${KD_APK_TREE:-work/apktool_out_7142}"
   APK_ABS="$ROOT/$APK_TREE"
   case "$APK_TREE" in /*) APK_ABS="$APK_TREE" ;; esac
   if [ -d "$APK_ABS" ]; then

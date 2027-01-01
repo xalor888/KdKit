@@ -9,12 +9,13 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import android.widget.CompoundButton
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import dev.xalor.kdkit.config.KdConfig
-import dev.xalor.kdkit.config.KdConfigPush
+import dev.xalor.kdkit.config.KdConfigBridge
 import dev.xalor.kdkit.features.FeatureRegistry
 import dev.xalor.kdkit.ui.Group
 import dev.xalor.kdkit.ui.SettingsCopy
@@ -142,15 +143,20 @@ object InAppSettings {
                     isChecked = KdConfig.isOn(f.id, f.defaultOn)
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
                     setPadding(dp(4), dp(2), 0, dp(2))
-                    setOnCheckedChangeListener { _, v ->
-                        runCatching {
-                            setFeature(ctx, f.id, v)
-                            Capture.append("SETTINGS toggle ${f.id}=$v")
-                            KdLog.i("$TAG: ${f.id} -> $v")
-                        }.onFailure {
-                            KdLog.w("$TAG: 写 ${f.id} 失败: ${it.message}")
+                    setOnCheckedChangeListener(object : CompoundButton.OnCheckedChangeListener {
+                        override fun onCheckedChanged(cb: CompoundButton, v: Boolean) {
+                            val ok = runCatching { setFeature(ctx, f.id, v) }.getOrDefault(false)
+                            if (ok) {
+                                Capture.append("SETTINGS toggle ${f.id}=$v")
+                                KdLog.i("$TAG: ${f.id} -> $v")
+                            } else {
+                                KdLog.w("$TAG: 写 ${f.id} 失败，回滚勾选状态")
+                                cb.setOnCheckedChangeListener(null)
+                                cb.isChecked = !v
+                                cb.setOnCheckedChangeListener(this)
+                            }
                         }
-                    }
+                    })
                 }
                 list.addView(cb)
                 // 副标题：说明这个功能干什么
@@ -170,11 +176,12 @@ object InAppSettings {
         return root
     }
 
-    /** 单包模式写开关：宿主 prefs（kdkit_host）+ KdConfig 本机缓存都更新。 */
-    private fun setFeature(ctx: Context, id: String, on: Boolean) {
-        KdConfig.setApp(ctx, id, on)
-        KdConfigPush.setValuesInHost(ctx, mapOf(id to on))
-    }
+    /**
+     * 写一个开关到当前宿主真正读取的配置源：内置模式写当前实例自己的 `kdkit_host`，
+     * 框架模式写 remote prefs。失败返回 false，由调用方回滚勾选状态。
+     */
+    private fun setFeature(ctx: Context, id: String, on: Boolean): Boolean =
+        KdConfigBridge.writeValues(ctx, mapOf(id to on))
 
     /** 一键恢复推荐配置（与独立设置页的「推荐配置」同一集合：非诊断组全开）。 */
     private fun applyRecommended(ctx: Context) {
@@ -182,12 +189,12 @@ object InAppSettings {
             val values = FeatureRegistry.all.associate { f ->
                 f.id to (f.id in SettingsCopy.recommendedOn)
             }
-            for (f in FeatureRegistry.all) {
-                KdConfig.setApp(ctx, f.id, values[f.id] == true)
+            if (KdConfigBridge.writeValues(ctx, values)) {
+                Capture.append("SETTINGS applied recommended config")
+                KdLog.i("$TAG: 已恢复推荐配置")
+            } else {
+                KdLog.w("$TAG: 恢复推荐配置写入失败")
             }
-            KdConfigPush.setValuesInHost(ctx, values)
-            Capture.append("SETTINGS applied recommended config")
-            KdLog.i("$TAG: 已恢复推荐配置")
         }.onFailure { KdLog.w("$TAG: 恢复失败 ${it.message}") }
     }
 

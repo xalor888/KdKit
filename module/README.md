@@ -73,8 +73,9 @@ from this network (see `settings.gradle.kts`).
 
 | 快对版本 | 状态 |
 |---|---|
-| **7.14.0 / 1920** | **主基线**（2026-12-27，第五套 R8 映射，见 [`MIGRATION-7140.md`](MIGRATION-7140.md)） |
-| 6.24.13 / 1925 | 内测兼容（第六套 R8 映射，独立发布线，见 [`MIGRATION-7140.md`](MIGRATION-7140.md)） |
+| **7.14.2 / 1930** | **主基线**（2027-01-01，与 6.24.13/1925 逐字节同一份 smali，复用第六套 R8 映射，见 [`MIGRATION-7142.md`](MIGRATION-7142.md)） |
+| 7.14.0 / 1920 | 兼容（第五套 R8 映射，见 [`MIGRATION-7140.md`](MIGRATION-7140.md)） |
+| 6.24.13 / 1925 | 内测兼容（与 7.14.2 同一份 smali，第六套 R8 映射，见 [`MIGRATION-7142.md`](MIGRATION-7142.md)） |
 | 7.13.2 / 1910、7.13.0 / 1900 | 兼容（第四套 R8 映射，见 [`MIGRATION-7130.md`](MIGRATION-7130.md)） |
 | 7.12.0 / 1890 | 兼容（第三套 R8 映射，见 [`MIGRATION-7120.md`](MIGRATION-7120.md)） |
 | 7.11.2 / 1880 | 兼容（与 7.11.0 同一份 smali，旧主基线，见 [`MIGRATION-7112.md`](MIGRATION-7112.md)） |
@@ -110,6 +111,10 @@ from this network (see `settings.gradle.kts`).
   `XposedServiceHelper` 拿 `XposedService`，再 `getRemotePreferences("kdkit").edit()` 单向镜像
   本地 prefs（含删除远端多余键）。`KdConfig` 本身不得引用 `de.robv.android.xposed.*`，
   也不得引用 `io.github.libxposed.*`，否则 UI 进程会崩。
+  **2.0.6 起** `ConfigMode` 按框架名区分两条通道：LSPatch / Zygisk 是 `EMBEDDED_LOCAL`
+  （没有守护进程，设置入口固定走宿主内 `InAppSettings`，写当前宿主实例自己的
+  `kdkit_host`；双开 / 应用分身数据独立时各写各的），LSPosed / Vector 是
+  `FRAMEWORK_REMOTE`（独立设置应用或内置页都写框架 remote prefs）。
 * **热开关.** `BaseFeature.hot = true` 的功能**始终安装**钩子，回调在调用点用
   `KdConfig.isOn(...)` 判定（带 2 秒 TTL 缓存）⇒ 改开关 1–2 秒生效，不必重启宿主。
   冷开关（`hot = false`）保持"关闭就不装"的旧语义，只用于安装本身不可逆的功能。
@@ -199,7 +204,7 @@ from this network (see `settings.gradle.kts`).
 | `config_receiver` | 接收设置应用推送 | 宿主 | 开 | 内置模式（免 root）下，设置应用把开关塞进 Intent 拉起宿主，钩 `Activity.onCreate`/`onNewIntent` 落盘并移除该 extra | 是 | — |
 | `ime_focus_fix` | 验证输入 | 宿主 | 开 | H5 身份验证页弹键盘时不再 `decorView.requestFocus()` 抢走输入框焦点；恢复 input 文本选择并在点击后主动 focus（不改值、不提交） | 是 | — |
 | `watermark_off` | 去水印（客户端开关） | 宿主 | 关 | 代用户打开 App 自带的「去除水印」（钩 `cu/l` 构造器置字段 `r`，`ext` 里带 `"2"`）；服务端计次/鉴权不变 | 是 | `watermark_off_writing` `watermark_off_entity` |
-| `settings_entry` | 设置页 KdKit 入口 | 宿主 | 开 | 在快对「设置」页注入一行「KdKit 模块设置」（`zyb://app-vue/page/newSetUp` 是 Vue H5 页，`WebInjector` provider 注入 DOM）；点击走 `kdkit://open-settings`，由 `com.zuoyebang.common.web.WebViewClient.shouldOverrideUrlLoading` 消费并启动模块设置页 | 否 | — |
+| `settings_entry` | 设置页 KdKit 入口 | 宿主 | 开 | 在快对「设置」页注入一行「KdKit 模块设置」（`zyb://app-vue/page/newSetUp` 是 Vue H5 页，`WebInjector` provider 注入 DOM）；点击走 JS 桥 `kdkitNative.openSettings()`，内置模式（LSPatch / Zygisk）固定弹宿主内设置页，框架模式才启动独立设置应用（未装回退内置页） | 否 | — |
 | `push_guard` | 百度推送死锁防护 | 宿主 | 开 | 拦住百度推送 `onReceive` 与主线程互锁，返回时不再卡死；冷开关，需重启宿主 |  | — |
 
 

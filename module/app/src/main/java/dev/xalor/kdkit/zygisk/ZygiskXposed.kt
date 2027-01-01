@@ -87,9 +87,9 @@ internal object ZygiskXposed : XposedInterface {
 
     override fun getFrameworkName(): String = "KdKit Zygisk"
 
-    override fun getFrameworkVersion(): String = "2.0.4"
+    override fun getFrameworkVersion(): String = "2.0.6"
 
-    override fun getFrameworkVersionCode(): Long = 2_000_004L
+    override fun getFrameworkVersionCode(): Long = 2_000_006L
 
     override fun getFrameworkProperties(): Long = 0L
 

@@ -27,15 +27,34 @@ class SinglePackagePersistence(unittest.TestCase):
 
     def test_inapp_toggle_persists_to_host_prefs(self):
         text = read('features/host/InAppSettings.kt')
-        self.assertIn('KdConfigPush.setValuesInHost(ctx, mapOf(id to on))', text)
+        # 2.0.6：内置页不再直接写某一个通道，而是统一走 KdConfigBridge.writeValues；
+        # 内置模式由它落到 KdConfigPush.setValuesInHost（写当前宿主实例的 kdkit_host）。
+        self.assertIn('KdConfigBridge.writeValues(ctx, mapOf(id to on))', text)
         self.assertIn('setFeature(ctx, f.id, v)', text)
         # 旧实现直接 KdConfig.setApp 写 kdkit 文件，不是冷启动读的 kdkit_host
         self.assertNotIn('                            KdConfig.setApp(ctx, f.id, v)', text)
+        bridge = read('config/KdConfigBridge.kt')
+        self.assertIn('KdConfigPush.setValuesInHost(ctx, values) == values.size', bridge)
 
     def test_inapp_recommended_uses_recommended_set_and_persists(self):
         text = read('features/host/InAppSettings.kt')
         self.assertIn('f.id in SettingsCopy.recommendedOn', text)
-        self.assertIn('KdConfigPush.setValuesInHost(ctx, values)', text)
+        self.assertIn('KdConfigBridge.writeValues(ctx, values)', text)
+
+    def test_embedded_mode_forces_inapp_entry_not_standalone(self):
+        """2.0.6：LSPatch/Zygisk 无框架通道，设置入口必须先走宿主内设置页，
+        不能因独立 KdKit 应用已安装而跳过去（数据独立双开时独立应用对当前实例无效）。"""
+        entry = read('features/host/SettingsEntry.kt')
+        open_from = entry.split('private fun openFrom', 1)[1].split('// **先查模块包在不在**', 1)[0]
+        self.assertIn('KdConfigBridge.isEmbeddedLocal()', open_from)
+        self.assertIn('InAppSettings.showFrom(ctx)', open_from)
+        mode = read('config/ConfigMode.kt')
+        self.assertIn('lower.contains("lspatch")', mode)
+        self.assertIn('lower.contains("kdkit zygisk")', mode)
+        self.assertIn('ConfigChannel.EMBEDDED_LOCAL', mode)
+        bridge = read('config/KdConfigBridge.kt')
+        self.assertIn('ConfigMode.channelFor(framework)', bridge)
+        self.assertIn('config channel=EMBEDDED_LOCAL', bridge)
 
     def test_set_values_in_host_writes_host_prefs_and_notifies(self):
         text = read('config/KdConfigPush.kt')

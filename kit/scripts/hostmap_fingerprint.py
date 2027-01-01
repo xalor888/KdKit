@@ -177,7 +177,8 @@ def side_for(version):
         return 'SEVEN130'
     if v == 1920:
         return 'SEVEN140'
-    if v == 1925:
+    # 1930（7.14.2）与 1925（6.24.13）逐字节同一份 smali，同一侧。
+    if v in (1925, 1930):
         return 'BETA62413'
     return 'LEGACY'
 

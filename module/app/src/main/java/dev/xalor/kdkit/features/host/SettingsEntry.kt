@@ -11,6 +11,7 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.config.KdConfig
+import dev.xalor.kdkit.config.KdConfigBridge
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
 import dev.xalor.kdkit.features.web.WebInjector
@@ -136,10 +137,24 @@ object SettingsEntry : SwitchFeature(
 
     // ── 原生侧：打开模块设置页 ────────────────────────────────────────────────
 
-    /** 真正打开设置（独立应用优先，没装才回退内置对话框）。可从任意线程/任意入口调用。 */
+    /**
+     * 真正打开设置。可从任意线程/任意入口调用。
+     *
+     *  * 免 root / 内置注入模式（LSPatch、Zygisk）：**固定**宿主内内置设置页，永远不跳独立
+     *    KdKit 应用 —— 独立应用在双开/应用分身「数据独立」时拉起的不是当前宿主实例，
+     *    拨开关对当前宿主毫无作用（2.0.4 真机反馈）。
+     *  * 框架模式（LSPosed / Vector）：独立设置应用已安装就跳它；没有才回退内置页，
+     *    内置页写框架 remote prefs（见 [KdConfigBridge.writeValues]）。
+     */
     private fun openFrom(ctx: Context) {
         // 一行同时绑了 pointerdown + click；两层 WebViewClient 也可能各回调一次。
         if (!RateLimit.every("settings_entry_open", 800)) return
+        if (KdConfigBridge.isEmbeddedLocal()) {
+            KdLog.i("SettingsEntry: embedded config channel -> in-app settings")
+            Capture.append("SETTINGS embedded -> in-app dialog")
+            if (InAppSettings.showFrom(ctx)) return
+            KdLog.w("SettingsEntry: in-app dialog unavailable; trying standalone as last resort")
+        }
         // **先查模块包在不在**。
         //
         // 实测（LSPatch 内嵌、只装了快对一个包）：`setClassName` 到不存在的包，

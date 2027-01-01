@@ -6,9 +6,9 @@ KdKit 有三条部署路径，按"你能提供什么环境"选一条就行：
 |---|---|---|
 | 有 root（Magisk） | **Vector / LSPosed** | 全部 54 个功能 |
 | 没有 root | **LSPatch 内嵌** | 全部 54 个功能 |
-| 有 root，不想装 LSPosed | **Zygisk 模块** | 目前只有视频讲解门禁 |
+| 有 root，不想装 LSPosed | **Zygisk 模块** | 全部 54 个功能（2.0.5 起） |
 
-前两条是主力，第三条是实验性的。下面逐个说清楚怎么装、怎么验证、出问题怎么查。
+前两条是主力；第三条 2.0.5 起也已可用并随 Release 发布。下面逐个说清楚怎么装、怎么验证、出问题怎么查。
 
 ---
 
@@ -138,8 +138,10 @@ adb install -r out/com.kuaiduizuoye.scan-7.13.2-487-lspatched.apk
 
 **不需要装第二个 APK**。内置设置页是模块自己在宿主进程里画的。
 
-> 如果你另外装了 KdKit 的独立设置应用，点那一行走的是它（界面更完整，
-> 有图标、详情页、引擎切换）。两条路都通，装不装第二个包都能改开关。
+> **免 root（内置注入）模式下永远走宿主内设置页。** 即使另外装了独立 KdKit 设置应用，
+> 这里也不会跳过去 —— 双开 / 应用分身开启「数据独立」时，独立应用拉起的是另一个快对实例，
+> 拨开关对当前实例毫无作用（2.0.4 的实测反馈）。独立设置应用只用于 LSPosed / Vector 的
+> 框架远程配置通道；框架模式没有独立应用时，内置设置页直接写框架 remote prefs。
 
 **关键一步：迁移登录态。** 不迁的话拍题结果页会一直停在
 「登录提醒 — 当前处于未登录状态」，连答案都出不来。
@@ -181,20 +183,23 @@ HookCore audit: ready 52/52 features, hooks 194 ok / 0 failed / 0 skipped
 
 ### 配置怎么同步
 
-内嵌模式没有框架守护进程，`getRemotePreferences()` 返回空表。KdKit 走的是
-**Intent 下行**：
+内嵌模式（LSPatch / Zygisk）没有框架守护进程，`getRemotePreferences()` 返回空表，
+模块把它们判为 `EMBEDDED_LOCAL`：
 
-1. 你在设置应用拨开关
-2. 设置应用把配置打包成 JSON，塞进 `Intent` extra `kdkit_config`，拉起快对
-3. 快对侧 `ConfigReceiver` 读到 extra → 写内存 + 落 `SharedPreferences("kdkit_host")`
-4. 下次冷启动，后台线程从 `kdkit_host` 补读
+1. 在快对「我的 → 设置 → KdKit 模块设置」点开宿主内内置设置页
+2. 拨开关 → `KdConfigBridge.writeValues` 直接写**当前宿主实例**的
+   `SharedPreferences("kdkit_host")`，并同步内存 reader
+3. 热开关 1~2 秒生效；冷开关下次冷启动由后台线程从这份 `kdkit_host` 补读
+
+双开 / 应用分身「数据独立」时每个实例有自己的数据目录，内置设置页写在哪个实例里就只影响哪个实例。
+独立设置应用（若另外安装）的 Intent 推送通道 `ConfigReceiver` / `KdConfigPush.push` 仍保留，
+用于旧版本兼容 / 手动推送；**2.0.6 起内置模式的设置入口不再跳独立应用**。
 
 日志链路：
 
 ```
-[KdKit] pushed 1 keys to host
-[KdKit] config applied from push: 1 key(s)
-[KdKit] ConfigReceiver: applied 1 key(s) from settings app
+[KdKit] config channel=EMBEDDED_LOCAL (framework=LSPatch 1.2)
+[KdKit] host config set: 1 key(s)
 [KdKit] config loaded from host prefs: 54 key(s)
 ```
 

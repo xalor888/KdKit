@@ -1,0 +1,684 @@
+01-02 00:28:56.571  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] module loaded (api=102, framework=LSPatch 1.2)
+01-02 00:28:56.571  5984  5984 I KdKit   : module loaded (api=102, framework=LSPatch 1.2)
+01-02 00:28:56.723  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] injected: pkg=com.kuaiduizuoye.scan first=true
+01-02 00:28:56.723  5984  5984 I KdKit   : injected: pkg=com.kuaiduizuoye.scan first=true
+01-02 00:28:56.727  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] W: HostVersion: no context yet, retrying on a background thread
+01-02 00:28:56.727  5984  5984 I KdKit   : W: HostVersion: no context yet, retrying on a background thread
+01-02 00:28:56.733  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] HostMap fp side=BETA62413 ok=41 mismatch=0 missing=0
+01-02 00:28:56.733  5984  5984 I KdKit   : HostMap fp side=BETA62413 ok=41 mismatch=0 missing=0
+01-02 00:28:56.739  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] [KdKit] config channel=EMBEDDED_LOCAL (framework=LSPatch)
+01-02 00:28:56.739  5984  5984 I KdKit   : [KdKit] config channel=EMBEDDED_LOCAL (framework=LSPatch)
+01-02 00:28:56.740  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] CaptureSettings: capture_max=4MB line=4KB log_level=2
+01-02 00:28:56.740  5984  5984 I KdKit   : CaptureSettings: capture_max=4MB line=4KB log_level=2
+01-02 00:28:56.740  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore start: process=com.kuaiduizuoye.scan classLoader=dalvik.system.PathClassLoader[DexPathList[[zip file "/data/user/0/com.kuaiduizuoye.scan/cache/lspatch/origin/2734050611.apk"],nativeLibraryDirectories=[/data/app/~~c13cPw00olbSQb7nRFbKHQ==/com.kuaiduizuoye.scan-luUlfyXWO0GwjYRJgOVmgw==/lib/arm64, /data/user/0/com.kuaiduizuoye.scan/cache/lspatch/origin/2734050611.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]]
+01-02 00:28:56.740  5984  5984 I KdKit   : HookCore start: process=com.kuaiduizuoye.scan classLoader=dalvik.system.PathClassLoader[DexPathList[[zip file "/data/user/0/com.kuaiduizuoye.scan/cache/lspatch/origin/2734050611.apk"],nativeLibraryDirectories=[/data/app/~~c13cPw00olbSQb7nRFbKHQ==/com.kuaiduizuoye.scan-luUlfyXWO0GwjYRJgOVmgw==/lib/arm64, /data/user/0/com.kuaiduizuoye.scan/cache/lspatch/origin/2734050611.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]]
+01-02 00:28:56.740  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] HostMap side=BETA62413 table=a0fe83f60920 host=?/-1 ads.splash=gg.a,ads.slot=tf.f,ads.popup.showArg=xj.a,crypto=ep.f,vexplain.rewardGate=x30.a,vexplain.rewardIface=x30.b,host.popwin=xj.f,host.updateModel=com.kuaiduizuoye.scan.utils.UpdateChecker,host.parentmode=dm.b,host.pagehelper=iv.f,host.pagehelper.cb=iv.f$e,host.bodyClass=pk.a,host.antidetect=gg.g,host.vipGate=sp.a,host.scanPage=hy.l,fastad.initArg=vc.a,ads.mainBanner=com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView,ads.feed.container=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView,ads.feed.image=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView,ads.popup.dialog=com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog,vip.payDialog=com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog,vip.membershipCard=com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView,vip.tabConfig=com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig,vip.titleTab=com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView,vip.statusAction=com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction,pay.fetchInfos=com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction,vip.limitModel=com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel,host.bookPicturePage=com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity,mine.mallBanner=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter,book.hdPrivilege=ah.s,book.zoomConst=jp.c,policy.linkSpan=ff.h,policy.summary=ff.m,hybrid.cachePage=com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity,mine.mallBannerVh=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder,book.touchImage=com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView,ads.floatWindow=kf.u0,mine.aiFragment=com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment,book.answerAdapter=com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter,home.customTextView=com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView,vip.questionPrivilege=com.kuaiduizuoye.scan.vip.components.question.VipPrivilege
+01-02 00:28:56.740  5984  5984 I KdKit   : HostMap side=BETA62413 table=a0fe83f60920 host=?/-1 ads.splash=gg.a,ads.slot=tf.f,ads.popup.showArg=xj.a,crypto=ep.f,vexplain.rewardGate=x30.a,vexplain.rewardIface=x30.b,host.popwin=xj.f,host.updateModel=com.kuaiduizuoye.scan.utils.UpdateChecker,host.parentmode=dm.b,host.pagehelper=iv.f,host.pagehelper.cb=iv.f$e,host.bodyClass=pk.a,host.antidetect=gg.g,host.vipGate=sp.a,host.scanPage=hy.l,fastad.initArg=vc.a,ads.mainBanner=com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView,ads.feed.container=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView,ads.feed.image=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView,ads.popup.dialog=com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog,vip.payDialog=com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog,vip.membershipCard=com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView,vip.tabConfig=com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig,vip.titleTab=com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView,vip.statusAction=com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction,pay.fetchInfos=com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction,vip.limitModel=com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel,host.bookPicturePage=com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity,mine.mallBanner=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter,book.hdPrivilege=ah.s,book.zoomConst=jp.c,policy.linkSpan=ff.h,policy.summary=ff.m,hybrid.cachePage=com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity,mine.mallBannerVh=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder,book.touchImage=com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView,ads.floatWindow=kf.u0,mine.aiFragment=com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment,book.answerAdapter=com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter,home.customTextView=com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView,vip.questionPrivilege=com.kuaiduizuoye.scan.vip.components.question.VipPrivilege
+01-02 00:28:56.740  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.f (from di.a) [gate=ad_probe]
+01-02 00:28:56.740  5984  5984 I KdKit   : hooked tf.f.f (from di.a) [gate=ad_probe]
+01-02 00:28:56.741  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.h (from di.a) [gate=ad_probe]
+01-02 00:28:56.741  5984  5984 I KdKit   : hooked tf.f.h (from di.a) [gate=ad_probe]
+01-02 00:28:56.741  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.j (from di.a) [gate=ad_probe]
+01-02 00:28:56.741  5984  5984 I KdKit   : hooked tf.f.j (from di.a) [gate=ad_probe]
+01-02 00:28:56.741  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.l (from di.a) [gate=ad_probe]
+01-02 00:28:56.741  5984  5984 I KdKit   : hooked tf.f.l (from di.a) [gate=ad_probe]
+01-02 00:28:56.741  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.m (from di.a) [gate=ad_probe]
+01-02 00:28:56.741  5984  5984 I KdKit   : hooked tf.f.m (from di.a) [gate=ad_probe]
+01-02 00:28:56.741  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] AdSlotProbe installed (5 hooks, observe-only)
+01-02 00:28:56.741  5984  5984 I KdKit   : AdSlotProbe installed (5 hooks, observe-only)
+01-02 00:28:56.742  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: ad_probe (hooks 5 ok / 0 failed, hot)
+01-02 00:28:56.742  5984  5984 I KdKit   : feature on: ad_probe (hooks 5 ok / 0 failed, hot)
+01-02 00:28:56.743  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.f (from di.a) [gate=rm_adconfig]
+01-02 00:28:56.743  5984  5984 I KdKit   : hooked tf.f.f (from di.a) [gate=rm_adconfig]
+01-02 00:28:56.743  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.h (from di.a) [gate=rm_adconfig]
+01-02 00:28:56.743  5984  5984 I KdKit   : hooked tf.f.h (from di.a) [gate=rm_adconfig]
+01-02 00:28:56.743  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.j (from di.a) [gate=rm_adconfig]
+01-02 00:28:56.743  5984  5984 I KdKit   : hooked tf.f.j (from di.a) [gate=rm_adconfig]
+01-02 00:28:56.743  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.l (from di.a) [gate=rm_adconfig]
+01-02 00:28:56.743  5984  5984 I KdKit   : hooked tf.f.l (from di.a) [gate=rm_adconfig]
+01-02 00:28:56.743  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.m (from di.a) [gate=rm_adconfig]
+01-02 00:28:56.743  5984  5984 I KdKit   : hooked tf.f.m (from di.a) [gate=rm_adconfig]
+01-02 00:28:56.743  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveAdSlotConfig installed (5 hooks)
+01-02 00:28:56.743  5984  5984 I KdKit   : RemoveAdSlotConfig installed (5 hooks)
+01-02 00:28:56.743  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_adconfig (hooks 5 ok / 0 failed, hot)
+01-02 00:28:56.743  5984  5984 I KdKit   : feature on: rm_adconfig (hooks 5 ok / 0 failed, hot)
+01-02 00:28:56.743  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked gg.a.j (from dj.a) [gate=rm_splash]
+01-02 00:28:56.743  5984  5984 I KdKit   : hooked gg.a.j (from dj.a) [gate=rm_splash]
+01-02 00:28:56.744  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked gg.a.k (from dj.a) [gate=rm_splash]
+01-02 00:28:56.744  5984  5984 I KdKit   : hooked gg.a.k (from dj.a) [gate=rm_splash]
+01-02 00:28:56.744  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked gg.a.g (from dj.a) [gate=rm_splash]
+01-02 00:28:56.744  5984  5984 I KdKit   : hooked gg.a.g (from dj.a) [gate=rm_splash]
+01-02 00:28:56.744  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.init.InitActivity.x [gate=rm_splash]
+01-02 00:28:56.744  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.init.InitActivity.x [gate=rm_splash]
+01-02 00:28:56.744  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveSplashAd installed (4 hooks)
+01-02 00:28:56.744  5984  5984 I KdKit   : RemoveSplashAd installed (4 hooks)
+01-02 00:28:56.744  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_splash (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.744  5984  5984 I KdKit   : feature on: rm_splash (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.744  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.initData [gate=rm_tab_ad]
+01-02 00:28:56.744  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.initData [gate=rm_tab_ad]
+01-02 00:28:56.744  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.isInitDataSuccess [gate=rm_tab_ad]
+01-02 00:28:56.744  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.isInitDataSuccess [gate=rm_tab_ad]
+01-02 00:28:56.744  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.initData [gate=rm_tab_ad]
+01-02 00:28:56.744  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.initData [gate=rm_tab_ad]
+01-02 00:28:56.745  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.isDataNullOrEmpty [gate=rm_tab_ad]
+01-02 00:28:56.745  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.isDataNullOrEmpty [gate=rm_tab_ad]
+01-02 00:28:56.745  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveTabAd installed (4 hooks)
+01-02 00:28:56.745  5984  5984 I KdKit   : RemoveTabAd installed (4 hooks)
+01-02 00:28:56.745  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_tab_ad (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.745  5984  5984 I KdKit   : feature on: rm_tab_ad (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.745  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.show (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+01-02 00:28:56.745  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.show (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+01-02 00:28:56.745  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.showOrHideAdvertise (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+01-02 00:28:56.745  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.showOrHideAdvertise (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+01-02 00:28:56.745  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked kf.u0.g (from hh.x0) [gate=rm_main_banner]
+01-02 00:28:56.745  5984  5984 I KdKit   : hooked kf.u0.g (from hh.x0) [gate=rm_main_banner]
+01-02 00:28:56.745  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked kf.u0.h (from hh.x0) [gate=rm_main_banner]
+01-02 00:28:56.745  5984  5984 I KdKit   : hooked kf.u0.h (from hh.x0) [gate=rm_main_banner]
+01-02 00:28:56.745  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveMainBannerAd installed (4 hooks)
+01-02 00:28:56.745  5984  5984 I KdKit   : RemoveMainBannerAd installed (4 hooks)
+01-02 00:28:56.745  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_main_banner (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.745  5984  5984 I KdKit   : feature on: rm_main_banner (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.746  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog.g (from com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog) [gate=rm_popup]
+01-02 00:28:56.746  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog.g (from com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog) [gate=rm_popup]
+01-02 00:28:56.746  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.FloatAdView.showFloatAdView [gate=rm_popup]
+01-02 00:28:56.746  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.component.FloatAdView.showFloatAdView [gate=rm_popup]
+01-02 00:28:56.746  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemovePopupAd installed (2 hooks)
+01-02 00:28:56.746  5984  5984 I KdKit   : RemovePopupAd installed (2 hooks)
+01-02 00:28:56.746  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_popup (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.746  5984  5984 I KdKit   : feature on: rm_popup (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.746  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView.setAdData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView) [gate=rm_feed_ad]
+01-02 00:28:56.746  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView.setAdData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView) [gate=rm_feed_ad]
+01-02 00:28:56.746  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView.showData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView) [gate=rm_feed_ad]
+01-02 00:28:56.746  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView.showData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView) [gate=rm_feed_ad]
+01-02 00:28:56.746  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveFeedAd installed (2 hooks)
+01-02 00:28:56.746  5984  5984 I KdKit   : RemoveFeedAd installed (2 hooks)
+01-02 00:28:56.746  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_feed_ad (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.746  5984  5984 I KdKit   : feature on: rm_feed_ad (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.746  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] PromoClean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+01-02 00:28:56.746  5984  5984 I KdKit   : PromoClean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+01-02 00:28:56.747  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled [gate=promo_clean]
+01-02 00:28:56.747  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled [gate=promo_clean]
+01-02 00:28:56.747  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] PromoClean installed (1 hooks)
+01-02 00:28:56.747  5984  5984 I KdKit   : PromoClean installed (1 hooks)
+01-02 00:28:56.747  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: promo_clean (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.747  5984  5984 I KdKit   : feature on: promo_clean (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.747  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.csj.FastAdCsjManager.initCsjSDK [gate=block_ad_sdk]
+01-02 00:28:56.747  5984  5984 I KdKit   : hooked com.fastad.csj.FastAdCsjManager.initCsjSDK [gate=block_ad_sdk]
+01-02 00:28:56.747  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.ylh.FastAdYlhManager.initYlhSDK [gate=block_ad_sdk]
+01-02 00:28:56.747  5984  5984 I KdKit   : hooked com.fastad.ylh.FastAdYlhManager.initYlhSDK [gate=block_ad_sdk]
+01-02 00:28:56.747  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.ks.FastAdKsManager.initKsSdk [gate=block_ad_sdk]
+01-02 00:28:56.747  5984  5984 I KdKit   : hooked com.fastad.ks.FastAdKsManager.initKsSdk [gate=block_ad_sdk]
+01-02 00:28:56.748  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.baidu.FastAdBDManager.initBaiduSDK [gate=block_ad_sdk]
+01-02 00:28:56.748  5984  5984 I KdKit   : hooked com.fastad.baidu.FastAdBDManager.initBaiduSDK [gate=block_ad_sdk]
+01-02 00:28:56.748  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] BlockAdSdk installed (4 hooks)
+01-02 00:28:56.748  5984  5984 I KdKit   : BlockAdSdk installed (4 hooks)
+01-02 00:28:56.748  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: block_ad_sdk (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.748  5984  5984 I KdKit   : feature on: block_ad_sdk (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.748  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] PkAssist registered (webs will be injected by WebInjector)
+01-02 00:28:56.748  5984  5984 I KdKit   : PkAssist registered (webs will be injected by WebInjector)
+01-02 00:28:56.748  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: pk_assist (hooks 0 ok / 0 failed, hot)
+01-02 00:28:56.748  5984  5984 I KdKit   : feature on: pk_assist (hooks 0 ok / 0 failed, hot)
+01-02 00:28:56.749  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] SignObserver installed (14 hooks, capture via Capture)
+01-02 00:28:56.749  5984  5984 I KdKit   : SignObserver installed (14 hooks, capture via Capture)
+01-02 00:28:56.749  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: sign_observer (hooks 14 ok / 0 failed, hot)
+01-02 00:28:56.749  5984  5984 I KdKit   : feature on: sign_observer (hooks 14 ok / 0 failed, hot)
+01-02 00:28:56.749  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] NativeProbe installed (1 hooks)
+01-02 00:28:56.749  5984  5984 I KdKit   : NativeProbe installed (1 hooks)
+01-02 00:28:56.749  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: native_probe (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.749  5984  5984 I KdKit   : feature on: native_probe (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.750  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] LogSink ready (hooks=15)
+01-02 00:28:56.750  5984  5984 I KdKit   : LogSink ready (hooks=15)
+01-02 00:28:56.750  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: log_sink (hooks 6 ok / 0 failed, hot)
+01-02 00:28:56.750  5984  5984 I KdKit   : feature on: log_sink (hooks 6 ok / 0 failed, hot)
+01-02 00:28:56.751  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.os.Debug.isDebuggerConnected [gate=anti_detect]
+01-02 00:28:56.751  5984  5984 I KdKit   : hooked android.os.Debug.isDebuggerConnected [gate=anti_detect]
+01-02 00:28:56.751  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked gg.g.d (from dj.f) [gate=anti_detect]
+01-02 00:28:56.751  5984  5984 I KdKit   : hooked gg.g.d (from dj.f) [gate=anti_detect]
+01-02 00:28:56.751  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked gg.g.c (from dj.f) [gate=anti_detect]
+01-02 00:28:56.751  5984  5984 I KdKit   : hooked gg.g.c (from dj.f) [gate=anti_detect]
+01-02 00:28:56.754  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+01-02 00:28:56.754  5984  5984 I KdKit   : hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+01-02 00:28:56.754  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+01-02 00:28:56.754  5984  5984 I KdKit   : hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+01-02 00:28:56.755  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+01-02 00:28:56.755  5984  5984 I KdKit   : hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+01-02 00:28:56.755  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+01-02 00:28:56.755  5984  5984 I KdKit   : hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+01-02 00:28:56.756  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect vectors: pkg=12 file=16 exec=7 maps=6 prop=3 class=5
+01-02 00:28:56.756  5984  5984 I KdKit   : AntiDetect vectors: pkg=12 file=16 exec=7 maps=6 prop=3 class=5
+01-02 00:28:56.756  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect installed (52 direct hooks + 1 bridge)
+01-02 00:28:56.756  5984  5984 I KdKit   : AntiDetect installed (52 direct hooks + 1 bridge)
+01-02 00:28:56.756  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: host watchdog = mg.g (AntiDebugThread, TracerPid via mg.g.d)
+01-02 00:28:56.756  5984  5984 I KdKit   : AntiDetect: host watchdog = mg.g (AntiDebugThread, TracerPid via mg.g.d)
+01-02 00:28:56.756  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: anti_detect (hooks 33 ok / 0 failed, hot)
+01-02 00:28:56.756  5984  5984 I KdKit   : feature on: anti_detect (hooks 33 ok / 0 failed, hot)
+01-02 00:28:56.757  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.E3 (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=allow_screenshot]
+01-02 00:28:56.757  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.E3 (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=allow_screenshot]
+01-02 00:28:56.757  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.M1 [gate=allow_screenshot]
+01-02 00:28:56.757  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.M1 [gate=allow_screenshot]
+01-02 00:28:56.758  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.Window.setFlags [gate=allow_screenshot]
+01-02 00:28:56.758  5984  5984 I KdKit   : hooked android.view.Window.setFlags [gate=allow_screenshot]
+01-02 00:28:56.758  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.Window.addFlags [gate=allow_screenshot]
+01-02 00:28:56.758  5984  5984 I KdKit   : hooked android.view.Window.addFlags [gate=allow_screenshot]
+01-02 00:28:56.758  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] AllowScreenshot installed (4 hooks)
+01-02 00:28:56.758  5984  5984 I KdKit   : AllowScreenshot installed (4 hooks)
+01-02 00:28:56.758  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: allow_screenshot (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.758  5984  5984 I KdKit   : feature on: allow_screenshot (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.758  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ah.s.c (from qi.p0) [gate=book_hd_unlock]
+01-02 00:28:56.758  5984  5984 I KdKit   : hooked ah.s.c (from qi.p0) [gate=book_hd_unlock]
+01-02 00:28:56.759  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ah.s.f (from qi.p0) [gate=book_hd_unlock]
+01-02 00:28:56.759  5984  5984 I KdKit   : hooked ah.s.f (from qi.p0) [gate=book_hd_unlock]
+01-02 00:28:56.759  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] BookHdUnlock installed (2 hooks, side=BETA62413)
+01-02 00:28:56.759  5984  5984 I KdKit   : BookHdUnlock installed (2 hooks, side=BETA62413)
+01-02 00:28:56.759  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: book_hd_unlock (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.759  5984  5984 I KdKit   : feature on: book_hd_unlock (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.759  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+01-02 00:28:56.759  5984  5984 I KdKit   : hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+01-02 00:28:56.759  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+01-02 00:28:56.759  5984  5984 I KdKit   : hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+01-02 00:28:56.759  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] BookZoomUnlock installed (2 hooks)
+01-02 00:28:56.759  5984  5984 I KdKit   : BookZoomUnlock installed (2 hooks)
+01-02 00:28:56.759  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: book_zoom_unlock (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.759  5984  5984 I KdKit   : feature on: book_zoom_unlock (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.759  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onResume (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+01-02 00:28:56.759  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onResume (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+01-02 00:28:56.760  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onCreate (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+01-02 00:28:56.760  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onCreate (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+01-02 00:28:56.760  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter.f (from com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter) [gate=book_download]
+01-02 00:28:56.760  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter.f (from com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter) [gate=book_download]
+01-02 00:28:56.760  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] BookDownload installed (3 hooks)
+01-02 00:28:56.760  5984  5984 I KdKit   : BookDownload installed (3 hooks)
+01-02 00:28:56.760  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: book_download (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.760  5984  5984 I KdKit   : feature on: book_download (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.760  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ff.h.onClick (from tg.f) [gate=policy_link_open]
+01-02 00:28:56.760  5984  5984 I KdKit   : hooked ff.h.onClick (from tg.f) [gate=policy_link_open]
+01-02 00:28:56.760  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] PolicyLinkOpen installed (1 hook)
+01-02 00:28:56.760  5984  5984 I KdKit   : PolicyLinkOpen installed (1 hook)
+01-02 00:28:56.760  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: policy_link_open (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.760  5984  5984 I KdKit   : feature on: policy_link_open (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.761  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipOnboarding installed (2 hooks)
+01-02 00:28:56.761  5984  5984 I KdKit   : SkipOnboarding installed (2 hooks)
+01-02 00:28:56.761  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_onboarding (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.761  5984  5984 I KdKit   : feature on: skip_onboarding (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.761  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.hybrid.safe.SafeUrlCheckerConfig.isEnable [gate=skip_url_check]
+01-02 00:28:56.761  5984  5984 I KdKit   : hooked com.zuoyebang.hybrid.safe.SafeUrlCheckerConfig.isEnable [gate=skip_url_check]
+01-02 00:28:56.762  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.hybrid.safe.WebViewSafeUrlChecker.isBlocked [gate=skip_url_check]
+01-02 00:28:56.762  5984  5984 I KdKit   : hooked com.zuoyebang.hybrid.safe.WebViewSafeUrlChecker.isBlocked [gate=skip_url_check]
+01-02 00:28:56.762  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipSafeUrlCheck installed (hooks=2)
+01-02 00:28:56.762  5984  5984 I KdKit   : SkipSafeUrlCheck installed (hooks=2)
+01-02 00:28:56.762  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_url_check (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.762  5984  5984 I KdKit   : feature on: skip_url_check (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.763  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] ExitGuard installed (5 hooks, block=true)
+01-02 00:28:56.763  5984  5984 I KdKit   : ExitGuard installed (5 hooks, block=true)
+01-02 00:28:56.763  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: exit_guard (hooks 5 ok / 0 failed, hot)
+01-02 00:28:56.763  5984  5984 I KdKit   : feature on: exit_guard (hooks 5 ok / 0 failed, hot)
+01-02 00:28:56.763  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature off: native_exit_guard
+01-02 00:28:56.763  5984  5984 I KdKit   : feature off: native_exit_guard
+01-02 00:28:56.763  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.ui.widget.HybridWebView$ReturnCallback.call [gate=h5_bridge_log]
+01-02 00:28:56.763  5984  5984 I KdKit   : hooked com.baidu.homework.common.ui.widget.HybridWebView$ReturnCallback.call [gate=h5_bridge_log]
+01-02 00:28:56.763  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] H5BridgeLog installed (3 hooks)
+01-02 00:28:56.763  5984  5984 I KdKit   : H5BridgeLog installed (3 hooks)
+01-02 00:28:56.763  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: h5_bridge_log (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.763  5984  5984 I KdKit   : feature on: h5_bridge_log (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.763  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] WebRequestLog armed (java hook + page-side xhr recorder)
+01-02 00:28:56.763  5984  5984 I KdKit   : WebRequestLog armed (java hook + page-side xhr recorder)
+01-02 00:28:56.763  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: web_request_log (hooks 0 ok / 0 failed, hot)
+01-02 00:28:56.763  5984  5984 I KdKit   : feature on: web_request_log (hooks 0 ok / 0 failed, hot)
+01-02 00:28:56.763  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] PageJs armed (WebInjector reads page_js_script)
+01-02 00:28:56.763  5984  5984 I KdKit   : PageJs armed (WebInjector reads page_js_script)
+01-02 00:28:56.763  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: page_js (hooks 0 ok / 0 failed, hot)
+01-02 00:28:56.763  5984  5984 I KdKit   : feature on: page_js (hooks 0 ok / 0 failed, hot)
+01-02 00:28:56.764  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.Net.getStaticHeaders [gate=req_headers]
+01-02 00:28:56.764  5984  5984 I KdKit   : hooked com.baidu.homework.common.net.Net.getStaticHeaders [gate=req_headers]
+01-02 00:28:56.764  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.Net.d [gate=req_headers]
+01-02 00:28:56.764  5984  5984 I KdKit   : hooked com.baidu.homework.common.net.Net.d [gate=req_headers]
+01-02 00:28:56.764  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.android.volley.v.getHeaders [gate=req_headers]
+01-02 00:28:56.764  5984  5984 I KdKit   : hooked com.android.volley.v.getHeaders [gate=req_headers]
+01-02 00:28:56.764  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] ReqHeaders armed (hooks=3, budget=400)
+01-02 00:28:56.764  5984  5984 I KdKit   : ReqHeaders armed (hooks=3, budget=400)
+01-02 00:28:56.764  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: req_headers (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.764  5984  5984 I KdKit   : feature on: req_headers (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.765  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.router.r0.h [gate=route_log]
+01-02 00:28:56.765  5984  5984 I KdKit   : hooked com.zuoyebang.router.r0.h [gate=route_log]
+01-02 00:28:56.765  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.router.r0.I [gate=route_log]
+01-02 00:28:56.765  5984  5984 I KdKit   : hooked com.zuoyebang.router.r0.I [gate=route_log]
+01-02 00:28:56.765  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.router.r0.l [gate=route_log]
+01-02 00:28:56.765  5984  5984 I KdKit   : hooked com.zuoyebang.router.r0.l [gate=route_log]
+01-02 00:28:56.765  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RouteLog installed (hooks=3)
+01-02 00:28:56.765  5984  5984 I KdKit   : RouteLog installed (hooks=3)
+01-02 00:28:56.765  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: route_log (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.765  5984  5984 I KdKit   : feature on: route_log (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.765  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.baidu.android.common.security.RC4.<init> [gate=rc4_probe]
+01-02 00:28:56.765  5984  5984 I KdKit   : hooked ctor com.baidu.android.common.security.RC4.<init> [gate=rc4_probe]
+01-02 00:28:56.766  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.android.common.security.RC4.setKey [gate=rc4_probe]
+01-02 00:28:56.766  5984  5984 I KdKit   : hooked com.baidu.android.common.security.RC4.setKey [gate=rc4_probe]
+01-02 00:28:56.766  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.android.common.security.RC4.decrypt [gate=rc4_probe]
+01-02 00:28:56.766  5984  5984 I KdKit   : hooked com.baidu.android.common.security.RC4.decrypt [gate=rc4_probe]
+01-02 00:28:56.766  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.android.common.security.RC4.encrypt [gate=rc4_probe]
+01-02 00:28:56.766  5984  5984 I KdKit   : hooked com.baidu.android.common.security.RC4.encrypt [gate=rc4_probe]
+01-02 00:28:56.766  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RC4Probe installed (hooks=4, keys=0)
+01-02 00:28:56.766  5984  5984 I KdKit   : RC4Probe installed (hooks=4, keys=0)
+01-02 00:28:56.766  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rc4_probe (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.766  5984  5984 I KdKit   : feature on: rc4_probe (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.766  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl [gate=nav_log]
+01-02 00:28:56.766  5984  5984 I KdKit   : hooked android.webkit.WebView.loadUrl [gate=nav_log]
+01-02 00:28:56.767  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl [gate=nav_log]
+01-02 00:28:56.767  5984  5984 I KdKit   : hooked android.webkit.WebView.loadUrl [gate=nav_log]
+01-02 00:28:56.767  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.app.Activity.onCreate [gate=nav_log]
+01-02 00:28:56.767  5984  5984 I KdKit   : hooked android.app.Activity.onCreate [gate=nav_log]
+01-02 00:28:56.767  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] NavLog installed (hooks=3)
+01-02 00:28:56.767  5984  5984 I KdKit   : NavLog installed (hooks=3)
+01-02 00:28:56.767  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: nav_log (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.767  5984  5984 I KdKit   : feature on: nav_log (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.767  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.baidu.homework.common.net.NetError.<init> [gate=net_error_probe]
+01-02 00:28:56.767  5984  5984 I KdKit   : hooked ctor com.baidu.homework.common.net.NetError.<init> [gate=net_error_probe]
+01-02 00:28:56.767  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] NetErrorProbe installed (1 hooks)
+01-02 00:28:56.767  5984  5984 I KdKit   : NetErrorProbe installed (1 hooks)
+01-02 00:28:56.767  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: net_error_probe (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.767  5984  5984 I KdKit   : feature on: net_error_probe (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.768  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.core.HWRequest.getBody [gate=http_body_probe]
+01-02 00:28:56.768  5984  5984 I KdKit   : hooked com.baidu.homework.common.net.core.HWRequest.getBody [gate=http_body_probe]
+01-02 00:28:56.768  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked pk.a.getBody (from kl.a) [gate=http_body_probe]
+01-02 00:28:56.768  5984  5984 I KdKit   : hooked pk.a.getBody (from kl.a) [gate=http_body_probe]
+01-02 00:28:56.768  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.model.v1.common.InputBase.getJsonBody [gate=http_body_probe]
+01-02 00:28:56.768  5984  5984 I KdKit   : hooked com.baidu.homework.common.net.model.v1.common.InputBase.getJsonBody [gate=http_body_probe]
+01-02 00:28:56.768  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.android.volley.v.getParams [gate=http_body_probe]
+01-02 00:28:56.768  5984  5984 I KdKit   : hooked com.android.volley.v.getParams [gate=http_body_probe]
+01-02 00:28:56.769  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.core.HWRequest.parseNetworkResponse [gate=http_body_probe]
+01-02 00:28:56.769  5984  5984 I KdKit   : hooked com.baidu.homework.common.net.core.HWRequest.parseNetworkResponse [gate=http_body_probe]
+01-02 00:28:56.769  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] HttpBodyProbe installed (5 hooks)
+01-02 00:28:56.769  5984  5984 I KdKit   : HttpBodyProbe installed (5 hooks)
+01-02 00:28:56.769  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: http_body_probe (hooks 5 ok / 0 failed, hot)
+01-02 00:28:56.769  5984  5984 I KdKit   : feature on: http_body_probe (hooks 5 ok / 0 failed, hot)
+01-02 00:28:56.769  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] BridgeGuard installed (2 hooks, blacklist=[core_showDebuger])
+01-02 00:28:56.769  5984  5984 I KdKit   : BridgeGuard installed (2 hooks, blacklist=[core_showDebuger])
+01-02 00:28:56.769  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: bridge_guard (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.769  5984  5984 I KdKit   : feature on: bridge_guard (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.769  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.web.actions.FeDownloadMediaAction.onAction [gate=bridge_action_log]
+01-02 00:28:56.769  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.web.actions.FeDownloadMediaAction.onAction [gate=bridge_action_log]
+01-02 00:28:56.769  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.login.bridge.GetUserInfoWebAction.onAction [gate=bridge_action_log]
+01-02 00:28:56.769  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.login.bridge.GetUserInfoWebAction.onAction [gate=bridge_action_log]
+01-02 00:28:56.770  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction.onAction (from com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction) [gate=bridge_action_log]
+01-02 00:28:56.770  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction.onAction (from com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction) [gate=bridge_action_log]
+01-02 00:28:56.770  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.web.actions.DecodeHttpRequestWebAction.onAction [gate=bridge_action_log]
+01-02 00:28:56.770  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.web.actions.DecodeHttpRequestWebAction.onAction [gate=bridge_action_log]
+01-02 00:28:56.770  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] BridgeActionLog installed (4 hooks)
+01-02 00:28:56.770  5984  5984 I KdKit   : BridgeActionLog installed (4 hooks)
+01-02 00:28:56.770  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: bridge_action_log (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.770  5984  5984 I KdKit   : feature on: bridge_action_log (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.771  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked iv.f.a (from ps.f) [gate=page_request_log]
+01-02 00:28:56.771  5984  5984 I KdKit   : hooked iv.f.a (from ps.f) [gate=page_request_log]
+01-02 00:28:56.771  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] PageRequestLog installed (1 hooks)
+01-02 00:28:56.771  5984  5984 I KdKit   : PageRequestLog installed (1 hooks)
+01-02 00:28:56.771  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: page_request_log (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.771  5984  5984 I KdKit   : feature on: page_request_log (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.771  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked dm.b.h (from ul.b) [gate=parent_ctrl_probe]
+01-02 00:28:56.771  5984  5984 I KdKit   : hooked dm.b.h (from ul.b) [gate=parent_ctrl_probe]
+01-02 00:28:56.771  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] ParentCtrlProbe installed (1 hooks)
+01-02 00:28:56.771  5984  5984 I KdKit   : ParentCtrlProbe installed (1 hooks)
+01-02 00:28:56.771  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: parent_ctrl_probe (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.771  5984  5984 I KdKit   : feature on: parent_ctrl_probe (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.772  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked dm.b.n (from ul.b) [gate=parent_ctrl_write]
+01-02 00:28:56.772  5984  5984 I KdKit   : hooked dm.b.n (from ul.b) [gate=parent_ctrl_write]
+01-02 00:28:56.772  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] ParentModeWriteProbe installed (1 hooks)
+01-02 00:28:56.772  5984  5984 I KdKit   : ParentModeWriteProbe installed (1 hooks)
+01-02 00:28:56.772  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: parent_ctrl_write (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.772  5984  5984 I KdKit   : feature on: parent_ctrl_write (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.772  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked xj.f.L (from hh.y) [gate=popwin_gate]
+01-02 00:28:56.772  5984  5984 I KdKit   : hooked xj.f.L (from hh.y) [gate=popwin_gate]
+01-02 00:28:56.772  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] PopwinGate installed (1 hooks, known=10)
+01-02 00:28:56.772  5984  5984 I KdKit   : PopwinGate installed (1 hooks, known=10)
+01-02 00:28:56.772  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: popwin_gate (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.772  5984  5984 I KdKit   : feature on: popwin_gate (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.773  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked xj.f.P (from hh.y) [gate=skip_update]
+01-02 00:28:56.773  5984  5984 I KdKit   : hooked xj.f.P (from hh.y) [gate=skip_update]
+01-02 00:28:56.773  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.utils.UpdateChecker.x (from um.z2) [gate=skip_update]
+01-02 00:28:56.773  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.utils.UpdateChecker.x (from um.z2) [gate=skip_update]
+01-02 00:28:56.773  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.utils.UpdateChecker.l (from um.z2) [gate=skip_update]
+01-02 00:28:56.773  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.utils.UpdateChecker.l (from um.z2) [gate=skip_update]
+01-02 00:28:56.773  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipForceUpdate installed (3 hooks)
+01-02 00:28:56.773  5984  5984 I KdKit   : SkipForceUpdate installed (3 hooks)
+01-02 00:28:56.773  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_update (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.773  5984  5984 I KdKit   : feature on: skip_update (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.774  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.R (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+01-02 00:28:56.774  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.R (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+01-02 00:28:56.774  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.Q (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+01-02 00:28:56.774  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.Q (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+01-02 00:28:56.774  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+01-02 00:28:56.774  5984  5984 I KdKit   : hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+01-02 00:28:56.775  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+01-02 00:28:56.775  5984  5984 I KdKit   : hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+01-02 00:28:56.775  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked xj.f.J (from hh.y) [gate=rm_vip_promo]
+01-02 00:28:56.775  5984  5984 I KdKit   : hooked xj.f.J (from hh.y) [gate=rm_vip_promo]
+01-02 00:28:56.776  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView.bindView (from com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView) [gate=rm_vip_promo]
+01-02 00:28:56.776  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView.bindView (from com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView) [gate=rm_vip_promo]
+01-02 00:28:56.776  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder.<init> (from com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter$MallBannerViewHolder) [gate=rm_vip_promo]
+01-02 00:28:56.776  5984  5984 I KdKit   : hooked ctor com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder.<init> (from com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter$MallBannerViewHolder) [gate=rm_vip_promo]
+01-02 00:28:56.776  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment.e1 (from com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment) [gate=rm_vip_promo]
+01-02 00:28:56.776  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment.e1 (from com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment) [gate=rm_vip_promo]
+01-02 00:28:56.777  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.vip.components.question.VipPrivilege.initDialog (from com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege) [gate=rm_vip_promo]
+01-02 00:28:56.777  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.vip.components.question.VipPrivilege.initDialog (from com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege) [gate=rm_vip_promo]
+01-02 00:28:56.777  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+01-02 00:28:56.777  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+01-02 00:28:56.777  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+01-02 00:28:56.777  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+01-02 00:28:56.778  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 00:28:56.778  5984  5984 I KdKit   : hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 00:28:56.778  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 00:28:56.778  5984  5984 I KdKit   : hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 00:28:56.778  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 00:28:56.778  5984  5984 I KdKit   : hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 00:28:56.779  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.View.setVisibility [gate=rm_vip_promo]
+01-02 00:28:56.779  5984  5984 I KdKit   : hooked android.view.View.setVisibility [gate=rm_vip_promo]
+01-02 00:28:56.780  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.View.onScrollChanged [gate=rm_vip_promo]
+01-02 00:28:56.780  5984  5984 I KdKit   : hooked android.view.View.onScrollChanged [gate=rm_vip_promo]
+01-02 00:28:56.780  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked androidx.recyclerview.widget.RecyclerView.onScrolled [gate=rm_vip_promo]
+01-02 00:28:56.780  5984  5984 I KdKit   : hooked androidx.recyclerview.widget.RecyclerView.onScrolled [gate=rm_vip_promo]
+01-02 00:28:56.780  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebViewClient.onPageFinished [gate=rm_vip_promo]
+01-02 00:28:56.780  5984  5984 I KdKit   : hooked android.webkit.WebViewClient.onPageFinished [gate=rm_vip_promo]
+01-02 00:28:56.780  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo installed (18 hooks + h5 provider)
+01-02 00:28:56.780  5984  5984 I KdKit   : VipPromo installed (18 hooks + h5 provider)
+01-02 00:28:56.780  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_vip_promo (hooks 18 ok / 0 failed, hot)
+01-02 00:28:56.780  5984  5984 I KdKit   : feature on: rm_vip_promo (hooks 18 ok / 0 failed, hot)
+01-02 00:28:56.780  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled (from com.kuaiduizuoye.scan.activity.main.viptab.AiVipTabConfig) [gate=rm_vip_tab]
+01-02 00:28:56.780  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled (from com.kuaiduizuoye.scan.activity.main.viptab.AiVipTabConfig) [gate=rm_vip_tab]
+01-02 00:28:56.781  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView.initView (from com.kuaiduizuoye.scan.activity.main.widget.homeai.MainAiTitleTabView) [gate=rm_vip_tab]
+01-02 00:28:56.781  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView.initView (from com.kuaiduizuoye.scan.activity.main.widget.homeai.MainAiTitleTabView) [gate=rm_vip_tab]
+01-02 00:28:56.781  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveVipTab installed (2 hooks)
+01-02 00:28:56.781  5984  5984 I KdKit   : RemoveVipTab installed (2 hooks)
+01-02 00:28:56.781  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_vip_tab (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.781  5984  5984 I KdKit   : feature on: rm_vip_tab (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.781  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction.onAction (from com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction) [gate=vip_unlock]
+01-02 00:28:56.781  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction.onAction (from com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction) [gate=vip_unlock]
+01-02 00:28:56.781  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked sp.a.p (from aj.a) [gate=vip_unlock]
+01-02 00:28:56.781  5984  5984 I KdKit   : hooked sp.a.p (from aj.a) [gate=vip_unlock]
+01-02 00:28:56.781  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked sp.a.n (from aj.a) [gate=vip_unlock]
+01-02 00:28:56.781  5984  5984 I KdKit   : hooked sp.a.n (from aj.a) [gate=vip_unlock]
+01-02 00:28:56.781  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipUnlock installed (3 hooks, silent=false)
+01-02 00:28:56.781  5984  5984 I KdKit   : VipUnlock installed (3 hooks, silent=false)
+01-02 00:28:56.781  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: vip_unlock (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.781  5984  5984 I KdKit   : feature on: vip_unlock (hooks 3 ok / 0 failed, hot)
+01-02 00:28:56.782  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.n [gate=video_explain_unlock]
+01-02 00:28:56.782  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.d.n [gate=video_explain_unlock]
+01-02 00:28:56.782  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.setHasBuy [gate=video_explain_unlock]
+01-02 00:28:56.782  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.setHasBuy [gate=video_explain_unlock]
+01-02 00:28:56.782  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked x30.a.b (from n30.a) [gate=video_explain_unlock]
+01-02 00:28:56.782  5984  5984 I KdKit   : hooked x30.a.b (from n30.a) [gate=video_explain_unlock]
+01-02 00:28:56.783  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+01-02 00:28:56.783  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+01-02 00:28:56.783  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskSVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+01-02 00:28:56.783  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskSVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+01-02 00:28:56.783  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskSVipWebViewYinLiuView.setAdBtnShow [gate=video_explain_unlock]
+01-02 00:28:56.783  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskSVipWebViewYinLiuView.setAdBtnShow [gate=video_explain_unlock]
+01-02 00:28:56.783  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.m [gate=video_explain_unlock]
+01-02 00:28:56.783  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.d.m [gate=video_explain_unlock]
+01-02 00:28:56.783  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.h [gate=video_explain_unlock]
+01-02 00:28:56.783  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.d.h [gate=video_explain_unlock]
+01-02 00:28:56.784  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.video.bridge.MultipleVideoAction.onAction [gate=video_explain_unlock]
+01-02 00:28:56.784  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.video.bridge.MultipleVideoAction.onAction [gate=video_explain_unlock]
+01-02 00:28:56.784  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.video.bridge.PlatformVerticalVideoAction.onAction [gate=video_explain_unlock]
+01-02 00:28:56.784  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.video.bridge.PlatformVerticalVideoAction.onAction [gate=video_explain_unlock]
+01-02 00:28:56.784  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.hd.VideoExplainLayer.loadUrlVideo [gate=video_explain_unlock]
+01-02 00:28:56.784  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.hd.VideoExplainLayer.loadUrlVideo [gate=video_explain_unlock]
+01-02 00:28:56.784  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VideoExplainUnlock installed (11 hooks)
+01-02 00:28:56.784  5984  5984 I KdKit   : VideoExplainUnlock installed (11 hooks)
+01-02 00:28:56.784  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: video_explain_unlock (hooks 11 ok / 0 failed, hot)
+01-02 00:28:56.784  5984  5984 I KdKit   : feature on: video_explain_unlock (hooks 11 ok / 0 failed, hot)
+01-02 00:28:56.784  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.getUrl [gate=video_explain_download]
+01-02 00:28:56.785  5984  5984 I KdKit   : hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.getUrl [gate=video_explain_download]
+01-02 00:28:56.785  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VideoExplainDownload: mask ctor hooks = 1
+01-02 00:28:56.785  5984  5984 I KdKit   : VideoExplainDownload: mask ctor hooks = 1
+01-02 00:28:56.785  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VideoExplainDownload installed (2 hooks)
+01-02 00:28:56.785  5984  5984 I KdKit   : VideoExplainDownload installed (2 hooks)
+01-02 00:28:56.785  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: video_explain_download (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.785  5984  5984 I KdKit   : feature on: video_explain_download (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.785  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.picturesearch.components.bottomsheet.a$a.b [gate=skip_picsearch_verify]
+01-02 00:28:56.785  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.picturesearch.components.bottomsheet.a$a.b [gate=skip_picsearch_verify]
+01-02 00:28:56.785  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipPicSearchVerify installed (hooks=1)
+01-02 00:28:56.785  5984  5984 I KdKit   : SkipPicSearchVerify installed (hooks=1)
+01-02 00:28:56.785  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_picsearch_verify (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.785  5984  5984 I KdKit   : feature on: skip_picsearch_verify (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.785  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onCreate [gate=config_receiver]
+01-02 00:28:56.785  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onCreate [gate=config_receiver]
+01-02 00:28:56.786  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onCreate [gate=config_receiver]
+01-02 00:28:56.786  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onCreate [gate=config_receiver]
+01-02 00:28:56.786  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onNewIntent [gate=config_receiver]
+01-02 00:28:56.786  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onNewIntent [gate=config_receiver]
+01-02 00:28:56.786  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onNewIntent [gate=config_receiver]
+01-02 00:28:56.786  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onNewIntent [gate=config_receiver]
+01-02 00:28:56.786  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] ConfigReceiver installed (4 hooks)
+01-02 00:28:56.786  5984  5984 I KdKit   : ConfigReceiver installed (4 hooks)
+01-02 00:28:56.786  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: config_receiver (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.786  5984  5984 I KdKit   : feature on: config_receiver (hooks 4 ok / 0 failed, hot)
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel.b (from com.kuaiduizuoye.scan.web.VipLimitViewModel) [gate=vip_limit_probe]
+01-02 00:28:56.787  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel.b (from com.kuaiduizuoye.scan.web.VipLimitViewModel) [gate=vip_limit_probe]
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipLimitProbe installed (1 hooks)
+01-02 00:28:56.787  5984  5984 I KdKit   : VipLimitProbe installed (1 hooks)
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: vip_limit_probe (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.787  5984  5984 I KdKit   : feature on: vip_limit_probe (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor hy.l.<init> (from ov.l) [gate=watermark_off]
+01-02 00:28:56.787  5984  5984 I KdKit   : hooked ctor hy.l.<init> (from ov.l) [gate=watermark_off]
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] WatermarkOff installed (hooks=1, writing=false)
+01-02 00:28:56.787  5984  5984 I KdKit   : WatermarkOff installed (hooks=1, writing=false)
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: watermark_off (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.787  5984  5984 I KdKit   : feature on: watermark_off (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.K1 [gate=web_picture_watermark]
+01-02 00:28:56.787  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.K1 [gate=web_picture_watermark]
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.R1 [gate=web_picture_watermark]
+01-02 00:28:56.787  5984  5984 I KdKit   : hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.R1 [gate=web_picture_watermark]
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] WebPictureWatermark installed (hooks=2)
+01-02 00:28:56.787  5984  5984 I KdKit   : WebPictureWatermark installed (hooks=2)
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: web_picture_watermark (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.787  5984  5984 I KdKit   : feature on: web_picture_watermark (hooks 2 ok / 0 failed, hot)
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature off: robust_probe
+01-02 00:28:56.787  5984  5984 I KdKit   : feature off: robust_probe
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] H5DebugConsole registered
+01-02 00:28:56.787  5984  5984 I KdKit   : H5DebugConsole registered
+01-02 00:28:56.787  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: h5_debug (hooks 0 ok / 0 failed, hot)
+01-02 00:28:56.788  5984  5984 I KdKit   : feature on: h5_debug (hooks 0 ok / 0 failed, hot)
+01-02 00:28:56.788  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] ImeFocusFix installed (1 hooks + h5 provider)
+01-02 00:28:56.788  5984  5984 I KdKit   : ImeFocusFix installed (1 hooks + h5 provider)
+01-02 00:28:56.788  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: ime_focus_fix (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.788  5984  5984 I KdKit   : feature on: ime_focus_fix (hooks 1 ok / 0 failed, hot)
+01-02 00:28:56.788  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] SettingsEntry installed (4 hooks)
+01-02 00:28:56.788  5984  5984 I KdKit   : SettingsEntry installed (4 hooks)
+01-02 00:28:56.788  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: settings_entry (hooks 2 ok / 0 failed)
+01-02 00:28:56.788  5984  5984 I KdKit   : feature on: settings_entry (hooks 2 ok / 0 failed)
+01-02 00:28:56.789  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] PushDeadlockGuard installed (receiver=1, dispatch=1, prefix=com.baidu.techain)
+01-02 00:28:56.789  5984  5984 I KdKit   : PushDeadlockGuard installed (receiver=1, dispatch=1, prefix=com.baidu.techain)
+01-02 00:28:56.789  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: push_guard (hooks 1 ok / 0 failed)
+01-02 00:28:56.789  5984  5984 I KdKit   : feature on: push_guard (hooks 1 ok / 0 failed)
+01-02 00:28:56.790  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.setWebViewClient
+01-02 00:28:56.790  5984  5984 I KdKit   : hooked android.webkit.WebView.setWebViewClient
+01-02 00:28:56.790  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl
+01-02 00:28:56.790  5984  5984 I KdKit   : hooked android.webkit.WebView.loadUrl
+01-02 00:28:56.790  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl
+01-02 00:28:56.790  5984  5984 I KdKit   : hooked android.webkit.WebView.loadUrl
+01-02 00:28:56.790  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadDataWithBaseURL
+01-02 00:28:56.790  5984  5984 I KdKit   : hooked android.webkit.WebView.loadDataWithBaseURL
+01-02 00:28:56.790  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] WebInjector installed (5 hooks)
+01-02 00:28:56.791  5984  5984 I KdKit   : WebInjector installed (5 hooks)
+01-02 00:28:56.791  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore gates: hot=50 effective-on=20 effective-off=30
+01-02 00:28:56.791  5984  5984 I KdKit   : HookCore gates: hot=50 effective-on=20 effective-off=30
+01-02 00:28:56.791  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore gates off: ad_probe,block_ad_sdk,sign_observer,native_probe,allow_screenshot,book_hd_unlock,book_zoom_unlock,policy_link_open,skip_onboarding,h5_bridge_log,web_request_log,page_js,req_headers,net_error_probe,http_body_probe,bridge_guard,bridge_action_log,page_request_log,parent_ctrl_probe,parent_ctrl_write,popwin_gate,skip_update,vip_unlock,video_explain_unlock,video_explain_download,skip_picsearch_verify,vip_limit_probe,watermark_off,web_picture_watermark,h5_debug
+01-02 00:28:56.791  5984  5984 I KdKit   : HookCore gates off: ad_probe,block_ad_sdk,sign_observer,native_probe,allow_screenshot,book_hd_unlock,book_zoom_unlock,policy_link_open,skip_onboarding,h5_bridge_log,web_request_log,page_js,req_headers,net_error_probe,http_body_probe,bridge_guard,bridge_action_log,page_request_log,parent_ctrl_probe,parent_ctrl_write,popwin_gate,skip_update,vip_unlock,video_explain_unlock,video_explain_download,skip_picsearch_verify,vip_limit_probe,watermark_off,web_picture_watermark,h5_debug
+01-02 00:28:56.791  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore ready (54 features) in 64ms
+01-02 00:28:56.791  5984  5984 I KdKit   : HookCore ready (54 features) in 64ms
+01-02 00:28:56.791  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+01-02 00:28:56.791  5984  5984 I KdKit   : HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped
+01-02 00:28:56.791  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=2/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+01-02 00:28:56.791  5984  5984 I KdKit   : runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=2/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=2/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+01-02 00:28:56.795  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Thread.getStackTrace -3 (#1 on Thread.getStackTrace)
+01-02 00:28:56.795  5984  5984 I KdKit   : AntiDetect: filtered Thread.getStackTrace -3 (#1 on Thread.getStackTrace)
+01-02 00:28:56.809  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Thread.getStackTrace -3 (#2 on Thread.getStackTrace)
+01-02 00:28:56.809  5984  5984 I KdKit   : AntiDetect: filtered Thread.getStackTrace -3 (#2 on Thread.getStackTrace)
+01-02 00:28:56.817  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised lk.f.c (FLAG_DEBUGGABLE) (#1)
+01-02 00:28:56.817  5984  5984 I KdKit   : AntiDetect: neutralised lk.f.c (FLAG_DEBUGGABLE) (#1)
+01-02 00:28:56.822  5984  6026 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /su (#1 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : AntiDetect: filtered File.exists /su (#1 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /su/bin/su (#2 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : AntiDetect: filtered File.exists /su/bin/su (#2 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /sbin/su (#3 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : AntiDetect: filtered File.exists /sbin/su (#3 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /data/local/xbin/su (#4 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : AntiDetect: filtered File.exists /data/local/xbin/su (#4 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /data/local/bin/su (#5 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : AntiDetect: filtered File.exists /data/local/bin/su (#5 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /data/local/su (#6 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : AntiDetect: filtered File.exists /data/local/su (#6 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /system/xbin/su (#7 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : AntiDetect: filtered File.exists /system/xbin/su (#7 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /system/bin/su (#8 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : AntiDetect: filtered File.exists /system/bin/su (#8 on File.exists)
+01-02 00:28:56.822  5984  6026 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filter heartbeat File.exists #9 (File.exists /system/sd/xbin/su)
+01-02 00:28:56.822  5984  6026 I KdKit   : AntiDetect: filter heartbeat File.exists #9 (File.exists /system/sd/xbin/su)
+01-02 00:28:56.827  5984  6006 I KdKit   : io.github.xalor888.kdkit: [KdKit] host com.kuaiduizuoye.scan 7.14.2 (1930) sdk=36
+01-02 00:28:56.827  5984  6006 I KdKit   : host com.kuaiduizuoye.scan 7.14.2 (1930) sdk=36
+01-02 00:28:56.856  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] blocked ad slot read: di.a.d(501)
+01-02 00:28:56.856  5984  5984 I KdKit   : blocked ad slot read: di.a.d(501)
+01-02 00:28:56.859  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] ConfigReceiver: activity com.kuaiduizuoye.scan.activity.init.InitActivity intent=Intent { flg=0x10000000 xflg=0x5 cmp=com.kuaiduizuoye.scan/.AliasActivityDefault }
+01-02 00:28:56.859  5984  5984 I KdKit   : ConfigReceiver: activity com.kuaiduizuoye.scan.activity.init.InitActivity intent=Intent { flg=0x10000000 xflg=0x5 cmp=com.kuaiduizuoye.scan/.AliasActivityDefault }
+01-02 00:28:56.954  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveSplashAd: blocked InitActivity.x (splash banner)
+01-02 00:28:56.954  5984  5984 I KdKit   : RemoveSplashAd: blocked InitActivity.x (splash banner)
+01-02 00:28:57.005  5984  6007 I KdKit   : io.github.xalor888.kdkit: [KdKit] [KdKit] config loaded from host prefs: 1 key(s)
+01-02 00:28:57.005  5984  6007 I KdKit   : [KdKit] config loaded from host prefs: 1 key(s)
+01-02 00:28:57.007  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore gates: hot=50 effective-on=19 effective-off=31
+01-02 00:28:57.007  5984  5984 I KdKit   : HookCore gates: hot=50 effective-on=19 effective-off=31
+01-02 00:28:57.007  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore gates off: ad_probe,rm_splash,block_ad_sdk,sign_observer,native_probe,allow_screenshot,book_hd_unlock,book_zoom_unlock,policy_link_open,skip_onboarding,h5_bridge_log,web_request_log,page_js,req_headers,net_error_probe,http_body_probe,bridge_guard,bridge_action_log,page_request_log,parent_ctrl_probe,parent_ctrl_write,popwin_gate,skip_update,vip_unlock,video_explain_unlock,video_explain_download,skip_picsearch_verify,vip_limit_probe,watermark_off,web_picture_watermark,h5_debug
+01-02 00:28:57.007  5984  5984 I KdKit   : HookCore gates off: ad_probe,rm_splash,block_ad_sdk,sign_observer,native_probe,allow_screenshot,book_hd_unlock,book_zoom_unlock,policy_link_open,skip_onboarding,h5_bridge_log,web_request_log,page_js,req_headers,net_error_probe,http_body_probe,bridge_guard,bridge_action_log,page_request_log,parent_ctrl_probe,parent_ctrl_write,popwin_gate,skip_update,vip_unlock,video_explain_unlock,video_explain_download,skip_picsearch_verify,vip_limit_probe,watermark_off,web_picture_watermark,h5_debug
+01-02 00:28:57.102  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] ConfigReceiver: activity com.kuaiduizuoye.scan.activity.main.activity.MainActivity intent=Intent { flg=0x14000000 xflg=0x4 cmp=com.kuaiduizuoye.scan/.activity.main.activity.MainActivity }
+01-02 00:28:57.102  5984  5984 I KdKit   : ConfigReceiver: activity com.kuaiduizuoye.scan.activity.main.activity.MainActivity intent=Intent { flg=0x14000000 xflg=0x4 cmp=com.kuaiduizuoye.scan/.activity.main.activity.MainActivity }
+01-02 00:28:57.156  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveVipTab: hid titleVip
+01-02 00:28:57.156  5984  5984 I KdKit   : RemoveVipTab: hid titleVip
+01-02 00:28:57.188  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Throwable.getStackTrace -3 (#1 on Throwable.getStackTrace)
+01-02 00:28:57.188  5984  5984 I KdKit   : AntiDetect: filtered Throwable.getStackTrace -3 (#1 on Throwable.getStackTrace)
+01-02 00:28:57.390  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.zuoyebang.common.web.proxy.SystemWebViewClientProxy onPageFinished hooks=1
+01-02 00:28:57.390  5984  5984 I KdKit   : client com.zuoyebang.common.web.proxy.SystemWebViewClientProxy onPageFinished hooks=1
+01-02 00:28:57.390  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.zuoyebang.common.web.proxy.SystemWebViewClientProxy shouldInterceptRequest hooks=2
+01-02 00:28:57.390  5984  5984 I KdKit   : client com.zuoyebang.common.web.proxy.SystemWebViewClientProxy shouldInterceptRequest hooks=2
+01-02 00:28:57.390  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.baidu.homework.common.ui.widget.HybridWebView$HybridWebViewClient onPageFinished hooks=1
+01-02 00:28:57.390  5984  5984 I KdKit   : client com.baidu.homework.common.ui.widget.HybridWebView$HybridWebViewClient onPageFinished hooks=1
+01-02 00:28:57.391  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.baidu.homework.common.ui.widget.HybridWebView$HybridWebViewClient shouldInterceptRequest hooks=2
+01-02 00:28:57.391  5984  5984 I KdKit   : client com.baidu.homework.common.ui.widget.HybridWebView$HybridWebViewClient shouldInterceptRequest hooks=2
+01-02 00:28:57.391  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.zuoyebang.widget.CacheHybridWebView$d onPageFinished hooks=1
+01-02 00:28:57.391  5984  5984 I KdKit   : client com.zuoyebang.widget.CacheHybridWebView$d onPageFinished hooks=1
+01-02 00:28:57.391  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.zuoyebang.widget.CacheHybridWebView$d shouldInterceptRequest hooks=2
+01-02 00:28:57.391  5984  5984 I KdKit   : client com.zuoyebang.widget.CacheHybridWebView$d shouldInterceptRequest hooks=2
+01-02 00:28:57.617  5984  6051 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised Debug.isDebuggerConnected (#2)
+01-02 00:28:57.617  5984  6051 I KdKit   : AntiDetect: neutralised Debug.isDebuggerConnected (#2)
+01-02 00:28:57.617  5984  6051 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised lk.f.a bridge (#3)
+01-02 00:28:57.617  5984  6051 I KdKit   : AntiDetect: neutralised lk.f.a bridge (#3)
+01-02 00:28:57.699  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid MineMembershipCardsView
+01-02 00:28:57.699  5984  5984 I KdKit   : VipPromo: hid MineMembershipCardsView
+01-02 00:28:57.752  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipSafeUrlCheck: safe-url check reported disabled
+01-02 00:28:57.752  5984  5984 I KdKit   : SkipSafeUrlCheck: safe-url check reported disabled
+01-02 00:28:57.824  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+01-02 00:28:57.824  5984  5984 I KdKit   : page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+01-02 00:28:57.824  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+01-02 00:28:57.824  5984  5984 I KdKit   : page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+01-02 00:28:57.836  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:28:57.836  5984  5984 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:28:57.836  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:28:57.836  5984  5984 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:28:57.836  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid MineMembershipCardsView
+01-02 00:28:57.836  5984  5984 I KdKit   : VipPromo: hid MineMembershipCardsView
+01-02 00:28:57.936  5984  5984 I chromium: [INFO:CONSOLE(11)] "[KdKit] injected into https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html", source:  (11)
+01-02 00:28:58.417  5984  6051 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised Debug.isDebuggerConnected (#4)
+01-02 00:28:58.417  5984  6051 I KdKit   : AntiDetect: neutralised Debug.isDebuggerConnected (#4)
+01-02 00:28:58.417  5984  6051 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised lk.f.a bridge (#5)
+01-02 00:28:58.417  5984  6051 I KdKit   : AntiDetect: neutralised lk.f.a bridge (#5)
+01-02 00:28:58.524  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked winVIPBottom
+01-02 00:28:58.524  5984  5984 I KdKit   : VipPromo: blocked winVIPBottom
+01-02 00:28:58.821  5984  5984 I chromium: [INFO:CONSOLE(507)] "[KdKit] insert: not settings", source:  (507)
+01-02 00:28:59.218  5984  6051 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised Debug.isDebuggerConnected (#6)
+01-02 00:28:59.218  5984  6051 I KdKit   : AntiDetect: neutralised Debug.isDebuggerConnected (#6)
+01-02 00:28:59.218  5984  6051 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #7 (still neutralising lk.f.a bridge)
+01-02 00:28:59.218  5984  6051 I KdKit   : AntiDetect: heartbeat #7 (still neutralising lk.f.a bridge)
+01-02 00:29:00.121  5984  5984 I chromium: [INFO:CONSOLE(507)] "[KdKit] insert: not settings", source:  (507)
+01-02 00:29:00.843  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:00.843  5984  5984 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:00.843  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:00.843  5984  5984 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:00.843  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 00:29:00.844  5984  5984 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 00:29:01.566  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+01-02 00:29:01.566  5984  5984 I KdKit   : page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+01-02 00:29:01.566  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+01-02 00:29:01.566  5984  5984 I KdKit   : page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+01-02 00:29:01.797  5984  5984 I chromium: [INFO:CONSOLE(11)] "[KdKit] injected into https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=", source:  (11)
+01-02 00:29:02.700  5984  5984 I chromium: [INFO:CONSOLE(507)] "[KdKit] insert: not settings", source:  (507)
+01-02 00:29:02.765  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered getInstalledPackages -1 (#1 on getInstalledPackages)
+01-02 00:29:02.765  5984  6009 I KdKit   : AntiDetect: filtered getInstalledPackages -1 (#1 on getInstalledPackages)
+01-02 00:29:02.766  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Runtime.exec(su) (#1 on Runtime.exec(su))
+01-02 00:29:02.766  5984  6009 I KdKit   : AntiDetect: filtered Runtime.exec(su) (#1 on Runtime.exec(su))
+01-02 00:29:02.766  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered SystemProperties.get ro.debuggable (#1 on SystemProperties.get)
+01-02 00:29:02.766  5984  6009 I KdKit   : AntiDetect: filtered SystemProperties.get ro.debuggable (#1 on SystemProperties.get)
+01-02 00:29:02.766  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered SystemProperties.get ro.secure (#2 on SystemProperties.get)
+01-02 00:29:02.766  5984  6009 I KdKit   : AntiDetect: filtered SystemProperties.get ro.secure (#2 on SystemProperties.get)
+01-02 00:29:02.766  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered getPackageInfo io.github.xalor888.kdkit (#1 on getPackageInfo)
+01-02 00:29:02.766  5984  6009 I KdKit   : AntiDetect: filtered getPackageInfo io.github.xalor888.kdkit (#1 on getPackageInfo)
+01-02 00:29:02.767  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered queryIntentActivities -1 (#1 on queryIntentActivities)
+01-02 00:29:02.767  5984  6009 I KdKit   : AntiDetect: filtered queryIntentActivities -1 (#1 on queryIntentActivities)
+01-02 00:29:02.767  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect selfcheck[t+6s]: pkgs=121 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true
+01-02 00:29:02.767  5984  6009 I KdKit   : AntiDetect selfcheck[t+6s]: pkgs=121 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true
+01-02 00:29:03.845  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:03.845  5984  5984 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:03.845  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:03.845  5984  5984 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:03.845  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:03.845  5984  5984 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:03.999  5984  5984 I chromium: [INFO:CONSOLE(507)] "[KdKit] insert: not settings", source:  (507)
+01-02 00:29:06.845  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:06.845  5984  5984 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:06.845  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:06.845  5984  5984 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:06.845  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 00:29:06.845  5984  5984 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 00:29:09.845  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:09.845  5984  5984 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:09.845  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:09.845  5984  5984 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:09.845  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:09.845  5984  5984 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:12.848  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:12.848  5984  5984 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:12.848  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:12.848  5984  5984 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:12.848  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 00:29:12.848  5984  5984 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 00:29:15.851  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:15.851  5984  5984 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:15.851  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:15.851  5984  5984 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:15.851  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:15.851  5984  5984 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:18.855  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:18.855  5984  5984 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:18.856  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:18.856  5984  5984 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 00:29:18.857  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 00:29:18.857  5984  5984 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 00:29:21.779  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered getInstalledPackages -1 (#2 on getInstalledPackages)
+01-02 00:29:21.779  5984  6009 I KdKit   : AntiDetect: filtered getInstalledPackages -1 (#2 on getInstalledPackages)
+01-02 00:29:21.780  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Runtime.exec(su) (#2 on Runtime.exec(su))
+01-02 00:29:21.780  5984  6009 I KdKit   : AntiDetect: filtered Runtime.exec(su) (#2 on Runtime.exec(su))
+01-02 00:29:21.780  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered SystemProperties.get ro.debuggable (#3 on SystemProperties.get)
+01-02 00:29:21.780  5984  6009 I KdKit   : AntiDetect: filtered SystemProperties.get ro.debuggable (#3 on SystemProperties.get)
+01-02 00:29:21.780  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered SystemProperties.get ro.secure (#4 on SystemProperties.get)
+01-02 00:29:21.780  5984  6009 I KdKit   : AntiDetect: filtered SystemProperties.get ro.secure (#4 on SystemProperties.get)
+01-02 00:29:21.780  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered getPackageInfo io.github.xalor888.kdkit (#2 on getPackageInfo)
+01-02 00:29:21.780  5984  6009 I KdKit   : AntiDetect: filtered getPackageInfo io.github.xalor888.kdkit (#2 on getPackageInfo)
+01-02 00:29:21.781  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered queryIntentActivities -1 (#2 on queryIntentActivities)
+01-02 00:29:21.781  5984  6009 I KdKit   : AntiDetect: filtered queryIntentActivities -1 (#2 on queryIntentActivities)
+01-02 00:29:21.781  5984  6009 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect selfcheck[t+25s]: pkgs=121 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true
+01-02 00:29:21.781  5984  6009 I KdKit   : AntiDetect selfcheck[t+25s]: pkgs=121 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true
+01-02 00:29:21.859  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:21.859  5984  5984 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:21.860  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:21.860  5984  5984 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:21.860  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:21.860  5984  5984 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 00:29:47.756  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] SettingsEntry: embedded config channel -> in-app settings
+01-02 00:29:47.756  5984  5984 I KdKit   : SettingsEntry: embedded config channel -> in-app settings
+01-02 00:29:47.764  5984  5984 I KdKit   : io.github.xalor888.kdkit: [KdKit] KdKitSettings: 内置设置页已弹出（原生 View）
+01-02 00:29:47.764  5984  5984 I KdKit   : KdKitSettings: 内置设置页已弹出（原生 View）

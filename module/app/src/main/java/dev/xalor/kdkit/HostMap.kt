@@ -103,6 +103,12 @@ object HostMap {
     const val VERSION_CODE_7140 = 1920L
     /** 6.24.13 / 1925 —— 内测版，第六套 R8 映射（41 条逻辑目标全部适配，同上）。 */
     const val VERSION_CODE_BETA_62413 = 1925L
+    /**
+     * 7.14.2 / 1930 —— 正式版。60,632 个 smali 与 6.24.13/1925 **逐字节相同**
+     * （整棵解包树只差 versionName/versionCode、渠道文件和签名），复用
+     * [HostSide.BETA62413] 的第六套映射，不新增映射列。见 `module/MIGRATION-7142.md`。
+     */
+    const val VERSION_CODE_7142 = 1930L
 
     /**
      * 宿主处于**哪一套混淆映射**。各侧各自独立，不能把"未知"当成任何一侧。
@@ -112,7 +118,7 @@ object HostMap {
      * * [SEVEN120]  —— 7.12.0/1890（整体重排，见 `module/MIGRATION-7120.md`）；
      * * [SEVEN130]  —— 7.13.0/1900、7.13.2/1910（第四套映射，短名整体平移，见 `module/MIGRATION-7130.md`）；
      * * [SEVEN140]  —— 7.14.0/1920（第五套映射，41 条逻辑目标逐条适配，见 `module/MIGRATION-7140.md`）；
-     * * [BETA62413] —— 6.24.13/1925（第六套映射，同上）。
+     * * [BETA62413] —— 6.24.13/1925、7.14.2/1930（第六套映射，两版 dex 逐字节相同，同上）。
      */
     enum class HostSide { LEGACY, NEW, SEVEN120, SEVEN130, SEVEN140, BETA62413 }
 
@@ -319,7 +325,7 @@ object HostMap {
     private const val FINGERPRINT_7130 = "uo.f"
     /** 只在 7.14.0/1920 侧存在的类名（`ads.floatWindow` 在 1920 叫 `pf.u0`，其余 7 棵树均无）。 */
     private const val FINGERPRINT_7140 = "pf.u0"
-    /** 只在 6.24.13/1925 侧存在的类名（`ads.floatWindow` 在 1925 叫 `kf.u0`，其余 7 棵树均无）。 */
+    /** 只在 6.24.13/1925、7.14.2/1930 侧存在的类名（`ads.floatWindow` 叫 `kf.u0`，其余树均无）。 */
     private const val FINGERPRINT_62413 = "kf.u0"
 
     @Volatile
@@ -343,7 +349,7 @@ object HostMap {
             VERSION_CODE_7120 -> return HostSide.SEVEN120
             VERSION_CODE_7130, VERSION_CODE_7132 -> return HostSide.SEVEN130
             VERSION_CODE_7140 -> return HostSide.SEVEN140
-            VERSION_CODE_BETA_62413 -> return HostSide.BETA62413
+            VERSION_CODE_BETA_62413, VERSION_CODE_7142 -> return HostSide.BETA62413
         }
         if (code > 0) return HostSide.LEGACY
         // 版本行还没读到：用类名指纹。从新到旧判，最后按基线。

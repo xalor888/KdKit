@@ -82,6 +82,11 @@ class HostMapFingerprintTest {
                     HostMap.VERSION_CODE_BETA_62413, HostMap.HostSide.BETA62413,
                     "gg.a", "tf.f", "xj.f", "kf.u0", "sp.a", "gg.g", "ah.s", "hy.l",
                 ),
+                // 7.14.2 / 1930 的 smali 与 6.24.13 / 1925 逐字节相同，必须落到同一侧同一组名字。
+                NewHostSide(
+                    HostMap.VERSION_CODE_7142, HostMap.HostSide.BETA62413,
+                    "gg.a", "tf.f", "xj.f", "kf.u0", "sp.a", "gg.g", "ah.s", "hy.l",
+                ),
             )) {
                 field.setLong(HostVersion, v.code)
                 HostMap.forgetVersion()

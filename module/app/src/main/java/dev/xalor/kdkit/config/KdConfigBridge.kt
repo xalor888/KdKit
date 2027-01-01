@@ -59,6 +59,19 @@ object KdConfigBridge {
         private set
 
     /**
+     * 宿主进程当前配置通道（由 [installHostReader] 在 `HookCore.start()` 里判定）。
+     *
+     * 设置入口与内置设置页都读它：内置注入模式固定走宿主内设置页、写当前实例的 prefs；
+     * 框架模式才允许跳独立设置应用 / 写 remote prefs。
+     */
+    @Volatile
+    var channel: ConfigChannel = ConfigChannel.EMBEDDED_LOCAL
+        private set
+
+    /** 当前宿主是否免 root / 内置注入（没有框架守护进程的远程配置通道）。 */
+    fun isEmbeddedLocal(): Boolean = channel == ConfigChannel.EMBEDDED_LOCAL
+
+    /**
      * 远程通道状态变化的通知（设置页健康卡用）。
      *
      * 为什么需要：服务 binder 是**异步**推过来的，而健康卡在首次组合时就算完了 ——
@@ -93,26 +106,64 @@ object KdConfigBridge {
      * [KdConfig.isOn]，通道没装就会一路回落到 `defaultOn`。
      */
     fun installHostReader() {
-        val remote = runCatching {
-            Hooks.iface?.getRemotePreferences(GROUP)
-        }.getOrElse {
-            lastError = "getRemotePreferences failed: $it"
-            null
+        val framework = runCatching { Hooks.iface?.frameworkName }.getOrNull()
+        val detected = ConfigMode.channelFor(framework)
+        if (detected == ConfigChannel.FRAMEWORK_REMOTE) {
+            val remote = runCatching {
+                Hooks.iface?.getRemotePreferences(GROUP)
+            }.getOrElse {
+                lastError = "getRemotePreferences failed: $it"
+                null
+            }
+            if (remote != null) {
+                channel = ConfigChannel.FRAMEWORK_REMOTE
+                // 即使是空表也要装 remote reader：root 模式第一次启动时还没人在设置应用里拨过开关，
+                // 旧实现看到空表就永久退回宿主本地 prefs，之后独立设置应用写框架 store 宿主也读不到。
+                installFrom(remote)
+                KdLog.i("[KdKit] config channel=FRAMEWORK_REMOTE (framework=$framework) prefs=${remote.all.size} key(s)")
+                return
+            }
+            KdLog.w("[KdKit] 远程配置不可用（${lastError ?: "framework returned null"}），回退内置本地配置")
+        } else {
+            // LSPatch 内嵌 / Zygisk：框架侧没有守护进程（LSPatch 的 remote prefs 返回空表，
+            // ZygiskXposed 返回 EmptyPrefs），配置只能走宿主自己的 kdkit_host。
+            KdLog.i("[KdKit] config channel=EMBEDDED_LOCAL (framework=$framework)")
         }
-        if (remote == null) {
-            KdLog.w("[KdKit] 远程配置不可用（${lastError ?: "framework returned null"}），等设置应用推送")
-            KdConfigPush.installReader()
-            return
+        channel = ConfigChannel.EMBEDDED_LOCAL
+        KdConfigPush.installReader()
+    }
+
+    /**
+     * 宿主内设置页写开关：写到当前进程**真正读取**的那一份配置。
+     *
+     *  * [ConfigChannel.EMBEDDED_LOCAL]：宿主自己的 `kdkit_host` + 内存 reader
+     *    （`KdConfigPush.setValuesInHost` 用传入的 Activity Context，双开/分身各写各的数据目录）；
+     *  * [ConfigChannel.FRAMEWORK_REMOTE]：框架 remote prefs，与独立设置应用共用同一份。
+     *
+     * 返回 false 表示没有落盘，调用方不要假装已生效。
+     */
+    fun writeValues(ctx: android.content.Context, values: Map<String, Boolean>): Boolean {
+        if (values.isEmpty()) return false
+        if (channel == ConfigChannel.FRAMEWORK_REMOTE) {
+            val remote = runCatching { Hooks.iface?.getRemotePreferences(GROUP) }.getOrNull()
+            if (remote == null) {
+                KdLog.w("[KdKit] remote write skipped: no remote prefs")
+                return false
+            }
+            return runCatching {
+                val ed = remote.edit()
+                for ((k, v) in values) ed.putBoolean(k, v)
+                if (!ed.commit()) {
+                    KdLog.w("[KdKit] remote write commit() returned false")
+                    false
+                } else {
+                    KdConfig.invalidate()
+                    KdLog.i("[KdKit] remote config set: ${values.size} key(s) (in-app)")
+                    true
+                }
+            }.onFailure { KdLog.w("[KdKit] remote config set failed: $it") }.getOrDefault(false)
         }
-        // 内置模式（LSPatch 把模块 dex 塞进宿主 APK）**会返回空表而不是 null**：框架侧没有
-        // 守护进程，键从来没写进去过。这种情况同样落到宿主本地配置，否则开关全部回落到默认值。
-        if (remote.all.isEmpty()) {
-            KdLog.w("[KdKit] 远程配置为空（内置模式？），等设置应用推送")
-            KdConfigPush.installReader()
-            return
-        }
-        installFrom(remote)
-        KdLog.i("[KdKit] remote prefs ready: ${remote.all.size} key(s)")
+        return KdConfigPush.setValuesInHost(ctx, values) == values.size
     }
 
     private fun installFrom(prefs: SharedPreferences) {
