@@ -69,8 +69,8 @@ HookCore audit: ready 52/52 features, hooks 186 ok / 0 failed
 | 东西 | 从哪拿 |
 |---|---|
 | **LSPatch** | <https://github.com/JingMatrix/LSPatch/releases> 下载 `lspatch.jar`<br>**别用 LSPosed 官方 v0.6** —— 它在 Android 16 上会 `NoSuchFieldError: AppBindData#compatInfo` |
-| **快对原版 APK** | 从手机里导出：`adb shell pm path com.kuaiduizuoye.scan` 拿到路径，再 `adb pull`<br>或者去 APKMirror / APKPure 下 7.13.2 |
-| **KdKit 的 APK** | <https://github.com/xalor888/KdKit/releases> 下载 `KdKit-2.0.0.apk` |
+| **快对原版 APK** | 从手机里导出：`adb shell pm path com.kuaiduizuoye.scan` 拿到路径，再 `adb pull`<br>推荐主基线 7.14.2 (1930)，其它兼容版本见 README 兼容表 |
+| **KdKit 的 APK** | <https://github.com/xalor888/KdKit/releases> 下载最新 `KdKit-<版本>.apk`（如 `KdKit-2.0.8.apk`） |
 
 三样东西放同一个目录，后面命令好写。
 
@@ -84,7 +84,7 @@ HookCore audit: ready 52/52 features, hooks 186 ok / 0 failed
 module/scripts/pack_lspatch.sh
 ```
 
-它会自动找最新的模块 APK 和 `work/apk_7132/` 下的 7.13.2 原版。输出长这样：
+它会自动找最新的模块 APK 和快对原版 APK（也可用 `-m` 指定模块 APK、位置参数指定快对原版 APK，见 `--help`）。输出长这样：
 
 ```
 LSPatch  : .../work/vendor/lspatch-jm.jar
@@ -228,9 +228,8 @@ HookCore audit: ready 52/52 features, hooks 194 ok / 0 failed / 0 skipped
 
 ### 现状
 
-**可用，覆盖全部 54 个功能**（2026-12-27 在快对 7.14.0 / 1920、Android 16 模拟器 + Magisk 内置 Zygisk 实测）：
-`HookCore audit: ready 52/52 features, hooks 195 ok / 0 failed / 0 skipped`，开屏/广告位/会员推广拦截、
-配置推送与冷重启保持均通过。loader 通过 LSPlant 跑完整 HookCore；只有 LSPlant 初始化失败时才退回
+**可用**（在快对 7.14.2 / 1930、Magisk 内置 Zygisk 与 Vector 环境实测）：开屏/广告位/会员推广拦截、
+配置推送与冷重启保持均通过。loader 通过 LSPlant 跑完整 HookCore（启动审计为 `0 failed`）；只有 LSPlant 初始化失败时才退回
 `ArtMethod.entry_point_` 硬桩（仅覆盖视频讲解门控）。
 
 ### 装（随 Release 发布）
