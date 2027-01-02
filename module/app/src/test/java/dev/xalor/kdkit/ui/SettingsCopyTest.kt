@@ -77,9 +77,9 @@ class SettingsCopyTest {
 
     @Test
     fun `group counts match the design doc`() {
-        // module/UI.md §3 写的 8 / 12 / 11 / 1 / 22（promo_clean 在 2026-12-20 加入去广告组）（push_guard、skip_url_check、anti_detect 在省心组） —— 两边一起改才算改完
+        // module/UI.md §3 写的 8 / 13 / 11 / 1 / 22（promo_clean 在 2026-12-20 加入去广告组）（push_guard、skip_url_check、anti_detect 在省心组） —— 两边一起改才算改完
         assertEquals(8, SettingsCopy.items(Group.ADS).size)
-        assertEquals(12, SettingsCopy.items(Group.CONTENT).size)
+        assertEquals(13, SettingsCopy.items(Group.CONTENT).size)
         assertEquals(11, SettingsCopy.items(Group.EASE).size)
         assertEquals(1, SettingsCopy.items(Group.PK).size)
         assertEquals(22, SettingsCopy.items(Group.DIAG).size)

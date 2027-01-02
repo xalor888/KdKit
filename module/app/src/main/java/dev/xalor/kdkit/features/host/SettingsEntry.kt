@@ -3,7 +3,6 @@ package dev.xalor.kdkit.features.host
 import dev.xalor.kdkit.hook.HookParam
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.view.View
@@ -11,7 +10,6 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import dev.xalor.kdkit.hook.MethodHook
 import dev.xalor.kdkit.config.KdConfig
-import dev.xalor.kdkit.config.KdConfigBridge
 import dev.xalor.kdkit.features.Category
 import dev.xalor.kdkit.features.SwitchFeature
 import dev.xalor.kdkit.features.web.WebInjector
@@ -70,7 +68,9 @@ object SettingsEntry : SwitchFeature(
      */
     const val BRIDGE_NAME = "kdkitNative"
 
-    private const val MODULE_ACTIVITY = "dev.xalor.kdkit.ui.MainActivity"
+    const val MODULE_ACTIVITY = "dev.xalor.kdkit.ui.MainActivity"
+    const val EXTRA_FROM_HOST = "kdkit_from_host"
+    const val EXTRA_HOST_PKG = "kdkit_host_pkg"
 
     /** 行文案 —— 用户看到的那一行。 */
     private const val ROW_LABEL = "KdKit 模块设置"
@@ -140,88 +140,53 @@ object SettingsEntry : SwitchFeature(
     /**
      * 真正打开设置。可从任意线程/任意入口调用。
      *
-     *  * 免 root / 内置注入模式（LSPatch、Zygisk）：**固定**宿主内内置设置页，永远不跳独立
-     *    KdKit 应用 —— 独立应用在双开/应用分身「数据独立」时拉起的不是当前宿主实例，
-     *    拨开关对当前宿主毫无作用（2.0.4 真机反馈）。
-     *  * 框架模式（LSPosed / Vector）：独立设置应用已安装就跳它；没有才回退内置页，
-     *    内置页写框架 remote prefs（见 [KdConfigBridge.writeValues]）。
+     * **所有模式统一优先打开真正的模块设置界面**（Mochi/MIUIX Compose 的
+     * `dev.xalor.kdkit.ui.MainActivity`）：
+     *
+     *  * 2.0.6 的 bug：内置通道（LSPatch / Zygisk）或 remote prefs 拿不到时**无条件弹原生
+     *    CheckBox 对话框**，即使 LSPosed / LSPatch 下模块设置应用就在同一用户里装着；而
+     *    依赖 `queryIntentActivities` 探测又会因 Android 11+/MIUI 包可见性误判成"没装"。
+     *  * 现在直接用显式 Intent `ctx.startActivity` 拉起：Android 对不存在的组件会抛
+     *    `ActivityNotFoundException`，**同一用户/分身用户内**已安装就一定拉得起来，
+     *    不会被跨用户跳去主空间。
+     *  * 只有真的拉不起来（例如纯单包 LSPatch 没装独立 KdKit，或分身资料里没装 KdKit）
+     *    才回退内置页；内置页在 `EMBEDDED_LOCAL` 下写当前宿主实例自己的 `kdkit_host`。
+     *    独立设置应用改的配置则由宿主轮询 `KdConfigProvider` 自动拉取（见 [KdConfigPush]），
+     *    **不需要把设置入口当成"拉起宿主"的手段**。
+     *
+     * [launch] / [fallback] 抽成参数仅为 Robolectric 单测可断言调用顺序；生产默认实现即真实行为。
      */
-    private fun openFrom(ctx: Context) {
+    /**
+     * 为什么默认用 `applicationContext.startActivity` 而不是 `ctx.startActivity`（2.0.7 实测）：
+     * 宿主 `BaseCacheHybridActivity.startActivityForResult` 在 `blockStartActivityException=true`
+     * 时会把 `ActivityNotFoundException` `printStackTrace()` 后吞掉并正常返回，导致在
+     * `CommonCacheHybridActivity` 上调 `ctx.startActivity` 启动不存在的模块包不抛异常、也不跳转。
+     * `applicationContext.startActivity` 走 `ContextImpl` 不走该重写方法，异常必抛给我们的 catch；
+     * 带 `FLAG_ACTIVITY_NEW_TASK` 且 user 不变，仍启动当前用户/分身用户下的模块应用。
+     */
+    internal fun openFrom(
+        ctx: Context,
+        launch: (Context, Intent) -> Unit = { c, i -> c.applicationContext.startActivity(i) },
+        fallback: (Context) -> Boolean = { InAppSettings.showFrom(it) },
+    ) {
         // 一行同时绑了 pointerdown + click；两层 WebViewClient 也可能各回调一次。
         if (!RateLimit.every("settings_entry_open", 800)) return
-        if (KdConfigBridge.isEmbeddedLocal()) {
-            KdLog.i("SettingsEntry: embedded config channel -> in-app settings")
-            Capture.append("SETTINGS embedded -> in-app dialog")
-            if (InAppSettings.showFrom(ctx)) return
-            KdLog.w("SettingsEntry: in-app dialog unavailable; trying standalone as last resort")
-        }
-        // **先查模块包在不在**。
-        //
-        // 实测（LSPatch 内嵌、只装了快对一个包）：`setClassName` 到不存在的包，
-        // `startActivity` **不抛异常**，`Intent` 被静默忽略 —— 用户看到的是
-        // "点了没反应"，而不是回退到内置设置页。
-        // Android 11+ 的包可见性让这种情况更常见。
-        if (!isModuleInstalled(ctx)) {
-            KdLog.i("SettingsEntry: 模块包未安装，直接走内置设置页")
-            Capture.append("SETTINGS module pkg absent, using in-app dialog")
-            InAppSettings.showFrom(ctx)
-            return
-        }
 
         val intent = Intent()
             .setClassName(KdConfig.MODULE_PKG, MODULE_ACTIVITY)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .putExtra(EXTRA_FROM_HOST, true)
+            .putExtra(EXTRA_HOST_PKG, ctx.packageName)
         try {
-            ctx.startActivity(intent)
-            KdLog.i("SettingsEntry: module settings launched from ${ctx.javaClass.simpleName}")
+            launch(ctx, intent)
+            KdLog.i("SettingsEntry: MainActivity launched from ${ctx.javaClass.simpleName} (pkg=${ctx.packageName})")
             Capture.append("SETTINGS entry opened from ${ctx.javaClass.simpleName}")
         } catch (t: Throwable) {
-            // 宿主进程可能看不到模块包（Android 11+ 包可见性）或被 OEM 拦；
-            // 这条要落进抓取文件，否则现象只是"点了没反应"。
-            KdLog.w("SettingsEntry: startActivity failed: $t")
+            KdLog.w("SettingsEntry: MainActivity start failed: ${t.javaClass.simpleName}: ${t.message}")
             Capture.append("SETTINGS launch failed ${t.javaClass.simpleName}: " +
                 (t.message ?: "").take(120))
-
-            // **回退到内置设置页**。
-            //
-            // LSPatch 内嵌模式下模块在快对进程里，但「设置界面」原本是另一个 APK。
-            // 用户为了改一个开关要装两个包 —— 不合理。
-            // 这里在宿主进程里直接弹一个 Dialog 跑 Compose，不需要第二个包。
-            //
-            // 独立 APK 装了的话走不到这里（startActivity 成功），体验更好。
-            if (InAppSettings.showFrom(ctx)) {
-                Capture.append("SETTINGS fell back to in-app dialog")
-            }
+            fallback(ctx)
         }
-    }
-
-    /**
-     * 模块设置应用是否装着。
-     *
-     * Android 11+ 包可见性会拦 `getPackageInfo(MODULE_PKG)`（宿主 manifest 的 `<queries>`
-     * 没有 `<package io.github.xalor888.kdkit>`），实测 `queryIntentActivities` 也拿不到。
-     * 兜底走 KdKit 已导出的 `KdConfigProvider`（`content://io.github.xalor888.kdkit.config/config`）：
-     * 安装且 provider 可访问就会返回 Cursor；查询失败/抛异常按未安装处理。
-     */
-    private fun isModuleInstalled(ctx: Context): Boolean {
-        val viaIntent = runCatching {
-            val intent = Intent(Intent.ACTION_MAIN)
-                .addCategory(Intent.CATEGORY_LAUNCHER)
-                .setPackage(KdConfig.MODULE_PKG)
-            ctx.packageManager.queryIntentActivities(intent, 0).isNotEmpty()
-        }.getOrDefault(false)
-        if (viaIntent) return true
-        val viaProvider = runCatching {
-            val uri = Uri.parse("content://${KdConfig.MODULE_PKG}.config/config")
-            ctx.contentResolver.query(uri, null, null, null, null)?.let { c ->
-                c.close()
-                true
-            } ?: false
-        }.onFailure {
-            KdLog.d("SettingsEntry: module provider probe: ${it.javaClass.simpleName}: ${it.message}")
-        }.getOrDefault(false)
-        KdLog.i("SettingsEntry: module probe intent=$viaIntent provider=$viaProvider")
-        return viaProvider
     }
 
     /** `(WebView, String)` → args[1] 是字符串；`(WebView, WebResourceRequest)` → 反射 `getUrl()`。 */

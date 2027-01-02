@@ -40,6 +40,7 @@ import dev.xalor.kdkit.features.host.VipPromo
 import dev.xalor.kdkit.features.host.VipUnlock
 import dev.xalor.kdkit.features.host.VideoExplainDownload
 import dev.xalor.kdkit.features.host.VideoExplainUnlock
+import dev.xalor.kdkit.features.host.VideoFloatingOff
 import dev.xalor.kdkit.features.host.SkipPicSearchVerify
 import dev.xalor.kdkit.features.host.ConfigReceiver
 import dev.xalor.kdkit.features.host.WatermarkOff
@@ -111,6 +112,7 @@ object FeatureRegistry {
         VipUnlock,
         VideoExplainUnlock,
         VideoExplainDownload,
+        VideoFloatingOff,
         SkipPicSearchVerify,
         ConfigReceiver,
         VipLimitProbe,

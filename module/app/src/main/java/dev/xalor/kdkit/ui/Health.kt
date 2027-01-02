@@ -20,9 +20,17 @@ internal fun channelHealth(ctx: Context): Health {
     val fw = KdConfigBridge.frameworkLine()
 
     if (!KdConfigBridge.isReady()) {
-        // 先看是不是「内置模式」：模块 dex 被塞进宿主 APK 时没有框架守护进程，
-        // 宿主改从本应用的 ContentProvider 读开关，这条路是活的就不该报红。
-        // 服务没绑上：可能是框架没启用模块，也可能只是 binder 还没到。
+        // 没有 libxposed 守护进程（LSPatch 内嵌 / Zygisk）时，宿主走的是 KdConfigProvider
+        // 主动拉取通道；探一次本应用 Provider 可读就不该报红让用户"在框架里启用模块"。
+        val providerReadable = runCatching {
+            ctx.contentResolver.query(
+                android.net.Uri.parse(dev.xalor.kdkit.config.KdConfigPush.PROVIDER_URI),
+                arrayOf("key"), null, null, null,
+            )?.let { c -> c.close(); true } ?: false
+        }.getOrDefault(false)
+        if (providerReadable) {
+            return Health(true, "内置 Provider 通道就绪 · 本地 $local 项（宿主自动同步，约 1~2 秒生效）")
+        }
         return Health(
             false,
             if (local > 0) "本地 $local 项，远程通道未就绪 —— 在框架里启用模块后重开本应用"

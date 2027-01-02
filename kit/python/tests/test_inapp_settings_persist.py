@@ -41,20 +41,15 @@ class SinglePackagePersistence(unittest.TestCase):
         self.assertIn('f.id in SettingsCopy.recommendedOn', text)
         self.assertIn('KdConfigBridge.writeValues(ctx, values)', text)
 
-    def test_embedded_mode_forces_inapp_entry_not_standalone(self):
-        """2.0.6：LSPatch/Zygisk 无框架通道，设置入口必须先走宿主内设置页，
-        不能因独立 KdKit 应用已安装而跳过去（数据独立双开时独立应用对当前实例无效）。"""
-        entry = read('features/host/SettingsEntry.kt')
-        open_from = entry.split('private fun openFrom', 1)[1].split('// **先查模块包在不在**', 1)[0]
-        self.assertIn('KdConfigBridge.isEmbeddedLocal()', open_from)
-        self.assertIn('InAppSettings.showFrom(ctx)', open_from)
-        mode = read('config/ConfigMode.kt')
-        self.assertIn('lower.contains("lspatch")', mode)
-        self.assertIn('lower.contains("kdkit zygisk")', mode)
-        self.assertIn('ConfigChannel.EMBEDDED_LOCAL', mode)
+    def test_inapp_writes_host_prefs_and_syncs_provider(self):
+        """2.0.7：内置页写开关走 KdConfigBridge.writeValues（写当前宿主实例 kdkit_host），
+        同时同步到 Provider，防止轮询把刚写的值盖回旧值。"""
+        text = read('features/host/InAppSettings.kt')
+        self.assertIn('KdConfigBridge.writeValues(ctx, mapOf(id to on))', text)
         bridge = read('config/KdConfigBridge.kt')
-        self.assertIn('ConfigMode.channelFor(framework)', bridge)
-        self.assertIn('config channel=EMBEDDED_LOCAL', bridge)
+        self.assertIn('KdConfigPush.setValuesInHost(ctx, values)', bridge)
+        push = read('config/KdConfigPush.kt')
+        self.assertIn('syncValuesToProvider(ctx, values)', push)
 
     def test_set_values_in_host_writes_host_prefs_and_notifies(self):
         text = read('config/KdConfigPush.kt')
@@ -67,14 +62,34 @@ class SinglePackagePersistence(unittest.TestCase):
 
 class DualPackageEntryVisibility(unittest.TestCase):
 
-    def test_settings_entry_uses_query_intent_activities(self):
+    def test_settings_entry_always_tries_main_activity_first(self):
+        """2.0.7：不再按内置通道强弹原生框，也不用 queryIntentActivities 探测包可见性；
+        显式拉起 MainActivity，失败才 fallback 到内置页。"""
         text = read('features/host/SettingsEntry.kt')
-        block = text.split('private fun isModuleInstalled', 1)[1].split('\n    }.getOrDefault(false)', 1)[0]
-        self.assertIn('queryIntentActivities', block)
-        self.assertIn('Intent.CATEGORY_LAUNCHER', block)
-        self.assertIn('setPackage(KdConfig.MODULE_PKG)', block)
-        self.assertNotIn('getPackageInfo(KdConfig.MODULE_PKG', block)
+        block = text.split('internal fun openFrom', 1)[1]
+        self.assertIn('setClassName(KdConfig.MODULE_PKG, MODULE_ACTIVITY)', block)
+        self.assertIn('launch(ctx, intent)', block)
+        self.assertIn('fallback(ctx)', block)
+        self.assertLess(block.index('launch(ctx, intent)'), block.index('fallback(ctx)'))
+        self.assertNotIn('isEmbeddedLocal()', block)
+        self.assertNotIn('isModuleInstalled(', block)
+        self.assertIn('EXTRA_FROM_HOST', text)
 
+    def test_host_pulls_provider_without_relaunching_host_on_toggle(self):
+        """2.0.7：宿主自己轮询 KdConfigProvider；设置页拨开关不再 startActivity 拉宿主。"""
+        push = read('config/KdConfigPush.kt')
+        self.assertIn('PROVIDER_URI', push)
+        self.assertIn('startProviderPolling()', push)
+        self.assertIn('syncValuesToProvider(ctx, values)', push)
+        bridge = read('config/KdConfigBridge.kt')
+        listen_block = bridge.split('val l = SharedPreferences.OnSharedPreferenceChangeListener { p, _ ->', 1)[1].split('localListener = l', 1)[0]
+        self.assertNotIn('KdConfigPush.push(', listen_block)
+        self.assertIn('startProviderPolling', listen_block)
+        code_only = '\n'.join(l for l in listen_block.splitlines() if not l.strip().startswith('//'))
+        self.assertNotIn('startActivity', code_only)
+        provider = read('config/KdConfigProvider.kt')
+        self.assertIn('allowedKeys', provider)
+        self.assertIn('if (method == "set")', provider)
 
 class ColdConfigReconcile(unittest.TestCase):
     def test_hookcore_reconciles_non_hot_after_config_loaded(self):

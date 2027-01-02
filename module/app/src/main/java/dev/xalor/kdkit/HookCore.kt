@@ -145,7 +145,7 @@ object HookCore {
     }
 
     /** 这些功能靠 WebInjector 注入脚本工作，自己没有钩子，"0 hooks" 是正确状态。 */
-    private val NO_HOOK_BY_DESIGN = setOf("page_js", "pk_assist", "h5_debug", "web_request_log")
+    private val NO_HOOK_BY_DESIGN = setOf("page_js", "pk_assist", "h5_debug", "web_request_log", "video_floating_off")
 
     /** 诊断页用：本进程的安装快照。 */
     fun snapshot(): List<Triple<String, Boolean, Pair<Int, Int>>> =

@@ -1,0 +1,1567 @@
+01-02 09:46:01.624  4698  4698 D VectorModuleManager: Loading module io.github.xalor888.kdkit
+01-02 09:46:01.804  4698  4698 V VectorModuleManager: Loading class class dev.xalor.kdkit.KdEntry
+01-02 09:46:01.805  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] module loaded (api=102, framework=Vector 2.2)
+01-02 09:46:01.805  4698  4698 I KdKit   : module loaded (api=102, framework=Vector 2.2)
+01-02 09:46:01.805  4698  4698 D VectorModuleManager: Loaded module io.github.xalor888.kdkit successfully.
+01-02 09:46:01.823  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] injected: pkg=com.kuaiduizuoye.scan first=true
+01-02 09:46:01.823  4698  4698 I KdKit   : injected: pkg=com.kuaiduizuoye.scan first=true
+01-02 09:46:01.829  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] W: HostVersion: no context yet, retrying on a background thread
+01-02 09:46:01.829  4698  4698 I KdKit   : W: HostVersion: no context yet, retrying on a background thread
+01-02 09:46:01.846  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] HostMap fp side=BETA62413 ok=41 mismatch=0 missing=0
+01-02 09:46:01.846  4698  4698 I KdKit   : HostMap fp side=BETA62413 ok=41 mismatch=0 missing=0
+01-02 09:46:01.858  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] [KdKit] config channel=FRAMEWORK_REMOTE (framework=Vector) prefs=1 key(s)
+01-02 09:46:01.858  4698  4698 I KdKit   : [KdKit] config channel=FRAMEWORK_REMOTE (framework=Vector) prefs=1 key(s)
+01-02 09:46:01.859  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] CaptureSettings: capture_max=4MB line=4KB log_level=2
+01-02 09:46:01.859  4698  4698 I KdKit   : CaptureSettings: capture_max=4MB line=4KB log_level=2
+01-02 09:46:01.859  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore start: process=com.kuaiduizuoye.scan classLoader=dalvik.system.PathClassLoader[DexPathList[[zip file "/data/app/~~1sdOrC-bfd10wUl99r79Wg==/com.kuaiduizuoye.scan-r_EUNr-3VREFb-Aa5483yQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~1sdOrC-bfd10wUl99r79Wg==/com.kuaiduizuoye.scan-r_EUNr-3VREFb-Aa5483yQ==/lib/arm64, /data/app/~~1sdOrC-bfd10wUl99r79Wg==/com.kuaiduizuoye.scan-r_EUNr-3VREFb-Aa5483yQ==/base.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]]
+01-02 09:46:01.859  4698  4698 I KdKit   : HookCore start: process=com.kuaiduizuoye.scan classLoader=dalvik.system.PathClassLoader[DexPathList[[zip file "/data/app/~~1sdOrC-bfd10wUl99r79Wg==/com.kuaiduizuoye.scan-r_EUNr-3VREFb-Aa5483yQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~1sdOrC-bfd10wUl99r79Wg==/com.kuaiduizuoye.scan-r_EUNr-3VREFb-Aa5483yQ==/lib/arm64, /data/app/~~1sdOrC-bfd10wUl99r79Wg==/com.kuaiduizuoye.scan-r_EUNr-3VREFb-Aa5483yQ==/base.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]]
+01-02 09:46:01.859  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] HostMap side=BETA62413 table=a0fe83f60920 host=?/-1 ads.splash=gg.a,ads.slot=tf.f,ads.popup.showArg=xj.a,crypto=ep.f,vexplain.rewardGate=x30.a,vexplain.rewardIface=x30.b,host.popwin=xj.f,host.updateModel=com.kuaiduizuoye.scan.utils.UpdateChecker,host.parentmode=dm.b,host.pagehelper=iv.f,host.pagehelper.cb=iv.f$e,host.bodyClass=pk.a,host.antidetect=gg.g,host.vipGate=sp.a,host.scanPage=hy.l,fastad.initArg=vc.a,ads.mainBanner=com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView,ads.feed.container=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView,ads.feed.image=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView,ads.popup.dialog=com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog,vip.payDialog=com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog,vip.membershipCard=com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView,vip.tabConfig=com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig,vip.titleTab=com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView,vip.statusAction=com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction,pay.fetchInfos=com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction,vip.limitModel=com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel,host.bookPicturePage=com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity,mine.mallBanner=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter,book.hdPrivilege=ah.s,book.zoomConst=jp.c,policy.linkSpan=ff.h,policy.summary=ff.m,hybrid.cachePage=com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity,mine.mallBannerVh=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder,book.touchImage=com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView,ads.floatWindow=kf.u0,mine.aiFragment=com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment,book.answerAdapter=com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter,home.customTextView=com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView,vip.questionPrivilege=com.kuaiduizuoye.scan.vip.components.question.VipPrivilege
+01-02 09:46:01.859  4698  4698 I KdKit   : HostMap side=BETA62413 table=a0fe83f60920 host=?/-1 ads.splash=gg.a,ads.slot=tf.f,ads.popup.showArg=xj.a,crypto=ep.f,vexplain.rewardGate=x30.a,vexplain.rewardIface=x30.b,host.popwin=xj.f,host.updateModel=com.kuaiduizuoye.scan.utils.UpdateChecker,host.parentmode=dm.b,host.pagehelper=iv.f,host.pagehelper.cb=iv.f$e,host.bodyClass=pk.a,host.antidetect=gg.g,host.vipGate=sp.a,host.scanPage=hy.l,fastad.initArg=vc.a,ads.mainBanner=com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView,ads.feed.container=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView,ads.feed.image=com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView,ads.popup.dialog=com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog,vip.payDialog=com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog,vip.membershipCard=com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView,vip.tabConfig=com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig,vip.titleTab=com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView,vip.statusAction=com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction,pay.fetchInfos=com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction,vip.limitModel=com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel,host.bookPicturePage=com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity,mine.mallBanner=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MallBannerAdapter,book.hdPrivilege=ah.s,book.zoomConst=jp.c,policy.linkSpan=ff.h,policy.summary=ff.m,hybrid.cachePage=com.kuaiduizuoye.scan.hybrid.pages.web.CommonCacheHybridActivity,mine.mallBannerVh=com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder,book.touchImage=com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView,ads.floatWindow=kf.u0,mine.aiFragment=com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment,book.answerAdapter=com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter,home.customTextView=com.kuaiduizuoye.scan.home.pages.aihome.component.CustomTextView,vip.questionPrivilege=com.kuaiduizuoye.scan.vip.components.question.VipPrivilege
+01-02 09:46:01.860  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.f (from di.a) [gate=ad_probe]
+01-02 09:46:01.860  4698  4698 I KdKit   : hooked tf.f.f (from di.a) [gate=ad_probe]
+01-02 09:46:01.860  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.h (from di.a) [gate=ad_probe]
+01-02 09:46:01.860  4698  4698 I KdKit   : hooked tf.f.h (from di.a) [gate=ad_probe]
+01-02 09:46:01.860  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.j (from di.a) [gate=ad_probe]
+01-02 09:46:01.860  4698  4698 I KdKit   : hooked tf.f.j (from di.a) [gate=ad_probe]
+01-02 09:46:01.861  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.l (from di.a) [gate=ad_probe]
+01-02 09:46:01.861  4698  4698 I KdKit   : hooked tf.f.l (from di.a) [gate=ad_probe]
+01-02 09:46:01.861  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.m (from di.a) [gate=ad_probe]
+01-02 09:46:01.861  4698  4698 I KdKit   : hooked tf.f.m (from di.a) [gate=ad_probe]
+01-02 09:46:01.861  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] AdSlotProbe installed (5 hooks, observe-only)
+01-02 09:46:01.861  4698  4698 I KdKit   : AdSlotProbe installed (5 hooks, observe-only)
+01-02 09:46:01.861  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: ad_probe (hooks 5 ok / 0 failed, hot)
+01-02 09:46:01.861  4698  4698 I KdKit   : feature on: ad_probe (hooks 5 ok / 0 failed, hot)
+01-02 09:46:01.863  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.f (from di.a) [gate=rm_adconfig]
+01-02 09:46:01.863  4698  4698 I KdKit   : hooked tf.f.f (from di.a) [gate=rm_adconfig]
+01-02 09:46:01.863  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.h (from di.a) [gate=rm_adconfig]
+01-02 09:46:01.863  4698  4698 I KdKit   : hooked tf.f.h (from di.a) [gate=rm_adconfig]
+01-02 09:46:01.863  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.j (from di.a) [gate=rm_adconfig]
+01-02 09:46:01.863  4698  4698 I KdKit   : hooked tf.f.j (from di.a) [gate=rm_adconfig]
+01-02 09:46:01.863  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.l (from di.a) [gate=rm_adconfig]
+01-02 09:46:01.863  4698  4698 I KdKit   : hooked tf.f.l (from di.a) [gate=rm_adconfig]
+01-02 09:46:01.863  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked tf.f.m (from di.a) [gate=rm_adconfig]
+01-02 09:46:01.863  4698  4698 I KdKit   : hooked tf.f.m (from di.a) [gate=rm_adconfig]
+01-02 09:46:01.863  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveAdSlotConfig installed (5 hooks)
+01-02 09:46:01.863  4698  4698 I KdKit   : RemoveAdSlotConfig installed (5 hooks)
+01-02 09:46:01.863  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_adconfig (hooks 5 ok / 0 failed, hot)
+01-02 09:46:01.863  4698  4698 I KdKit   : feature on: rm_adconfig (hooks 5 ok / 0 failed, hot)
+01-02 09:46:01.863  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked gg.a.j (from dj.a) [gate=rm_splash]
+01-02 09:46:01.863  4698  4698 I KdKit   : hooked gg.a.j (from dj.a) [gate=rm_splash]
+01-02 09:46:01.864  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked gg.a.k (from dj.a) [gate=rm_splash]
+01-02 09:46:01.864  4698  4698 I KdKit   : hooked gg.a.k (from dj.a) [gate=rm_splash]
+01-02 09:46:01.864  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked gg.a.g (from dj.a) [gate=rm_splash]
+01-02 09:46:01.864  4698  4698 I KdKit   : hooked gg.a.g (from dj.a) [gate=rm_splash]
+01-02 09:46:01.864  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.init.InitActivity.x [gate=rm_splash]
+01-02 09:46:01.864  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.init.InitActivity.x [gate=rm_splash]
+01-02 09:46:01.864  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveSplashAd installed (4 hooks)
+01-02 09:46:01.864  4698  4698 I KdKit   : RemoveSplashAd installed (4 hooks)
+01-02 09:46:01.864  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_splash (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.864  4698  4698 I KdKit   : feature on: rm_splash (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.864  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.initData [gate=rm_tab_ad]
+01-02 09:46:01.864  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.initData [gate=rm_tab_ad]
+01-02 09:46:01.864  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.isInitDataSuccess [gate=rm_tab_ad]
+01-02 09:46:01.864  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementView.isInitDataSuccess [gate=rm_tab_ad]
+01-02 09:46:01.864  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.initData [gate=rm_tab_ad]
+01-02 09:46:01.865  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.initData [gate=rm_tab_ad]
+01-02 09:46:01.865  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.isDataNullOrEmpty [gate=rm_tab_ad]
+01-02 09:46:01.865  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.widget.TabAdvertisementContainerView.isDataNullOrEmpty [gate=rm_tab_ad]
+01-02 09:46:01.865  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveTabAd installed (4 hooks)
+01-02 09:46:01.865  4698  4698 I KdKit   : RemoveTabAd installed (4 hooks)
+01-02 09:46:01.865  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_tab_ad (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.865  4698  4698 I KdKit   : feature on: rm_tab_ad (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.865  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.show (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+01-02 09:46:01.865  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.show (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+01-02 09:46:01.865  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.showOrHideAdvertise (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+01-02 09:46:01.865  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.oldmain.components.MainAdvertiseImageView.showOrHideAdvertise (from com.kuaiduizuoye.scan.activity.main.widget.MainAdvertiseImageView) [gate=rm_main_banner]
+01-02 09:46:01.865  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked kf.u0.g (from hh.x0) [gate=rm_main_banner]
+01-02 09:46:01.865  4698  4698 I KdKit   : hooked kf.u0.g (from hh.x0) [gate=rm_main_banner]
+01-02 09:46:01.866  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked kf.u0.h (from hh.x0) [gate=rm_main_banner]
+01-02 09:46:01.866  4698  4698 I KdKit   : hooked kf.u0.h (from hh.x0) [gate=rm_main_banner]
+01-02 09:46:01.866  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveMainBannerAd installed (4 hooks)
+01-02 09:46:01.866  4698  4698 I KdKit   : RemoveMainBannerAd installed (4 hooks)
+01-02 09:46:01.866  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_main_banner (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.866  4698  4698 I KdKit   : feature on: rm_main_banner (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.866  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog.g (from com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog) [gate=rm_popup]
+01-02 09:46:01.866  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.impad.components.popup.PopupAdvertisementDialog.g (from com.kuaiduizuoye.scan.activity.advertisement.popup.widget.PopupAdvertisementDialog) [gate=rm_popup]
+01-02 09:46:01.866  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.FloatAdView.showFloatAdView [gate=rm_popup]
+01-02 09:46:01.866  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.component.FloatAdView.showFloatAdView [gate=rm_popup]
+01-02 09:46:01.866  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemovePopupAd installed (2 hooks)
+01-02 09:46:01.866  4698  4698 I KdKit   : RemovePopupAd installed (2 hooks)
+01-02 09:46:01.866  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_popup (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.866  4698  4698 I KdKit   : feature on: rm_popup (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.866  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView.setAdData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView) [gate=rm_feed_ad]
+01-02 09:46:01.866  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxContainerAdView.setAdData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxContainerAdView) [gate=rm_feed_ad]
+01-02 09:46:01.867  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView.showData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView) [gate=rm_feed_ad]
+01-02 09:46:01.867  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.impad.components.sell.DetailSellAdxImageAdView.showData (from com.kuaiduizuoye.scan.activity.advertisement.sell.widget.DetailSellAdxImageAdView) [gate=rm_feed_ad]
+01-02 09:46:01.867  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveFeedAd installed (2 hooks)
+01-02 09:46:01.867  4698  4698 I KdKit   : RemoveFeedAd installed (2 hooks)
+01-02 09:46:01.867  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_feed_ad (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.867  4698  4698 I KdKit   : feature on: rm_feed_ad (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.867  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] PromoClean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+01-02 09:46:01.867  4698  4698 I KdKit   : PromoClean list=ad.splash,ad.slot,ad.tab,ad.banner,ad.popup,ad.feed,vip.payDialog,vip.membershipCard,vip.mallBanner,vip.mineCardLottie,vip.videoPrivilege,vip.playerMask,vip.promoH5,vip.homeTab
+01-02 09:46:01.867  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled [gate=promo_clean]
+01-02 09:46:01.867  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled [gate=promo_clean]
+01-02 09:46:01.867  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] PromoClean installed (1 hooks)
+01-02 09:46:01.867  4698  4698 I KdKit   : PromoClean installed (1 hooks)
+01-02 09:46:01.867  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: promo_clean (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.867  4698  4698 I KdKit   : feature on: promo_clean (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.867  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.csj.FastAdCsjManager.initCsjSDK [gate=block_ad_sdk]
+01-02 09:46:01.867  4698  4698 I KdKit   : hooked com.fastad.csj.FastAdCsjManager.initCsjSDK [gate=block_ad_sdk]
+01-02 09:46:01.868  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.ylh.FastAdYlhManager.initYlhSDK [gate=block_ad_sdk]
+01-02 09:46:01.868  4698  4698 I KdKit   : hooked com.fastad.ylh.FastAdYlhManager.initYlhSDK [gate=block_ad_sdk]
+01-02 09:46:01.868  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.ks.FastAdKsManager.initKsSdk [gate=block_ad_sdk]
+01-02 09:46:01.868  4698  4698 I KdKit   : hooked com.fastad.ks.FastAdKsManager.initKsSdk [gate=block_ad_sdk]
+01-02 09:46:01.868  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.fastad.baidu.FastAdBDManager.initBaiduSDK [gate=block_ad_sdk]
+01-02 09:46:01.868  4698  4698 I KdKit   : hooked com.fastad.baidu.FastAdBDManager.initBaiduSDK [gate=block_ad_sdk]
+01-02 09:46:01.868  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] BlockAdSdk installed (4 hooks)
+01-02 09:46:01.868  4698  4698 I KdKit   : BlockAdSdk installed (4 hooks)
+01-02 09:46:01.868  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: block_ad_sdk (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.868  4698  4698 I KdKit   : feature on: block_ad_sdk (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.868  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] PkAssist registered (webs will be injected by WebInjector)
+01-02 09:46:01.868  4698  4698 I KdKit   : PkAssist registered (webs will be injected by WebInjector)
+01-02 09:46:01.868  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: pk_assist (hooks 0 ok / 0 failed, hot)
+01-02 09:46:01.868  4698  4698 I KdKit   : feature on: pk_assist (hooks 0 ok / 0 failed, hot)
+01-02 09:46:01.878  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] SignObserver installed (14 hooks, capture via Capture)
+01-02 09:46:01.878  4698  4698 I KdKit   : SignObserver installed (14 hooks, capture via Capture)
+01-02 09:46:01.878  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: sign_observer (hooks 14 ok / 0 failed, hot)
+01-02 09:46:01.878  4698  4698 I KdKit   : feature on: sign_observer (hooks 14 ok / 0 failed, hot)
+01-02 09:46:01.878  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] NativeProbe installed (1 hooks)
+01-02 09:46:01.878  4698  4698 I KdKit   : NativeProbe installed (1 hooks)
+01-02 09:46:01.878  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: native_probe (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.878  4698  4698 I KdKit   : feature on: native_probe (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.881  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] LogSink ready (hooks=15)
+01-02 09:46:01.881  4698  4698 I KdKit   : LogSink ready (hooks=15)
+01-02 09:46:01.881  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: log_sink (hooks 6 ok / 0 failed, hot)
+01-02 09:46:01.881  4698  4698 I KdKit   : feature on: log_sink (hooks 6 ok / 0 failed, hot)
+01-02 09:46:01.882  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.os.Debug.isDebuggerConnected [gate=anti_detect]
+01-02 09:46:01.882  4698  4698 I KdKit   : hooked android.os.Debug.isDebuggerConnected [gate=anti_detect]
+01-02 09:46:01.883  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked gg.g.d (from dj.f) [gate=anti_detect]
+01-02 09:46:01.884  4698  4698 I KdKit   : hooked gg.g.d (from dj.f) [gate=anti_detect]
+01-02 09:46:01.885  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked gg.g.c (from dj.f) [gate=anti_detect]
+01-02 09:46:01.885  4698  4698 I KdKit   : hooked gg.g.c (from dj.f) [gate=anti_detect]
+01-02 09:46:01.890  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+01-02 09:46:01.890  4698  4698 I KdKit   : hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+01-02 09:46:01.890  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+01-02 09:46:01.890  4698  4698 I KdKit   : hooked ctor java.io.FileReader.<init> [gate=anti_detect]
+01-02 09:46:01.891  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+01-02 09:46:01.891  4698  4698 I KdKit   : hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+01-02 09:46:01.891  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+01-02 09:46:01.891  4698  4698 I KdKit   : hooked ctor java.io.FileInputStream.<init> [gate=anti_detect]
+01-02 09:46:01.894  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect vectors: pkg=12 file=16 exec=7 maps=6 prop=3 class=5
+01-02 09:46:01.894  4698  4698 I KdKit   : AntiDetect vectors: pkg=12 file=16 exec=7 maps=6 prop=3 class=5
+01-02 09:46:01.894  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect installed (52 direct hooks + 1 bridge)
+01-02 09:46:01.894  4698  4698 I KdKit   : AntiDetect installed (52 direct hooks + 1 bridge)
+01-02 09:46:01.894  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: host watchdog = mg.g (AntiDebugThread, TracerPid via mg.g.d)
+01-02 09:46:01.894  4698  4698 I KdKit   : AntiDetect: host watchdog = mg.g (AntiDebugThread, TracerPid via mg.g.d)
+01-02 09:46:01.894  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: anti_detect (hooks 33 ok / 0 failed, hot)
+01-02 09:46:01.894  4698  4698 I KdKit   : feature on: anti_detect (hooks 33 ok / 0 failed, hot)
+01-02 09:46:01.895  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.E3 (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=allow_screenshot]
+01-02 09:46:01.895  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.E3 (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=allow_screenshot]
+01-02 09:46:01.896  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.M1 [gate=allow_screenshot]
+01-02 09:46:01.896  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.M1 [gate=allow_screenshot]
+01-02 09:46:01.896  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.Window.setFlags [gate=allow_screenshot]
+01-02 09:46:01.896  4698  4698 I KdKit   : hooked android.view.Window.setFlags [gate=allow_screenshot]
+01-02 09:46:01.896  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.Window.addFlags [gate=allow_screenshot]
+01-02 09:46:01.897  4698  4698 I KdKit   : hooked android.view.Window.addFlags [gate=allow_screenshot]
+01-02 09:46:01.897  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] AllowScreenshot installed (4 hooks)
+01-02 09:46:01.897  4698  4698 I KdKit   : AllowScreenshot installed (4 hooks)
+01-02 09:46:01.897  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: allow_screenshot (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.897  4698  4698 I KdKit   : feature on: allow_screenshot (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.897  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ah.s.c (from qi.p0) [gate=book_hd_unlock]
+01-02 09:46:01.897  4698  4698 I KdKit   : hooked ah.s.c (from qi.p0) [gate=book_hd_unlock]
+01-02 09:46:01.897  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ah.s.f (from qi.p0) [gate=book_hd_unlock]
+01-02 09:46:01.897  4698  4698 I KdKit   : hooked ah.s.f (from qi.p0) [gate=book_hd_unlock]
+01-02 09:46:01.897  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] BookHdUnlock installed (2 hooks, side=BETA62413)
+01-02 09:46:01.897  4698  4698 I KdKit   : BookHdUnlock installed (2 hooks, side=BETA62413)
+01-02 09:46:01.897  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: book_hd_unlock (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.897  4698  4698 I KdKit   : feature on: book_hd_unlock (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.897  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+01-02 09:46:01.897  4698  4698 I KdKit   : hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+01-02 09:46:01.898  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+01-02 09:46:01.898  4698  4698 I KdKit   : hooked ctor com.kuaiduizuoye.scan.bookdetail.pages.picture.zoom.BookDetailCompleteTouchImageView.<init> (from com.kuaiduizuoye.scan.activity.scan.widget.BookDetailCompleteTouchImageView) [gate=book_zoom_unlock]
+01-02 09:46:01.898  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] BookZoomUnlock installed (2 hooks)
+01-02 09:46:01.898  4698  4698 I KdKit   : BookZoomUnlock installed (2 hooks)
+01-02 09:46:01.898  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: book_zoom_unlock (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.898  4698  4698 I KdKit   : feature on: book_zoom_unlock (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.898  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onResume (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+01-02 09:46:01.898  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onResume (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+01-02 09:46:01.898  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onCreate (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+01-02 09:46:01.898  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.picture.BookCompleteDetailsPictureBrowseActivity.onCreate (from com.kuaiduizuoye.scan.activity.scan.activity.BookCompleteDetailsPictureBrowseActivity) [gate=book_download]
+01-02 09:46:01.898  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter.f (from com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter) [gate=book_download]
+01-02 09:46:01.899  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.bookdetail.pages.answer.CheckHomeworkAdapter.f (from com.kuaiduizuoye.scan.adapter.CheckHomeworkAdapter) [gate=book_download]
+01-02 09:46:01.899  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] BookDownload installed (3 hooks)
+01-02 09:46:01.899  4698  4698 I KdKit   : BookDownload installed (3 hooks)
+01-02 09:46:01.899  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: book_download (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.899  4698  4698 I KdKit   : feature on: book_download (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.899  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ff.h.onClick (from tg.f) [gate=policy_link_open]
+01-02 09:46:01.899  4698  4698 I KdKit   : hooked ff.h.onClick (from tg.f) [gate=policy_link_open]
+01-02 09:46:01.899  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] PolicyLinkOpen installed (1 hook)
+01-02 09:46:01.899  4698  4698 I KdKit   : PolicyLinkOpen installed (1 hook)
+01-02 09:46:01.899  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: policy_link_open (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.899  4698  4698 I KdKit   : feature on: policy_link_open (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.900  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipOnboarding installed (2 hooks)
+01-02 09:46:01.900  4698  4698 I KdKit   : SkipOnboarding installed (2 hooks)
+01-02 09:46:01.900  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_onboarding (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.900  4698  4698 I KdKit   : feature on: skip_onboarding (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.900  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.hybrid.safe.SafeUrlCheckerConfig.isEnable [gate=skip_url_check]
+01-02 09:46:01.900  4698  4698 I KdKit   : hooked com.zuoyebang.hybrid.safe.SafeUrlCheckerConfig.isEnable [gate=skip_url_check]
+01-02 09:46:01.901  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.hybrid.safe.WebViewSafeUrlChecker.isBlocked [gate=skip_url_check]
+01-02 09:46:01.901  4698  4698 I KdKit   : hooked com.zuoyebang.hybrid.safe.WebViewSafeUrlChecker.isBlocked [gate=skip_url_check]
+01-02 09:46:01.901  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipSafeUrlCheck installed (hooks=2)
+01-02 09:46:01.901  4698  4698 I KdKit   : SkipSafeUrlCheck installed (hooks=2)
+01-02 09:46:01.901  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_url_check (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.901  4698  4698 I KdKit   : feature on: skip_url_check (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.915  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] ExitGuard installed (5 hooks, block=true)
+01-02 09:46:01.915  4698  4698 I KdKit   : ExitGuard installed (5 hooks, block=true)
+01-02 09:46:01.915  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: exit_guard (hooks 5 ok / 0 failed, hot)
+01-02 09:46:01.915  4698  4698 I KdKit   : feature on: exit_guard (hooks 5 ok / 0 failed, hot)
+01-02 09:46:01.915  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature off: native_exit_guard
+01-02 09:46:01.915  4698  4698 I KdKit   : feature off: native_exit_guard
+01-02 09:46:01.918  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.ui.widget.HybridWebView$ReturnCallback.call [gate=h5_bridge_log]
+01-02 09:46:01.918  4698  4698 I KdKit   : hooked com.baidu.homework.common.ui.widget.HybridWebView$ReturnCallback.call [gate=h5_bridge_log]
+01-02 09:46:01.918  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] H5BridgeLog installed (3 hooks)
+01-02 09:46:01.918  4698  4698 I KdKit   : H5BridgeLog installed (3 hooks)
+01-02 09:46:01.918  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: h5_bridge_log (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.918  4698  4698 I KdKit   : feature on: h5_bridge_log (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.918  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] WebRequestLog armed (java hook + page-side xhr recorder)
+01-02 09:46:01.918  4698  4698 I KdKit   : WebRequestLog armed (java hook + page-side xhr recorder)
+01-02 09:46:01.918  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: web_request_log (hooks 0 ok / 0 failed, hot)
+01-02 09:46:01.919  4698  4698 I KdKit   : feature on: web_request_log (hooks 0 ok / 0 failed, hot)
+01-02 09:46:01.919  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] PageJs armed (WebInjector reads page_js_script)
+01-02 09:46:01.919  4698  4698 I KdKit   : PageJs armed (WebInjector reads page_js_script)
+01-02 09:46:01.919  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: page_js (hooks 0 ok / 0 failed, hot)
+01-02 09:46:01.919  4698  4698 I KdKit   : feature on: page_js (hooks 0 ok / 0 failed, hot)
+01-02 09:46:01.920  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.Net.getStaticHeaders [gate=req_headers]
+01-02 09:46:01.920  4698  4698 I KdKit   : hooked com.baidu.homework.common.net.Net.getStaticHeaders [gate=req_headers]
+01-02 09:46:01.920  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.Net.d [gate=req_headers]
+01-02 09:46:01.920  4698  4698 I KdKit   : hooked com.baidu.homework.common.net.Net.d [gate=req_headers]
+01-02 09:46:01.920  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.android.volley.v.getHeaders [gate=req_headers]
+01-02 09:46:01.920  4698  4698 I KdKit   : hooked com.android.volley.v.getHeaders [gate=req_headers]
+01-02 09:46:01.920  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] ReqHeaders armed (hooks=3, budget=400)
+01-02 09:46:01.920  4698  4698 I KdKit   : ReqHeaders armed (hooks=3, budget=400)
+01-02 09:46:01.920  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: req_headers (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.920  4698  4698 I KdKit   : feature on: req_headers (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.920  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.router.r0.h [gate=route_log]
+01-02 09:46:01.921  4698  4698 I KdKit   : hooked com.zuoyebang.router.r0.h [gate=route_log]
+01-02 09:46:01.921  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.router.r0.I [gate=route_log]
+01-02 09:46:01.921  4698  4698 I KdKit   : hooked com.zuoyebang.router.r0.I [gate=route_log]
+01-02 09:46:01.922  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zuoyebang.router.r0.l [gate=route_log]
+01-02 09:46:01.922  4698  4698 I KdKit   : hooked com.zuoyebang.router.r0.l [gate=route_log]
+01-02 09:46:01.922  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] RouteLog installed (hooks=3)
+01-02 09:46:01.922  4698  4698 I KdKit   : RouteLog installed (hooks=3)
+01-02 09:46:01.922  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: route_log (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.922  4698  4698 I KdKit   : feature on: route_log (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.922  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.baidu.android.common.security.RC4.<init> [gate=rc4_probe]
+01-02 09:46:01.922  4698  4698 I KdKit   : hooked ctor com.baidu.android.common.security.RC4.<init> [gate=rc4_probe]
+01-02 09:46:01.922  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.android.common.security.RC4.setKey [gate=rc4_probe]
+01-02 09:46:01.922  4698  4698 I KdKit   : hooked com.baidu.android.common.security.RC4.setKey [gate=rc4_probe]
+01-02 09:46:01.922  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.android.common.security.RC4.decrypt [gate=rc4_probe]
+01-02 09:46:01.922  4698  4698 I KdKit   : hooked com.baidu.android.common.security.RC4.decrypt [gate=rc4_probe]
+01-02 09:46:01.922  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.android.common.security.RC4.encrypt [gate=rc4_probe]
+01-02 09:46:01.922  4698  4698 I KdKit   : hooked com.baidu.android.common.security.RC4.encrypt [gate=rc4_probe]
+01-02 09:46:01.922  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] RC4Probe installed (hooks=4, keys=0)
+01-02 09:46:01.922  4698  4698 I KdKit   : RC4Probe installed (hooks=4, keys=0)
+01-02 09:46:01.922  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rc4_probe (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.922  4698  4698 I KdKit   : feature on: rc4_probe (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.924  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl [gate=nav_log]
+01-02 09:46:01.924  4698  4698 I KdKit   : hooked android.webkit.WebView.loadUrl [gate=nav_log]
+01-02 09:46:01.924  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl [gate=nav_log]
+01-02 09:46:01.924  4698  4698 I KdKit   : hooked android.webkit.WebView.loadUrl [gate=nav_log]
+01-02 09:46:01.924  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.app.Activity.onCreate [gate=nav_log]
+01-02 09:46:01.924  4698  4698 I KdKit   : hooked android.app.Activity.onCreate [gate=nav_log]
+01-02 09:46:01.924  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] NavLog installed (hooks=3)
+01-02 09:46:01.924  4698  4698 I KdKit   : NavLog installed (hooks=3)
+01-02 09:46:01.924  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: nav_log (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.924  4698  4698 I KdKit   : feature on: nav_log (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.924  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.baidu.homework.common.net.NetError.<init> [gate=net_error_probe]
+01-02 09:46:01.924  4698  4698 I KdKit   : hooked ctor com.baidu.homework.common.net.NetError.<init> [gate=net_error_probe]
+01-02 09:46:01.924  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] NetErrorProbe installed (1 hooks)
+01-02 09:46:01.924  4698  4698 I KdKit   : NetErrorProbe installed (1 hooks)
+01-02 09:46:01.924  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: net_error_probe (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.924  4698  4698 I KdKit   : feature on: net_error_probe (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.925  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.core.HWRequest.getBody [gate=http_body_probe]
+01-02 09:46:01.925  4698  4698 I KdKit   : hooked com.baidu.homework.common.net.core.HWRequest.getBody [gate=http_body_probe]
+01-02 09:46:01.925  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked pk.a.getBody (from kl.a) [gate=http_body_probe]
+01-02 09:46:01.925  4698  4698 I KdKit   : hooked pk.a.getBody (from kl.a) [gate=http_body_probe]
+01-02 09:46:01.925  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.model.v1.common.InputBase.getJsonBody [gate=http_body_probe]
+01-02 09:46:01.925  4698  4698 I KdKit   : hooked com.baidu.homework.common.net.model.v1.common.InputBase.getJsonBody [gate=http_body_probe]
+01-02 09:46:01.925  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.android.volley.v.getParams [gate=http_body_probe]
+01-02 09:46:01.925  4698  4698 I KdKit   : hooked com.android.volley.v.getParams [gate=http_body_probe]
+01-02 09:46:01.926  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.baidu.homework.common.net.core.HWRequest.parseNetworkResponse [gate=http_body_probe]
+01-02 09:46:01.926  4698  4698 I KdKit   : hooked com.baidu.homework.common.net.core.HWRequest.parseNetworkResponse [gate=http_body_probe]
+01-02 09:46:01.926  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] HttpBodyProbe installed (5 hooks)
+01-02 09:46:01.926  4698  4698 I KdKit   : HttpBodyProbe installed (5 hooks)
+01-02 09:46:01.926  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: http_body_probe (hooks 5 ok / 0 failed, hot)
+01-02 09:46:01.926  4698  4698 I KdKit   : feature on: http_body_probe (hooks 5 ok / 0 failed, hot)
+01-02 09:46:01.926  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] BridgeGuard installed (2 hooks, blacklist=[core_showDebuger])
+01-02 09:46:01.926  4698  4698 I KdKit   : BridgeGuard installed (2 hooks, blacklist=[core_showDebuger])
+01-02 09:46:01.926  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: bridge_guard (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.926  4698  4698 I KdKit   : feature on: bridge_guard (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.926  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.web.actions.FeDownloadMediaAction.onAction [gate=bridge_action_log]
+01-02 09:46:01.926  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.web.actions.FeDownloadMediaAction.onAction [gate=bridge_action_log]
+01-02 09:46:01.926  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.login.bridge.GetUserInfoWebAction.onAction [gate=bridge_action_log]
+01-02 09:46:01.926  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.login.bridge.GetUserInfoWebAction.onAction [gate=bridge_action_log]
+01-02 09:46:01.926  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction.onAction (from com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction) [gate=bridge_action_log]
+01-02 09:46:01.926  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.pay.bridge.FetchPayInfosAction.onAction (from com.kuaiduizuoye.scan.web.actions.FetchPayInfosAction) [gate=bridge_action_log]
+01-02 09:46:01.927  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.web.actions.DecodeHttpRequestWebAction.onAction [gate=bridge_action_log]
+01-02 09:46:01.927  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.web.actions.DecodeHttpRequestWebAction.onAction [gate=bridge_action_log]
+01-02 09:46:01.927  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] BridgeActionLog installed (4 hooks)
+01-02 09:46:01.927  4698  4698 I KdKit   : BridgeActionLog installed (4 hooks)
+01-02 09:46:01.927  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: bridge_action_log (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.927  4698  4698 I KdKit   : feature on: bridge_action_log (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.927  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked iv.f.a (from ps.f) [gate=page_request_log]
+01-02 09:46:01.927  4698  4698 I KdKit   : hooked iv.f.a (from ps.f) [gate=page_request_log]
+01-02 09:46:01.927  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] PageRequestLog installed (1 hooks)
+01-02 09:46:01.927  4698  4698 I KdKit   : PageRequestLog installed (1 hooks)
+01-02 09:46:01.927  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: page_request_log (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.927  4698  4698 I KdKit   : feature on: page_request_log (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.927  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked dm.b.h (from ul.b) [gate=parent_ctrl_probe]
+01-02 09:46:01.927  4698  4698 I KdKit   : hooked dm.b.h (from ul.b) [gate=parent_ctrl_probe]
+01-02 09:46:01.927  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] ParentCtrlProbe installed (1 hooks)
+01-02 09:46:01.927  4698  4698 I KdKit   : ParentCtrlProbe installed (1 hooks)
+01-02 09:46:01.927  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: parent_ctrl_probe (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.927  4698  4698 I KdKit   : feature on: parent_ctrl_probe (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.928  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked dm.b.n (from ul.b) [gate=parent_ctrl_write]
+01-02 09:46:01.928  4698  4698 I KdKit   : hooked dm.b.n (from ul.b) [gate=parent_ctrl_write]
+01-02 09:46:01.928  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] ParentModeWriteProbe installed (1 hooks)
+01-02 09:46:01.928  4698  4698 I KdKit   : ParentModeWriteProbe installed (1 hooks)
+01-02 09:46:01.928  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: parent_ctrl_write (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.928  4698  4698 I KdKit   : feature on: parent_ctrl_write (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.928  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked xj.f.L (from hh.y) [gate=popwin_gate]
+01-02 09:46:01.928  4698  4698 I KdKit   : hooked xj.f.L (from hh.y) [gate=popwin_gate]
+01-02 09:46:01.928  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] PopwinGate installed (1 hooks, known=10)
+01-02 09:46:01.928  4698  4698 I KdKit   : PopwinGate installed (1 hooks, known=10)
+01-02 09:46:01.928  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: popwin_gate (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.928  4698  4698 I KdKit   : feature on: popwin_gate (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.928  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked xj.f.P (from hh.y) [gate=skip_update]
+01-02 09:46:01.928  4698  4698 I KdKit   : hooked xj.f.P (from hh.y) [gate=skip_update]
+01-02 09:46:01.929  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.utils.UpdateChecker.x (from um.z2) [gate=skip_update]
+01-02 09:46:01.929  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.utils.UpdateChecker.x (from um.z2) [gate=skip_update]
+01-02 09:46:01.929  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.utils.UpdateChecker.l (from um.z2) [gate=skip_update]
+01-02 09:46:01.929  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.utils.UpdateChecker.l (from um.z2) [gate=skip_update]
+01-02 09:46:01.929  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipForceUpdate installed (3 hooks)
+01-02 09:46:01.929  4698  4698 I KdKit   : SkipForceUpdate installed (3 hooks)
+01-02 09:46:01.929  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_update (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.929  4698  4698 I KdKit   : feature on: skip_update (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.929  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.R (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+01-02 09:46:01.929  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.R (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+01-02 09:46:01.929  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.Q (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+01-02 09:46:01.929  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.maindialog.components.pay.MainBottomPayDialog.Q (from com.kuaiduizuoye.scan.activity.main.util.MainBottomPayDialog) [gate=rm_vip_promo]
+01-02 09:46:01.930  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+01-02 09:46:01.930  4698  4698 I KdKit   : hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+01-02 09:46:01.930  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+01-02 09:46:01.930  4698  4698 I KdKit   : hooked androidx.fragment.app.DialogFragment.show [gate=rm_vip_promo]
+01-02 09:46:01.930  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked xj.f.J (from hh.y) [gate=rm_vip_promo]
+01-02 09:46:01.930  4698  4698 I KdKit   : hooked xj.f.J (from hh.y) [gate=rm_vip_promo]
+01-02 09:46:01.930  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView.bindView (from com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView) [gate=rm_vip_promo]
+01-02 09:46:01.930  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.mine.pages.mine.membership.MineMembershipCardsView.bindView (from com.kuaiduizuoye.scan.activity.mine.widget.MineMembershipCardsView) [gate=rm_vip_promo]
+01-02 09:46:01.930  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder.<init> (from com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter$MallBannerViewHolder) [gate=rm_vip_promo]
+01-02 09:46:01.930  4698  4698 I KdKit   : hooked ctor com.kuaiduizuoye.scan.mine.pages.mine.adapter.MineAdapter$MallBannerViewHolder.<init> (from com.kuaiduizuoye.scan.activity.mine.adapter.MineAdapter$MallBannerViewHolder) [gate=rm_vip_promo]
+01-02 09:46:01.931  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment.e1 (from com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment) [gate=rm_vip_promo]
+01-02 09:46:01.931  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.mine.pages.mine.MineAiFragment.e1 (from com.kuaiduizuoye.scan.activity.mine.fragment.MineAiFragment) [gate=rm_vip_promo]
+01-02 09:46:01.931  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.vip.components.question.VipPrivilege.initDialog (from com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege) [gate=rm_vip_promo]
+01-02 09:46:01.931  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.vip.components.question.VipPrivilege.initDialog (from com.kuaiduizuoye.scan.activity.vip.vipquestion.VipPrivilege) [gate=rm_vip_promo]
+01-02 09:46:01.931  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+01-02 09:46:01.931  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+01-02 09:46:01.931  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+01-02 09:46:01.931  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.showUpdateUIData [gate=rm_vip_promo]
+01-02 09:46:01.932  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 09:46:01.932  4698  4698 I KdKit   : hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 09:46:01.932  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 09:46:01.932  4698  4698 I KdKit   : hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 09:46:01.932  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 09:46:01.932  4698  4698 I KdKit   : hooked android.widget.TextView.setText [gate=rm_vip_promo]
+01-02 09:46:01.933  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.View.setVisibility [gate=rm_vip_promo]
+01-02 09:46:01.933  4698  4698 I KdKit   : hooked android.view.View.setVisibility [gate=rm_vip_promo]
+01-02 09:46:01.934  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.view.View.onScrollChanged [gate=rm_vip_promo]
+01-02 09:46:01.934  4698  4698 I KdKit   : hooked android.view.View.onScrollChanged [gate=rm_vip_promo]
+01-02 09:46:01.934  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked androidx.recyclerview.widget.RecyclerView.onScrolled [gate=rm_vip_promo]
+01-02 09:46:01.934  4698  4698 I KdKit   : hooked androidx.recyclerview.widget.RecyclerView.onScrolled [gate=rm_vip_promo]
+01-02 09:46:01.935  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebViewClient.onPageFinished [gate=rm_vip_promo]
+01-02 09:46:01.935  4698  4698 I KdKit   : hooked android.webkit.WebViewClient.onPageFinished [gate=rm_vip_promo]
+01-02 09:46:01.935  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo installed (18 hooks + h5 provider)
+01-02 09:46:01.935  4698  4698 I KdKit   : VipPromo installed (18 hooks + h5 provider)
+01-02 09:46:01.935  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_vip_promo (hooks 18 ok / 0 failed, hot)
+01-02 09:46:01.935  4698  4698 I KdKit   : feature on: rm_vip_promo (hooks 18 ok / 0 failed, hot)
+01-02 09:46:01.935  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled (from com.kuaiduizuoye.scan.activity.main.viptab.AiVipTabConfig) [gate=rm_vip_tab]
+01-02 09:46:01.935  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.viptab.api.AiVipTabConfig.isEnabled (from com.kuaiduizuoye.scan.activity.main.viptab.AiVipTabConfig) [gate=rm_vip_tab]
+01-02 09:46:01.937  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView.initView (from com.kuaiduizuoye.scan.activity.main.widget.homeai.MainAiTitleTabView) [gate=rm_vip_tab]
+01-02 09:46:01.938  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.main.pages.MainAiTitleTabView.initView (from com.kuaiduizuoye.scan.activity.main.widget.homeai.MainAiTitleTabView) [gate=rm_vip_tab]
+01-02 09:46:01.938  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveVipTab installed (2 hooks)
+01-02 09:46:01.938  4698  4698 I KdKit   : RemoveVipTab installed (2 hooks)
+01-02 09:46:01.938  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: rm_vip_tab (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.938  4698  4698 I KdKit   : feature on: rm_vip_tab (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.939  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction.onAction (from com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction) [gate=vip_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.vip.bridge.VipCurrentStatusWebAction.onAction (from com.kuaiduizuoye.scan.web.actions.VipCurrentStatusWebAction) [gate=vip_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked sp.a.p (from aj.a) [gate=vip_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : hooked sp.a.p (from aj.a) [gate=vip_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked sp.a.n (from aj.a) [gate=vip_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : hooked sp.a.n (from aj.a) [gate=vip_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipUnlock installed (3 hooks, silent=false)
+01-02 09:46:01.939  4698  4698 I KdKit   : VipUnlock installed (3 hooks, silent=false)
+01-02 09:46:01.939  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: vip_unlock (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.939  4698  4698 I KdKit   : feature on: vip_unlock (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.939  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.n [gate=video_explain_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.d.n [gate=video_explain_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.setHasBuy [gate=video_explain_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.setHasBuy [gate=video_explain_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked x30.a.b (from n30.a) [gate=video_explain_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : hooked x30.a.b (from n30.a) [gate=video_explain_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+01-02 09:46:01.939  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskSVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskSVipNormalView.setAdBtnShow [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.MaskSVipWebViewYinLiuView.setAdBtnShow [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.MaskSVipWebViewYinLiuView.setAdBtnShow [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.m [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.d.m [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.component.mask.d.h [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.component.mask.d.h [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.video.bridge.MultipleVideoAction.onAction [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.video.bridge.MultipleVideoAction.onAction [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.video.bridge.PlatformVerticalVideoAction.onAction [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.video.bridge.PlatformVerticalVideoAction.onAction [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.hd.VideoExplainLayer.loadUrlVideo [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.hd.VideoExplainLayer.loadUrlVideo [gate=video_explain_unlock]
+01-02 09:46:01.940  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VideoExplainUnlock installed (11 hooks)
+01-02 09:46:01.940  4698  4698 I KdKit   : VideoExplainUnlock installed (11 hooks)
+01-02 09:46:01.940  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: video_explain_unlock (hooks 11 ok / 0 failed, hot)
+01-02 09:46:01.940  4698  4698 I KdKit   : feature on: video_explain_unlock (hooks 11 ok / 0 failed, hot)
+01-02 09:46:01.941  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.getUrl [gate=video_explain_download]
+01-02 09:46:01.941  4698  4698 I KdKit   : hooked com.zybang.sdk.player.ui.model.MultipleVideoBean.getUrl [gate=video_explain_download]
+01-02 09:46:01.941  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VideoExplainDownload installed (4 hook calls; button defaultOn=true)
+01-02 09:46:01.941  4698  4698 I KdKit   : VideoExplainDownload installed (4 hook calls; button defaultOn=true)
+01-02 09:46:01.941  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: video_explain_download (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.941  4698  4698 I KdKit   : feature on: video_explain_download (hooks 3 ok / 0 failed, hot)
+01-02 09:46:01.941  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VideoFloatingOff registered (H5 provider, hot=true)
+01-02 09:46:01.941  4698  4698 I KdKit   : VideoFloatingOff registered (H5 provider, hot=true)
+01-02 09:46:01.941  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: video_floating_off (hooks 0 ok / 0 failed, hot)
+01-02 09:46:01.941  4698  4698 I KdKit   : feature on: video_floating_off (hooks 0 ok / 0 failed, hot)
+01-02 09:46:01.941  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.picturesearch.components.bottomsheet.a$a.b [gate=skip_picsearch_verify]
+01-02 09:46:01.941  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.picturesearch.components.bottomsheet.a$a.b [gate=skip_picsearch_verify]
+01-02 09:46:01.941  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipPicSearchVerify installed (hooks=1)
+01-02 09:46:01.941  4698  4698 I KdKit   : SkipPicSearchVerify installed (hooks=1)
+01-02 09:46:01.941  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: skip_picsearch_verify (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.941  4698  4698 I KdKit   : feature on: skip_picsearch_verify (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.941  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onCreate [gate=config_receiver]
+01-02 09:46:01.941  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onCreate [gate=config_receiver]
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onCreate [gate=config_receiver]
+01-02 09:46:01.942  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onCreate [gate=config_receiver]
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onNewIntent [gate=config_receiver]
+01-02 09:46:01.942  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.init.InitActivity.onNewIntent [gate=config_receiver]
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onNewIntent [gate=config_receiver]
+01-02 09:46:01.942  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.main.activity.MainActivity.onNewIntent [gate=config_receiver]
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] ConfigReceiver installed (4 hooks)
+01-02 09:46:01.942  4698  4698 I KdKit   : ConfigReceiver installed (4 hooks)
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: config_receiver (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.942  4698  4698 I KdKit   : feature on: config_receiver (hooks 4 ok / 0 failed, hot)
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel.b (from com.kuaiduizuoye.scan.web.VipLimitViewModel) [gate=vip_limit_probe]
+01-02 09:46:01.942  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.vip.components.limit.VipLimitViewModel.b (from com.kuaiduizuoye.scan.web.VipLimitViewModel) [gate=vip_limit_probe]
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipLimitProbe installed (1 hooks)
+01-02 09:46:01.942  4698  4698 I KdKit   : VipLimitProbe installed (1 hooks)
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: vip_limit_probe (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.942  4698  4698 I KdKit   : feature on: vip_limit_probe (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked ctor hy.l.<init> (from ov.l) [gate=watermark_off]
+01-02 09:46:01.942  4698  4698 I KdKit   : hooked ctor hy.l.<init> (from ov.l) [gate=watermark_off]
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] WatermarkOff installed (hooks=1, writing=false)
+01-02 09:46:01.942  4698  4698 I KdKit   : WatermarkOff installed (hooks=1, writing=false)
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: watermark_off (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.942  4698  4698 I KdKit   : feature on: watermark_off (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.K1 [gate=web_picture_watermark]
+01-02 09:46:01.942  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.K1 [gate=web_picture_watermark]
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.R1 [gate=web_picture_watermark]
+01-02 09:46:01.942  4698  4698 I KdKit   : hooked com.kuaiduizuoye.scan.activity.common.CommonWebPictureBrowseActivity.R1 [gate=web_picture_watermark]
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] WebPictureWatermark installed (hooks=2)
+01-02 09:46:01.942  4698  4698 I KdKit   : WebPictureWatermark installed (hooks=2)
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: web_picture_watermark (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.942  4698  4698 I KdKit   : feature on: web_picture_watermark (hooks 2 ok / 0 failed, hot)
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature off: robust_probe
+01-02 09:46:01.942  4698  4698 I KdKit   : feature off: robust_probe
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] H5DebugConsole registered
+01-02 09:46:01.942  4698  4698 I KdKit   : H5DebugConsole registered
+01-02 09:46:01.942  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: h5_debug (hooks 0 ok / 0 failed, hot)
+01-02 09:46:01.942  4698  4698 I KdKit   : feature on: h5_debug (hooks 0 ok / 0 failed, hot)
+01-02 09:46:01.943  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] ImeFocusFix installed (1 hooks + h5 provider)
+01-02 09:46:01.943  4698  4698 I KdKit   : ImeFocusFix installed (1 hooks + h5 provider)
+01-02 09:46:01.943  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: ime_focus_fix (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.943  4698  4698 I KdKit   : feature on: ime_focus_fix (hooks 1 ok / 0 failed, hot)
+01-02 09:46:01.943  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] SettingsEntry installed (4 hooks)
+01-02 09:46:01.943  4698  4698 I KdKit   : SettingsEntry installed (4 hooks)
+01-02 09:46:01.943  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: settings_entry (hooks 2 ok / 0 failed)
+01-02 09:46:01.943  4698  4698 I KdKit   : feature on: settings_entry (hooks 2 ok / 0 failed)
+01-02 09:46:01.943  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] PushDeadlockGuard installed (receiver=1, dispatch=1, prefix=com.baidu.techain)
+01-02 09:46:01.943  4698  4698 I KdKit   : PushDeadlockGuard installed (receiver=1, dispatch=1, prefix=com.baidu.techain)
+01-02 09:46:01.943  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] feature on: push_guard (hooks 1 ok / 0 failed)
+01-02 09:46:01.946  4698  4698 I KdKit   : feature on: push_guard (hooks 1 ok / 0 failed)
+01-02 09:46:01.953  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.setWebViewClient
+01-02 09:46:01.953  4698  4698 I KdKit   : hooked android.webkit.WebView.setWebViewClient
+01-02 09:46:01.953  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl
+01-02 09:46:01.953  4698  4698 I KdKit   : hooked android.webkit.WebView.loadUrl
+01-02 09:46:01.953  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadUrl
+01-02 09:46:01.953  4698  4698 I KdKit   : hooked android.webkit.WebView.loadUrl
+01-02 09:46:01.953  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] hooked android.webkit.WebView.loadDataWithBaseURL
+01-02 09:46:01.953  4698  4698 I KdKit   : hooked android.webkit.WebView.loadDataWithBaseURL
+01-02 09:46:01.954  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] WebInjector installed (5 hooks)
+01-02 09:46:01.954  4698  4698 I KdKit   : WebInjector installed (5 hooks)
+01-02 09:46:01.954  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore gates: hot=51 effective-on=21 effective-off=30
+01-02 09:46:01.954  4698  4698 I KdKit   : HookCore gates: hot=51 effective-on=21 effective-off=30
+01-02 09:46:01.954  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore gates off: ad_probe,rm_splash,block_ad_sdk,sign_observer,native_probe,allow_screenshot,book_hd_unlock,book_zoom_unlock,policy_link_open,skip_onboarding,h5_bridge_log,web_request_log,page_js,req_headers,net_error_probe,http_body_probe,bridge_guard,bridge_action_log,page_request_log,parent_ctrl_probe,parent_ctrl_write,popwin_gate,skip_update,vip_unlock,video_explain_unlock,skip_picsearch_verify,vip_limit_probe,watermark_off,web_picture_watermark,h5_debug
+01-02 09:46:01.954  4698  4698 I KdKit   : HookCore gates off: ad_probe,rm_splash,block_ad_sdk,sign_observer,native_probe,allow_screenshot,book_hd_unlock,book_zoom_unlock,policy_link_open,skip_onboarding,h5_bridge_log,web_request_log,page_js,req_headers,net_error_probe,http_body_probe,bridge_guard,bridge_action_log,page_request_log,parent_ctrl_probe,parent_ctrl_write,popwin_gate,skip_update,vip_unlock,video_explain_unlock,skip_picsearch_verify,vip_limit_probe,watermark_off,web_picture_watermark,h5_debug
+01-02 09:46:01.954  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore ready (55 features) in 125ms
+01-02 09:46:01.954  4698  4698 I KdKit   : HookCore ready (55 features) in 125ms
+01-02 09:46:01.954  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] HookCore audit: ready 53/53 features, hooks 196 ok / 0 failed / 0 skipped
+01-02 09:46:01.954  4698  4698 I KdKit   : HookCore audit: ready 53/53 features, hooks 196 ok / 0 failed / 0 skipped
+01-02 09:46:01.955  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=2/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=3/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+01-02 09:46:01.955  4698  4698 I KdKit   : runtime: <shared>=5/0/0,ad_probe=5/0/0,allow_screenshot=4/0/0,anti_detect=33/0/0,block_ad_sdk=4/0/0,book_download=3/0/0,book_hd_unlock=2/0/0,book_zoom_unlock=2/0/0,bridge_action_log=4/0/0,bridge_guard=2/0/0,config_receiver=4/0/0,exit_guard=5/0/0,h5_bridge_log=3/0/0,http_body_probe=5/0/0,ime_focus_fix=1/0/0,log_sink=6/0/0,native_probe=1/0/0,nav_log=3/0/0,net_error_probe=1/0/0,page_request_log=1/0/0,parent_ctrl_probe=1/0/0,parent_ctrl_write=1/0/0,policy_link_open=1/0/0,popwin_gate=1/0/0,promo_clean=1/0/0,push_guard=1/0/0,rc4_probe=4/0/0,req_headers=3/0/0,rm_adconfig=5/0/0,rm_feed_ad=2/0/0,rm_main_banner=4/0/0,rm_popup=2/0/0,rm_splash=4/0/0,rm_tab_ad=4/0/0,rm_vip_promo=18/0/0,rm_vip_tab=2/0/0,route_log=3/0/0,settings_entry=2/0/0,sign_observer=14/0/0,skip_onboarding=2/0/0,skip_picsearch_verify=1/0/0,skip_update=3/0/0,skip_url_check=2/0/0,video_explain_download=3/0/0,video_explain_unlock=11/0/0,vip_limit_probe=1/0/0,vip_unlock=3/0/0,watermark_off=1/0/0,web_picture_watermark=2/0/0
+01-02 09:46:01.960  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Thread.getStackTrace -3 (#1 on Thread.getStackTrace)
+01-02 09:46:01.960  4698  4698 I KdKit   : AntiDetect: filtered Thread.getStackTrace -3 (#1 on Thread.getStackTrace)
+01-02 09:46:01.989  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Thread.getStackTrace -3 (#2 on Thread.getStackTrace)
+01-02 09:46:01.989  4698  4698 I KdKit   : AntiDetect: filtered Thread.getStackTrace -3 (#2 on Thread.getStackTrace)
+01-02 09:46:02.010  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised lk.f.c (FLAG_DEBUGGABLE) (#1)
+01-02 09:46:02.011  4698  4698 I KdKit   : AntiDetect: neutralised lk.f.c (FLAG_DEBUGGABLE) (#1)
+01-02 09:46:02.029  4698  4712 I KdKit   : io.github.xalor888.kdkit: [KdKit] host com.kuaiduizuoye.scan 7.14.2 (1930) sdk=36
+01-02 09:46:02.029  4698  4712 I KdKit   : host com.kuaiduizuoye.scan 7.14.2 (1930) sdk=36
+01-02 09:46:02.033  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] blocked ad slot read: di.a.d(501)
+01-02 09:46:02.033  4698  4698 I KdKit   : blocked ad slot read: di.a.d(501)
+01-02 09:46:02.035  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] ConfigReceiver: activity com.kuaiduizuoye.scan.activity.init.InitActivity intent=Intent { flg=0x10000000 xflg=0x4 cmp=com.kuaiduizuoye.scan/.AliasActivityDefault }
+01-02 09:46:02.035  4698  4698 I KdKit   : ConfigReceiver: activity com.kuaiduizuoye.scan.activity.init.InitActivity intent=Intent { flg=0x10000000 xflg=0x4 cmp=com.kuaiduizuoye.scan/.AliasActivityDefault }
+01-02 09:46:02.382  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] ConfigReceiver: activity com.kuaiduizuoye.scan.activity.main.activity.MainActivity intent=Intent { flg=0x14000000 xflg=0x4 cmp=com.kuaiduizuoye.scan/.activity.main.activity.MainActivity }
+01-02 09:46:02.382  4698  4698 I KdKit   : ConfigReceiver: activity com.kuaiduizuoye.scan.activity.main.activity.MainActivity intent=Intent { flg=0x14000000 xflg=0x4 cmp=com.kuaiduizuoye.scan/.activity.main.activity.MainActivity }
+01-02 09:46:02.441  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] RemoveVipTab: hid titleVip
+01-02 09:46:02.441  4698  4698 I KdKit   : RemoveVipTab: hid titleVip
+01-02 09:46:02.491  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Throwable.getStackTrace -3 (#1 on Throwable.getStackTrace)
+01-02 09:46:02.491  4698  4698 I KdKit   : AntiDetect: filtered Throwable.getStackTrace -3 (#1 on Throwable.getStackTrace)
+01-02 09:46:02.602  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.zuoyebang.common.web.proxy.SystemWebViewClientProxy onPageFinished hooks=1
+01-02 09:46:02.602  4698  4698 I KdKit   : client com.zuoyebang.common.web.proxy.SystemWebViewClientProxy onPageFinished hooks=1
+01-02 09:46:02.602  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.zuoyebang.common.web.proxy.SystemWebViewClientProxy shouldInterceptRequest hooks=2
+01-02 09:46:02.602  4698  4698 I KdKit   : client com.zuoyebang.common.web.proxy.SystemWebViewClientProxy shouldInterceptRequest hooks=2
+01-02 09:46:02.602  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.baidu.homework.common.ui.widget.HybridWebView$HybridWebViewClient onPageFinished hooks=1
+01-02 09:46:02.602  4698  4698 I KdKit   : client com.baidu.homework.common.ui.widget.HybridWebView$HybridWebViewClient onPageFinished hooks=1
+01-02 09:46:02.602  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.baidu.homework.common.ui.widget.HybridWebView$HybridWebViewClient shouldInterceptRequest hooks=2
+01-02 09:46:02.602  4698  4698 I KdKit   : client com.baidu.homework.common.ui.widget.HybridWebView$HybridWebViewClient shouldInterceptRequest hooks=2
+01-02 09:46:02.603  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.zuoyebang.widget.CacheHybridWebView$d onPageFinished hooks=1
+01-02 09:46:02.603  4698  4698 I KdKit   : client com.zuoyebang.widget.CacheHybridWebView$d onPageFinished hooks=1
+01-02 09:46:02.603  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] client com.zuoyebang.widget.CacheHybridWebView$d shouldInterceptRequest hooks=2
+01-02 09:46:02.603  4698  4698 I KdKit   : client com.zuoyebang.widget.CacheHybridWebView$d shouldInterceptRequest hooks=2
+01-02 09:46:02.812  4698  4756 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised Debug.isDebuggerConnected (#2)
+01-02 09:46:02.812  4698  4756 I KdKit   : AntiDetect: neutralised Debug.isDebuggerConnected (#2)
+01-02 09:46:02.812  4698  4756 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised lk.f.a bridge (#3)
+01-02 09:46:02.812  4698  4756 I KdKit   : AntiDetect: neutralised lk.f.a bridge (#3)
+01-02 09:46:02.834  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid MineMembershipCardsView
+01-02 09:46:02.834  4698  4698 I KdKit   : VipPromo: hid MineMembershipCardsView
+01-02 09:46:02.878  4698  4861 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /system/bin/su (#1 on File.exists)
+01-02 09:46:02.879  4698  4861 I KdKit   : AntiDetect: filtered File.exists /system/bin/su (#1 on File.exists)
+01-02 09:46:02.879  4698  4861 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /system/xbin/su (#2 on File.exists)
+01-02 09:46:02.879  4698  4861 I KdKit   : AntiDetect: filtered File.exists /system/xbin/su (#2 on File.exists)
+01-02 09:46:02.879  4698  4861 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /system/sbin/su (#3 on File.exists)
+01-02 09:46:02.879  4698  4861 I KdKit   : AntiDetect: filtered File.exists /system/sbin/su (#3 on File.exists)
+01-02 09:46:02.879  4698  4861 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /sbin/su (#4 on File.exists)
+01-02 09:46:02.880  4698  4861 I KdKit   : AntiDetect: filtered File.exists /sbin/su (#4 on File.exists)
+01-02 09:46:02.880  4698  4861 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /vendor/bin/su (#5 on File.exists)
+01-02 09:46:02.880  4698  4861 I KdKit   : AntiDetect: filtered File.exists /vendor/bin/su (#5 on File.exists)
+01-02 09:46:02.880  4698  4861 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /su/bin/su (#6 on File.exists)
+01-02 09:46:02.880  4698  4861 I KdKit   : AntiDetect: filtered File.exists /su/bin/su (#6 on File.exists)
+01-02 09:46:02.948  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] SkipSafeUrlCheck: safe-url check reported disabled
+01-02 09:46:02.948  4698  4698 I KdKit   : SkipSafeUrlCheck: safe-url check reported disabled
+01-02 09:46:02.969  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:02.969  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:02.969  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:02.969  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:02.969  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid MineMembershipCardsView
+01-02 09:46:02.969  4698  4698 I KdKit   : VipPromo: hid MineMembershipCardsView
+01-02 09:46:02.991  4698  4698 I chromium: [INFO:CONSOLE(11)] "[KdKit] injected into https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html", source:  (11)
+01-02 09:46:03.353  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+01-02 09:46:03.354  4698  4698 I KdKit   : page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+01-02 09:46:03.357  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+01-02 09:46:03.357  4698  4698 I KdKit   : page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-home-page-2ef7e181-hycache.html
+01-02 09:46:03.613  4698  4756 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised Debug.isDebuggerConnected (#4)
+01-02 09:46:03.613  4698  4756 I KdKit   : AntiDetect: neutralised Debug.isDebuggerConnected (#4)
+01-02 09:46:03.613  4698  4756 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised lk.f.a bridge (#5)
+01-02 09:46:03.613  4698  4756 I KdKit   : AntiDetect: neutralised lk.f.a bridge (#5)
+01-02 09:46:03.768  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked winVIPBottom
+01-02 09:46:03.768  4698  4698 I KdKit   : VipPromo: blocked winVIPBottom
+01-02 09:46:03.884  4698  4698 I chromium: [INFO:CONSOLE(550)] "[KdKit] insert: not settings", source:  (550)
+01-02 09:46:04.413  4698  4756 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: neutralised Debug.isDebuggerConnected (#6)
+01-02 09:46:04.413  4698  4756 I KdKit   : AntiDetect: neutralised Debug.isDebuggerConnected (#6)
+01-02 09:46:04.413  4698  4756 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #7 (still neutralising lk.f.a bridge)
+01-02 09:46:04.413  4698  4756 I KdKit   : AntiDetect: heartbeat #7 (still neutralising lk.f.a bridge)
+01-02 09:46:05.183  4698  4698 I chromium: [INFO:CONSOLE(550)] "[KdKit] insert: not settings", source:  (550)
+01-02 09:46:05.970  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:05.970  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:05.970  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:05.970  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:05.970  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:05.970  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:06.771  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+01-02 09:46:06.771  4698  4698 I KdKit   : page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+01-02 09:46:06.771  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+01-02 09:46:06.771  4698  4698 I KdKit   : page: https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=
+01-02 09:46:06.988  4698  4698 I chromium: [INFO:CONSOLE(11)] "[KdKit] injected into https://www.kuaiduizuoye.com/static/hy/kd-tools/ai-calculator-page-27a7d2f5-hycache.html?pad=0&input=", source:  (11)
+01-02 09:46:07.890  4698  4698 I chromium: [INFO:CONSOLE(550)] "[KdKit] insert: not settings", source:  (550)
+01-02 09:46:07.906  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered getInstalledPackages -1 (#1 on getInstalledPackages)
+01-02 09:46:07.906  4698  4714 I KdKit   : AntiDetect: filtered getInstalledPackages -1 (#1 on getInstalledPackages)
+01-02 09:46:07.907  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /data/adb (#7 on File.exists)
+01-02 09:46:07.908  4698  4714 I KdKit   : AntiDetect: filtered File.exists /data/adb (#7 on File.exists)
+01-02 09:46:07.909  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Runtime.exec(su) (#1 on Runtime.exec(su))
+01-02 09:46:07.909  4698  4714 I KdKit   : AntiDetect: filtered Runtime.exec(su) (#1 on Runtime.exec(su))
+01-02 09:46:07.910  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered SystemProperties.get ro.debuggable (#1 on SystemProperties.get)
+01-02 09:46:07.910  4698  4714 I KdKit   : AntiDetect: filtered SystemProperties.get ro.debuggable (#1 on SystemProperties.get)
+01-02 09:46:07.910  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered SystemProperties.get ro.secure (#2 on SystemProperties.get)
+01-02 09:46:07.910  4698  4714 I KdKit   : AntiDetect: filtered SystemProperties.get ro.secure (#2 on SystemProperties.get)
+01-02 09:46:07.910  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered getPackageInfo io.github.xalor888.kdkit (#1 on getPackageInfo)
+01-02 09:46:07.910  4698  4714 I KdKit   : AntiDetect: filtered getPackageInfo io.github.xalor888.kdkit (#1 on getPackageInfo)
+01-02 09:46:07.912  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered queryIntentActivities -1 (#1 on queryIntentActivities)
+01-02 09:46:07.912  4698  4714 I KdKit   : AntiDetect: filtered queryIntentActivities -1 (#1 on queryIntentActivities)
+01-02 09:46:07.912  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect selfcheck[t+6s]: pkgs=122 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true
+01-02 09:46:07.912  4698  4714 I KdKit   : AntiDetect selfcheck[t+6s]: pkgs=122 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true
+01-02 09:46:08.970  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:08.970  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:08.970  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:08.972  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:08.972  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:08.972  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:09.190  4698  4698 I chromium: [INFO:CONSOLE(550)] "[KdKit] insert: not settings", source:  (550)
+01-02 09:46:11.973  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:11.974  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:11.974  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:11.974  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:11.974  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:11.974  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:14.976  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:14.976  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:14.976  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:14.976  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:14.976  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:14.976  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:17.978  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:17.978  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:17.978  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:17.978  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:17.979  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:17.979  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:20.981  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:20.981  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:20.981  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:20.981  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:20.981  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:20.982  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:23.985  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:23.985  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:23.985  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:23.985  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:23.985  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:23.985  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:26.923  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered getInstalledPackages -1 (#2 on getInstalledPackages)
+01-02 09:46:26.923  4698  4714 I KdKit   : AntiDetect: filtered getInstalledPackages -1 (#2 on getInstalledPackages)
+01-02 09:46:26.924  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered File.exists /data/adb (#8 on File.exists)
+01-02 09:46:26.924  4698  4714 I KdKit   : AntiDetect: filtered File.exists /data/adb (#8 on File.exists)
+01-02 09:46:26.924  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered Runtime.exec(su) (#2 on Runtime.exec(su))
+01-02 09:46:26.924  4698  4714 I KdKit   : AntiDetect: filtered Runtime.exec(su) (#2 on Runtime.exec(su))
+01-02 09:46:26.925  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered SystemProperties.get ro.debuggable (#3 on SystemProperties.get)
+01-02 09:46:26.925  4698  4714 I KdKit   : AntiDetect: filtered SystemProperties.get ro.debuggable (#3 on SystemProperties.get)
+01-02 09:46:26.925  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered SystemProperties.get ro.secure (#4 on SystemProperties.get)
+01-02 09:46:26.925  4698  4714 I KdKit   : AntiDetect: filtered SystemProperties.get ro.secure (#4 on SystemProperties.get)
+01-02 09:46:26.925  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered getPackageInfo io.github.xalor888.kdkit (#2 on getPackageInfo)
+01-02 09:46:26.925  4698  4714 I KdKit   : AntiDetect: filtered getPackageInfo io.github.xalor888.kdkit (#2 on getPackageInfo)
+01-02 09:46:26.927  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filtered queryIntentActivities -1 (#2 on queryIntentActivities)
+01-02 09:46:26.927  4698  4714 I KdKit   : AntiDetect: filtered queryIntentActivities -1 (#2 on queryIntentActivities)
+01-02 09:46:26.927  4698  4714 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect selfcheck[t+25s]: pkgs=122 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true
+01-02 09:46:26.927  4698  4714 I KdKit   : AntiDetect selfcheck[t+25s]: pkgs=122 seesModule=false seesFramework=false /data/adb=false /data/app~kdkit=null exec(su).exit=1 forName(XposedBridge)=false prop(ro.debuggable)=0 prop(ro.secure)=1 versionedPackage blocked=true intentActivities dropped=true
+01-02 09:46:26.988  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:26.988  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:26.988  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:26.988  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:26.988  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:26.988  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:29.989  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:29.989  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:29.989  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:29.989  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:29.989  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:29.989  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:32.989  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:32.989  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:32.989  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:32.989  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:32.990  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:32.990  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:35.989  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:35.989  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:35.990  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:35.990  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:35.990  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:35.990  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:38.992  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:38.992  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:38.992  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:38.992  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:38.992  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:38.992  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:41.993  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:41.993  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:41.993  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:41.994  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:41.994  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:41.994  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:44.996  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:44.996  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:44.996  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:44.996  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:44.996  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:44.996  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:47.998  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:47.998  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:47.998  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:47.998  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:47.998  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:47.998  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:51.000  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:51.000  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:51.000  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:51.000  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:51.000  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:51.000  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:54.001  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:54.001  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:54.001  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:54.001  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:46:54.001  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:54.001  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:46:57.001  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:57.002  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:57.002  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:57.002  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:57.002  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:46:57.002  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:00.004  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:00.004  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:00.004  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:00.004  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:00.004  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:00.004  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:03.005  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:03.005  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:03.005  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:03.005  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:03.005  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:03.005  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:06.006  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:06.006  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:06.006  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:06.006  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:06.006  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:06.006  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:09.008  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:09.008  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:09.008  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:09.008  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:09.008  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:09.008  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:12.009  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:12.009  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:12.009  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:12.009  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:12.009  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:12.009  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:15.010  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:15.010  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:15.010  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:15.010  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:15.010  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:15.010  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:18.013  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:18.013  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:18.013  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:18.013  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:18.013  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:18.013  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:21.014  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:21.014  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:21.014  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:21.014  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:21.015  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:21.015  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:24.017  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:24.017  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:24.017  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:24.018  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:24.018  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:24.018  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:27.021  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:27.021  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:27.021  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:27.021  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:27.022  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:27.022  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:30.022  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:30.022  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:30.022  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:30.022  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:30.022  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:30.022  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:33.022  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:33.022  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:33.023  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:33.023  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:33.023  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:33.023  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:36.024  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:36.024  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:36.024  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:36.024  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:36.024  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:36.024  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:39.026  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:39.026  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:39.026  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:39.026  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:39.026  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:39.026  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:42.028  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:42.028  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:42.028  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:42.028  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:42.028  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:42.028  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:45.029  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:45.029  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:45.029  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:45.029  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:45.029  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:45.029  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:48.030  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:48.030  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:48.030  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:48.030  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:48.030  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:48.030  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:51.034  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:51.034  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:51.034  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:51.034  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:51.034  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:51.034  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:54.035  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:54.035  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:54.035  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:54.035  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:47:54.035  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:54.035  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:47:57.037  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:57.037  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:57.037  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:57.037  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:57.037  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:47:57.037  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:00.041  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:00.042  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:00.042  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:00.042  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:00.042  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:00.042  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:03.045  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:03.045  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:03.045  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:03.045  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:03.045  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:03.045  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:06.046  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:06.047  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:06.047  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:06.047  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:06.047  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:06.047  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:09.050  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:09.051  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:09.051  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:09.051  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:09.051  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:09.051  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:12.054  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:12.054  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:12.054  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:12.054  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:12.055  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:12.056  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:15.058  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:15.058  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:15.058  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:15.058  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:15.058  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:15.058  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:18.060  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:18.060  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:18.060  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:18.060  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:18.060  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:18.060  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:21.062  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:21.063  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:21.063  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:21.063  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:21.063  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:21.063  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:24.068  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:24.068  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:24.068  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:24.068  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:24.069  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:24.069  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:27.070  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:27.070  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:27.070  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:27.070  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:27.070  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:27.070  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:30.070  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:30.070  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:30.070  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:30.070  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:30.070  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:30.071  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:33.071  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:33.071  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:33.071  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:33.071  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:33.071  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:33.071  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:36.072  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:36.072  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:36.073  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:36.073  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:36.073  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:36.073  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:39.074  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:39.074  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:39.074  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:39.074  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:39.074  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:39.074  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:42.075  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:42.075  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:42.076  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:42.076  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:42.076  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:42.076  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:45.079  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:45.079  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:45.079  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:45.079  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:45.079  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:45.079  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:48.079  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:48.079  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:48.079  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:48.079  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:48.079  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:48.079  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:51.083  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:51.083  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:51.083  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:51.083  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:51.083  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:51.083  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:54.086  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:54.086  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:54.086  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:54.086  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:48:54.086  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:54.086  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:48:57.087  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:57.087  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:57.087  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:57.087  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:57.087  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:48:57.087  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:00.087  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:00.088  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:00.088  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:00.088  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:00.088  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:00.088  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:03.089  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:03.089  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:03.089  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:03.089  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:03.089  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:03.089  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:06.089  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:06.089  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:06.090  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:06.090  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:06.090  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:06.090  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:09.091  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:09.091  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:09.091  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:09.091  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:09.091  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:09.091  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:12.092  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:12.093  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:12.093  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:12.093  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:12.093  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:12.093  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:15.094  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:15.094  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:15.094  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:15.094  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:15.094  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:15.094  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:18.096  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:18.096  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:18.096  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:18.096  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:18.096  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:18.096  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:21.098  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:21.098  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:21.098  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:21.098  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:21.098  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:21.098  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:24.099  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:24.099  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:24.099  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:24.099  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:24.099  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:24.099  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:27.102  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:27.103  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:27.103  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:27.103  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:27.103  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:27.103  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:30.103  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:30.103  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:30.103  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:30.103  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:30.103  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:30.103  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:33.103  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:33.103  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:33.103  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:33.103  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:33.103  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:33.103  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:36.104  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:36.104  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:36.104  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:36.104  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:36.104  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:36.104  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:39.105  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:39.105  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:39.105  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:39.105  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:39.105  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:39.105  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:42.106  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:42.106  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:42.106  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:42.106  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:42.106  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:42.106  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:45.107  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:45.108  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:45.108  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:45.108  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:45.108  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:45.108  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:48.111  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:48.111  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:48.111  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:48.111  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:48.111  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:48.111  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:51.112  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:51.112  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:51.112  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:51.112  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:51.112  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:51.112  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:54.113  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:54.113  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:54.113  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:54.113  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:49:54.113  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:54.113  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:49:57.114  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:57.114  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:57.115  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:57.115  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:57.115  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:49:57.115  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:00.118  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:00.118  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:00.118  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:00.118  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:00.118  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:00.119  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:03.118  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:03.119  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:03.119  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:03.119  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:03.119  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:03.119  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:06.120  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:06.120  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:06.121  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:06.121  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:06.121  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:06.121  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:09.122  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:09.122  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:09.123  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:09.123  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:09.123  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:09.123  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:12.124  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:12.124  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:12.124  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:12.124  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:12.124  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:12.124  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:15.126  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:15.126  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:15.126  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:15.126  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:15.126  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:15.126  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:18.128  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:18.128  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:18.128  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:18.128  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:18.128  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:18.128  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:21.129  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:21.129  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:21.129  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:21.129  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:21.129  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:21.129  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:24.130  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:24.130  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:24.130  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:24.130  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:24.130  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:24.130  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:27.133  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:27.133  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:27.133  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:27.134  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:27.134  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:27.134  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:30.137  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:30.138  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:30.138  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:30.138  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:30.138  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:30.138  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:33.138  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:33.138  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:33.138  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:33.138  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:33.138  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:33.138  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:36.139  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:36.139  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:36.139  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:36.139  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:36.139  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:36.139  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:39.142  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:39.142  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:39.142  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:39.142  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:39.142  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:39.142  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:42.145  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:42.146  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:42.146  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:42.146  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:42.146  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:42.146  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:45.148  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:45.148  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:45.148  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:45.148  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:45.148  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:45.148  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:48.149  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:48.149  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:48.150  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:48.150  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:48.150  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:48.150  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:51.151  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:51.151  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:51.151  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:51.151  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:51.151  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:51.151  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:54.151  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:54.152  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:54.152  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:54.152  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:50:54.152  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:54.152  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:50:57.155  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:57.155  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:57.155  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:57.155  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:57.155  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:50:57.155  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:00.156  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:00.156  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:00.156  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:00.156  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:00.156  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:00.156  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:02.044  4698  4728 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: filter heartbeat File.exists #9 (File.exists /su)
+01-02 09:51:02.044  4698  4728 I KdKit   : AntiDetect: filter heartbeat File.exists #9 (File.exists /su)
+01-02 09:51:03.159  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:03.159  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:03.159  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:03.159  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:03.159  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:03.159  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:04.872  4698  4756 I KdKit   : io.github.xalor888.kdkit: [KdKit] AntiDetect: heartbeat #756 (still neutralising Debug.isDebuggerConnected)
+01-02 09:51:04.872  4698  4756 I KdKit   : AntiDetect: heartbeat #756 (still neutralising Debug.isDebuggerConnected)
+01-02 09:51:06.163  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:06.163  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:06.163  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:06.163  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:06.163  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:06.163  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:09.169  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:09.169  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:09.169  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:09.169  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:09.169  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:09.169  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:12.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:12.170  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:12.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:12.170  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:12.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:12.171  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:15.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:15.170  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:15.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:15.170  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:15.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:15.170  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:18.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:18.170  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:18.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:18.170  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:18.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:18.170  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:21.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:21.170  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:21.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:21.170  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:21.170  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:21.170  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:24.172  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:24.172  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:24.172  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:24.172  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:24.172  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:24.172  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:27.174  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:27.174  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:27.174  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:27.174  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:27.174  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:27.174  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:30.176  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:30.176  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:30.176  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:30.176  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:30.176  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:30.176  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:33.176  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:33.176  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:33.176  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:33.176  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:33.177  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:33.177  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:36.179  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:36.179  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:36.180  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:36.180  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:36.180  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:36.180  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:39.181  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:39.181  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:39.181  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:39.181  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:39.181  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:39.181  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:42.182  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:42.182  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:42.182  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:42.182  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:42.182  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:42.182  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:45.188  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:45.189  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:45.189  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:45.189  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:45.189  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:45.189  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:48.192  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:48.192  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:48.192  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:48.192  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:48.192  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:48.192  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:51.194  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:51.195  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:51.195  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:51.195  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:51.195  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:51.195  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:54.198  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:54.199  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:54.199  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:54.199  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:51:54.199  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:54.199  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:51:57.201  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:57.201  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:57.201  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:57.201  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:57.201  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:51:57.201  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:00.201  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:00.201  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:00.202  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:00.202  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:00.202  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:00.202  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:03.201  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:03.201  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:03.201  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:03.201  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:03.201  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:03.201  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:06.203  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:06.203  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:06.203  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:06.203  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:06.203  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:06.203  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:09.206  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:09.206  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:09.206  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:09.206  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:09.206  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:09.206  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:12.206  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:12.206  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:12.206  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:12.206  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:12.206  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:12.207  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:15.208  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:15.208  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:15.208  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:15.208  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:15.208  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:15.208  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:18.209  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:18.209  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:18.209  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:18.209  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:18.209  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:18.209  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:21.209  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:21.209  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:21.209  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:21.209  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:21.209  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:21.209  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:24.210  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:24.210  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:24.210  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:24.210  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:24.210  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:24.210  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:27.211  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:27.211  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:27.211  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:27.211  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:27.211  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:27.211  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:30.212  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:30.213  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:30.213  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:30.213  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:30.213  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:30.213  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:33.215  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:33.215  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:33.215  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:33.215  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:33.215  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:33.215  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:36.217  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:36.217  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:36.217  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:36.217  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:36.217  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:36.217  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:39.221  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:39.222  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:39.222  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:39.222  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:39.222  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:39.222  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:42.224  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:42.224  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:42.224  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:42.224  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:42.224  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:42.224  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:45.225  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:45.225  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:45.225  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:45.225  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:45.225  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:45.225  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:48.228  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:48.228  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:48.228  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:48.228  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:48.228  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:48.228  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:51.232  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:51.232  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:51.232  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:51.232  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:51.232  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:51.232  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:54.236  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:54.236  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:54.236  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:54.236  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:52:54.236  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:54.236  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:52:57.237  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:57.237  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:57.237  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:57.237  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:57.237  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:52:57.237  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:00.238  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:00.238  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:00.239  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:00.239  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:00.239  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:00.240  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:03.241  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:03.241  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:03.241  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:03.241  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:03.241  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:03.241  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:06.242  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:06.242  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:06.242  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:06.242  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:06.242  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:06.242  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:09.244  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:09.244  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:09.244  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:09.244  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:09.244  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:09.244  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:12.246  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:12.246  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:12.246  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:12.246  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:12.246  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:12.246  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:15.246  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:15.247  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:15.247  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:15.247  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:15.247  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:15.247  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:18.252  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:18.252  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:18.253  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:18.253  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:18.253  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:18.253  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:21.257  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:21.257  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:21.257  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:21.257  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:21.257  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:21.257  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:24.258  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:24.258  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:24.258  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:24.258  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:24.258  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:24.258  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:27.259  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:27.260  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:27.260  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:27.260  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:27.260  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:27.260  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:30.260  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:30.260  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:30.260  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:30.260  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:30.260  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:30.260  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:33.261  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:33.261  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:33.261  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:33.261  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:33.261  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:33.261  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:36.263  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:36.263  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:36.264  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:36.264  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:36.264  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:36.264  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:39.268  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:39.268  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:39.268  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:39.268  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:39.268  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:39.268  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:42.270  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:42.270  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:42.270  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:42.270  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:42.270  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:42.270  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:45.270  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:45.270  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:45.270  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:45.270  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:45.270  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:45.270  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:48.270  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:48.270  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:48.270  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:48.270  4698  4698 I KdKit   : VipPromo: hid on setText "新用户特惠 ¥1.9开通会员"
+01-02 09:53:48.270  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:48.270  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "新用户特惠 ¥1.9开通会员"
+01-02 09:53:51.272  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:51.272  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:51.272  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:51.272  4698  4698 I KdKit   : VipPromo: hid on setText "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:51.272  4698  4698 I KdKit   : io.github.xalor888.kdkit: [KdKit] VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"
+01-02 09:53:51.272  4698  4698 I KdKit   : VipPromo: blocked setVisibility(VISIBLE) on "会员专享3900万视频资源 搜一题会一题"

@@ -51,6 +51,9 @@ class MainActivity : ComponentActivity() {
         // 发布器要扫目录 + 读写文件（慢），改成“首帧之后再起”，避免冷启动时和
         // Compose 首帧抢 CPU（2026-11-23 性能轮：原来只是另起线程，仍与首帧并行）。
         runCatching { KdConfig.attachApp(applicationContext) }
+        // 从快对设置页「KdKit 模块设置」直接进来的用户要看的是开关，不是模块的新手引导。
+        val fromHost = intent?.getBooleanExtra(dev.xalor.kdkit.features.host.SettingsEntry.EXTRA_FROM_HOST, false) == true
+        if (fromHost) runCatching { UiPrefs.setOobeDone(applicationContext, true) }
 
         setContent {
             val ctx = LocalContext.current
@@ -58,7 +61,7 @@ class MainActivity : ComponentActivity() {
             var glass by remember { mutableStateOf(UiPrefs.glass(ctx)) }
             var engine by remember { mutableStateOf(UiPrefs.engine(ctx)) }
             var barStyle by remember { mutableStateOf(UiPrefs.barStyle(ctx)) }
-            var oobeDone by remember { mutableStateOf(UiPrefs.oobeDone(ctx)) }
+            var oobeDone by remember { mutableStateOf(fromHost || UiPrefs.oobeDone(ctx)) }
             var about by remember { mutableStateOf(false) }
             // 三套引擎共用同一份开关状态：切引擎不丢当前值。
             var kdStates by remember {

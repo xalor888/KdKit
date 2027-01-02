@@ -34,6 +34,7 @@ object KdConfigPush {
 
     const val EXTRA = "kdkit_config"
     const val HOST_PREFS = "kdkit_host"
+    const val PROVIDER_URI = "content://${KdConfig.MODULE_PKG}.config/config"
 
     /** 配置已从宿主 prefs / 推送落到内存后回调（由 HookCore 注册，用来补装非热开关）。 */
     @Volatile
@@ -71,11 +72,26 @@ object KdConfigPush {
      */
     @Volatile
     private var mem: Map<String, Any> = emptyMap()
+    /** 宿主自己的 `kdkit_host` 里的值（兜底与冷启动来源）。 */
+    @Volatile
+    private var hostPrefsMap: Map<String, Any> = emptyMap()
+    /** 独立设置应用 `KdConfigProvider` 拉来的值（用户最近在这个用户/分身里拨过的开关优先）。 */
+    @Volatile
+    private var providerMap: Map<String, Any> = emptyMap()
+    private val mapLock = Any()
     private val loading = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val providerPolling = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    private fun rebuildMemLocked() {
+        mem = hostPrefsMap + providerMap
+    }
 
     /** 把 prefs 里的值并进内存（后台线程调）。 */
     fun mergeFromPrefs(m: Map<String, Any>) {
-        mem = mem + m
+        synchronized(mapLock) {
+            hostPrefsMap = hostPrefsMap + m
+            rebuildMemLocked()
+        }
         installReaderOnly()
         dev.xalor.kdkit.config.KdConfig.invalidate()
         notifyConfigLoaded()
@@ -99,6 +115,7 @@ object KdConfigPush {
         // 不能同步读：`onPackageLoaded` 阶段的主线程 I/O 会让 AMS 判 `failed to complete startup`
         // （7.13.2 + LSPatch 实测 ANR，trace 指到配置读取）。
         loadFromPrefsAsync()
+        startProviderPolling()
         dev.xalor.kdkit.config.KdConfig.hostReader = { id ->
             val v = mem[id]
             when (v) {
@@ -121,7 +138,10 @@ object KdConfigPush {
                 else -> Unit
             }
         }
-        mem = mem + map
+        synchronized(mapLock) {
+            hostPrefsMap = hostPrefsMap + map
+            rebuildMemLocked()
+        }
         installReaderOnly()
         dev.xalor.kdkit.config.KdConfig.invalidate()
         if (ctx != null) applyInHost(ctx, json)
@@ -159,13 +179,128 @@ object KdConfigPush {
             KdLog.w("[KdKit] host config set: commit() returned false")
             return@runCatching 0
         }
-        mem = mem + values
+        synchronized(mapLock) {
+            hostPrefsMap = hostPrefsMap + values
+            rebuildMemLocked()
+        }
         installReaderOnly()
+        // 同步写一份到独立设置应用的 Provider，避免下次轮询把内置页刚改的值盖回旧值。
+        // 独立应用没装时 runCatching 静默跳过，只写宿主自己的 `kdkit_host`。
+        syncValuesToProvider(ctx, values)
         KdConfig.invalidate()
         KdLog.i("[KdKit] host config set: ${values.size} key(s)")
         notifyConfigLoaded()
         values.size
     }.onFailure { KdLog.w("[KdKit] host config set failed: $it") }.getOrDefault(0)
+
+    /** 把宿主内置页的修改同步给独立设置应用的 Provider（没装独立应用时安全失败）。 */
+    private fun syncValuesToProvider(ctx: Context, values: Map<String, Boolean>) {
+        runCatching {
+            val json = JSONObject()
+            for ((k, v) in values) json.put(k, v)
+            ctx.contentResolver.call(
+                android.net.Uri.parse(PROVIDER_URI),
+                "set",
+                null,
+                android.os.Bundle().apply { putString("json", json.toString()) },
+            )
+        }
+    }
+
+    /**
+     * 内置模式（LSPatch / Zygisk）下后台轮询独立设置应用的 `KdConfigProvider`。
+     *
+     * 为什么改成**宿主主动拉**而不是"设置应用发 Intent 拉起宿主"：
+     * 设置应用发 Intent 只能拉起**它所在用户**的宿主（通常 user 0 主空间），双开/分身数据独立时
+     * 真正被使用的宿主在另一个用户/分身实例里，永远收不到推送（这正是用户反馈
+     * "在双应用独立的情况下设置模块的应用毫无作用"的根因）。
+     *
+     * 改成每个宿主进程都用**自己的 Context** 去 query 本用户下的 Provider：
+     *  * 分身用户里装了独立 KdKit ⇒ 拉到分身用户 KdKit 的配置，只影响这个分身实例；
+     *  * 内置页刚写的值已先同步进 Provider（见 [syncValuesToProvider]），两边不会互盖；
+     *  * 独立 KdKit 没装时 query 抛异常被吞掉，按 3 秒慢重试，不影响纯单包使用。
+     *
+     * 拉到的差异同时落一份到 `kdkit_host`，这样下次冷启动后台线程还没拉到 Provider 时
+     * 也能先从宿主 prefs 恢复到上次值。
+     */
+    private fun startProviderPolling() {
+        if (!providerPolling.compareAndSet(false, true)) return
+        Thread({
+            var warned = false
+            while (true) {
+                try {
+                    val ctx = appContext()
+                    if (ctx != null) {
+                        val m = HashMap<String, Any>()
+                        val cursor = runCatching {
+                            ctx.contentResolver.query(
+                                android.net.Uri.parse(PROVIDER_URI),
+                                arrayOf("key", "type", "value"),
+                                null, null, null,
+                            )
+                        }.getOrNull()
+                        if (cursor != null) {
+                            cursor.use { c ->
+                                val ki = c.getColumnIndex("key")
+                                val ti = c.getColumnIndex("type")
+                                val vi = c.getColumnIndex("value")
+                                if (ki >= 0 && vi >= 0) {
+                                    while (c.moveToNext()) {
+                                        val k = c.getString(ki) ?: continue
+                                        val type = if (ti >= 0) c.getString(ti) else "bool"
+                                        val raw = c.getString(vi) ?: continue
+                                        if (type == "str") m[k] = raw else m[k] = (raw == "1")
+                                    }
+                                }
+                            }
+                            // query 返回了 Cursor ⇒ Provider 确实存在并可读；空 Cursor 说明还没拨过任何键。
+                            val diff = synchronized(mapLock) {
+                                val changed = m.filter { (k, v) -> providerMap[k] != v } +
+                                    providerMap.filterKeys { k -> k !in m }
+                                if (changed.isNotEmpty()) {
+                                    providerMap = m.toMap()
+                                    rebuildMemLocked()
+                                }
+                                changed
+                            }
+                            if (diff.isNotEmpty()) {
+                                // 落一份到 kdkit_host 保证冷启动一致；同时写内存立即生效。
+                                val p = ctx.getSharedPreferences(HOST_PREFS, Context.MODE_PRIVATE).edit()
+                                for ((k, v) in m) {
+                                    when (v) {
+                                        is Boolean -> p.putBoolean(k, v)
+                                        is String -> p.putString(k, v)
+                                        else -> Unit
+                                    }
+                                }
+                                p.apply()
+                                synchronized(mapLock) {
+                                    // 删掉已从 provider 移除的键在 hostPrefsMap 里的旧覆盖，统一以 providerMap 为准
+                                    rebuildMemLocked()
+                                }
+                                installReaderOnly()
+                                KdConfig.invalidate()
+                                KdLog.i("[KdKit] config pulled from provider: ${diff.size} changed, ${m.size} total")
+                                notifyConfigLoaded()
+                            }
+                            warned = false
+                            Thread.sleep(1500)
+                        } else {
+                            if (!warned) {
+                                KdLog.i("[KdKit] KdConfigProvider 不在当前用户（单包模式？），仅用宿主本地 prefs")
+                                warned = true
+                            }
+                            Thread.sleep(3000)
+                        }
+                    } else {
+                        Thread.sleep(500)
+                    }
+                } catch (t: Throwable) {
+                    try { Thread.sleep(3000) } catch (_: InterruptedException) { return@Thread }
+                }
+            }
+        }, "KdKit-config-provider").apply { isDaemon = true }.start()
+    }
 
     /**
      * 后台把宿主 prefs 里上次推送的配置读进内存。

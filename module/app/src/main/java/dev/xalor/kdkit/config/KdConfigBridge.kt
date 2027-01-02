@@ -181,7 +181,14 @@ object KdConfigBridge {
                 null
             }
         }
+        // 强引用持有监听器（SharedPreferences 只存弱引用），远端写进来时立即失效 TTL 缓存。
+        val l = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> KdConfig.invalidate() }
+        remoteListener = l
+        runCatching { prefs.registerOnSharedPreferenceChangeListener(l) }
     }
+
+    @Volatile
+    private var remoteListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
 
     /**
      * 设置应用进程：注册 libxposed 服务监听，拿到服务后把本地 prefs **镜像**过去。
@@ -273,9 +280,12 @@ object KdConfigBridge {
         val l = SharedPreferences.OnSharedPreferenceChangeListener { p, _ ->
             val r = writer
             if (r == null) {
-                // 内置模式：没有框架 writer，改走 Intent 推给宿主（去抖 800ms，避免连点连拉宿主）。
-                if (dev.xalor.kdkit.util.RateLimit.every("kdkit_push", 800)) {
-                    currentApplication()?.let { KdConfigPush.push(it) }
+                // 内置模式（LSPatch / Zygisk）：**不再发 Intent 拉起快对**。
+                // 旧做法 startActivity 拉起的是本用户（user 0 主空间）的宿主，把用户从设置页拽回快对，
+                // 且对双开/数据独立分身完全无效。现在宿主进程自己每 1.5s 拉一次本用户的
+                // KdConfigProvider（见 KdConfigPush.startProviderPolling），拨完留在设置页 1~2 秒生效。
+                if (dev.xalor.kdkit.util.RateLimit.every("kdkit_provider_ready", 30_000)) {
+                    KdLog.i("[KdKit] publisher: 开关已写入本地，宿主通过 Provider 拉取（约 1~2 秒生效）")
                 }
                 return@OnSharedPreferenceChangeListener
             }
@@ -315,9 +325,18 @@ object KdConfigBridge {
     fun syncNow(): Boolean {
         val r = writer ?: run {
             startPublisher()
-            // 内置模式没有框架 writer：用 Intent 把开关推给宿主（见 KdConfigPush）。
+            // 内置模式没有框架 writer：宿主通过 Provider 自动拉取本地 prefs；
+            // 这里轻量触达一次 Provider 确认可读，**不再拉起快对 Activity**。
             val ctx = currentApplication()
-            return if (ctx != null) KdConfigPush.push(ctx) else false
+            if (ctx != null) {
+                runCatching {
+                    ctx.contentResolver.call(
+                        android.net.Uri.parse(KdConfigPush.PROVIDER_URI), "keys", null, null,
+                    )
+                }
+            }
+            KdLog.i("[KdKit] publisher: 本地配置已由宿主 Provider 通道同步")
+            return true
         }
         val app = currentApplication() ?: return false
         val local = app.getSharedPreferences(GROUP, android.content.Context.MODE_PRIVATE)

@@ -104,6 +104,8 @@ FEATURE_IDS = (
     'video_explain_unlock',
     # 2026-12-20：视频讲解下载 —— `VEDL url|segments|done …`
     'video_explain_download',
+    # 2027-01-02（2.0.7）：禁用解答页视频悬浮窗（纯 H5 注入，无抓取前缀）
+    'video_floating_off',
     # 内置模式配置通道 / 拍题家长验证：只写 logcat，无抓取前缀，但要有 id
     'promo_clean',
     'config_receiver',
@@ -641,6 +643,11 @@ def _f_vedl(m):
     head = re.search(r'(?<![A-Za-z])head=(\S+)', body)
     if head:
         fields['head'] = head.group(1)
+    dur = re.search(r'(?<![A-Za-z])dur=([0-9]+)s', body)
+    if dur:
+        fields['dur'] = int(dur.group(1))
+    if 'complete=true' in body:
+        fields['complete'] = True
     if 'aes=true' in body:
         fields['aes'] = True
     if 'saved=true' in body:

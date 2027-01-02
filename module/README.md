@@ -145,7 +145,7 @@ from this network (see `settings.gradle.kts`).
 
 ## Feature set
 
-共 **54 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
+共 **55 个功能**（`FeatureRegistry.all` 是唯一事实源；下表由 `scripts/check_feature_parity.py` 与代码校验）。
 `热` 列 = 钩子常驻、开关在调用点判定 ⇒ **改完即时生效，不必重启快对**；空白表示冷开关（需重启宿主）。
 `选项` 列 = 该功能在设置页展开后可见的子选项（由代码里的 `KdOption` 声明，门禁校验）。
 `默认` 列就是 `BaseFeature.defaultOn`，设置页首次打开时的状态。
@@ -198,8 +198,9 @@ from this network (see `settings.gradle.kts`).
 | `rm_vip_tab` | VIP 标签 | 宿主 | 开 | 隐藏首页顶栏的 VIP tab；从 `AiVipTabConfig.isEnabled()` 源头返回 false，ViewPager 只建 Home/Mine 两页，页码不会错位；初始化后按视图类型兜底 GONE | 是 | — |
 | `rm_vip_promo` | 会员推广清理 | 宿主 | 开 | 关掉底部会员支付弹窗（`MainBottomPayDialog` 两个 public 入口 + `DialogFragment.show` 兜底）、服务端 `winVIPBottom` 分支（`hh.y.F`）、「我的」页会员卡与商城横幅、视频页 `VipPrivilege.initDialog` 与播放器 `MaskVipNormalView` 蒙层，以及页面内的开通入口（JS 内容级过滤）；**不改会员判定** | 是 | `rm_vip_promo_h5` |
 | `vip_unlock` | 会员状态解锁（客户端） | 宿主 | 关 | 让客户端判定为会员（`bk.a.p/n`）；**服务端鉴权不受影响**，见 `NEW_TARGETS.md` §5.6 | 是 | `vip_unlock_tbx` `vip_unlock_silent` |
-| `video_explain_download` | 视频讲解下载 | 视频 | 关 | 钩 `MultipleVideoBean.getUrl()` 拿到播放器实际拉的 HLS 地址，取列表→取子列表→下全分片→按序拼成 `.ts` 存进 `Movies/KdKit`；只读钩子，不改播放器参数 | 是 | — |
-| `video_explain_unlock` | 视频讲解解锁 | 视频 | 关 | 让原生播放器把非会员讲解当"已购"：`mask.d.n(int)` 恒 false、`mask.d.m()` 短路，并在 `platformRTCVideo`/`platformVerticalVideo` 的 JSON 里置 `hasBuy=1`/`freePercent=1` 并清空蒙层链接；**不伪造服务端票据** | 是 | `video_explain_h5` `video_explain_ai_entry` |
+| `video_explain_download` | 视频讲解下载 | 视频 | 开 | 在视频讲解播放页加「下载视频」按钮，把当前视频流存进相册 Movies/KdKit（非会员多为服务端下发的试看片段） | 是 | `video_explain_auto_download` |
+| `video_floating_off` | 禁用视频讲解悬浮窗 | 宿主 | 开 | 隐藏并收起解答页浮动的视频讲解小窗（VideoFloating），不遮挡解析内容 | 是 | — |
+| `video_explain_unlock` | 视频讲解解锁 | 视频 | 关 | 跳过客户端 10% 试看暂停与会员蒙层；非会员通常只下发试看片源，完整正片仍需服务端会员权限 | 是 | `video_explain_h5` `video_explain_ai_entry` |
 | `skip_picsearch_verify` | 拍题结果免家长验证 | 宿主 | 关 | 让拍题结果页把 `validatedInfo` 当空白（钩 `bottomsheet.a$a.b()` 返回空串），不加载家长/老师身份验证 WebView | 是 | — |
 | `config_receiver` | 接收设置应用推送 | 宿主 | 开 | 内置模式（免 root）下，设置应用把开关塞进 Intent 拉起宿主，钩 `Activity.onCreate`/`onNewIntent` 落盘并移除该 extra | 是 | — |
 | `ime_focus_fix` | 验证输入 | 宿主 | 开 | H5 身份验证页弹键盘时不再 `decorView.requestFocus()` 抢走输入框焦点；恢复 input 文本选择并在点击后主动 focus（不改值、不提交） | 是 | — |
@@ -259,7 +260,7 @@ from this network (see `settings.gradle.kts`).
 
 一轮底座重构 + 热开关 + 三个新功能，详见 [`OPTIMIZATION.md`](OPTIMIZATION.md)。最该知道的三件事：
 
-1. **改开关不用再重启快对**：50/54 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
+1. **改开关不用再重启快对**：51/55 个功能是热开关（钩子常驻、调用点判定，1–2 秒生效）。
    剩下 4 个冷开关都因为"装钩子本身不可逆或必须早于宿主初始化"：`native_exit_guard`
    （seccomp 过滤器不可撤销）、`settings_entry`（要赶在设置页首次渲染前注入入口行）、
    `push_guard`（推送 SDK 一启动就建线程，晚装就错过）、`robust_probe`（热修在进程早期接管方法）。
@@ -348,7 +349,7 @@ python3 kit/scripts/acceptance.py --adb emulator-5558     # 其中一项就是�
 ## 每个功能"能拿什么证据说话"：`VERIFICATION.md`
 
 [`VERIFICATION.md`](VERIFICATION.md) 是**自动生成**的验证矩阵（来源：功能注册表 + 当前模块日志/抓取 + 轮次日志），
-54 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
+55 个功能逐行给出：分类 / 默认 / 当前开关 / 本轮记录数 / **验证等级（强·中·弱）** / 依据 / 代表证据文件。
 
 等级只表示"我们现在能用什么证据说话"：`强` = 有专门轮次 + 轮次证据；`中` = 有可计数记录；
 `弱` = 只能说"已安装/已启用"。
@@ -468,7 +469,7 @@ prints nothing the install state is broken, so `adb install -r` the APK and re-r
 |---|---|---|
 | 单元测试 | **173/173** | `./gw --offline testDebugUnitTest` |
 | 编译（含 Compose 设置页） | **通过** | `./gw --offline assembleDebug` |
-| 功能表 / 子选项 schema / README 列 | **一致（54 项）** | `python3 scripts/check_feature_parity.py` |
+| 功能表 / 子选项 schema / README 列 | **一致（55 项）** | `python3 scripts/check_feature_parity.py` |
 | 钩子目标（类+方法） | **36/36** | `python3 ../kit/scripts/check_hook_targets.py` |
 | 钩子签名（形参类型） | **24/24 吻合，0 无法判定** | `python3 ../kit/scripts/check_hook_signatures.py` |
 

@@ -1,29 +1,16 @@
 #!/usr/bin/env node
 // ─────────────────────────────────────────────────────────────────────────────
-// check_vexplain_gate2.mjs — 用 Node 沙箱跑 `VideoExplainUnlock` 注入的第二道 10% 门
-// 脚本，证明它在 `videoTime*0.1` 处**跳过暂停**、让视频继续播，且不破坏 10% 之前的
-// 正常暂停与"时长未知"的默认行为。
+// check_vexplain_gate2.mjs — 用 Node 沙箱跑 `VideoExplainUnlock` 注入的第二道 10% 门脚本。
 //
-// 为什么需要它
-// ──────────────
-// 结果页悬浮/内联播放器（`kd-result-main/js/chunk-35f5fb81`）在
-// `currentTime >= .1 * videoTime` 处自己调 `pause()`。只钩原生 `mask.d.n(int)`
-// 不够，视频仍会在 10% 处停。本功能的补救是注入一段 JS，把 `<video>` 的 `pause()`
-// 在 10% 处包一层跳过。
-//
-// 这段脚本是宿主 H5 里运行的字符串，JVM 单测加载不到，静态门禁也看不懂
-// `querySelectorAll` 与 `pause` 的时序。所以像 ①c 的 PK 脚本一样：从 Kotlin 源里
-// **原样提取** raw string，在 vm 里用假 DOM / 假 `<video>` 跑，模拟播放进度与暂停调用。
-//
-// 判据（任何一条不满足即判红）：
-//   * 10% 之前调 `pause()` ⇒ 原 `pause` **被调用**（正常暂停，行为不变）；
-//   * 恰好 10% 与 10% 之后调 `pause()` ⇒ 原 `pause` **不被调用**（跳过，视频继续）；
-//   * `duration` 未知（0/NaN）时调 `pause()` ⇒ 原 `pause` 被调用（不误伤默认路径）；
-//   * 脚本可重复注入：第二次不再重复包装（守卫标志生效）；
-//   * 容器选择器能命中目标视频（`.video-explain-kuaidui video` 路径）。
-//
-// 用法：node module/scripts/check_vexplain_gate2.mjs [--verbose]
-// 退出码：0 = 全部场景符合；1 = 有场景不符 / 提取失败。
+// 2.0.7 修正的契约（修旧脚本把「关不掉/暂停不了」写进断言的 bug）：
+//   * 10% 门点窄带（`0.1*d <= currentTime < 0.1*d + 1.2`）且元素可见时调 pause() ⇒ 跳过暂停；
+//   * 10% 之前调 pause() ⇒ 原 pause 被调用（正常暂停）；
+//   * 越过窄带之后（例如 currentTime=42，用户手动暂停/播完）调 pause() ⇒ 原 pause **被调用**
+//     （旧实现全拦掉导致悬浮窗永远关不掉）；
+//   * 元素隐藏（getBoundingClientRect 宽高为 0，例如关闭悬浮窗时 display:none）时调 pause()
+//     ⇒ 原 pause **被调用**；
+//   * duration 未知（0）时调 pause() ⇒ 原 pause 被调用；
+//   * 脚本可重复注入：第二次不重复包装；兜底选择器路径同样符合窄带规则。
 // ─────────────────────────────────────────────────────────────────────────────
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,26 +22,31 @@ const SRC = path.resolve(
   HERE, '../app/src/main/java/dev/xalor/kdkit/features/host/VideoExplainUnlock.kt');
 const VERBOSE = process.argv.includes('--verbose');
 
-/** 从 Kotlin 源里取出 GATE2_JS 的 raw string（原样可执行的 JS）。 */
 function extractJs(kt) {
   const m = /GATE2_JS\s*=\s*"""([\s\S]*?)"""/.exec(kt);
   if (!m) throw new Error('找不到 VideoExplainUnlock.GATE2_JS 的 raw string 边界');
   return m[1];
 }
 
-/** 造一个假 `<video>`：`pause()` 被调就计数，`duration` / `currentTime` 可读写。 */
-function makeVideo(duration) {
+function makeVideo(duration, visible = true) {
+  const state = { width: visible ? 100 : 0, height: visible ? 100 : 0 };
   const calls = { pause: 0 };
   const video = {
     duration,
     currentTime: 0,
     __kdkit_vexplain_pause_wrapped: false,
     pause() { calls.pause++; },
+    getBoundingClientRect() {
+      return { width: state.width, height: state.height, top: 0, left: 0, right: state.width, bottom: state.height };
+    },
+    __setVisible(v) {
+      state.width = v ? 100 : 0;
+      state.height = v ? 100 : 0;
+    },
   };
   return { video, calls };
 }
 
-/** 造一个最小假 DOM，让 GATE2_JS 的 `run()` 同步执行并命中选择器。 */
 function buildEnv(containerVideos, fallbackVideos) {
   const listeners = {};
   const document = {
@@ -70,10 +62,7 @@ function buildEnv(containerVideos, fallbackVideos) {
   };
   const window = {
     __kdkit_vexplain_gate2: undefined,
-    MutationObserver: class {
-      observe() {}
-      disconnect() {}
-    },
+    MutationObserver: class { observe() {} disconnect() {} },
   };
   return { document, window };
 }
@@ -81,8 +70,6 @@ function buildEnv(containerVideos, fallbackVideos) {
 function runScript(js, env) {
   const sandbox = { window: env.window, document: env.document, console };
   sandbox.window.document = env.document;
-  // 浏览器里 `MutationObserver` 同时是 `window.MutationObserver` 与裸全局，
-  // 沙箱里要把两者都暴露，否则脚本引用裸 `MutationObserver` 会 ReferenceError。
   sandbox.MutationObserver = env.window.MutationObserver;
   vm.createContext(sandbox);
   vm.runInContext(js, sandbox, { filename: 'gate2.js' });
@@ -101,67 +88,69 @@ function check(name, cond, detail = '') {
 
 const js = extractJs(fs.readFileSync(SRC, 'utf8'));
 
-// ── 场景 1：容器选择器命中，验证 10% 门三态 ──────────────────────────────────
+// 场景 1：窄带内跳过一次 10% 暂停，但手动暂停照常生效
 {
-  const { video, calls } = makeVideo(100);
-  const env = buildEnv([video], []);
-  runScript(js, env);
-  check('脚本注入不抛异常', true);
+  const { video, calls } = makeVideo(100, true);
+  runScript(js, buildEnv([video], []));
   check('目标视频被包装', video.__kdkit_vexplain_pause_wrapped === true);
 
-  // 10% 之前：正常暂停（原 pause 被调）
   video.currentTime = 5;
   video.pause();
-  check('10% 之前 pause 生效（原 pause 被调）', calls.pause === 1,
-    `calls=${calls.pause}`);
+  check('10% 之前 pause 生效', calls.pause === 1, `calls=${calls.pause}`);
 
-  // 恰好 10%：跳过暂停
-  video.currentTime = 10;
+  video.currentTime = 10.2;
   video.pause();
-  check('恰好 10% 跳过暂停（原 pause 未被调）', calls.pause === 1,
-    `calls=${calls.pause}`);
+  check('10% 门点窄带内跳过暂停', calls.pause === 1, `calls=${calls.pause}`);
 
-  // 10% 之后：跳过暂停
+  video.currentTime = 10.8;
+  video.pause();
+  check('窄带内第二次仍跳过（宿主重试 pause）', calls.pause === 1, `calls=${calls.pause}`);
+
+  video.currentTime = 15;
+  video.pause();
+  check('越过窄带后用户手动 pause 生效（修 bug）', calls.pause === 2, `calls=${calls.pause}`);
+
   video.currentTime = 42;
   video.pause();
-  check('10% 之后跳过暂停（原 pause 未被调）', calls.pause === 1,
-    `calls=${calls.pause}`);
+  check('42s（远离 10%）手动 pause 生效（修 bug）', calls.pause === 3, `calls=${calls.pause}`);
 }
 
-// ── 场景 2：duration 未知（0）时不误伤默认暂停 ───────────────────────────────
+// 场景 2：隐藏/关闭悬浮窗时必须允许 pause
 {
-  const { video, calls } = makeVideo(0);
-  const env = buildEnv([video], []);
-  runScript(js, env);
+  const { video, calls } = makeVideo(50, true);
+  runScript(js, buildEnv([video], []));
+  video.currentTime = 5.1; // 正在窄带内
+  video.pause();
+  check('隐藏前窄带内暂停被跳过', calls.pause === 0, `calls=${calls.pause}`);
+  video.__setVisible(false); // 关闭 → display:none
+  video.pause();
+  check('隐藏（display:none）时 pause 立即执行', calls.pause === 1, `calls=${calls.pause}`);
+}
+
+// 场景 3：duration 未知时正常暂停
+{
+  const { video, calls } = makeVideo(0, true);
+  runScript(js, buildEnv([video], []));
   video.currentTime = 99;
   video.pause();
-  check('duration 未知时仍正常暂停（不误伤）', calls.pause === 1,
-    `calls=${calls.pause}`);
+  check('duration 未知时正常 pause', calls.pause === 1, `calls=${calls.pause}`);
 }
 
-// ── 场景 3：兜底路径（容器为空时包页面上所有 video）─────────────────────────
+// 场景 4：兜底选择器路径符合同一规则 + 重复注入幂等
 {
-  const { video, calls } = makeVideo(100);
+  const { video, calls } = makeVideo(100, true);
   const env = buildEnv([], [video]);
   runScript(js, env);
   check('容器为空时兜底包装页面 video', video.__kdkit_vexplain_pause_wrapped === true);
-  video.currentTime = 30;
+  video.currentTime = 10.5;
   video.pause();
-  check('兜底路径 10% 之后跳过暂停', calls.pause === 0, `calls=${calls.pause}`);
-}
-
-// ── 场景 4：重复注入不重复包装 ──────────────────────────────────────────────
-{
-  const { video, calls } = makeVideo(100);
-  const env = buildEnv([video], []);
-  runScript(js, env);
+  check('兜底路径窄带内跳过暂停', calls.pause === 0, `calls=${calls.pause}`);
   const first = video.pause;
-  // 第二次注入：window 守卫应直接 return，pause 仍是第一次包装的函数
   runScript(js, env);
   check('重复注入不重复包装', video.pause === first);
-  video.currentTime = 50;
+  video.currentTime = 30;
   video.pause();
-  check('重复注入后 10% 门仍生效', calls.pause === 0, `calls=${calls.pause}`);
+  check('重复注入后正常 pause 不被误拦', calls.pause === 1, `calls=${calls.pause}`);
 }
 
 if (failures === 0) {

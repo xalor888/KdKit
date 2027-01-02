@@ -247,6 +247,15 @@ fun SettingsScreen(
                     leadingStyle = ui.feice.mochi.list.MochiListLeadingStyle.Symbol,
                     leading = { KdIcon(if (f.hot) "zap" else "refresh", size = 18.dp) },
                 )
+                if (f.id == "video_explain_download") {
+                    MochiListRow(
+                        title = "打开相册下载目录",
+                        subtitle = "到相册 / 文件查看 Movies/KdKit 里保存的视频",
+                        onClick = {
+                            dev.xalor.kdkit.features.host.VideoExplainDownload.openDownloadsFolder(ctx)
+                        },
+                    )
+                }
                 if (f.options.isEmpty()) {
                     MochiListRow(
                         title = "没有可编辑的子选项",
@@ -542,26 +551,6 @@ private fun FeatureToggleRow(
     val (icon, color) = groupVisual(SettingsCopy.groupOf(f.id))
     val ctx = LocalContext.current
 
-    // 「视频讲解下载」是唯一一个**产出物在别处**的功能：开关一开就静默下到相册，
-    // 界面上什么都不显示（2026-12-20 主人反馈"开启之后去哪下载呢没找到任何入口"）。
-    // 这一行改成显示实时状态 + 一个「打开相册」入口。
-    if (f.id == "video_explain_download") {
-        // 为什么不显示"上次下载了多少 MB"：文件是**宿主进程**写进 MediaStore 的
-        // （owner = 快对的 uid，权限 `-rwxrwx---`），设置应用是另一个 uid、
-        // 也没有存储权限，`File.listFiles()` 和 MediaStore 查询都读不到。
-        //
-        // 所以这一行只做两件事：说清楚文件去哪找 + 点一下直接打开相册。
-        // 真实结果由宿主侧的 Toast 当场告诉用户（`VideoExplainDownload.toast`）。
-        MochiListRow(
-            title = label,
-            subtitle = if (checked) "已开启 · 看完视频自动存到 相册/Movies/KdKit，点这里打开"
-            else (copy?.blurb ?: f.summary),
-            onClick = { dev.xalor.kdkit.features.host.VideoExplainDownload.openDownloadsFolder(ctx) },
-            leading = { KdTileIcon(icon, color) },
-            trailing = { MochiSwitch(checked = checked, onCheckedChange = onChange) },
-        )
-        return
-    }
 
     val blurb = copy?.blurb ?: f.summary
     MochiListRow(

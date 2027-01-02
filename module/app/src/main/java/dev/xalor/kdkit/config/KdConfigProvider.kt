@@ -6,7 +6,9 @@ import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
 import android.os.Bundle
+import dev.xalor.kdkit.features.FeatureRegistry
 import dev.xalor.kdkit.util.KdLog
+import org.json.JSONObject
 
 /**
  * 配置读取通道（**免 root 内置模块**用）。
@@ -26,9 +28,20 @@ import dev.xalor.kdkit.util.KdLog
  * - authority `io.github.xalor888.kdkit.config`，`exported=true`，**不设读权限**：
  *   它只暴露本模块自己的开关（布尔/字符串），不含任何用户数据；
  * - `query("config", ["key","type","value"])` 返回全部键值；宿主侧一次读全量再本地缓存；
- * - 宿主每次读都走缓存，缓存 2 秒过期 —— 与 `KdConfig` 的 TTL 一致，拨开关 1~2 秒生效。
+ * - `call("set", null, extras{"json": ...})`：宿主内置设置页写开关时也同步写一份到这里，
+ *   让内置页与独立设置应用看到的是**同一份开关状态**，不会互相覆盖；
+ * - 宿主轮询周期 1.5s（见 `KdConfigPush.startProviderPolling`），拨开关约 1~2 秒生效，
+ *   且**不需要拉起宿主 Activity** —— 双开 / 数据独立分身各读各的用户目录下的 Provider。
  */
 class KdConfigProvider : ContentProvider() {
+
+    /** 只暴露 FeatureRegistry 里真实存在的功能 id / 子选项 key，避免脏键混进宿主。 */
+    private val allowedKeys: Set<String> by lazy {
+        runCatching {
+            FeatureRegistry.all.map { it.id }.toSet() +
+                FeatureRegistry.all.flatMap { f -> f.options.map { it.key } }.toSet()
+        }.getOrDefault(emptySet())
+    }
 
     override fun onCreate(): Boolean = true
 
@@ -44,6 +57,7 @@ class KdConfigProvider : ContentProvider() {
         val c = MatrixCursor(COLUMNS)
         for ((k, v) in prefs.all) {
             if (k.startsWith("_")) continue
+            if (allowedKeys.isNotEmpty() && k !in allowedKeys) continue
             when (v) {
                 is Boolean -> c.addRow(arrayOf<Any?>(k, "bool", if (v) "1" else "0"))
                 is String -> c.addRow(arrayOf<Any?>(k, "str", v))
@@ -61,9 +75,30 @@ class KdConfigProvider : ContentProvider() {
         uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?,
     ): Int = 0
 
-    /** 版本行，方便宿主侧诊断"这条通道到底是谁在答"。 */
-    override fun call(method: String, arg: String?, extras: Bundle?): Bundle =
-        Bundle().apply {
+    /** 版本行/写入：`call("set", null, extras{"json": "{\"rm_splash\":true}"})` 供宿主内置页同步。 */
+    override fun call(method: String, arg: String?, extras: Bundle?): Bundle {
+        if (method == "set") {
+            val json = extras?.getString("json")
+            var written = 0
+            val ctx = context
+            if (ctx != null && json != null) {
+                runCatching {
+                    val o = JSONObject(json)
+                    val ed = ctx.getSharedPreferences(KdConfig.PREFS_NAME, android.content.Context.MODE_PRIVATE).edit()
+                    for (k in o.keys()) {
+                        if (k.startsWith("_") || (allowedKeys.isNotEmpty() && k !in allowedKeys)) continue
+                        when (val v = o.get(k)) {
+                            is Boolean -> { ed.putBoolean(k, v); written++ }
+                            is String -> { ed.putString(k, v); written++ }
+                            else -> Unit
+                        }
+                    }
+                    ed.apply()
+                }.onFailure { KdLog.w("KdConfigProvider set failed: $it") }
+            }
+            return Bundle().apply { putInt("written", written); putInt("keys", written) }
+        }
+        return Bundle().apply {
             putString("provider", "kdkit-config")
             putInt("keys", runCatching {
                 context?.getSharedPreferences(KdConfig.PREFS_NAME, android.content.Context.MODE_PRIVATE)
@@ -71,6 +106,7 @@ class KdConfigProvider : ContentProvider() {
             }.getOrDefault(0))
             KdLog.d("KdConfigProvider.call($method)")
         }
+    }
 
     private companion object {
         val COLUMNS = arrayOf("key", "type", "value")

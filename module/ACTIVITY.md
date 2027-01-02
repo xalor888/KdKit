@@ -220,7 +220,8 @@
 
 | 功能 (id) | 前缀 / 形态 | 落盘 | 限流 |
 |---|---|---|---|
-| `video_explain_download` | `VEDL url <…>` / `VEDL segments=N` / `VEDL progress i/N` / `VEDL done …` | cap | 每 URL 1 条 + 每 10 段 1 条 |
+| `video_explain_download` | `VEDL stream <…>` / `VEDL button attached` / `VEDL segments=N` / `VEDL done …` | cap | 流地址变化记、button 前 10 次、progress 每 10 段 1 条 |
+| `video_floating_off` | —（纯 H5 注入隐藏/收起 VideoFloating，不写抓取行） | inject | 进页面 1 次注入，定时 sweep 只 DOM 操作 |
 | `skip_picsearch_verify` | —（只写 KdLog：`SkipPicSearchVerify: validatedInfo blanked …`） | log | — |
 | `config_receiver` | —（只写 KdLog：`ConfigReceiver: applied N key(s)`） | log | — |
 | `settings_entry` | `SETTINGS entry opened` | cap | 每次打开 1 条 |

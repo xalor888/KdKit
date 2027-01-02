@@ -364,6 +364,14 @@ class ParseEveryPrefix(unittest.TestCase):
          'VEDL', 'video_explain_download', 'decrypt-failed',
          {'what': 'decrypt-failed bytes=100 head=abc', 'variant': 'decrypt-failed',
           'bytes': 100, 'head': 'abc'}),
+        ('10:01:02.003 VEDL start manual https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_20131aeb.m3u8',
+         'VEDL', 'video_explain_download', 'start',
+         {'what': 'start manual https://apivip.zuoyebang.com/vipvideoui/innerv2/hls_20131aeb.m3u8',
+          'variant': 'start'}),
+        ('10:01:02.004 VEDL done 3/3 bytes=965944 dur=37s complete=true aes=true saved=true',
+         'VEDL', 'video_explain_download', 'done',
+         {'what': 'done 3/3 bytes=965944 dur=37s complete=true aes=true saved=true', 'variant': 'done',
+          'bytes': 965944, 'dur': 37, 'complete': True, 'aes': True, 'saved': True}),
 ]
 
     def test_each_prefix(self):

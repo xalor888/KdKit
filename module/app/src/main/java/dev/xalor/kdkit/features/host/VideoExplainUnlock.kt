@@ -47,13 +47,16 @@ import org.json.JSONObject
  * 全屏原生播放器走上面的 `mask.d.n(int)`；**结果页里的悬浮/内联播放器**则由
  * H5（`kd-result-main/js/chunk-35f5fb81`）自己判：`videoTime*0.1` 处 `pause()`。
  * 只钩 `mask.d` 时这条路径仍会在 10% 处停，所以本功能再注入一段 JS，把视频元素的
- * `pause()` 在 10% 处跳过（按 `duration` 与 `currentTime` 判定），让去掉会员遮罩后
- * 视频能继续播。开关走 `video_explain_unlock`（默认关）：关着时不注入，原样暂停。
+ * `pause()` 仅在 10% 门点附近的窄带内跳过（且视频可见时才拦），让去掉会员遮罩后
+ * 能越过 10% 暂停点继续播。开关走 `video_explain_unlock`（默认关）：关着时不注入，原样暂停。
+ * 2.0.7 修复：旧版把 `currentTime >= 0.1*duration` 之后的**所有** `pause()` 都吞掉，
+ * 导致手动暂停、播放结束、点关闭 X 关悬浮窗全部失效；现在越过门点窄带或元素不可见时照常暂停。
  *
  * ### 它不做什么
  *
  * * **不伪造服务端票据**：不碰 `encrypt` / `videoPlayKey` / `token`，也不改订单接口；
- * * 视频仍从宿主原本的 `outterplay.m3u8` 拉流，服务端若对整段流鉴权，仍会失败（如实标注）；
+ * * 视频流仍是服务端下发的试看/播放 m3u8：**非会员服务端通常只下发试看片段**，本功能不伪造服务端票据，
+ *   也不保证非会员能拿到完整正片（客户端改 `hasBuy` 改不了服务端下发的 m3u8 分片列表）；
  * * 不改 `VipUnlock` 的会员判定（那个开关在 7.13 上因 `cp.a` 复用而可能失效，见文档）。
  *
  * ### "看广告换完整讲解"这条路径
@@ -68,7 +71,7 @@ import org.json.JSONObject
 object VideoExplainUnlock : SwitchFeature(
     id = "video_explain_unlock",
     title = "视频讲解解锁",
-    summary = "让原生播放器把非会员视频当作已购：跳过 10% 试看暂停与会员蒙层；不伪造服务端票据",
+    summary = "跳过客户端 10% 试看暂停与会员蒙层；非会员通常只下发试看片源，完整正片仍需服务端会员权限",
     category = Category.VIDEO,
     defaultOn = false,
     hot = true,
@@ -408,11 +411,12 @@ object VideoExplainUnlock : SwitchFeature(
      *
      * 行为由 `module/scripts/check_vexplain_gate2.mjs` 在 Node 沙箱里模拟播放进度与暂停调用回归。
      */
-    private const val GATE2_JS = """
+    internal const val GATE2_JS = """
 (function () {
   if (window.__kdkit_vexplain_gate2) return;
   window.__kdkit_vexplain_gate2 = true;
   var GATE = 0.1;
+  var BAND_SEC = 1.2;
   function wrap(v) {
     if (!v || v.__kdkit_vexplain_pause_wrapped) return;
     v.__kdkit_vexplain_pause_wrapped = true;
@@ -420,7 +424,18 @@ object VideoExplainUnlock : SwitchFeature(
     v.pause = function () {
       try {
         var d = v.duration;
-        if (d && d > 0 && v.currentTime >= GATE * d) return; // 第二道 10% 门：跳过暂停
+        // 元素不可见（display:none 或收起，rect 宽高为 0）时关闭/暂停必须照常执行。
+        var vis = true;
+        if (v.getBoundingClientRect) {
+          var r = v.getBoundingClientRect();
+          vis = !!(r && r.width > 0 && r.height > 0);
+        }
+        // 只跳过「刚越过 10% 门点窄带内」的暂停（即宿主的 me() 回调）；
+        // 10% 之前、越过窄带之后（手动暂停/拖进度/播完）一律执行原 pause()。
+        if (vis && d && d > 0) {
+          var dt = v.currentTime - GATE * d;
+          if (dt >= 0 && dt < BAND_SEC) return;
+        }
       } catch (e) {}
       return orig.apply(v, arguments);
     };

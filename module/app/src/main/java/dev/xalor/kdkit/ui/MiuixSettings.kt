@@ -40,6 +40,7 @@ import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.preference.OverlayDropdownPreference
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import dev.xalor.kdkit.HostVersion
 import dev.xalor.kdkit.ui.theme.UiPrefs
 
 /**
@@ -172,7 +173,7 @@ private fun MiuixOverview(
         }
         item {
             Text(
-                text = "KdKit · 适配快对 7.13.2 · 仅在本机修改客户端行为",
+                text = "KdKit · 适配快对 ${HostVersion.BASELINE_VERSION_NAME} · 仅在本机修改客户端行为",
                 style = MiuixTheme.textStyles.footnote2,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 modifier = Modifier.fillMaxWidth().padding(16.dp),

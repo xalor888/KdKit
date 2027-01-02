@@ -12,6 +12,7 @@ plugins {
 // 该文件缺失或字段不全时回退 debug 签名并打印警告，保证普通构建不会因为签名缺失而中断。
 val repoRootDir: File = rootProject.projectDir.parentFile
 val signingPropsFile: File = repoRootDir.resolve("signing/local.properties")
+val zygiskApiProp: Boolean = (project.findProperty("kdkit.zygiskApi") as String?)?.toBoolean() == true
 
 val releaseSigning: Properties? = signingPropsFile
     .takeIf { it.isFile }
@@ -34,8 +35,8 @@ android {
         applicationId = "io.github.xalor888.kdkit"
         minSdk = 26
         targetSdk = 36
-        versionCode = 78
-        versionName = "2.0.6"
+        versionCode = 79
+        versionName = "2.0.7"
     }
 
     buildFeatures {
@@ -78,6 +79,11 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            // 把 -Pkdkit.zygiskApi 写进 BuildConfig，强制成为编译任务的输入键。
+            // 否则切换 -P 参数时 Gradle 增量/构建缓存会把「内嵌 Xposed API 的 Zygisk 版 APK」
+            // 当缓存直接返回给普通 assembleRelease（2.0.7 本地实测命中缓存后 classes3.dex
+            // 里带了 XposedInterface，LSPatch/LSPosed 会拒绝加载）。
+            buildConfigField("boolean", "EMBED_XPOSED_API", zygiskApiProp.toString())
             if (releaseSigning != null) {
                 signingConfig = signingConfigs.getByName("release")
             } else {
