@@ -71,6 +71,28 @@ object AntiDetect : SwitchFeature(
     /** 非 boolean 只告警一次，避免每次调用都刷日志。 */
     private val nonBooleanWarned = AtomicBoolean(false)
 
+    private val ownCallDepth = object : ThreadLocal<Int>() {
+        override fun initialValue(): Int = 0
+    }
+
+    /**
+     * 模块自身读写产物文件时的豁免（仅当前线程，深度计数支持嵌套，异常安全恢复）。
+     *
+     * 2.0.8 实测根因：`PATH_MARKS` 含 `"kdkit"`，`VideoExplainDownload` 往 `cache/vedl/kdkit_*.ts`
+     * 写临时文件后查 `isFile()`，被我们自己的 `AntiDetect` 回答成 `false`，MP4 重封装第一步就误判
+     * “输入文件不存在”而回退存成相册看不见的 `.ts`。宿主风控 SDK 在其它线程查询不受影响。
+     */
+    fun <T> runUnfiltered(block: () -> T): T {
+        ownCallDepth.set(ownCallDepth.get() + 1)
+        return try {
+            block()
+        } finally {
+            ownCallDepth.set(ownCallDepth.get() - 1)
+        }
+    }
+
+    internal fun isOwnCall(): Boolean = ownCallDepth.get() > 0
+
     // ── 覆盖面（子选项）───────────────────────────────────────────────
     private const val VECTOR_KEY = "anti_detect_vectors"
     private const val VECTOR_DEFAULT = "pkg,file,exec,class,maps,prop"
@@ -491,7 +513,8 @@ object AntiDetect : SwitchFeature(
         "apatch",
     )
 
-    private fun blockedPath(p: String): Boolean {
+    internal fun blockedPath(p: String): Boolean {
+        if (isOwnCall()) return false
         for (m in PATH_MARKS) if (p.contains(m, ignoreCase = true)) return true
         // `su` 二进制本身不带任何关键字：7.11.2 的 Weapon 用
         // `File("/system/xbin", "su").exists()` / `File("/sbin/su")` 逐个目录试，

@@ -344,7 +344,7 @@ adb shell 'run-as com.kuaiduizuoye.scan cat files/kdkit_capture.txt | tail -50'
 
 ### 视频讲解下载存哪
 
-`相册 → Movies → KdKit`，文件名 `kdkit_<时间戳>.ts`。
+`相册 → Movies → KdKit`，文件名 `kdkit_<时间戳>.mp4`（MPEG-TS 分片无损重封装为标准 MP4，写 `video/mp4`；若流不是 H.264/AAC 等无法重封装时才回退 `.ts` 并在 Toast 明确提示路径）。
 
 设置页「视频讲解下载」那一行会显示上次结果，点一下直接打开相册。
 

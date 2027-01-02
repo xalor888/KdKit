@@ -648,6 +648,8 @@ def _f_vedl(m):
         fields['dur'] = int(dur.group(1))
     if 'complete=true' in body:
         fields['complete'] = True
+    if 'mp4=true' in body:
+        fields['mp4'] = True
     if 'aes=true' in body:
         fields['aes'] = True
     if 'saved=true' in body:

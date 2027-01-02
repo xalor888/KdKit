@@ -146,6 +146,18 @@ LSPosed 官方索引也收录了：
 
 ## 更新日志
 
+**2.0.8**
+
+- **修下载视频在相册里找不到的根因**：2.0.7 把分片直接拼成 `.ts`（`video/mp2t`）存进 `Movies/KdKit`，
+  Android `MediaStore` 不解析它的 `duration`/`width`/`height`（实测三项全为 `NULL`），相册/文件管理的视频页
+  会把这类条目过滤掉。2.0.8 下载后在模块内用纯 Kotlin 解封装（`TsDemuxer`）+ 系统 `MediaMuxer` **无损重封装为标准
+  `.mp4`（`video/mp4`）**并写入 `ctts` B 帧显示时间表（`Mp4Ctts`），不重编码、画质无损，非 H.264/AAC 流才回退 `.ts`
+  并在 Toast 明确提示 `Movies/KdKit` 文件路径
+- **修自家 `AntiDetect` 误拦下载缓存文件**：`AntiDetect` 的 `PATH_MARKS` 含 `"kdkit"`，会把缓存名
+  `cache/vedl/kdkit_*.ts` 的 `File.isFile/exists` 回答成 `false`，导致重封装第一步误判文件不存在。
+  新增线程本地豁免 `AntiDetect.runUnfiltered`（仅当前线程生效、深度计数可嵌套、异常安全恢复，其它线程照常拦截）
+- 版本号 2.0.7 / 79 → 2.0.8 / 80
+
 **2.0.7**
 
 - **设置入口统一优先打开真正的模块设置界面（`MainActivity`）**：修掉 2.0.6 把配置通道与 UI 绑死、

@@ -250,7 +250,7 @@ fun SettingsScreen(
                 if (f.id == "video_explain_download") {
                     MochiListRow(
                         title = "打开相册下载目录",
-                        subtitle = "到相册 / 文件查看 Movies/KdKit 里保存的视频",
+                        subtitle = "保存为 MP4 到相册/Movies/KdKit；点这里打开相册视频列表查看",
                         onClick = {
                             dev.xalor.kdkit.features.host.VideoExplainDownload.openDownloadsFolder(ctx)
                         },

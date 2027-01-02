@@ -370,8 +370,12 @@ class ParseEveryPrefix(unittest.TestCase):
           'variant': 'start'}),
         ('10:01:02.004 VEDL done 3/3 bytes=965944 dur=37s complete=true aes=true saved=true',
          'VEDL', 'video_explain_download', 'done',
-         {'what': 'done 3/3 bytes=965944 dur=37s complete=true aes=true saved=true', 'variant': 'done',
-          'bytes': 965944, 'dur': 37, 'complete': True, 'aes': True, 'saved': True}),
+        {'what': 'done 3/3 bytes=965944 dur=37s complete=true aes=true saved=true', 'variant': 'done',
+         'bytes': 965944, 'dur': 37, 'complete': True, 'aes': True, 'saved': True}),
+        ('10:01:02.005 VEDL done 3/3 bytes=950112 dur=37s complete=true aes=false saved=true mp4=true',
+         'VEDL', 'video_explain_download', 'done',
+         {'what': 'done 3/3 bytes=950112 dur=37s complete=true aes=false saved=true mp4=true', 'variant': 'done',
+          'bytes': 950112, 'dur': 37, 'complete': True, 'mp4': True, 'saved': True}),
 ]
 
     def test_each_prefix(self):

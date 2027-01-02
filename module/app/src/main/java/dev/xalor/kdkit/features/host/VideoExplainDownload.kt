@@ -55,12 +55,14 @@ import java.util.concurrent.atomic.AtomicBoolean
  * ### 流与解密
  *
  * 播放列表可能是明文 `#EXTM3U` 或 base64+RC4（[HlsCipher]），叶子列表里的 `.ts` 分片可能是
- * AES-128-CBC（[HlsAes]）。存进 `MediaStore` 的 `Movies/KdKit`，文件名 `kdkit_<时间戳>.ts`。
+ * AES-128-CBC（[HlsAes]）。分片解密拼好后，若是 MPEG-TS 会用 [TsMp4Muxer] **无损重封装成标准 `.mp4`**
+ * 存进 `MediaStore` 的 `Movies/KdKit`（`video/mp4`），避免手机自带相册/文件管理因 `.ts` 后缀过滤不显示；
+ * 非 H.264/AAC 等无法重封装的情况才回退存 `.ts` 并在 Toast 里明确说明。
  */
 object VideoExplainDownload : SwitchFeature(
     id = "video_explain_download",
     title = "视频讲解下载",
-    summary = "在视频讲解播放页加「下载视频」按钮，把当前视频流存进相册 Movies/KdKit（非会员多为服务端下发的试看片段）",
+    summary = "在播放页加「下载视频」按钮，把当前视频流无损存为 MP4 放进相册 Movies/KdKit（非会员多为试看片段）",
     category = Category.VIDEO,
     defaultOn = true,
     hot = true,
@@ -112,6 +114,7 @@ object VideoExplainDownload : SwitchFeature(
         val reason: String? = null,
         val segments: Int = 0,
         val durationSec: Int = 0,
+        val isMp4: Boolean = false,
     )
 
     @Volatile
@@ -465,8 +468,13 @@ object VideoExplainDownload : SwitchFeature(
     }.getOrNull()
 
     private fun saveSegments(segments: List<String>, aesKey: ByteArray?, durationSec: Int, hasAes: Boolean) {
-        val name = "kdkit_${System.currentTimeMillis()}"
-        val tmp = File(cacheDir(), "$name.ts").also { it.parentFile?.mkdirs() }
+        // 本模块临时缓存文件与相册目录名都含 "kdkit"，不能被我们自己的 AntiDetect 骗成 isFile/exists=false
+        AntiDetect.runUnfiltered { saveSegmentsInternal(segments, aesKey, durationSec, hasAes) }
+    }
+
+    private fun saveSegmentsInternal(segments: List<String>, aesKey: ByteArray?, durationSec: Int, hasAes: Boolean) {
+        val baseName = "kdkit_${System.currentTimeMillis()}"
+        val tmp = File(cacheDir(), "$baseName.ts").also { it.parentFile?.mkdirs() }
         var ok = 0
         var badKey = 0
         var missing = 0
@@ -497,33 +505,46 @@ object VideoExplainDownload : SwitchFeature(
             toast("下载失败：$reason")
             return
         }
-        val size = tmp.length()
-        val fileName = "$name.ts"
-        val saved = saveToMovies(tmp, fileName, "video/mp2t")
-        tmp.delete()
 
-        val complete = saved && missing == 0 && badKey == 0 && ok == segments.size
+        // 无损重封装为通用 MP4（小米/HyperOS 相册与文件管理视频分类只稳定索引 .mp4，不显示 .ts）
+        val mp4Tmp = File(cacheDir(), "$baseName.mp4")
+        val remux = runCatching { TsMp4Muxer.remux(tmp, mp4Tmp) }
+            .getOrElse { TsMp4Muxer.Result(false, reason = it.message ?: "重封装异常") }
+        val useMp4 = remux.success && mp4Tmp.isFile && mp4Tmp.length() > 0L
+        val toSave = if (useMp4) mp4Tmp else tmp
+        val fileName = if (useMp4) "$baseName.mp4" else "$baseName.ts"
+        val mime = if (useMp4) "video/mp4" else "video/mp2t"
+        val size = toSave.length()
+        val saved = saveToMovies(toSave, fileName, mime)
+        tmp.delete()
+        mp4Tmp.delete()
+
+        val fullSegments = missing == 0 && badKey == 0 && ok == segments.size
+        val complete = saved && fullSegments
         val reason: String? = when {
             !saved -> "写入相册失败（MediaStore 未成功落盘）"
-            !complete -> "只下全 $ok/${segments.size} 段（缺失 $missing 段、解密失败 $badKey 段），可能非完整视频"
+            !fullSegments -> "只下全 $ok/${segments.size} 段（缺失 $missing 段、解密失败 $badKey 段），可能非完整视频"
+            !useMp4 -> "未转成 MP4（${remux.reason.ifBlank { "非 H.264/AAC 流" }}），已保留原始 .ts"
             else -> null
         }
         lastResult = LastResult(
-            ok = complete,
+            ok = saved && fullSegments,
             fileName = if (saved) fileName else "",
             bytes = if (saved) size else 0,
             at = System.currentTimeMillis(),
             reason = reason,
             segments = ok,
             durationSec = durationSec,
+            isMp4 = useMp4,
         )
         val msg = when {
             !saved -> "下载失败：写入相册失败"
-            complete -> "已存到 Movies/KdKit：$ok/${segments.size}段 · 约$durTxt"
-            else -> "已保存部分视频到 Movies/KdKit：$ok/${segments.size}段 · 约$durTxt（$reason）"
+            !useMp4 -> "已存为 TS 文件（部分相册不显示）：文件管理进 Movies/KdKit 打开 $fileName"
+            fullSegments -> "已存 MP4 到 相册/Movies/KdKit：$ok/${segments.size}段 · 约$durTxt"
+            else -> "已保存部分视频（MP4）到 相册/Movies/KdKit：$ok/${segments.size}段 · 约$durTxt（$reason）"
         }
         toast(msg)
-        Capture.append("VEDL done $ok/${segments.size} bytes=$size dur=${durationSec}s complete=$complete aes=$hasAes saved=$saved")
+        Capture.append("VEDL done $ok/${segments.size} bytes=$size dur=${durationSec}s complete=$complete aes=$hasAes saved=$saved mp4=$useMp4")
     }
 
     private fun resolve(base: String, ref: String): String = runCatching {

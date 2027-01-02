@@ -1,0 +1,14 @@
+# 2.0.8 模拟器实测命令输出摘要
+- 设备: emulator-5554 (AVD kd3, Android 16 userdebug, LSPatch 1.2 内嵌 2.0.8, 宿主 7.14.2 / 1930)
+- MediaStore 行: _display_name=kdkit_1798858977513.mp4 mime_type=video/mp4 duration=37519 width=1920 height=1080
+- ffprobe / 帧数 / 解码校验:
+codec_name=h264
+profile=High
+width=1920
+height=1080
+duration=37.500000
+codec_name=aac
+profile=LC
+sample_rate=48000
+- video framemd5 exit=0 frames=750, audio framemd5 exit=0 (stderr 0 bytes)
+- sha256: dcd7516340169963341f45db64721565cba0411a69ad2244d36d0444287e5bf4

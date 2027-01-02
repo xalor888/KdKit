@@ -198,7 +198,7 @@ from this network (see `settings.gradle.kts`).
 | `rm_vip_tab` | VIP 标签 | 宿主 | 开 | 隐藏首页顶栏的 VIP tab；从 `AiVipTabConfig.isEnabled()` 源头返回 false，ViewPager 只建 Home/Mine 两页，页码不会错位；初始化后按视图类型兜底 GONE | 是 | — |
 | `rm_vip_promo` | 会员推广清理 | 宿主 | 开 | 关掉底部会员支付弹窗（`MainBottomPayDialog` 两个 public 入口 + `DialogFragment.show` 兜底）、服务端 `winVIPBottom` 分支（`hh.y.F`）、「我的」页会员卡与商城横幅、视频页 `VipPrivilege.initDialog` 与播放器 `MaskVipNormalView` 蒙层，以及页面内的开通入口（JS 内容级过滤）；**不改会员判定** | 是 | `rm_vip_promo_h5` |
 | `vip_unlock` | 会员状态解锁（客户端） | 宿主 | 关 | 让客户端判定为会员（`bk.a.p/n`）；**服务端鉴权不受影响**，见 `NEW_TARGETS.md` §5.6 | 是 | `vip_unlock_tbx` `vip_unlock_silent` |
-| `video_explain_download` | 视频讲解下载 | 视频 | 开 | 在视频讲解播放页加「下载视频」按钮，把当前视频流存进相册 Movies/KdKit（非会员多为服务端下发的试看片段） | 是 | `video_explain_auto_download` |
+| `video_explain_download` | 视频讲解下载 | 视频 | 开 | 在播放页加「下载视频」按钮，把当前视频流无损存为 MP4 放进相册 Movies/KdKit（非会员多为试看片段） | 是 | `video_explain_auto_download` |
 | `video_floating_off` | 禁用视频讲解悬浮窗 | 宿主 | 开 | 隐藏并收起解答页浮动的视频讲解小窗（VideoFloating），不遮挡解析内容 | 是 | — |
 | `video_explain_unlock` | 视频讲解解锁 | 视频 | 关 | 跳过客户端 10% 试看暂停与会员蒙层；非会员通常只下发试看片源，完整正片仍需服务端会员权限 | 是 | `video_explain_h5` `video_explain_ai_entry` |
 | `skip_picsearch_verify` | 拍题结果免家长验证 | 宿主 | 关 | 让拍题结果页把 `validatedInfo` 当空白（钩 `bottomsheet.a$a.b()` 返回空串），不加载家长/老师身份验证 WebView | 是 | — |
